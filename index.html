@@ -908,17 +908,17 @@
     left: 50%;
     bottom: 10px;
     transform: translateX(-50%);
-    width: calc(100% - 24px);
-    max-width: 496px;
+    width: calc(100% - 20px);
+    max-width: 500px;
     background: var(--dock-bg);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--dock-border);
     border-radius: 20px;
-    padding: 6px;
+    padding: 5px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
     box-shadow: 0 12px 32px rgba(10, 18, 38, 0.18);
     z-index: 100;
   }
@@ -928,7 +928,7 @@
     background: transparent;
     color: var(--muted);
     font-family: inherit;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     padding: 7px 2px 6px;
     border-radius: 14px;
@@ -940,7 +940,145 @@
     transition: all 0.18s ease;
   }
 
-  .dock-ico { font-size: 17px; line-height: 1.1; }
+  .dock-ico { font-size: 16.5px; line-height: 1.1; }
+
+  /* About Screen */
+  .about-hero {
+    text-align: center;
+    padding: 22px 16px 18px;
+    background: linear-gradient(155deg, #0d1730 0%, #1d2b52 58%, #3a2347 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .about-hero > * { position: relative; z-index: 1; }
+  .about-logo {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 10px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 45%, #c2410c 100%);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.35), 0 10px 24px rgba(217, 107, 22, 0.45);
+  }
+  .about-app-name { font-size: 20px; font-weight: 800; }
+  .about-tagline { font-size: 12px; color: rgba(255, 240, 210, 0.85); margin-top: 3px; }
+  .version-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 215, 128, 0.16);
+    border: 1px solid rgba(252, 211, 77, 0.48);
+    color: #fde68a;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .dev-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: linear-gradient(135deg, var(--saffron-soft), var(--gold-soft));
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .dev-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #101d3b, #2b3f70);
+    color: #ffd580;
+    font-size: 18px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+  .dev-role { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 800; }
+  .dev-name { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .dev-note { font-size: 11.5px; color: var(--saffron-deep); font-weight: 600; margin-top: 2px; }
+
+  .about-desc {
+    font-size: 13px;
+    color: var(--text-2);
+    margin: 0 0 12px;
+    line-height: 1.55;
+  }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .feat-item {
+    background: var(--card-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .info-table {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--card-border);
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+  }
+  .info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card-soft);
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .info-k { color: var(--muted); font-weight: 700; }
+  .info-v { color: var(--text); font-weight: 800; text-align: right; }
+
+  .about-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .about-actions button { flex: 1; min-width: 130px; }
+
+  .about-copy {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 600;
+  }
 
   .dock-btn.active {
     background: linear-gradient(135deg, #101d3b, #243764);
@@ -1139,6 +1277,11 @@
     </div>
   </div>
 
+  <!-- TAB 5: ABOUT APP -->
+  <div class="tab-pane" id="pane-about">
+    <div id="ui-about-content"></div>
+  </div>
+
   <div class="footnote" id="ui-footnote"></div>
 </div>
 
@@ -1159,6 +1302,10 @@
   <button class="dock-btn" id="tab-notes">
     <span class="dock-ico">📝</span>
     <span id="lbl-tab-notes">ਨੋਟਸ</span>
+  </button>
+  <button class="dock-btn" id="tab-about">
+    <span class="dock-ico">ℹ️</span>
+    <span id="lbl-tab-about">ਬਾਰੇ</span>
   </button>
 </nav>
 
@@ -1544,13 +1691,14 @@
     $("lbl-tab-conv").textContent = t("ਬਦਲੋ", "Convert");
     $("lbl-tab-fest").textContent = t("ਤਿਉਹਾਰ", "Festivals");
     $("lbl-tab-notes").textContent = t("ਨੋਟਸ", "Notes");
+    $("lbl-tab-about").textContent = t("ਬਾਰੇ", "About");
     $("btn-mode-greg").textContent = t("ਅੰਗਰੇਜ਼ੀ ਮਹੀਨਾ", "Gregorian Month");
     $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
     $("jump-go").textContent = t("ਜਾਓ", "Go");
     $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
-      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (1 ਚੇਤ = 14 ਮਾਰਚ) · ਪੂਰਨਮਾਸ਼ੀ, ਮੱਸਿਆ ਤੇ ਚੰਦਰ ਤਿਉਹਾਰ IST ਅਨੁਸਾਰ",
-      "Fixed Nanakshahi Calendar (1 Chet = Mar 14) · Lunar phases & festivals in IST"
+      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.2.0) · ਡਿਵੈਲਪਰ: japnoordev",
+      "Punjabi Calendar v1.2.0 · Developed by japnoordev"
     );
 
     $("btn-lang-pa").classList.toggle("active", state.lang === "pa");
@@ -1558,7 +1706,7 @@
     $("btn-mode-greg").classList.toggle("active", state.mode === "greg");
     $("btn-mode-desi").classList.toggle("active", state.mode === "desi");
 
-    ["cal", "conv", "fest", "notes"].forEach(k => {
+    ["cal", "conv", "fest", "notes", "about"].forEach(k => {
       $(`tab-${k}`).classList.toggle("active", state.tab === k);
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
     });
@@ -2046,6 +2194,114 @@
     });
   }
 
+  const APP_VERSION = "1.2.0";
+  const APP_BUILD = "3";
+  const DEV_NAME = "japnoordev";
+  const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
+  const APP_REPO_URL = "https://github.com/inderjitsd37-lgtm/punjabi-calendar";
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(successMsg))
+        .catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(successMsg); } catch { showToast(text); }
+    document.body.removeChild(ta);
+  }
+
+  function renderAbout() {
+    const feats = [
+      { ico: "📅", pa: "ਨਾਨਕਸ਼ਾਹੀ + ਅੰਗਰੇਜ਼ੀ", en: "Nanakshahi + Gregorian" },
+      { ico: "🌅", pa: "ਸੰਗਰਾਂਦ ਤੇ ਰੁੱਤਾਂ", en: "Sangrand & Seasons" },
+      { ico: "🌕", pa: "ਪੂਰਨਮਾਸ਼ੀ · ਮੱਸਿਆ (IST)", en: "Full & New Moon (IST)" },
+      { ico: "🎉", pa: "ਗੁਰਪੁਰਬ ਤੇ ਪੰਜਾਬੀ ਤਿਉਹਾਰ", en: "Gurpurabs & Festivals" },
+      { ico: "🔄", pa: "ਤਾਰੀਖ ਬਦਲੋ (Converter)", en: "Date Converter" },
+      { ico: "📝", pa: "ਆਫ਼ਲਾਈਨ ਨੋਟਸ ਤੇ ਡਾਰਕ ਮੋਡ", en: "Offline Notes & Dark Mode" }
+    ];
+
+    $("ui-about-content").innerHTML = `
+      <div class="about-hero">
+        <div class="about-logo">ੴ</div>
+        <div class="about-app-name">${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}</div>
+        <div class="about-tagline">${t("ਨਾਨਕਸ਼ਾਹੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਪੰਜਾਬੀ ਕੈਲੰਡਰ · 100% ਆਫ਼ਲਾਈਨ", "Nanakshahi & Gregorian Punjabi Calendar · 100% Offline")}</div>
+        <div class="version-badge">✨ ${t(`ਸੰਸਕਰਣ ${APP_VERSION} (ਬਿਲਡ ${APP_BUILD})`, `Version ${APP_VERSION} (Build ${APP_BUILD})`)}</div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">${t("👨‍💻 ਡਿਵੈਲਪਰ ਬਾਰੇ", "👨‍💻 Developer")}</h3>
+        <div class="dev-card">
+          <div class="dev-avatar">JD</div>
+          <div>
+            <div class="dev-role">${t("ਡਿਵੈਲਪਰ", "Developed By")}</div>
+            <div class="dev-name">${DEV_NAME}</div>
+            <div class="dev-note">${t("ਪੰਜਾਬ ਅਤੇ ਪੰਜਾਬੀ ਭਾਈਚਾਰੇ ਲਈ ❤️ ਨਾਲ ਬਣਾਇਆ", "Crafted with ❤️ for Punjab & the Punjabi community")}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">${t("ℹ️ ਐਪ ਬਾਰੇ", "ℹ️ About This App")}</h3>
+        <p class="about-desc">${t(
+          "ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਇੱਕ ਸੁੰਦਰ, ਤੇਜ਼ ਅਤੇ 100% ਆਫ਼ਲਾਈਨ ਐਪ ਹੈ ਜੋ ਨਾਨਕਸ਼ਾਹੀ ਦੇਸੀ ਮਹੀਨਿਆਂ (ਚੇਤ ਤੋਂ ਫੱਗਣ) ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਤਾਰੀਖ਼ਾਂ ਨੂੰ ਇਕੱਠੇ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਹਰ ਮਹੀਨੇ ਦੀ ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ, ਮੱਸਿਆ (IST ਸਮੇਂ ਸਮੇਤ), ਸਾਰੇ ਪ੍ਰਮੁੱਖ ਗੁਰਪੁਰਬ, ਪੰਜਾਬੀ ਤਿਉਹਾਰ, ਤਾਰੀਖ਼ ਕਨਵਰਟਰ ਅਤੇ ਨਿੱਜੀ ਯਾਦਦਾਸ਼ਤਾਂ ਸ਼ਾਮਲ ਹਨ।",
+          "Punjabi Calendar is a fast, lightweight, 100% offline app bringing together Nanakshahi Desi months (Chet through Phagan) and Gregorian dates. It includes Sangrand, astronomically calculated Puranmashi & Massya in IST, major Gurpurabs, traditional Punjabi festivals, a two-way date converter, and personal notes."
+        )}</p>
+        <div class="feat-grid">
+          ${feats.map(f => `<div class="feat-item"><span>${f.ico}</span><span>${state.lang === "pa" ? f.pa : f.en}</span></div>`).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">${t("📋 ਐਪ ਜਾਣਕਾਰੀ", "📋 App Information")}</h3>
+        <div class="info-table">
+          <div class="info-row">
+            <span class="info-k">${t("ਐਪ ਦਾ ਨਾਮ", "App Name")}</span>
+            <span class="info-v">${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">${t("ਵਰਜ਼ਨ (Version)", "Version")}</span>
+            <span class="info-v">v${APP_VERSION} (Build ${APP_BUILD})</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">${t("ਡਿਵੈਲਪਰ", "Developer")}</span>
+            <span class="info-v">${DEV_NAME}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">${t("ਕੈਲੰਡਰ ਪ੍ਰਣਾਲੀ", "Calendar System")}</span>
+            <span class="info-v">${t("ਨਾਨਕਸ਼ਾਹੀ + IST ਚੰਦਰ", "Nanakshahi + IST Lunar")}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">${t("ਆਫ਼ਲਾਈਨ ਸਪੋਰਟ", "Offline Support")}</span>
+            <span class="info-v">${t("ਹਾਂ (100% ਆਫ਼ਲਾਈਨ)", "Yes (100% Offline)")}</span>
+          </div>
+        </div>
+        <div class="about-actions">
+          <button class="btn-primary" id="btn-share-app">🔗 ${t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy App Link")}</button>
+          <button class="btn-navy" id="btn-copy-repo">💻 ${t("GitHub ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy GitHub Link")}</button>
+        </div>
+        <div class="about-copy">© ${todayY} ${DEV_NAME} · ${t("ਸਭ ਹੱਕ ਰਾਖਵੇਂ ਹਨ", "All rights reserved")}</div>
+      </div>
+    `;
+
+    $("btn-share-app").addEventListener("click", () => {
+      copyText(APP_WEB_URL, t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!", "App link copied!"));
+    });
+    $("btn-copy-repo").addEventListener("click", () => {
+      copyText(APP_REPO_URL, t("GitHub ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!", "GitHub link copied!"));
+    });
+  }
+
   function renderAll() {
     renderHeader();
     renderWeekdays();
@@ -2056,6 +2312,7 @@
     renderConverter();
     renderAllNotes();
     renderYearFestivals();
+    renderAbout();
   }
 
   // === Navigation & Swipe ===
@@ -2105,6 +2362,7 @@
   $("tab-conv").addEventListener("click", () => { state.tab = "conv"; renderHeader(); renderConverter(); });
   $("tab-fest").addEventListener("click", () => { state.tab = "fest"; renderHeader(); renderYearFestivals(); });
   $("tab-notes").addEventListener("click", () => { state.tab = "notes"; renderHeader(); renderAllNotes(); });
+  $("tab-about").addEventListener("click", () => { state.tab = "about"; renderHeader(); renderAbout(); });
 
   $("btn-mode-greg").addEventListener("click", () => {
     if (state.mode === "greg") return;
