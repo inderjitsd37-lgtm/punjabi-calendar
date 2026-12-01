@@ -2,9 +2,9 @@
 <html lang="pa">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#16223d" />
-<meta name="description" content="Punjabi Calendar (Nanakshahi & Gregorian) with Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter & Notes." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1a36" id="meta-theme-color" />
+<meta name="description" content="Royal Punjabi Calendar (Nanakshahi & Gregorian) — Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter & Notes." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Punjabi Cal" />
@@ -14,25 +14,76 @@
 <title>ਪੰਜਾਬੀ ਕੈਲੰਡਰ · Punjabi Calendar</title>
 <style>
   :root {
-    --saffron: #d96b16;
-    --saffron-deep: #b8500a;
-    --saffron-soft: #fff3e4;
-    --navy: #16223d;
-    --navy-light: #24365e;
-    --gold: #d49b27;
-    --gold-soft: #fef7e0;
-    --bg: #faf6ef;
+    --bg: #fbf7f0;
+    --bg-accent: radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.16), transparent 55%);
     --card: #ffffff;
-    --text: #1c2434;
-    --muted: #647087;
-    --border: #ebe2d4;
-    --sangrand: #d9531e;
-    --puranmashi: #c98200;
+    --card-soft: #f7f1e6;
+    --card-border: rgba(180, 145, 95, 0.22);
+    --shadow: 0 10px 28px rgba(20, 28, 52, 0.07);
+    --shadow-sm: 0 4px 14px rgba(20, 28, 52, 0.05);
+
+    --navy: #0f1a36;
+    --navy-2: #1f2e54;
+    --saffron: #d96b16;
+    --saffron-2: #f59e0b;
+    --saffron-deep: #b44c07;
+    --saffron-soft: #fff3e2;
+    --gold: #d49b27;
+    --gold-soft: #fef7df;
+
+    --text: #182235;
+    --text-2: #4b566d;
+    --muted: #6e7991;
+
+    --sangrand: #e05319;
+    --sangrand-bg: #fff3e6;
+    --sangrand-bd: #f8c794;
+    --gurpurab: #a61440;
+    --gurpurab-bg: #fff0f4;
+    --gurpurab-bd: #f6b5c8;
+    --festival: #0d7a6f;
+    --festival-bg: #eefcf9;
+    --festival-bd: #9dece0;
+    --puranmashi: #c88100;
     --massya: #334155;
-    --gurpurab: #9f1239;
-    --festival: #0f766e;
     --note: #2563eb;
-    --radius: 16px;
+
+    --dock-bg: rgba(255, 255, 255, 0.88);
+    --dock-border: rgba(180, 145, 95, 0.28);
+    --cell-bg: #fcfaf5;
+    --input-bg: #ffffff;
+    --radius: 20px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #090f1d;
+    --bg-accent: radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.14), transparent 55%);
+    --card: #121b30;
+    --card-soft: #1a2540;
+    --card-border: rgba(251, 191, 36, 0.14);
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+    --saffron-deep: #fbbf24;
+    --saffron-soft: rgba(245, 158, 11, 0.16);
+    --gold-soft: rgba(251, 191, 36, 0.14);
+
+    --text: #f3f6fc;
+    --text-2: #cbd5e1;
+    --muted: #8ea0bd;
+
+    --sangrand-bg: rgba(224, 83, 25, 0.16);
+    --sangrand-bd: rgba(249, 115, 22, 0.4);
+    --gurpurab-bg: rgba(190, 24, 93, 0.18);
+    --gurpurab-bd: rgba(244, 114, 182, 0.36);
+    --festival-bg: rgba(13, 148, 136, 0.16);
+    --festival-bd: rgba(45, 212, 191, 0.35);
+    --massya: #94a3b8;
+
+    --dock-bg: rgba(15, 23, 42, 0.88);
+    --dock-border: rgba(251, 191, 36, 0.18);
+    --cell-bg: #162139;
+    --input-bg: #0d1527;
   }
 
   * {
@@ -40,79 +91,85 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
+  html, body {
     margin: 0;
-    font-family: 'Noto Sans Gurmukhi', 'Lohit Gurmukhi', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    padding: 0;
+    min-height: 100%;
     background: var(--bg);
+    background-image: var(--bg-accent);
+    background-attachment: fixed;
     color: var(--text);
-    line-height: 1.4;
-    padding-bottom: 30px;
+    font-family: 'Noto Sans Gurmukhi', 'Lohit Gurmukhi', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.42;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    padding-bottom: 92px;
   }
 
   .app {
     max-width: 520px;
     margin: 0 auto;
-    padding: 12px;
+    padding: 12px 12px 18px;
   }
 
-  /* Install Banner (shown when browser supports PWA install) */
+  /* PWA Install Banner */
   .install-banner {
     display: none;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    background: linear-gradient(135deg, #fff3e0, #fde68a);
+    background: linear-gradient(135deg, #fff5dc, #fde68a);
     border: 1px solid #f59e0b;
-    border-radius: 13px;
-    padding: 10px 12px;
+    border-radius: 15px;
+    padding: 10px 13px;
     margin-bottom: 10px;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
   }
-
   .install-banner.show { display: flex; }
-
-  .install-banner-txt {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-
+  .install-banner-txt { font-size: 12.5px; font-weight: 700; color: #16223d; }
   .install-banner-btn {
     border: none;
-    background: var(--navy);
-    color: #fff;
+    background: #16223d;
+    color: #ffd580;
     font-size: 12px;
     font-weight: 700;
-    padding: 7px 12px;
-    border-radius: 9px;
+    padding: 7px 13px;
+    border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
   }
 
-  /* Header */
-  .topbar {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 65%, #3b2a4a 100%);
+  /* Royal Hero Header */
+  .hero {
+    background: linear-gradient(145deg, #0d1730 0%, #1d2b52 52%, #3a2347 100%);
     color: #fff;
-    border-radius: var(--radius);
-    padding: 15px 15px 13px;
-    box-shadow: 0 8px 24px rgba(22, 34, 61, 0.18);
+    border-radius: 24px;
+    padding: 16px 16px 15px;
+    box-shadow: 0 14px 34px rgba(13, 23, 48, 0.28);
     position: relative;
     overflow: hidden;
+    border: 1px solid rgba(251, 191, 36, 0.28);
   }
 
-  .topbar::after {
+  /* Subtle Phulkari / Darbar geometric pattern */
+  .hero::before {
     content: "";
     position: absolute;
-    right: -28px;
-    top: -28px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(217, 107, 22, 0.34), transparent 70%);
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 88% 14%, rgba(251, 191, 36, 0.28), transparent 40%),
+      radial-gradient(circle at 12% 90%, rgba(217, 107, 22, 0.24), transparent 45%),
+      repeating-linear-gradient(45deg, rgba(255, 215, 128, 0.04) 0px, rgba(255, 215, 128, 0.04) 1px, transparent 1px, transparent 14px),
+      repeating-linear-gradient(-45deg, rgba(255, 215, 128, 0.04) 0px, rgba(255, 215, 128, 0.04) 1px, transparent 1px, transparent 14px);
     pointer-events: none;
   }
 
-  .topbar-row {
+  .hero > * { position: relative; z-index: 1; }
+
+  .hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -123,50 +180,74 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
   }
 
-  .brand-emblem {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #f59e0b, #d96b16);
+  .emblem {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 45%, #c2410c 100%);
     display: grid;
     place-items: center;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     color: #fff;
-    box-shadow: 0 3px 10px rgba(217, 107, 22, 0.45);
+    box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.35), 0 6px 16px rgba(217, 107, 22, 0.45);
     flex-shrink: 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   }
 
   .brand-title {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.2px;
+    line-height: 1.2;
   }
 
   .brand-sub {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 240, 210, 0.78);
   }
+
+  .hero-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe4a3;
+    font-size: 15px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .icon-pill:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.22); }
 
   .lang-toggle {
     display: inline-flex;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    border-radius: 11px;
     padding: 3px;
-    flex-shrink: 0;
   }
 
   .lang-btn {
     border: none;
     background: transparent;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
     transition: all 0.16s ease;
@@ -174,129 +255,164 @@
 
   .lang-btn.active {
     background: #fff;
-    color: var(--navy);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    color: #0f1a36;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   }
 
-  .today-strip {
-    margin-top: 13px;
-    padding-top: 11px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  /* Today Block */
+  .today-block {
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 224, 150, 0.16);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
 
-  .today-desi {
-    font-size: 18px;
+  .today-eyebrow {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: rgba(254, 215, 130, 0.85);
     font-weight: 700;
-    color: #ffd580;
+  }
+
+  .today-desi {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff5d6, #fcd34d, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.25;
+    margin-top: 1px;
   }
 
   .today-greg {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.86);
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.88);
     margin-top: 2px;
   }
 
   .today-btn {
-    border: 1px solid rgba(255, 213, 128, 0.55);
-    background: rgba(255, 213, 128, 0.15);
-    color: #ffd580;
+    border: 1px solid rgba(252, 211, 77, 0.55);
+    background: linear-gradient(135deg, rgba(252, 211, 77, 0.22), rgba(217, 107, 22, 0.24));
+    color: #fef08a;
     font-size: 12px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 10px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 12px;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
+  .today-btn:active { transform: scale(0.95); }
 
-  .today-btn:active { transform: scale(0.96); }
-
-  /* Main Tabs */
-  .main-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+  /* Next Upcoming & Daily Thought Strip */
+  .hero-pills {
     margin-top: 12px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 5px;
-    box-shadow: 0 2px 10px rgba(28, 36, 52, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
   }
 
-  .tab-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 9px 4px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-family: inherit;
+  .countdown-pill {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: all 0.16s ease;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 128, 0.22);
+    border-radius: 12px;
+    padding: 7px 11px;
+    font-size: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
   }
+  .countdown-pill:active { background: rgba(255, 255, 255, 0.16); }
 
-  .tab-btn.active {
-    background: var(--navy);
+  .countdown-badge {
+    background: linear-gradient(135deg, #f59e0b, #d96b16);
     color: #fff;
-    box-shadow: 0 3px 10px rgba(22, 34, 61, 0.22);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
 
-  .tab-pane { display: none; }
+  .quote-strip {
+    background: rgba(15, 23, 42, 0.36);
+    border-left: 3px solid #fbbf24;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    color: rgba(255, 248, 230, 0.92);
+  }
+  .quote-en {
+    font-size: 10.5px;
+    color: rgba(255, 230, 180, 0.72);
+    margin-top: 1px;
+  }
+
+  /* Tab Panes */
+  .tab-pane {
+    display: none;
+    animation: fadeUp 0.22s ease;
+  }
   .tab-pane.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   /* Mode Switch */
   .mode-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 12px;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
     padding: 4px;
+    box-shadow: var(--shadow-sm);
   }
 
   .mode-btn {
-    flex: 1;
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 7px 6px;
-    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.16s ease;
+    transition: all 0.18s ease;
   }
 
   .mode-btn.active {
-    background: var(--saffron);
+    background: linear-gradient(135deg, var(--saffron), #ea580c);
     color: #fff;
-    box-shadow: 0 3px 10px rgba(217, 107, 22, 0.25);
+    box-shadow: 0 4px 12px rgba(217, 107, 22, 0.32);
   }
 
   /* Cards */
   .card {
-    margin-top: 11px;
+    margin-top: 12px;
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-border);
     border-radius: var(--radius);
-    padding: 14px;
-    box-shadow: 0 4px 16px rgba(28, 36, 52, 0.05);
+    padding: 15px;
+    box-shadow: var(--shadow);
   }
 
   .cal-card {
-    padding: 14px 10px 12px;
+    padding: 14px 10px 13px;
+    touch-action: pan-y;
   }
 
   .cal-nav {
@@ -308,48 +424,63 @@
   }
 
   .nav-arrow {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--navy);
-    font-size: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-size: 19px;
     font-weight: 700;
     cursor: pointer;
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    transition: all 0.15s ease;
   }
-
-  .nav-arrow:active { background: var(--saffron-soft); border-color: var(--saffron); }
+  .nav-arrow:active { transform: scale(0.92); background: var(--saffron-soft); border-color: var(--saffron); color: var(--saffron); }
 
   .month-heading {
     text-align: center;
     cursor: pointer;
-    padding: 2px 8px;
-    border-radius: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
   }
 
   .month-primary {
-    font-size: 17.5px;
-    font-weight: 700;
-    color: var(--navy);
+    font-size: 18.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
   }
 
   .month-secondary {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     color: var(--saffron-deep);
-    margin-top: 1px;
+    margin-top: 2px;
+  }
+
+  .season-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--saffron-deep);
+    border: 1px solid var(--card-border);
   }
 
   /* Quick Jump Drawer */
   .jump-panel {
     display: none;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: var(--card-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
     padding: 10px;
     margin: 0 4px 12px;
     gap: 8px;
@@ -357,135 +488,137 @@
     justify-content: center;
     flex-wrap: wrap;
   }
-
   .jump-panel.open { display: flex; }
 
   .input-field, .select-field {
-    border: 1px solid var(--border);
-    background: #fff;
-    border-radius: 9px;
-    padding: 7px 9px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    border-radius: 11px;
+    padding: 8px 10px;
     font-size: 13px;
     font-family: inherit;
     color: var(--text);
   }
-
   .input-field:focus, .select-field:focus {
     outline: none;
     border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(217, 107, 22, 0.14);
   }
 
   .btn-primary {
     border: none;
-    background: var(--saffron);
+    background: linear-gradient(135deg, var(--saffron), #ea580c);
     color: #fff;
     font-size: 12.5px;
     font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 9px;
+    padding: 9px 15px;
+    border-radius: 11px;
     cursor: pointer;
     font-family: inherit;
+    box-shadow: 0 4px 12px rgba(217, 107, 22, 0.28);
   }
-
-  .btn-primary:active { transform: scale(0.97); }
+  .btn-primary:active { transform: scale(0.96); }
 
   .btn-navy {
     border: none;
-    background: var(--navy);
+    background: linear-gradient(135deg, #16223d, #263a66);
     color: #fff;
     font-size: 12.5px;
-    font-weight: 600;
-    padding: 8px 13px;
-    border-radius: 9px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 11px;
     cursor: pointer;
     font-family: inherit;
   }
-
-  .btn-navy:active { transform: scale(0.97); }
+  .btn-navy:active { transform: scale(0.96); }
 
   /* Weekdays */
   .weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     text-align: center;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
-
   .weekday {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--muted);
     padding: 4px 0;
   }
-
-  .weekday.sun { color: #c2410c; }
+  .weekday.sun { color: #e05319; }
 
   /* Calendar Grid */
   .days-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 5px;
   }
 
   .day-cell {
-    min-height: 58px;
-    border-radius: 11px;
+    min-height: 60px;
+    border-radius: 13px;
     border: 1px solid transparent;
-    background: #fcfaf6;
-    padding: 4px 2px 3px;
+    background: var(--cell-bg);
+    padding: 5px 2px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
     position: relative;
-    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   }
 
-  .day-cell:active { transform: scale(0.95); }
+  .day-cell:active { transform: scale(0.93); }
   .day-cell.empty { background: transparent; cursor: default; pointer-events: none; }
-  .day-cell.sunday .d-main { color: #c2410c; }
-  .day-cell.has-sangrand { background: #fff4e6; border-color: #f6c48f; }
-  .day-cell.has-festival { background: #f0fdfa; border-color: #99f6e4; }
-  .day-cell.has-gurpurab { background: #fff1f2; border-color: #f5b8c5; }
-  .day-cell.is-today { border: 2px solid var(--saffron); background: var(--saffron-soft); }
+  .day-cell.sunday .d-main { color: #e05319; }
+
+  .day-cell.has-sangrand { background: var(--sangrand-bg); border-color: var(--sangrand-bd); }
+  .day-cell.has-festival { background: var(--festival-bg); border-color: var(--festival-bd); }
+  .day-cell.has-gurpurab { background: var(--gurpurab-bg); border-color: var(--gurpurab-bd); }
+
+  .day-cell.is-today {
+    border: 2px solid var(--saffron-2);
+    background: var(--saffron-soft);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16);
+  }
 
   .day-cell.is-selected {
-    background: var(--navy);
-    border-color: var(--navy);
-    box-shadow: 0 4px 12px rgba(22, 34, 61, 0.25);
+    background: linear-gradient(145deg, #101d3b, #263968);
+    border-color: #fbbf24;
+    box-shadow: 0 6px 16px rgba(16, 29, 59, 0.34);
+    transform: translateY(-1px);
   }
 
   .day-cell.is-selected .d-main,
   .day-cell.is-selected .d-sub { color: #fff !important; }
-  .day-cell.is-selected .d-sub { opacity: 0.85; }
+  .day-cell.is-selected .d-sub { opacity: 0.88; }
 
   .d-main {
-    font-size: 14.5px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
     color: var(--text);
-    line-height: 1.15;
+    line-height: 1.1;
   }
 
   .d-sub {
     font-size: 9.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--muted);
     line-height: 1.15;
-    text-align: center;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .d-sub.sangrand-txt { color: var(--sangrand); font-weight: 700; }
+  .d-sub.sangrand-txt { color: var(--sangrand); font-weight: 800; }
 
   .d-markers {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 2.5px;
     min-height: 11px;
     font-size: 8.5px;
     line-height: 1;
@@ -497,7 +630,6 @@
     border-radius: 50%;
     display: inline-block;
   }
-
   .dot.sangrand { background: var(--sangrand); }
   .dot.gurpurab { background: var(--gurpurab); }
   .dot.festival { background: var(--festival); }
@@ -512,14 +644,13 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 12px;
-    margin-top: 11px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--border);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--card-border);
     font-size: 10.5px;
     color: var(--muted);
-    font-weight: 600;
+    font-weight: 700;
   }
-
   .legend-item { display: inline-flex; align-items: center; gap: 4px; }
 
   /* Detail Card */
@@ -531,88 +662,100 @@
   }
 
   .detail-desi {
-    font-size: 17.5px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 800;
     color: var(--saffron-deep);
+    line-height: 1.25;
   }
 
   .detail-greg {
     font-size: 12.5px;
-    color: var(--muted);
+    color: var(--text-2);
     margin-top: 2px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  .detail-year-pill {
+  .detail-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .pill-gold {
     background: var(--gold-soft);
-    color: #8a5a00;
-    border: 1px solid #f0d794;
+    color: var(--saffron-deep);
+    border: 1px solid var(--card-border);
     font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .pill-moon {
+    background: var(--card-soft);
+    color: var(--text-2);
+    border: 1px solid var(--card-border);
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 4px 9px;
+    padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
   }
 
   .detail-events {
-    margin-top: 10px;
+    margin-top: 11px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }
 
   .event-pill {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
-    padding: 9px 11px;
-    border-radius: 11px;
-    background: var(--bg);
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: var(--card-soft);
     border-left: 4px solid var(--saffron);
   }
+  .event-pill.type-sangrand { border-left-color: var(--sangrand); background: var(--sangrand-bg); }
+  .event-pill.type-gurpurab { border-left-color: var(--gurpurab); background: var(--gurpurab-bg); }
+  .event-pill.type-festival { border-left-color: var(--festival); background: var(--festival-bg); }
+  .event-pill.type-puranmashi { border-left-color: var(--puranmashi); background: var(--gold-soft); }
+  .event-pill.type-massya { border-left-color: var(--massya); background: var(--card-soft); }
 
-  .event-pill.type-sangrand { border-left-color: var(--sangrand); background: #fff6ed; }
-  .event-pill.type-gurpurab { border-left-color: var(--gurpurab); background: #fff1f4; }
-  .event-pill.type-festival { border-left-color: var(--festival); background: #f0fdfa; }
-  .event-pill.type-puranmashi { border-left-color: var(--puranmashi); background: #fffbeb; }
-  .event-pill.type-massya { border-left-color: var(--massya); background: #f1f5f9; }
-
-  .event-icon { font-size: 16px; line-height: 1.2; flex-shrink: 0; }
-  .event-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .event-icon { font-size: 18px; line-height: 1.2; flex-shrink: 0; }
+  .event-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
   .event-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
   .no-event-txt {
-    margin-top: 9px;
+    margin-top: 10px;
     font-size: 12px;
     color: var(--muted);
-    background: var(--bg);
-    padding: 8px 11px;
-    border-radius: 10px;
+    background: var(--card-soft);
+    padding: 9px 12px;
+    border-radius: 12px;
   }
 
-  /* Inline Note Box inside Detail Card */
+  /* Inline Note Box */
   .day-notes-box {
-    margin-top: 12px;
-    padding-top: 11px;
-    border-top: 1px dashed var(--border);
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--card-border);
   }
-
   .day-notes-head {
     font-size: 12.5px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 7px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 6px;
   }
-
-  .note-form {
-    display: flex;
-    gap: 6px;
-    margin-top: 7px;
-  }
-
+  .note-form { display: flex; gap: 7px; margin-top: 7px; }
   .note-form .input-field { flex: 1; min-width: 0; }
 
   .note-item {
@@ -620,84 +763,78 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 7px 10px;
-    border-radius: 10px;
-    background: #eff6ff;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: rgba(37, 99, 235, 0.09);
     border-left: 3px solid var(--note);
     margin-bottom: 6px;
     font-size: 12.5px;
+    color: var(--text);
   }
 
   .note-del {
     border: none;
-    background: rgba(185, 28, 28, 0.1);
-    color: #b91c1c;
+    background: rgba(220, 38, 38, 0.14);
+    color: #ef4444;
     font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 7px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
     flex-shrink: 0;
   }
 
-  /* Lists */
+  /* Section & Rows */
   .section-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--navy);
-    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
 
-  .event-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
+  .event-list { display: flex; flex-direction: column; gap: 8px; }
 
   .event-row {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 11px;
-    background: var(--bg);
+    gap: 11px;
+    padding: 9px 11px;
+    border-radius: 14px;
+    background: var(--card-soft);
     cursor: pointer;
     border: 1px solid transparent;
-    transition: border-color 0.14s ease, background 0.14s ease;
+    transition: all 0.15s ease;
   }
-
-  .event-row:active { background: var(--saffron-soft); border-color: var(--saffron); }
+  .event-row:active { background: var(--saffron-soft); border-color: var(--saffron); transform: scale(0.99); }
 
   .event-date-box {
     min-width: 48px;
     text-align: center;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 11px;
+    padding: 5px 4px;
     flex-shrink: 0;
   }
-
-  .event-date-num { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.1; }
-  .event-date-mon { font-size: 9.5px; font-weight: 700; color: var(--saffron-deep); }
+  .event-date-num { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.1; }
+  .event-date-mon { font-size: 9.5px; font-weight: 800; color: var(--saffron-deep); }
 
   .event-row-body { flex: 1; min-width: 0; }
-  .event-row-title { font-size: 13px; font-weight: 700; color: var(--text); }
-  .event-row-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .event-row-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .event-row-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
   .tag {
     font-size: 10px;
-    font-weight: 700;
-    padding: 3px 7px;
+    font-weight: 800;
+    padding: 3px 8px;
     border-radius: 999px;
     flex-shrink: 0;
   }
-
   .tag.sangrand { background: #ffedd5; color: #c2410c; }
   .tag.gurpurab { background: #ffe4e6; color: #9f1239; }
   .tag.festival { background: #ccfbf1; color: #0f766e; }
@@ -711,79 +848,129 @@
     gap: 8px;
     margin-bottom: 10px;
   }
-
   .field-wrap label {
     display: block;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--muted);
     margin-bottom: 4px;
   }
-
   .field-wrap .input-field,
   .field-wrap .select-field { width: 100%; }
 
   .conv-result {
-    background: linear-gradient(135deg, #fff8ed, #fef3c7);
-    border: 1px solid #f4d399;
-    border-radius: 12px;
-    padding: 12px;
+    background: linear-gradient(135deg, var(--saffron-soft), var(--gold-soft));
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 13px;
     margin-top: 8px;
   }
+  .conv-res-big { font-size: 19px; font-weight: 800; color: var(--text); }
+  .conv-res-sub { font-size: 12px; color: var(--saffron-deep); font-weight: 700; margin-top: 3px; }
+  .conv-actions { margin-top: 11px; display: flex; gap: 8px; flex-wrap: wrap; }
 
-  .conv-res-big { font-size: 18px; font-weight: 700; color: var(--navy); }
-  .conv-res-sub { font-size: 12px; color: var(--saffron-deep); font-weight: 600; margin-top: 2px; }
-  .conv-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-
-  /* Filter chips */
-  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-
+  /* Filter Chips */
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
   .chip {
-    border: 1px solid var(--border);
-    background: var(--bg);
+    border: 1px solid var(--card-border);
+    background: var(--card-soft);
     color: var(--muted);
     font-size: 11.5px;
     font-weight: 700;
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: 999px;
     cursor: pointer;
     font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: linear-gradient(135deg, var(--saffron), #ea580c);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(217, 107, 22, 0.28);
   }
 
-  .chip.active { background: var(--saffron); border-color: var(--saffron); color: #fff; }
-
   .year-stepper { display: inline-flex; align-items: center; gap: 6px; }
-
   .mini-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--navy);
-    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid var(--card-border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-weight: 800;
     cursor: pointer;
+  }
+
+  /* Floating Glass Bottom Navigation Bar */
+  .bottom-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 496px;
+    background: var(--dock-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--dock-border);
+    border-radius: 20px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: 0 12px 32px rgba(10, 18, 38, 0.18);
+    z-index: 100;
+  }
+
+  .dock-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 7px 2px 6px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.18s ease;
+  }
+
+  .dock-ico { font-size: 17px; line-height: 1.1; }
+
+  .dock-btn.active {
+    background: linear-gradient(135deg, #101d3b, #243764);
+    color: #ffd580;
+    box-shadow: 0 4px 12px rgba(16, 29, 59, 0.28);
+  }
+  [data-theme="dark"] .dock-btn.active {
+    background: linear-gradient(135deg, #d96b16, #ea580c);
+    color: #fff;
   }
 
   /* Toast */
   .toast {
     position: fixed;
     left: 50%;
-    bottom: 18px;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--navy);
-    color: #fff;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(16px);
+    background: #0f1a36;
+    color: #ffd580;
+    border: 1px solid rgba(252, 211, 77, 0.35);
     font-size: 12.5px;
-    font-weight: 600;
-    padding: 9px 16px;
+    font-weight: 700;
+    padding: 9px 18px;
     border-radius: 999px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
     z-index: 999;
   }
-
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   .footnote {
@@ -803,36 +990,38 @@
     <button class="install-banner-btn" id="btn-install-pwa">ਇੰਸਟਾਲ ਕਰੋ</button>
   </div>
 
-  <!-- Header -->
-  <div class="topbar">
-    <div class="topbar-row">
+  <!-- Royal Heritage Hero Header -->
+  <div class="hero">
+    <div class="hero-top">
       <div class="brand">
-        <div class="brand-emblem">ੴ</div>
+        <div class="emblem">ੴ</div>
         <div>
           <div class="brand-title" id="ui-app-title">ਪੰਜਾਬੀ ਕੈਲੰਡਰ</div>
-          <div class="brand-sub" id="ui-app-sub">ਨਾਨਕਸ਼ਾਹੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਕੈਲੰਡਰ</div>
+          <div class="brand-sub" id="ui-app-sub">ਨਾਨਕਸ਼ਾਹੀ · ਅੰਗਰੇਜ਼ੀ</div>
         </div>
       </div>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button class="lang-btn active" id="btn-lang-pa">ਪੰਜਾਬੀ</button>
-        <button class="lang-btn" id="btn-lang-en">English</button>
+      <div class="hero-controls">
+        <button class="icon-pill" id="btn-theme" title="Toggle Dark Mode" aria-label="Toggle theme">🌙</button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btn-lang-pa">ਪੰਜਾਬੀ</button>
+          <button class="lang-btn" id="btn-lang-en">EN</button>
+        </div>
       </div>
     </div>
 
-    <div class="today-strip">
+    <div class="today-block">
       <div>
+        <div class="today-eyebrow" id="ui-today-eyebrow">ਅੱਜ ਦੀ ਤਾਰੀਖ</div>
         <div class="today-desi" id="ui-today-desi">—</div>
         <div class="today-greg" id="ui-today-greg">—</div>
       </div>
       <button class="today-btn" id="btn-today">ਅੱਜ</button>
     </div>
-  </div>
 
-  <!-- Main Navigation Tabs -->
-  <div class="main-tabs">
-    <button class="tab-btn active" id="tab-cal">📅 <span id="lbl-tab-cal">ਕੈਲੰਡਰ</span></button>
-    <button class="tab-btn" id="tab-conv">🔄 <span id="lbl-tab-conv">ਬਦਲੋ</span></button>
-    <button class="tab-btn" id="tab-extra">📝 <span id="lbl-tab-extra">ਨੋਟਸ / ਤਿਉਹਾਰ</span></button>
+    <div class="hero-pills">
+      <div class="countdown-pill" id="ui-countdown"></div>
+      <div class="quote-strip" id="ui-quote"></div>
+    </div>
   </div>
 
   <!-- TAB 1: CALENDAR -->
@@ -842,19 +1031,20 @@
       <button class="mode-btn" id="btn-mode-desi">ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)</button>
     </div>
 
-    <div class="card cal-card">
+    <div class="card cal-card" id="cal-swipe-area">
       <div class="cal-nav">
         <button class="nav-arrow" id="btn-prev" aria-label="Previous Month">‹</button>
         <div class="month-heading" id="btn-jump-toggle">
           <div class="month-primary" id="ui-month-primary">—</div>
           <div class="month-secondary" id="ui-month-secondary">—</div>
+          <div class="season-badge" id="ui-season-badge">—</div>
         </div>
         <button class="nav-arrow" id="btn-next" aria-label="Next Month">›</button>
       </div>
 
       <div class="jump-panel" id="jump-panel">
         <select class="select-field" id="jump-month"></select>
-        <input class="input-field" id="jump-year" type="number" min="1900" max="2100" style="width:82px;text-align:center;" />
+        <input class="input-field" id="jump-year" type="number" min="1900" max="2100" style="width:84px;text-align:center;" />
         <button class="btn-navy" id="jump-go">ਜਾਓ</button>
       </div>
 
@@ -870,7 +1060,7 @@
     <div class="card">
       <h3 class="section-title">
         <span id="ui-list-heading">ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ</span>
-        <span id="ui-list-count" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+        <span id="ui-list-count" style="font-size:12px;color:var(--muted);font-weight:700;"></span>
       </h3>
       <div class="event-list" id="ui-event-list"></div>
     </div>
@@ -917,27 +1107,14 @@
     </div>
   </div>
 
-  <!-- TAB 3: PERSONAL NOTES & YEAR FESTIVALS -->
-  <div class="tab-pane" id="pane-extra">
-    <div class="card">
-      <h3 class="section-title">
-        <span id="lbl-my-notes">📝 ਮੇਰੇ ਨੋਟਸ ਅਤੇ ਯਾਦਦਾਸ਼ਤਾਂ</span>
-        <span id="ui-notes-count" style="font-size:12px;color:var(--muted);"></span>
-      </h3>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-        <input class="input-field" id="quick-note-date" type="date" style="flex:0 0 auto;" />
-        <input class="input-field" id="quick-note-text" type="text" style="flex:1;min-width:140px;" />
-        <button class="btn-primary" id="quick-note-add">+</button>
-      </div>
-      <div class="event-list" id="ui-all-notes-list"></div>
-    </div>
-
+  <!-- TAB 3: YEARLY FESTIVALS -->
+  <div class="tab-pane" id="pane-fest">
     <div class="card">
       <div class="section-title">
         <span id="lbl-year-fest">🎉 ਪੰਜਾਬੀ ਤਿਉਹਾਰ ਅਤੇ ਗੁਰਪੁਰਬ</span>
         <div class="year-stepper">
           <button class="mini-btn" id="fest-yr-prev">‹</button>
-          <span id="fest-yr-label" style="font-size:14px;font-weight:700;min-width:42px;text-align:center;"></span>
+          <span id="fest-yr-label" style="font-size:14px;font-weight:800;min-width:44px;text-align:center;"></span>
           <button class="mini-btn" id="fest-yr-next">›</button>
         </div>
       </div>
@@ -946,48 +1123,82 @@
     </div>
   </div>
 
+  <!-- TAB 4: PERSONAL NOTES -->
+  <div class="tab-pane" id="pane-notes">
+    <div class="card">
+      <h3 class="section-title">
+        <span id="lbl-my-notes">📝 ਮੇਰੇ ਨੋਟਸ ਅਤੇ ਯਾਦਦਾਸ਼ਤਾਂ</span>
+        <span id="ui-notes-count" style="font-size:12px;color:var(--muted);"></span>
+      </h3>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;">
+        <input class="input-field" id="quick-note-date" type="date" style="flex:0 0 auto;" />
+        <input class="input-field" id="quick-note-text" type="text" style="flex:1;min-width:140px;" />
+        <button class="btn-primary" id="quick-note-add">+</button>
+      </div>
+      <div class="event-list" id="ui-all-notes-list"></div>
+    </div>
+  </div>
+
   <div class="footnote" id="ui-footnote"></div>
 </div>
+
+<!-- Floating Bottom Navigation Bar -->
+<nav class="bottom-dock" aria-label="Main Navigation">
+  <button class="dock-btn active" id="tab-cal">
+    <span class="dock-ico">📅</span>
+    <span id="lbl-tab-cal">ਕੈਲੰਡਰ</span>
+  </button>
+  <button class="dock-btn" id="tab-conv">
+    <span class="dock-ico">🔄</span>
+    <span id="lbl-tab-conv">ਬਦਲੋ</span>
+  </button>
+  <button class="dock-btn" id="tab-fest">
+    <span class="dock-ico">🎉</span>
+    <span id="lbl-tab-fest">ਤਿਉਹਾਰ</span>
+  </button>
+  <button class="dock-btn" id="tab-notes">
+    <span class="dock-ico">📝</span>
+    <span id="lbl-tab-notes">ਨੋਟਸ</span>
+  </button>
+</nav>
 
 <div class="toast" id="ui-toast"></div>
 
 <script>
 (() => {
-  // === Service Worker & PWA Install Prompt ===
+  // === Service Worker & PWA Install ===
   let deferredInstallPrompt = null;
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
-
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    const banner = document.getElementById("install-banner");
-    if (banner) banner.classList.add("show");
+    const b = document.getElementById("install-banner");
+    if (b) b.classList.add("show");
   });
-
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
-    const banner = document.getElementById("install-banner");
-    if (banner) banner.classList.remove("show");
+    const b = document.getElementById("install-banner");
+    if (b) b.classList.remove("show");
   });
 
-  // === Constants ===
+  // === Data ===
   const DESI_MONTHS = [
-    { pa: "ਚੇਤ", en: "Chet", shortEn: "Cht", startM: 2, startD: 14 },
-    { pa: "ਵੈਸਾਖ", en: "Vaisakh", shortEn: "Vai", startM: 3, startD: 14 },
-    { pa: "ਜੇਠ", en: "Jeth", shortEn: "Jet", startM: 4, startD: 15 },
-    { pa: "ਹਾੜ੍ਹ", en: "Harh", shortEn: "Har", startM: 5, startD: 15 },
-    { pa: "ਸਾਵਣ", en: "Sawan", shortEn: "Saw", startM: 6, startD: 16 },
-    { pa: "ਭਾਦੋਂ", en: "Bhadon", shortEn: "Bha", startM: 7, startD: 16 },
-    { pa: "ਅੱਸੂ", en: "Assu", shortEn: "Ass", startM: 8, startD: 15 },
-    { pa: "ਕੱਤਕ", en: "Katak", shortEn: "Kat", startM: 9, startD: 15 },
-    { pa: "ਮੱਘਰ", en: "Maghar", shortEn: "Mag", startM: 10, startD: 14 },
-    { pa: "ਪੋਹ", en: "Poh", shortEn: "Poh", startM: 11, startD: 14 },
-    { pa: "ਮਾਘ", en: "Magh", shortEn: "Mgh", startM: 0, startD: 13 },
-    { pa: "ਫੱਗਣ", en: "Phagan", shortEn: "Pha", startM: 1, startD: 12 }
+    { pa: "ਚੇਤ", en: "Chet", shortEn: "Cht", startM: 2, startD: 14, ruttPa: "🌸 ਬਸੰਤ ਰੁੱਤ", ruttEn: "🌸 Spring (Basant)" },
+    { pa: "ਵੈਸਾਖ", en: "Vaisakh", shortEn: "Vai", startM: 3, startD: 14, ruttPa: "🌾 ਬਸੰਤ / ਵਾਢੀ", ruttEn: "🌾 Harvest Spring" },
+    { pa: "ਜੇਠ", en: "Jeth", shortEn: "Jet", startM: 4, startD: 15, ruttPa: "☀️ ਗਰਮੀ ਰੁੱਤ", ruttEn: "☀️ Early Summer" },
+    { pa: "ਹਾੜ੍ਹ", en: "Harh", shortEn: "Har", startM: 5, startD: 15, ruttPa: "☀️ ਤਪਦੀ ਗਰਮੀ", ruttEn: "☀️ Peak Summer" },
+    { pa: "ਸਾਵਣ", en: "Sawan", shortEn: "Saw", startM: 6, startD: 16, ruttPa: "🌧️ ਬਰਸਾਤ ਰੁੱਤ", ruttEn: "🌧️ Monsoon" },
+    { pa: "ਭਾਦੋਂ", en: "Bhadon", shortEn: "Bha", startM: 7, startD: 16, ruttPa: "🌦️ ਬਰਸਾਤ / ਹੁੰਮਸ", ruttEn: "🌦️ Late Monsoon" },
+    { pa: "ਅੱਸੂ", en: "Assu", shortEn: "Ass", startM: 8, startD: 15, ruttPa: "🍂 ਸ਼ਰਦ ਰੁੱਤ", ruttEn: "🍂 Autumn" },
+    { pa: "ਕੱਤਕ", en: "Katak", shortEn: "Kat", startM: 9, startD: 15, ruttPa: "🪔 ਸੁਹਾਵਣੀ ਸ਼ਰਦ", ruttEn: "🪔 Festive Autumn" },
+    { pa: "ਮੱਘਰ", en: "Maghar", shortEn: "Mag", startM: 10, startD: 14, ruttPa: "❄️ ਹੇਮੰਤ / ਠੰਢ", ruttEn: "❄️ Early Winter" },
+    { pa: "ਪੋਹ", en: "Poh", shortEn: "Poh", startM: 11, startD: 14, ruttPa: "❄️ ਕੜਾਕੇ ਦੀ ਸਰਦੀ", ruttEn: "❄️ Deep Winter" },
+    { pa: "ਮਾਘ", en: "Magh", shortEn: "Mgh", startM: 0, startD: 13, ruttPa: "🔥 ਸ਼ਿਸ਼ਿਰ / ਸਰਦੀ", ruttEn: "🔥 Late Winter" },
+    { pa: "ਫੱਗਣ", en: "Phagan", shortEn: "Pha", startM: 1, startD: 12, ruttPa: "🌼 ਬਸੰਤ ਦੀ ਆਮਦ", ruttEn: "🌼 Pre-Spring" }
   ];
 
   const GREG_MONTHS = [
@@ -1015,6 +1226,16 @@
     { pa: "ਸ਼ਨੀਵਾਰ", shortPa: "ਸ਼ਨੀ", en: "Saturday", shortEn: "Sat" }
   ];
 
+  const DAILY_QUOTES = [
+    { pa: "ਨਾਨਕ ਨਾਮ ਚੜ੍ਹਦੀ ਕਲਾ, ਤੇਰੇ ਭਾਣੇ ਸਰਬੱਤ ਦਾ ਭਲਾ।", en: "In God's will, may ever-rising spirit and welfare bless all." },
+    { pa: "ਕਿਰਤ ਕਰੋ, ਨਾਮ ਜਪੋ, ਵੰਡ ਛਕੋ।", en: "Work honestly, meditate on the Divine, and share with others." },
+    { pa: "ਮਿਠਤੁ ਨੀਵੀ ਨਾਨਕਾ ਗੁਣ ਚੰਗਿਆਈਆ ਤਤੁ।", en: "Sweetness and humility are the essence of all virtues." },
+    { pa: "ਮਨ ਜੀਤੈ ਜਗੁ ਜੀਤੁ।", en: "Conquer your own mind, and you conquer the world." },
+    { pa: "ਸਚਹੁ ਓਰੈ ਸਭੁ ਕੋ ਉਪਰਿ ਸਚੁ ਆਚਾਰੁ।", en: "Truth is higher than everything; higher still is truthful living." },
+    { pa: "ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ ਕੁਦਰਤਿ ਕੇ ਸਭ ਬੰਦੇ।", en: "First, the Divine created the Light; all beings are of one creation." },
+    { pa: "ਵਿਦਿਆ ਵੀਚਾਰੀ ਤਾਂ ਪਰਉਪਕਾਰੀ।", en: "True wisdom inspires selfless service to humanity." }
+  ];
+
   const FIXED_NS_EVENTS = [
     [0, 1, "gurpurab", "⭐", "ਨਾਨਕਸ਼ਾਹੀ ਨਵਾਂ ਸਾਲ · ਗੁਰਗੱਦੀ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ", "Nanakshahi New Year · Gurgaddi Guru Har Rai Ji", "ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ਦਾ ਪਹਿਲਾ ਦਿਨ (1 ਚੇਤ)", "First day of the Nanakshahi New Year (1 Chet)"],
     [1, 1, "gurpurab", "🌾", "ਵੈਸਾਖੀ · ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ", "Vaisakhi · Khalsa Sajna Divas", "1699 ਵਿੱਚ ਖ਼ਾਲਸਾ ਪੰਥ ਦੀ ਸਾਜਨਾ ਤੇ ਪੰਜਾਬ ਦਾ ਵਾਢੀ ਦਾ ਤਿਉਹਾਰ", "Creation of the Khalsa (1699) & Punjabi harvest festival"],
@@ -1037,26 +1258,20 @@
 
   // === Storage ===
   const STORAGE_KEY = "punjabi_calendar_notes_v1";
+  const THEME_KEY = "punjabi_calendar_theme_v1";
   let memoryNotes = {};
 
-  function loadNotes() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return memoryNotes;
-    }
-  }
+  function safeGet(k) { try { return window.localStorage.getItem(k); } catch { return null; } }
+  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch {} }
 
-  function saveNotes(obj) {
-    memoryNotes = obj;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
-    } catch { /* ignore */ }
+  function loadNotes() {
+    const raw = safeGet(STORAGE_KEY);
+    if (!raw) return memoryNotes;
+    try { return JSON.parse(raw); } catch { return memoryNotes; }
   }
+  function saveNotes(obj) { memoryNotes = obj; safeSet(STORAGE_KEY, JSON.stringify(obj)); }
 
   let notesMap = loadNotes();
-
   function addNote(key, text) {
     const clean = text.trim();
     if (!clean) return false;
@@ -1065,7 +1280,6 @@
     saveNotes(notesMap);
     return true;
   }
-
   function deleteNote(key, id) {
     if (!notesMap[key]) return;
     notesMap[key] = notesMap[key].filter(n => String(n.id) !== String(id));
@@ -1083,10 +1297,7 @@
   }
 
   // === Nanakshahi Conversion ===
-  function isGregLeap(y) {
-    return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
-  }
-
+  function isGregLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
   function nanakshahiMonthLength(nsYear, nsMonthIdx) {
     if (nsMonthIdx <= 4) return 31;
     if (nsMonthIdx <= 10) return 30;
@@ -1095,61 +1306,18 @@
 
   function gregorianToNanakshahi(y, m, d) {
     let nsYear, nsMonthIdx, nsDay;
-    if (m === 0) {
-      nsYear = y - 1469;
-      if (d <= 12) { nsMonthIdx = 9; nsDay = d + 18; }
-      else { nsMonthIdx = 10; nsDay = d - 12; }
-    } else if (m === 1) {
-      nsYear = y - 1469;
-      if (d <= 11) { nsMonthIdx = 10; nsDay = d + 19; }
-      else { nsMonthIdx = 11; nsDay = d - 11; }
-    } else if (m === 2) {
-      if (d <= 13) {
-        nsYear = y - 1469;
-        nsMonthIdx = 11;
-        nsDay = d + (isGregLeap(y) ? 18 : 17);
-      } else {
-        nsYear = y - 1468;
-        nsMonthIdx = 0;
-        nsDay = d - 13;
-      }
-    } else if (m === 3) {
-      nsYear = y - 1468;
-      if (d <= 13) { nsMonthIdx = 0; nsDay = d + 18; }
-      else { nsMonthIdx = 1; nsDay = d - 13; }
-    } else if (m === 4) {
-      nsYear = y - 1468;
-      if (d <= 14) { nsMonthIdx = 1; nsDay = d + 17; }
-      else { nsMonthIdx = 2; nsDay = d - 14; }
-    } else if (m === 5) {
-      nsYear = y - 1468;
-      if (d <= 14) { nsMonthIdx = 2; nsDay = d + 17; }
-      else { nsMonthIdx = 3; nsDay = d - 14; }
-    } else if (m === 6) {
-      nsYear = y - 1468;
-      if (d <= 15) { nsMonthIdx = 3; nsDay = d + 16; }
-      else { nsMonthIdx = 4; nsDay = d - 15; }
-    } else if (m === 7) {
-      nsYear = y - 1468;
-      if (d <= 15) { nsMonthIdx = 4; nsDay = d + 16; }
-      else { nsMonthIdx = 5; nsDay = d - 15; }
-    } else if (m === 8) {
-      nsYear = y - 1468;
-      if (d <= 14) { nsMonthIdx = 5; nsDay = d + 16; }
-      else { nsMonthIdx = 6; nsDay = d - 14; }
-    } else if (m === 9) {
-      nsYear = y - 1468;
-      if (d <= 14) { nsMonthIdx = 6; nsDay = d + 16; }
-      else { nsMonthIdx = 7; nsDay = d - 14; }
-    } else if (m === 10) {
-      nsYear = y - 1468;
-      if (d <= 13) { nsMonthIdx = 7; nsDay = d + 17; }
-      else { nsMonthIdx = 8; nsDay = d - 13; }
-    } else {
-      nsYear = y - 1468;
-      if (d <= 13) { nsMonthIdx = 8; nsDay = d + 17; }
-      else { nsMonthIdx = 9; nsDay = d - 13; }
-    }
+    if (m === 0) { nsYear = y - 1469; if (d <= 12) { nsMonthIdx = 9; nsDay = d + 18; } else { nsMonthIdx = 10; nsDay = d - 12; } }
+    else if (m === 1) { nsYear = y - 1469; if (d <= 11) { nsMonthIdx = 10; nsDay = d + 19; } else { nsMonthIdx = 11; nsDay = d - 11; } }
+    else if (m === 2) { if (d <= 13) { nsYear = y - 1469; nsMonthIdx = 11; nsDay = d + (isGregLeap(y) ? 18 : 17); } else { nsYear = y - 1468; nsMonthIdx = 0; nsDay = d - 13; } }
+    else if (m === 3) { nsYear = y - 1468; if (d <= 13) { nsMonthIdx = 0; nsDay = d + 18; } else { nsMonthIdx = 1; nsDay = d - 13; } }
+    else if (m === 4) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 1; nsDay = d + 17; } else { nsMonthIdx = 2; nsDay = d - 14; } }
+    else if (m === 5) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 2; nsDay = d + 17; } else { nsMonthIdx = 3; nsDay = d - 14; } }
+    else if (m === 6) { nsYear = y - 1468; if (d <= 15) { nsMonthIdx = 3; nsDay = d + 16; } else { nsMonthIdx = 4; nsDay = d - 15; } }
+    else if (m === 7) { nsYear = y - 1468; if (d <= 15) { nsMonthIdx = 4; nsDay = d + 16; } else { nsMonthIdx = 5; nsDay = d - 15; } }
+    else if (m === 8) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 5; nsDay = d + 16; } else { nsMonthIdx = 6; nsDay = d - 14; } }
+    else if (m === 9) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 6; nsDay = d + 16; } else { nsMonthIdx = 7; nsDay = d - 14; } }
+    else if (m === 10) { nsYear = y - 1468; if (d <= 13) { nsMonthIdx = 7; nsDay = d + 17; } else { nsMonthIdx = 8; nsDay = d - 13; } }
+    else { nsYear = y - 1468; if (d <= 13) { nsMonthIdx = 8; nsDay = d + 17; } else { nsMonthIdx = 9; nsDay = d - 13; } }
     return { nsYear, nsMonthIdx, nsDay };
   }
 
@@ -1159,19 +1327,36 @@
     return new Date(gregYear, info.startM, info.startD + (nsDay - 1));
   }
 
-  function dateKey(y, m, d) {
-    return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-  }
-
-  function parseDateKey(key) {
-    const [y, m, d] = key.split("-").map(Number);
-    return { y, m: m - 1, d };
-  }
-
+  function dateKey(y, m, d) { return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`; }
+  function parseDateKey(key) { const [y, m, d] = key.split("-").map(Number); return { y, m: m - 1, d }; }
   function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (ch) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
-    );
+    return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  // === Moon Phase Display for Any Day ===
+  function getMoonPhaseInfo(y, m, d) {
+    const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const synodic = 29.530588861;
+    const noonIST = Date.UTC(y, m, d, 6, 30, 0);
+    let age = ((noonIST - refNewMoon) / 86400000) % synodic;
+    if (age < 0) age += synodic;
+    const frac = age / synodic;
+    let icon = "🌑";
+    if (frac < 0.03 || frac > 0.97) icon = "🌑";
+    else if (frac < 0.22) icon = "🌒";
+    else if (frac < 0.28) icon = "🌓";
+    else if (frac < 0.47) icon = "🌔";
+    else if (frac < 0.53) icon = "🌕";
+    else if (frac < 0.72) icon = "🌖";
+    else if (frac < 0.78) icon = "🌗";
+    else icon = "🌘";
+
+    const isWaxing = frac < 0.5;
+    return {
+      icon,
+      pa: isWaxing ? "ਸ਼ੁਕਲ ਪੱਖ (ਵਧਦਾ ਚੰਨ)" : "ਕ੍ਰਿਸ਼ਨ ਪੱਖ (ਘਟਦਾ ਚੰਨ)",
+      en: isWaxing ? "Waxing Moon" : "Waning Moon"
+    };
   }
 
   // === Astronomical Lunar Phases & Festivals (IST) ===
@@ -1180,8 +1365,7 @@
   const RASHI_MONTH = ["Vaisakh", "Jeth", "Harh", "Sawan", "Bhadon", "Assu", "Katak", "Maghar", "Poh", "Magh", "Phagan", "Chet"];
 
   function lunarPhaseJDE(k) {
-    const T = k / 1236.85;
-    const T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
     const JDE0 = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
     const E = 1 - 0.002516 * T - 0.0000074 * T2;
     const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * DEG;
@@ -1189,7 +1373,6 @@
     const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * DEG;
     const O = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * DEG;
     const isFull = Math.abs(k - Math.floor(k) - 0.5) < 0.01;
-
     const corr =
       (isFull ? -0.40614 : -0.40720) * Math.sin(Mp) +
       (isFull ? 0.17302 : 0.17241) * E * Math.sin(M) +
@@ -1206,7 +1389,6 @@
       0.00038 * E * Math.sin(M - 2 * F) -
       0.00024 * E * Math.sin(2 * Mp - M) -
       0.00017 * Math.sin(O);
-
     return JDE0 + corr;
   }
 
@@ -1222,25 +1404,17 @@
   function jdeToISTParts(jde) {
     const ms = (jde - 2440587.5) * 86400000 + 5.5 * 3600000;
     const dt = new Date(ms);
-    const y = dt.getUTCFullYear();
-    const m = dt.getUTCMonth();
-    const d = dt.getUTCDate();
-    const hh = dt.getUTCHours();
-    const mm = dt.getUTCMinutes();
+    const y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
+    const hh = dt.getUTCHours(), mm = dt.getUTCMinutes();
     const ampm = hh >= 12 ? "PM" : "AM";
     const h12 = hh % 12 || 12;
-    const timeStr = `${h12}:${String(mm).padStart(2, "0")} ${ampm} IST`;
-    return { y, m, d, key: dateKey(y, m, d), timeStr, ms };
+    return { y, m, d, key: dateKey(y, m, d), timeStr: `${h12}:${String(mm).padStart(2, "0")} ${ampm} IST`, ms };
   }
 
   function getLunarEventsForYear(year) {
     if (lunarYearCache.has(year)) return lunarYearCache.get(year);
     const map = new Map();
-    const addEv = (key, ev) => {
-      if (!map.has(key)) map.set(key, []);
-      map.get(key).push(ev);
-    };
-
+    const addEv = (key, ev) => { if (!map.has(key)) map.set(key, []); map.get(key).push(ev); };
     const kStart = Math.floor((year - 2000) * 12.3685) - 2;
 
     for (let i = 0; i < 17; i++) {
@@ -1249,142 +1423,38 @@
       const nm1JDE = lunarPhaseJDE(k);
       const fmJDE = lunarPhaseJDE(k + 0.5);
       const nm2JDE = lunarPhaseJDE(k + 1);
+      const nm = jdeToISTParts(nm1JDE), fm = jdeToISTParts(fmJDE);
 
-      const nm = jdeToISTParts(nm1JDE);
-      const fm = jdeToISTParts(fmJDE);
-
-      if (nm.y === year) {
-        addEv(nm.key, {
-          type: "massya",
-          icon: "🌑",
-          pa: "ਮੱਸਿਆ",
-          en: "Massya (New Moon)",
-          paDesc: `ਮੱਸਿਆ ਦਾ ਸਿਖਰ: ${nm.timeStr}`,
-          enDesc: `New Moon peak at ${nm.timeStr}`
-        });
-      }
-      if (fm.y === year) {
-        addEv(fm.key, {
-          type: "puranmashi",
-          icon: "🌕",
-          pa: "ਪੂਰਨਮਾਸ਼ੀ",
-          en: "Puranmashi (Full Moon)",
-          paDesc: `ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਸਿਖਰ: ${fm.timeStr}`,
-          enDesc: `Full Moon peak at ${fm.timeStr}`
-        });
-      }
+      if (nm.y === year) addEv(nm.key, { type: "massya", icon: "🌑", pa: "ਮੱਸਿਆ", en: "Massya (New Moon)", paDesc: `ਮੱਸਿਆ ਦਾ ਸਿਖਰ: ${nm.timeStr}`, enDesc: `New Moon peak at ${nm.timeStr}` });
+      if (fm.y === year) addEv(fm.key, { type: "puranmashi", icon: "🌕", pa: "ਪੂਰਨਮਾਸ਼ੀ", en: "Puranmashi (Full Moon)", paDesc: `ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਸਿਖਰ: ${fm.timeStr}`, enDesc: `Full Moon peak at ${fm.timeStr}` });
 
       const r1 = Math.floor(sunSiderealLon(nm1JDE) / 30);
       const r2 = Math.floor(sunSiderealLon(nm2JDE) / 30);
-      const isAdhik = (r1 === r2);
-      const monthName = RASHI_MONTH[r1];
-
-      if (!isAdhik) {
-        if (monthName === "Magh") {
+      if (r1 !== r2) {
+        const mn = RASHI_MONTH[r1];
+        if (mn === "Magh") {
           const bp = jdeToISTParts(nm1JDE + 4.3);
-          if (bp.y === year) {
-            addEv(bp.key, {
-              type: "festival",
-              icon: "🌼",
-              pa: "ਬਸੰਤ ਪੰਚਮੀ",
-              en: "Basant Panchami",
-              paDesc: "ਬਸੰਤ ਰੁੱਤ ਦੀ ਆਮਦ, ਪੀਲੇ ਰੰਗ ਤੇ ਪਤੰਗਬਾਜ਼ੀ ਦਾ ਪੰਜਾਬੀ ਤਿਉਹਾਰ",
-              enDesc: "Punjabi festival of spring, yellow attire, and kite flying"
-            });
-          }
-        } else if (monthName === "Phagan") {
-          if (fm.y === year) {
-            addEv(fm.key, {
-              type: "festival",
-              icon: "🎨",
-              pa: "ਹੋਲੀ",
-              en: "Holi",
-              paDesc: "ਰੰਗਾਂ ਅਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ (ਫੱਗਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)",
-              enDesc: "Festival of colours on Phagan Puranmashi"
-            });
-          }
+          if (bp.y === year) addEv(bp.key, { type: "festival", icon: "🌼", pa: "ਬਸੰਤ ਪੰਚਮੀ", en: "Basant Panchami", paDesc: "ਬਸੰਤ ਰੁੱਤ ਦੀ ਆਮਦ, ਪੀਲੇ ਰੰਗ ਤੇ ਪਤੰਗਬਾਜ਼ੀ ਦਾ ਪੰਜਾਬੀ ਤਿਉਹਾਰ", enDesc: "Punjabi festival of spring, yellow attire, and kite flying" });
+        } else if (mn === "Phagan") {
+          if (fm.y === year) addEv(fm.key, { type: "festival", icon: "🎨", pa: "ਹੋਲੀ", en: "Holi", paDesc: "ਰੰਗਾਂ ਅਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ (ਫੱਗਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Festival of colours on Phagan Puranmashi" });
           const hola = jdeToISTParts(fmJDE + 1);
-          if (hola.y === year) {
-            addEv(hola.key, {
-              type: "gurpurab",
-              icon: "⚔️",
-              pa: "ਹੋਲਾ ਮਹੱਲਾ",
-              en: "Hola Mohalla",
-              paDesc: "ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਦਾ ਖ਼ਾਲਸਾਈ ਜੋੜ ਮੇਲਾ ਤੇ ਬਹਾਦਰੀ ਦਾ ਤਿਉਹਾਰ",
-              enDesc: "Sikh festival of martial spirit at Sri Anandpur Sahib"
-            });
-          }
-        } else if (monthName === "Sawan") {
+          if (hola.y === year) addEv(hola.key, { type: "gurpurab", icon: "⚔️", pa: "ਹੋਲਾ ਮਹੱਲਾ", en: "Hola Mohalla", paDesc: "ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਦਾ ਖ਼ਾਲਸਾਈ ਜੋੜ ਮੇਲਾ ਤੇ ਬਹਾਦਰੀ ਦਾ ਤਿਉਹਾਰ", enDesc: "Sikh festival of martial spirit at Sri Anandpur Sahib" });
+        } else if (mn === "Sawan") {
           const teeyan = jdeToISTParts(nm1JDE + 2.4);
-          if (teeyan.y === year) {
-            addEv(teeyan.key, {
-              type: "festival",
-              icon: "🌿",
-              pa: "ਤੀਆਂ (ਤੀਜ)",
-              en: "Teeyan (Teej)",
-              paDesc: "ਸਾਵਣ ਮਹੀਨੇ ਵਿੱਚ ਪੰਜਾਬਣਾਂ ਦਾ ਪੀਂਘਾਂ, ਗਿੱਧੇ ਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ",
-              enDesc: "Punjabi monsoon festival of swings, Giddha, and family gatherings"
-            });
-          }
-          if (fm.y === year) {
-            addEv(fm.key, {
-              type: "festival",
-              icon: "🧵",
-              pa: "ਰੱਖੜੀ (ਰਕਸ਼ਾ ਬੰਧਨ)",
-              en: "Rakhri (Raksha Bandhan)",
-              paDesc: "ਭੈਣ-ਭਰਾ ਦੇ ਪਿਆਰ ਦਾ ਤਿਉਹਾਰ (ਸਾਵਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)",
-              enDesc: "Festival celebrating the bond between sisters and brothers"
-            });
-          }
-        } else if (monthName === "Assu") {
+          if (teeyan.y === year) addEv(teeyan.key, { type: "festival", icon: "🌿", pa: "ਤੀਆਂ (ਤੀਜ)", en: "Teeyan (Teej)", paDesc: "ਸਾਵਣ ਮਹੀਨੇ ਵਿੱਚ ਪੰਜਾਬਣਾਂ ਦਾ ਪੀਂਘਾਂ, ਗਿੱਧੇ ਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Punjabi monsoon festival of swings, Giddha, and family gatherings" });
+          if (fm.y === year) addEv(fm.key, { type: "festival", icon: "🧵", pa: "ਰੱਖੜੀ (ਰਕਸ਼ਾ ਬੰਧਨ)", en: "Rakhri (Raksha Bandhan)", paDesc: "ਭੈਣ-ਭਰਾ ਦੇ ਪਿਆਰ ਦਾ ਤਿਉਹਾਰ (ਸਾਵਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Festival celebrating the bond between sisters and brothers" });
+        } else if (mn === "Assu") {
           const dussehra = jdeToISTParts(nm1JDE + 9.5);
-          if (dussehra.y === year) {
-            addEv(dussehra.key, {
-              type: "festival",
-              icon: "🏹",
-              pa: "ਦੁਸਹਿਰਾ (ਵਿਜੈਦਸ਼ਮੀ)",
-              en: "Dussehra (Vijayadashami)",
-              paDesc: "ਬੁਰਾਈ ਉੱਤੇ ਚੰਗਿਆਈ ਦੀ ਜਿੱਤ ਦਾ ਤਿਉਹਾਰ",
-              enDesc: "Festival celebrating the victory of good over evil"
-            });
-          }
-        } else if (monthName === "Katak") {
+          if (dussehra.y === year) addEv(dussehra.key, { type: "festival", icon: "🏹", pa: "ਦੁਸਹਿਰਾ (ਵਿਜੈਦਸ਼ਮੀ)", en: "Dussehra (Vijayadashami)", paDesc: "ਬੁਰਾਈ ਉੱਤੇ ਚੰਗਿਆਈ ਦੀ ਜਿੱਤ ਦਾ ਤਿਉਹਾਰ", enDesc: "Festival celebrating the victory of good over evil" });
+        } else if (mn === "Katak") {
           const karwa = jdeToISTParts(prevFM + 3.4);
-          if (karwa.y === year) {
-            addEv(karwa.key, {
-              type: "festival",
-              icon: "🌙",
-              pa: "ਕਰਵਾ ਚੌਥ",
-              en: "Karwa Chauth",
-              paDesc: "ਪੰਜਾਬ ਅਤੇ ਉੱਤਰ ਭਾਰਤ ਵਿੱਚ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਪਰੰਪਰਾਗਤ ਵਰਤ",
-              enDesc: "Traditional Punjabi & North Indian fasting festival"
-            });
-          }
+          if (karwa.y === year) addEv(karwa.key, { type: "festival", icon: "🌙", pa: "ਕਰਵਾ ਚੌਥ", en: "Karwa Chauth", paDesc: "ਪੰਜਾਬ ਅਤੇ ਉੱਤਰ ਭਾਰਤ ਵਿੱਚ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਪਰੰਪਰਾਗਤ ਵਰਤ", enDesc: "Traditional Punjabi & North Indian fasting festival" });
           const diwali = jdeToISTParts(nm1JDE - 0.25);
-          if (diwali.y === year) {
-            addEv(diwali.key, {
-              type: "gurpurab",
-              icon: "🪔",
-              pa: "ਬੰਦੀ ਛੋੜ ਦਿਵਸ · ਦੀਵਾਲੀ",
-              en: "Bandi Chhor Divas · Diwali",
-              paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗਵਾਲੀਅਰ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਤੇ ਦੀਪਮਾਲਾ",
-              enDesc: "Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Lights"
-            });
-          }
-          if (fm.y === year) {
-            addEv(fm.key, {
-              type: "gurpurab",
-              icon: "⭐",
-              pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ",
-              en: "Parkash Sri Guru Nanak Dev Ji (Gurpurab)",
-              paDesc: "ਕੱਤਕ ਦੀ ਪੂਰਨਮਾਸ਼ੀ · ਪਹਿਲੇ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ",
-              enDesc: "Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji"
-            });
-          }
+          if (diwali.y === year) addEv(diwali.key, { type: "gurpurab", icon: "🪔", pa: "ਬੰਦੀ ਛੋੜ ਦਿਵਸ · ਦੀਵਾਲੀ", en: "Bandi Chhor Divas · Diwali", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗਵਾਲੀਅਰ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਤੇ ਦੀਪਮਾਲਾ", enDesc: "Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Lights" });
+          if (fm.y === year) addEv(fm.key, { type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Nanak Dev Ji (Gurpurab)", paDesc: "ਕੱਤਕ ਦੀ ਪੂਰਨਮਾਸ਼ੀ · ਪਹਿਲੇ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", enDesc: "Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji" });
         }
       }
     }
-
     lunarYearCache.set(year, map);
     return map;
   }
@@ -1392,57 +1462,48 @@
   function getEventsForDate(y, m, d) {
     const ns = gregorianToNanakshahi(y, m, d);
     const events = [];
-
     if (ns.nsDay === 1) {
       const dm = DESI_MONTHS[ns.nsMonthIdx];
-      events.push({
-        type: "sangrand",
-        icon: "🌅",
-        pa: `ਸੰਗਰਾਂਦ · ${dm.pa} ਮਹੀਨੇ ਦੀ ਸ਼ੁਰੂਆਤ`,
-        en: `Sangrand · Start of ${dm.en}`,
-        paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ`,
-        enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear})`
-      });
+      events.push({ type: "sangrand", icon: "🌅", pa: `ਸੰਗਰਾਂਦ · ${dm.pa}`, en: `Sangrand · ${dm.en}`, paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ`, enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear})` });
     }
-
     for (const fe of FIXED_NS_EVENTS) {
       if (fe[0] === ns.nsMonthIdx && fe[1] === ns.nsDay) {
-        events.push({
-          type: fe[2],
-          icon: fe[3],
-          pa: fe[4],
-          en: fe[5],
-          paDesc: fe[6],
-          enDesc: fe[7]
-        });
+        events.push({ type: fe[2], icon: fe[3], pa: fe[4], en: fe[5], paDesc: fe[6], enDesc: fe[7] });
       }
     }
-
-    const lunarMap = getLunarEventsForYear(y);
-    const lEvents = lunarMap.get(dateKey(y, m, d));
-    if (lEvents) {
-      for (const le of lEvents) events.push(le);
-    }
-
+    const lEvents = getLunarEventsForYear(y).get(dateKey(y, m, d));
+    if (lEvents) for (const le of lEvents) events.push(le);
     return events;
+  }
+
+  function findNextUpcomingEvent(startY, startM, startD) {
+    for (let offset = 0; offset <= 60; offset++) {
+      const dt = new Date(startY, startM, startD + offset);
+      const y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate();
+      const evs = getEventsForDate(y, m, d);
+      if (evs.length) {
+        const prio = evs.find(e => e.type === "gurpurab" || e.type === "festival") || evs[0];
+        return { offset, y, m, d, ev: prio };
+      }
+    }
+    return null;
   }
 
   // === State ===
   const now = new Date();
   const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
   const todayNS = gregorianToNanakshahi(todayY, todayM, todayD);
+  const dayOfYear = Math.floor((now - new Date(todayY, 0, 0)) / 86400000);
+  const nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
 
   const state = {
     lang: "pa",
+    theme: safeGet(THEME_KEY) || "light",
     tab: "cal",
     mode: "greg",
-    viewGregY: todayY,
-    viewGregM: todayM,
-    viewDesiY: todayNS.nsYear,
-    viewDesiM: todayNS.nsMonthIdx,
-    selectedY: todayY,
-    selectedM: todayM,
-    selectedD: todayD,
+    viewGregY: todayY, viewGregM: todayM,
+    viewDesiY: todayNS.nsYear, viewDesiM: todayNS.nsMonthIdx,
+    selectedY: todayY, selectedM: todayM, selectedD: todayD,
     jumpOpen: false,
     festYear: todayY,
     festFilter: "all",
@@ -1452,6 +1513,13 @@
 
   const $ = (id) => document.getElementById(id);
   const t = (pa, en) => (state.lang === "pa" ? pa : en);
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    $("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    $("meta-theme-color").setAttribute("content", state.theme === "dark" ? "#090f1d" : "#0f1a36");
+    safeSet(THEME_KEY, state.theme);
+  }
 
   function jumpToDate(y, m, d) {
     state.selectedY = y; state.selectedM = m; state.selectedD = d;
@@ -1464,16 +1532,18 @@
     $("ui-detail-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // === Render Functions ===
+  // === Renders ===
   function renderHeader() {
     $("lbl-install-txt").textContent = t("📲 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਫ਼ੋਨ 'ਤੇ ਇੰਸਟਾਲ ਕਰੋ", "📲 Install Punjabi Calendar on your phone");
     $("btn-install-pwa").textContent = t("ਇੰਸਟਾਲ ਕਰੋ", "Install");
     $("ui-app-title").textContent = t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar");
-    $("ui-app-sub").textContent = t("ਨਾਨਕਸ਼ਾਹੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਕੈਲੰਡਰ", "Nanakshahi & Gregorian Calendar");
+    $("ui-app-sub").textContent = t("ਨਾਨਕਸ਼ਾਹੀ · ਅੰਗਰੇਜ਼ੀ", "Nanakshahi · Gregorian");
+    $("ui-today-eyebrow").textContent = t("ਅੱਜ ਦੀ ਤਾਰੀਖ", "TODAY");
     $("btn-today").textContent = t("ਅੱਜ", "Today");
     $("lbl-tab-cal").textContent = t("ਕੈਲੰਡਰ", "Calendar");
-    $("lbl-tab-conv").textContent = t("ਬਦਲੋ", "Converter");
-    $("lbl-tab-extra").textContent = t("ਨੋਟਸ / ਤਿਉਹਾਰ", "Notes & Festivals");
+    $("lbl-tab-conv").textContent = t("ਬਦਲੋ", "Convert");
+    $("lbl-tab-fest").textContent = t("ਤਿਉਹਾਰ", "Festivals");
+    $("lbl-tab-notes").textContent = t("ਨੋਟਸ", "Notes");
     $("btn-mode-greg").textContent = t("ਅੰਗਰੇਜ਼ੀ ਮਹੀਨਾ", "Gregorian Month");
     $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
     $("jump-go").textContent = t("ਜਾਓ", "Go");
@@ -1488,7 +1558,7 @@
     $("btn-mode-greg").classList.toggle("active", state.mode === "greg");
     $("btn-mode-desi").classList.toggle("active", state.mode === "desi");
 
-    ["cal", "conv", "extra"].forEach(k => {
+    ["cal", "conv", "fest", "notes"].forEach(k => {
       $(`tab-${k}`).classList.toggle("active", state.tab === k);
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
     });
@@ -1502,6 +1572,32 @@
     $("ui-today-greg").textContent = state.lang === "pa"
       ? `${todayWd.pa}, ${todayD} ${gm.pa} ${todayY}`
       : `${todayWd.en}, ${todayD} ${gm.en} ${todayY}`;
+
+    // Next Upcoming Event Pill
+    const cdEl = $("ui-countdown");
+    if (nextUp) {
+      const badgeTxt = nextUp.offset === 0
+        ? t("ਅੱਜ!", "Today!")
+        : nextUp.offset === 1
+          ? t("ਕੱਲ੍ਹ", "Tomorrow")
+          : t(`${nextUp.offset} ਦਿਨ ਬਾਕੀ`, `In ${nextUp.offset} days`);
+      const evName = state.lang === "pa" ? nextUp.ev.pa : nextUp.ev.en;
+      const evDate = state.lang === "pa"
+        ? `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortPa}`
+        : `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortEn}`;
+      cdEl.innerHTML = `
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          ${nextUp.ev.icon} <strong>${evName}</strong> · ${evDate}
+        </span>
+        <span class="countdown-badge">${badgeTxt}</span>
+      `;
+    }
+
+    // Daily Quote
+    const q = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
+    $("ui-quote").innerHTML = state.lang === "pa"
+      ? `<div>✦ ${q.pa}</div><div class="quote-en">${q.en}</div>`
+      : `<div>✦ ${q.en}</div><div class="quote-en">${q.pa}</div>`;
   }
 
   function renderWeekdays() {
@@ -1525,20 +1621,17 @@
   }
 
   function renderJumpControls() {
-    const sel = $("jump-month");
-    const inp = $("jump-year");
+    const sel = $("jump-month"), inp = $("jump-year");
     if (state.mode === "greg") {
       sel.innerHTML = GREG_MONTHS.map((m, idx) =>
         `<option value="${idx}"${idx === state.viewGregM ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`
       ).join("");
-      inp.min = 1900; inp.max = 2100;
-      inp.value = state.viewGregY;
+      inp.min = 1900; inp.max = 2100; inp.value = state.viewGregY;
     } else {
       sel.innerHTML = DESI_MONTHS.map((m, idx) =>
         `<option value="${idx}"${idx === state.viewDesiM ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`
       ).join("");
-      inp.min = 432; inp.max = 632;
-      inp.value = state.viewDesiY;
+      inp.min = 432; inp.max = 632; inp.value = state.viewDesiY;
     }
     $("jump-panel").classList.toggle("open", state.jumpOpen);
   }
@@ -1557,10 +1650,7 @@
       const total = nanakshahiMonthLength(nsY, nsM);
       for (let nd = 1; nd <= total; nd++) {
         const dt = nanakshahiToGregorian(nsY, nsM, nd);
-        days.push({
-          y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), wd: dt.getDay(),
-          ns: { nsYear: nsY, nsMonthIdx: nsM, nsDay: nd }
-        });
+        days.push({ y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), wd: dt.getDay(), ns: { nsYear: nsY, nsMonthIdx: nsM, nsDay: nd } });
       }
     }
     return days;
@@ -1569,12 +1659,14 @@
   function renderCalendar() {
     const days = buildMonthDays();
     const first = days[0], last = days[days.length - 1];
+    const midNS = days[Math.floor(days.length / 2)].ns;
+    const seasonInfo = DESI_MONTHS[state.mode === "desi" ? state.viewDesiM : midNS.nsMonthIdx];
+    $("ui-season-badge").textContent = state.lang === "pa" ? seasonInfo.ruttPa : seasonInfo.ruttEn;
 
     if (state.mode === "greg") {
       const gm = GREG_MONTHS[state.viewGregM];
       $("ui-month-primary").textContent = `${state.lang === "pa" ? gm.pa : gm.en} ${state.viewGregY}`;
-      const dm1 = DESI_MONTHS[first.ns.nsMonthIdx];
-      const dm2 = DESI_MONTHS[last.ns.nsMonthIdx];
+      const dm1 = DESI_MONTHS[first.ns.nsMonthIdx], dm2 = DESI_MONTHS[last.ns.nsMonthIdx];
       const n1 = state.lang === "pa" ? dm1.pa : dm1.en;
       const n2 = state.lang === "pa" ? dm2.pa : dm2.en;
       const yrTxt = first.ns.nsYear === last.ns.nsYear ? `${first.ns.nsYear}` : `${first.ns.nsYear}/${last.ns.nsYear}`;
@@ -1594,7 +1686,6 @@
     for (let i = 0; i < first.wd; i++) cellsHtml.push(`<div class="day-cell empty"></div>`);
 
     const monthEvents = [];
-
     for (const item of days) {
       const key = dateKey(item.y, item.m, item.d);
       const events = getEventsForDate(item.y, item.m, item.d);
@@ -1667,15 +1758,12 @@
     const dm = DESI_MONTHS[ns.nsMonthIdx];
     const gm = GREG_MONTHS[m];
     const wd = WEEKDAYS[dt.getDay()];
+    const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
     const dayNotes = notesMap[key] || [];
 
-    const desiTitle = state.lang === "pa"
-      ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}`
-      : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
-    const gregTitle = state.lang === "pa"
-      ? `${wd.pa}, ${d} ${gm.pa} ${y}`
-      : `${wd.en}, ${d} ${gm.en} ${y}`;
+    const desiTitle = state.lang === "pa" ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}` : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
+    const gregTitle = state.lang === "pa" ? `${wd.pa}, ${d} ${gm.pa} ${y}` : `${wd.en}, ${d} ${gm.en} ${y}`;
 
     const eventsHtml = events.length
       ? `<div class="detail-events">${events.map(ev => `
@@ -1705,7 +1793,10 @@
           <div class="detail-desi">${desiTitle}</div>
           <div class="detail-greg">${gregTitle}</div>
         </div>
-        <span class="detail-year-pill">${t(`ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}`, `Nanakshahi ${ns.nsYear}`)}</span>
+        <div class="detail-badges">
+          <span class="pill-gold">${t(`ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}`, `Nanakshahi ${ns.nsYear}`)}</span>
+          <span class="pill-moon">${moon.icon} ${state.lang === "pa" ? moon.pa : moon.en}</span>
+        </div>
       </div>
       ${eventsHtml}
       <div class="day-notes-box">
@@ -1722,23 +1813,16 @@
       const inp = $("detail-note-input");
       if (addNote(key, inp.value)) {
         showToast(t("ਨੋਟ ਸੇਵ ਹੋ ਗਿਆ!", "Note saved!"));
-        renderCalendar();
-        renderDetail();
-        renderAllNotes();
+        renderCalendar(); renderDetail(); renderAllNotes();
       }
     };
-
     $("detail-note-btn").addEventListener("click", submitDayNote);
-    $("detail-note-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") submitDayNote();
-    });
+    $("detail-note-input").addEventListener("keydown", e => { if (e.key === "Enter") submitDayNote(); });
     $("ui-detail-card").querySelectorAll("[data-del-id]").forEach(btn => {
       btn.addEventListener("click", () => {
         deleteNote(btn.dataset.delKey, btn.dataset.delId);
         showToast(t("ਨੋਟ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Note deleted"));
-        renderCalendar();
-        renderDetail();
-        renderAllNotes();
+        renderCalendar(); renderDetail(); renderAllNotes();
       });
     });
   }
@@ -1750,7 +1834,6 @@
       listEl.innerHTML = `<div class="no-event-txt">${t("ਇਸ ਮਹੀਨੇ ਕੋਈ ਸੂਚੀਬੱਧ ਖ਼ਾਸ ਦਿਨ ਨਹੀਂ।", "No special days listed this month.")}</div>`;
       return;
     }
-
     const tagNames = {
       sangrand: t("ਸੰਗਰਾਂਦ", "Sangrand"),
       gurpurab: t("ਗੁਰਪੁਰਬ", "Gurpurab"),
@@ -1758,10 +1841,8 @@
       puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
       massya: t("ਮੱਸਿਆ", "New Moon")
     };
-
     listEl.innerHTML = monthEvents.map(({ item, ev }) => {
-      const dm = DESI_MONTHS[item.ns.nsMonthIdx];
-      const gm = GREG_MONTHS[item.m];
+      const dm = DESI_MONTHS[item.ns.nsMonthIdx], gm = GREG_MONTHS[item.m];
       const boxNum = state.mode === "greg" ? item.d : item.ns.nsDay;
       const boxMon = state.mode === "greg"
         ? (state.lang === "pa" ? gm.shortPa : gm.shortEn)
@@ -1769,7 +1850,6 @@
       const subDate = state.lang === "pa"
         ? `${item.ns.nsDay} ${dm.pa} · ${item.d} ${gm.pa} (${WEEKDAYS[item.wd].shortPa})`
         : `${item.ns.nsDay} ${dm.en} · ${item.d} ${gm.shortEn} (${WEEKDAYS[item.wd].shortEn})`;
-
       return `
         <div class="event-row" data-y="${item.y}" data-m="${item.m}" data-d="${item.d}">
           <div class="event-date-box">
@@ -1784,14 +1864,10 @@
         </div>
       `;
     }).join("");
-
-    listEl.querySelectorAll(".event-row").forEach((row) => {
+    listEl.querySelectorAll(".event-row").forEach(row => {
       row.addEventListener("click", () => {
-        state.selectedY = Number(row.dataset.y);
-        state.selectedM = Number(row.dataset.m);
-        state.selectedD = Number(row.dataset.d);
-        renderCalendar();
-        renderDetail();
+        state.selectedY = Number(row.dataset.y); state.selectedM = Number(row.dataset.m); state.selectedD = Number(row.dataset.d);
+        renderCalendar(); renderDetail();
         $("ui-detail-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
@@ -1807,60 +1883,42 @@
     $("lbl-d-mon").textContent = t("ਦੇਸੀ ਮਹੀਨਾ", "Desi Month");
     $("lbl-d-yr").textContent = t("ਨਾਨਕਸ਼ਾਹੀ ਸਾਲ", "Nanakshahi Yr");
 
-    $("conv-g-mon").innerHTML = GREG_MONTHS.map((m, i) =>
-      `<option value="${i}"${i === state.convG.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`
-    ).join("");
-    $("conv-g-day").value = state.convG.d;
-    $("conv-g-yr").value = state.convG.y;
+    $("conv-g-mon").innerHTML = GREG_MONTHS.map((m, i) => `<option value="${i}"${i === state.convG.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`).join("");
+    $("conv-g-day").value = state.convG.d; $("conv-g-yr").value = state.convG.y;
 
-    $("conv-d-mon").innerHTML = DESI_MONTHS.map((m, i) =>
-      `<option value="${i}"${i === state.convD.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`
-    ).join("");
-    const maxDesiDay = nanakshahiMonthLength(state.convD.y, state.convD.m);
-    $("conv-d-day").max = maxDesiDay;
-    if (state.convD.d > maxDesiDay) state.convD.d = maxDesiDay;
-    $("conv-d-day").value = state.convD.d;
-    $("conv-d-yr").value = state.convD.y;
-
+    $("conv-d-mon").innerHTML = DESI_MONTHS.map((m, i) => `<option value="${i}"${i === state.convD.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`).join("");
+    const maxDD = nanakshahiMonthLength(state.convD.y, state.convD.m);
+    $("conv-d-day").max = maxDD;
+    if (state.convD.d > maxDD) state.convD.d = maxDD;
+    $("conv-d-day").value = state.convD.d; $("conv-d-yr").value = state.convD.y;
     updateConverterOutputs();
   }
 
   function updateConverterOutputs() {
     const gy = Math.max(1900, Math.min(2100, Number(state.convG.y) || todayY));
     const gm = Number(state.convG.m) || 0;
-    const maxGD = new Date(gy, gm + 1, 0).getDate();
-    const gd = Math.max(1, Math.min(maxGD, Number(state.convG.d) || 1));
-    const dt1 = new Date(gy, gm, gd);
-    const ns1 = gregorianToNanakshahi(gy, gm, gd);
-    const dm1 = DESI_MONTHS[ns1.nsMonthIdx];
-    const wd1 = WEEKDAYS[dt1.getDay()];
-    const ev1 = getEventsForDate(gy, gm, gd);
+    const gd = Math.max(1, Math.min(new Date(gy, gm + 1, 0).getDate(), Number(state.convG.d) || 1));
+    const dt1 = new Date(gy, gm, gd), ns1 = gregorianToNanakshahi(gy, gm, gd);
+    const dm1 = DESI_MONTHS[ns1.nsMonthIdx], wd1 = WEEKDAYS[dt1.getDay()], ev1 = getEventsForDate(gy, gm, gd);
 
     $("conv-g2d-out").innerHTML = `
       <div class="conv-res-big">${ns1.nsDay} ${state.lang === "pa" ? dm1.pa : dm1.en} ${ns1.nsYear} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}</div>
       <div class="conv-res-sub">${state.lang === "pa" ? wd1.pa : wd1.en}${ev1.length ? " · " + ev1.map(e => `${e.icon} ${state.lang === "pa" ? e.pa : e.en}`).join(", ") : ""}</div>
-      <div class="conv-actions">
-        <button class="btn-navy" id="btn-open-g2d">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button>
-      </div>
+      <div class="conv-actions"><button class="btn-navy" id="btn-open-g2d">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-g2d").addEventListener("click", () => jumpToDate(gy, gm, gd));
 
     const dy = Math.max(432, Math.min(632, Number(state.convD.y) || todayNS.nsYear));
     const dmIdx = Number(state.convD.m) || 0;
-    const maxDD = nanakshahiMonthLength(dy, dmIdx);
-    const dd = Math.max(1, Math.min(maxDD, Number(state.convD.d) || 1));
+    const dd = Math.max(1, Math.min(nanakshahiMonthLength(dy, dmIdx), Number(state.convD.d) || 1));
     const dt2 = nanakshahiToGregorian(dy, dmIdx, dd);
     const y2 = dt2.getFullYear(), m2 = dt2.getMonth(), d2 = dt2.getDate();
-    const gm2 = GREG_MONTHS[m2];
-    const wd2 = WEEKDAYS[dt2.getDay()];
-    const ev2 = getEventsForDate(y2, m2, d2);
+    const gm2 = GREG_MONTHS[m2], wd2 = WEEKDAYS[dt2.getDay()], ev2 = getEventsForDate(y2, m2, d2);
 
     $("conv-d2g-out").innerHTML = `
       <div class="conv-res-big">${d2} ${state.lang === "pa" ? gm2.pa : gm2.en} ${y2}</div>
       <div class="conv-res-sub">${state.lang === "pa" ? wd2.pa : wd2.en}${ev2.length ? " · " + ev2.map(e => `${e.icon} ${state.lang === "pa" ? e.pa : e.en}`).join(", ") : ""}</div>
-      <div class="conv-actions">
-        <button class="btn-navy" id="btn-open-d2g">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button>
-      </div>
+      <div class="conv-actions"><button class="btn-navy" id="btn-open-d2g">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-d2g").addEventListener("click", () => jumpToDate(y2, m2, d2));
   }
@@ -1869,14 +1927,10 @@
     $("lbl-my-notes").textContent = t("📝 ਮੇਰੇ ਨੋਟਸ ਅਤੇ ਯਾਦਦਾਸ਼ਤਾਂ", "📝 My Notes & Reminders");
     $("quick-note-text").placeholder = t("ਨੋਟ ਜਾਂ ਯਾਦਦਾਸ਼ਤ ਲਿਖੋ...", "Write a note or reminder...");
     $("quick-note-add").textContent = t("ਜੋੜੋ", "Add");
-    if (!$("quick-note-date").value) {
-      $("quick-note-date").value = dateKey(state.selectedY, state.selectedM, state.selectedD);
-    }
+    if (!$("quick-note-date").value) $("quick-note-date").value = dateKey(state.selectedY, state.selectedM, state.selectedD);
 
     const allEntries = [];
-    for (const [key, list] of Object.entries(notesMap)) {
-      for (const n of list) allEntries.push({ key, ...n });
-    }
+    for (const [key, list] of Object.entries(notesMap)) for (const n of list) allEntries.push({ key, ...n });
     allEntries.sort((a, b) => a.key.localeCompare(b.key));
     $("ui-notes-count").textContent = `${allEntries.length}`;
 
@@ -1888,16 +1942,11 @@
       )}</div>`;
       return;
     }
-
     el.innerHTML = allEntries.map(item => {
       const { y, m, d } = parseDateKey(item.key);
       const ns = gregorianToNanakshahi(y, m, d);
-      const dm = DESI_MONTHS[ns.nsMonthIdx];
-      const gm = GREG_MONTHS[m];
-      const sub = state.lang === "pa"
-        ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} · ${d} ${gm.pa} ${y}`
-        : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${d} ${gm.shortEn} ${y}`;
-
+      const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[m];
+      const sub = state.lang === "pa" ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} · ${d} ${gm.pa} ${y}` : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${d} ${gm.shortEn} ${y}`;
       return `
         <div class="event-row" data-jump-key="${item.key}">
           <div class="event-date-box">
@@ -1914,21 +1963,18 @@
     }).join("");
 
     el.querySelectorAll(".event-row").forEach(row => {
-      row.addEventListener("click", (e) => {
+      row.addEventListener("click", e => {
         if (e.target.closest(".note-del")) return;
         const { y, m, d } = parseDateKey(row.dataset.jumpKey);
         jumpToDate(y, m, d);
       });
     });
-
     el.querySelectorAll(".note-del").forEach(btn => {
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", e => {
         e.stopPropagation();
         deleteNote(btn.dataset.delKey, btn.dataset.delId);
         showToast(t("ਨੋਟ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Note deleted"));
-        renderCalendar();
-        renderDetail();
-        renderAllNotes();
+        renderCalendar(); renderDetail(); renderAllNotes();
       });
     });
   }
@@ -1944,34 +1990,26 @@
       { id: "sangrand", pa: "ਸੰਗਰਾਂਦ", en: "Sangrand" },
       { id: "lunar", pa: "ਪੂਰਨਮਾਸ਼ੀ / ਮੱਸਿਆ", en: "Full & New Moon" }
     ];
-
     const chipsEl = $("fest-filter-chips");
     chipsEl.innerHTML = filters.map(f =>
       `<button class="chip${state.festFilter === f.id ? " active" : ""}" data-f="${f.id}">${state.lang === "pa" ? f.pa : f.en}</button>`
     ).join("");
     chipsEl.querySelectorAll(".chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.festFilter = btn.dataset.f;
-        renderYearFestivals();
-      });
+      btn.addEventListener("click", () => { state.festFilter = btn.dataset.f; renderYearFestivals(); });
     });
 
-    const yr = state.festYear;
-    const rows = [];
+    const yr = state.festYear, rows = [];
     for (let m = 0; m < 12; m++) {
       const daysInM = new Date(yr, m + 1, 0).getDate();
       for (let d = 1; d <= daysInM; d++) {
-        const evs = getEventsForDate(yr, m, d);
-        for (const ev of evs) {
+        for (const ev of getEventsForDate(yr, m, d)) {
           const match =
             (state.festFilter === "all" && (ev.type === "gurpurab" || ev.type === "festival")) ||
             (state.festFilter === "gurpurab" && ev.type === "gurpurab") ||
             (state.festFilter === "festival" && ev.type === "festival") ||
             (state.festFilter === "sangrand" && ev.type === "sangrand") ||
             (state.festFilter === "lunar" && (ev.type === "puranmashi" || ev.type === "massya"));
-          if (match) {
-            rows.push({ y: yr, m, d, wd: new Date(yr, m, d).getDay(), ns: gregorianToNanakshahi(yr, m, d), ev });
-          }
+          if (match) rows.push({ y: yr, m, d, wd: new Date(yr, m, d).getDay(), ns: gregorianToNanakshahi(yr, m, d), ev });
         }
       }
     }
@@ -1983,11 +2021,9 @@
       puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
       massya: t("ਮੱਸਿਆ", "New Moon")
     };
-
     const listEl = $("ui-year-fest-list");
     listEl.innerHTML = rows.map(r => {
-      const dm = DESI_MONTHS[r.ns.nsMonthIdx];
-      const gm = GREG_MONTHS[r.m];
+      const dm = DESI_MONTHS[r.ns.nsMonthIdx], gm = GREG_MONTHS[r.m];
       const sub = state.lang === "pa"
         ? `${r.ns.nsDay} ${dm.pa} ${r.ns.nsYear} · ${r.d} ${gm.pa} (${WEEKDAYS[r.wd].shortPa})`
         : `${r.ns.nsDay} ${dm.en} ${r.ns.nsYear} NS · ${r.d} ${gm.shortEn} (${WEEKDAYS[r.wd].shortEn})`;
@@ -2005,11 +2041,8 @@
         </div>
       `;
     }).join("");
-
     listEl.querySelectorAll(".event-row").forEach(row => {
-      row.addEventListener("click", () => {
-        jumpToDate(Number(row.dataset.y), Number(row.dataset.m), Number(row.dataset.d));
-      });
+      row.addEventListener("click", () => jumpToDate(Number(row.dataset.y), Number(row.dataset.m), Number(row.dataset.d)));
     });
   }
 
@@ -2025,87 +2058,76 @@
     renderYearFestivals();
   }
 
-  // === Listeners ===
+  // === Navigation & Swipe ===
+  function goPrevMonth() {
+    if (state.mode === "greg") { state.viewGregM--; if (state.viewGregM < 0) { state.viewGregM = 11; state.viewGregY--; } }
+    else { state.viewDesiM--; if (state.viewDesiM < 0) { state.viewDesiM = 11; state.viewDesiY--; } }
+    renderJumpControls(); renderCalendar();
+  }
+  function goNextMonth() {
+    if (state.mode === "greg") { state.viewGregM++; if (state.viewGregM > 11) { state.viewGregM = 0; state.viewGregY++; } }
+    else { state.viewDesiM++; if (state.viewDesiM > 11) { state.viewDesiM = 0; state.viewDesiY++; } }
+    renderJumpControls(); renderCalendar();
+  }
+
+  let touchX = null;
+  const swipeEl = $("cal-swipe-area");
+  swipeEl.addEventListener("touchstart", e => { if (e.touches.length === 1) touchX = e.touches[0].clientX; }, { passive: true });
+  swipeEl.addEventListener("touchend", e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 55) { if (dx < 0) goNextMonth(); else goPrevMonth(); }
+  }, { passive: true });
+
+  // === Event Listeners ===
   $("btn-install-pwa").addEventListener("click", async () => {
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
     const { outcome } = await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
     $("install-banner").classList.remove("show");
-    if (outcome === "accepted") {
-      showToast(t("ਐਪ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ...", "Installing app..."));
-    }
+    if (outcome === "accepted") showToast(t("ਐਪ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ...", "Installing app..."));
+  });
+
+  $("btn-theme").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
   });
 
   $("btn-lang-pa").addEventListener("click", () => { state.lang = "pa"; renderAll(); });
   $("btn-lang-en").addEventListener("click", () => { state.lang = "en"; renderAll(); });
 
+  $("ui-countdown").addEventListener("click", () => { if (nextUp) jumpToDate(nextUp.y, nextUp.m, nextUp.d); });
+  $("btn-today").addEventListener("click", () => jumpToDate(todayY, todayM, todayD));
+
   $("tab-cal").addEventListener("click", () => { state.tab = "cal"; renderHeader(); });
   $("tab-conv").addEventListener("click", () => { state.tab = "conv"; renderHeader(); renderConverter(); });
-  $("tab-extra").addEventListener("click", () => { state.tab = "extra"; renderHeader(); renderAllNotes(); renderYearFestivals(); });
+  $("tab-fest").addEventListener("click", () => { state.tab = "fest"; renderHeader(); renderYearFestivals(); });
+  $("tab-notes").addEventListener("click", () => { state.tab = "notes"; renderHeader(); renderAllNotes(); });
 
   $("btn-mode-greg").addEventListener("click", () => {
     if (state.mode === "greg") return;
-    state.mode = "greg";
-    state.viewGregY = state.selectedY; state.viewGregM = state.selectedM;
-    state.jumpOpen = false;
+    state.mode = "greg"; state.viewGregY = state.selectedY; state.viewGregM = state.selectedM; state.jumpOpen = false;
     renderAll();
   });
-
   $("btn-mode-desi").addEventListener("click", () => {
     if (state.mode === "desi") return;
     state.mode = "desi";
     const ns = gregorianToNanakshahi(state.selectedY, state.selectedM, state.selectedD);
-    state.viewDesiY = ns.nsYear; state.viewDesiM = ns.nsMonthIdx;
-    state.jumpOpen = false;
+    state.viewDesiY = ns.nsYear; state.viewDesiM = ns.nsMonthIdx; state.jumpOpen = false;
     renderAll();
   });
 
-  $("btn-today").addEventListener("click", () => jumpToDate(todayY, todayM, todayD));
-
-  $("btn-prev").addEventListener("click", () => {
-    if (state.mode === "greg") {
-      state.viewGregM--;
-      if (state.viewGregM < 0) { state.viewGregM = 11; state.viewGregY--; }
-    } else {
-      state.viewDesiM--;
-      if (state.viewDesiM < 0) { state.viewDesiM = 11; state.viewDesiY--; }
-    }
-    renderJumpControls();
-    renderCalendar();
-  });
-
-  $("btn-next").addEventListener("click", () => {
-    if (state.mode === "greg") {
-      state.viewGregM++;
-      if (state.viewGregM > 11) { state.viewGregM = 0; state.viewGregY++; }
-    } else {
-      state.viewDesiM++;
-      if (state.viewDesiM > 11) { state.viewDesiM = 0; state.viewDesiY++; }
-    }
-    renderJumpControls();
-    renderCalendar();
-  });
-
-  $("btn-jump-toggle").addEventListener("click", () => {
-    state.jumpOpen = !state.jumpOpen;
-    renderJumpControls();
-  });
-
+  $("btn-prev").addEventListener("click", goPrevMonth);
+  $("btn-next").addEventListener("click", goNextMonth);
+  $("btn-jump-toggle").addEventListener("click", () => { state.jumpOpen = !state.jumpOpen; renderJumpControls(); });
   $("jump-go").addEventListener("click", () => {
-    const m = Number($("jump-month").value);
-    const y = Number($("jump-year").value);
+    const m = Number($("jump-month").value), y = Number($("jump-year").value);
     if (!Number.isFinite(y)) return;
-    if (state.mode === "greg") {
-      state.viewGregY = Math.max(1900, Math.min(2100, y));
-      state.viewGregM = m;
-    } else {
-      state.viewDesiY = Math.max(432, Math.min(632, y));
-      state.viewDesiM = m;
-    }
-    state.jumpOpen = false;
-    renderJumpControls();
-    renderCalendar();
+    if (state.mode === "greg") { state.viewGregY = Math.max(1900, Math.min(2100, y)); state.viewGregM = m; }
+    else { state.viewDesiY = Math.max(432, Math.min(632, y)); state.viewDesiM = m; }
+    state.jumpOpen = false; renderJumpControls(); renderCalendar();
   });
 
   const onGregConvChange = () => {
@@ -2122,8 +2144,7 @@
     state.convD.d = Number($("conv-d-day").value) || 1;
     state.convD.m = Number($("conv-d-mon").value) || 0;
     state.convD.y = Number($("conv-d-yr").value) || todayNS.nsYear;
-    const maxD = nanakshahiMonthLength(state.convD.y, state.convD.m);
-    $("conv-d-day").max = maxD;
+    $("conv-d-day").max = nanakshahiMonthLength(state.convD.y, state.convD.m);
     updateConverterOutputs();
   };
   $("conv-d-day").addEventListener("input", onDesiConvChange);
@@ -2132,27 +2153,19 @@
 
   const submitQuickNote = () => {
     const dtVal = $("quick-note-date").value || dateKey(todayY, todayM, todayD);
-    const txt = $("quick-note-text").value;
-    if (addNote(dtVal, txt)) {
+    if (addNote(dtVal, $("quick-note-text").value)) {
       $("quick-note-text").value = "";
       showToast(t("ਨੋਟ ਸੇਵ ਹੋ ਗਿਆ!", "Note saved!"));
-      renderCalendar();
-      renderDetail();
-      renderAllNotes();
+      renderCalendar(); renderDetail(); renderAllNotes();
     }
   };
   $("quick-note-add").addEventListener("click", submitQuickNote);
-  $("quick-note-text").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") submitQuickNote();
-  });
+  $("quick-note-text").addEventListener("keydown", e => { if (e.key === "Enter") submitQuickNote(); });
 
-  $("fest-yr-prev").addEventListener("click", () => {
-    if (state.festYear > 1900) { state.festYear--; renderYearFestivals(); }
-  });
-  $("fest-yr-next").addEventListener("click", () => {
-    if (state.festYear < 2100) { state.festYear++; renderYearFestivals(); }
-  });
+  $("fest-yr-prev").addEventListener("click", () => { if (state.festYear > 1900) { state.festYear--; renderYearFestivals(); } });
+  $("fest-yr-next").addEventListener("click", () => { if (state.festYear < 2100) { state.festYear++; renderYearFestivals(); } });
 
+  applyTheme();
   renderAll();
 })();
 </script>

@@ -18,10 +18,10 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#16223D"));
+        window.setStatusBarColor(Color.parseColor("#0F1A36"));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#FAF6EF"));
+        webView.setBackgroundColor(Color.parseColor("#FBF7F0"));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
