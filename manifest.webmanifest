@@ -1,0 +1,32 @@
+{
+  "name": "ਪੰਜਾਬੀ ਕੈਲੰਡਰ · Punjabi Calendar",
+  "short_name": "Punjabi Cal",
+  "description": "Nanakshahi & Gregorian Punjabi Calendar with Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter & Notes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6ef",
+  "theme_color": "#16223d",
+  "lang": "pa",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
