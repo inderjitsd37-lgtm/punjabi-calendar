@@ -242,6 +242,7 @@
   [data-glow-theme="crystal"] .row-share-btn { background: rgba(255, 255, 255, 0.72); border-color: rgba(99, 102, 241, 0.22); }
   [data-glow-theme="crystal"] .share-preview-box { background: rgba(99, 102, 241, 0.08); }
   [data-glow-theme="crystal"] .theme-pick-card.active { border-color: #4F46E5; }
+  [data-glow-theme="crystal"] .note-del { background: rgba(225, 29, 72, 0.14); color: #BE123C; }
 
   [data-glow="off"] {
     --glow-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -3000,6 +3001,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
+    const dayNotes = notesMap[key] || [];
 
     const desiTitle = state.lang === "pa" ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}` : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
     const gregTitle = state.lang === "pa" ? `${wd.pa}, ${d} ${gm.pa} ${y}` : `${wd.en}, ${d} ${gm.en} ${y}`;
@@ -3015,10 +3017,25 @@
             <span class="event-pill-hint">📆 ${t("ਤਾਰੀਖ਼ਾਂ", "Dates")} ›</span>
           </div>
         `).join("")}</div>`
-      : `<div class="no-event-txt">${t(
-          "ਇਸ ਦਿਨ ਕੋਈ ਖ਼ਾਸ ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ, ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ ਜਾਂ ਮੱਸਿਆ ਨਹੀਂ ਹੈ।",
-          "No Sangrand, Puranmashi, Massya, festival, or Gurpurab on this date."
-        )}</div>`;
+      : (!dayNotes.length
+          ? `<div class="no-event-txt">${t(
+              "ਇਸ ਦਿਨ ਕੋਈ ਖ਼ਾਸ ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ, ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ ਜਾਂ ਮੱਸਿਆ ਨਹੀਂ ਹੈ।",
+              "No Sangrand, Puranmashi, Massya, festival, or Gurpurab on this date."
+            )}</div>`
+          : "");
+
+    const remindersHtml = dayNotes.length
+      ? `<div class="detail-events" style="margin-top:${events.length ? "8px" : "12px"};">${dayNotes.map(n => `
+          <div class="event-pill" style="border-left-color:var(--note);background:rgba(96,165,250,0.14);">
+            <div class="event-icon">🔔</div>
+            <div class="event-pill-main">
+              <div class="event-title">${escapeHtml(n.text)}</div>
+              <div class="event-desc">${t("ਮੇਰਾ ਰੀਮਾਈਂਡਰ / ਨੋਟ", "My Reminder / Note")}</div>
+            </div>
+            <button class="note-del" data-del-key="${key}" data-del-id="${n.id}">${t("ਹਟਾਓ", "Delete")}</button>
+          </div>
+        `).join("")}</div>`
+      : "";
 
     $("ui-detail-card").innerHTML = `
       <div class="detail-head">
@@ -3032,6 +3049,7 @@
         </div>
       </div>
       ${eventsHtml}
+      ${remindersHtml}
       <div class="detail-share-bar">
         <button class="btn-share-main" id="detail-share-card-btn">🖼️ ${t("ਸ਼ੇਅਰ ਕਾਰਡ / WhatsApp ਪੋਸਟਰ", "Share Card / WhatsApp Poster")}</button>
         <button class="btn-share-sub" id="detail-copy-txt-btn">📋 ${t("ਕਾਪੀ", "Copy")}</button>
@@ -3046,6 +3064,13 @@
       el.addEventListener("click", () => {
         const ev = events[Number(el.dataset.evIdx)];
         if (ev) openEventDatesModal(ev, y);
+      });
+    });
+    $("ui-detail-card").querySelectorAll("[data-del-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        deleteNote(btn.dataset.delKey, btn.dataset.delId);
+        showToast(t("ਰੀਮਾਈਂਡਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Reminder deleted"));
+        renderCalendar(); renderDetail(); renderAllNotes();
       });
     });
   }
