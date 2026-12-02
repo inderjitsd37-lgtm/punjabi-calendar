@@ -76,7 +76,24 @@ public class MainActivity extends Activity {
             if (hex == null || !hex.startsWith("#")) return;
             runOnUiThread(() -> {
                 try {
-                    getWindow().setStatusBarColor(Color.parseColor(hex));
+                    int col = Color.parseColor(hex);
+                    Window w = getWindow();
+                    w.setStatusBarColor(col);
+                    boolean isLight = (Color.red(col) * 299 + Color.green(col) * 587 + Color.blue(col) * 114) / 1000 > 180;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        android.view.WindowInsetsController ctrl = w.getInsetsController();
+                        if (ctrl != null) {
+                            ctrl.setSystemBarsAppearance(
+                                isLight ? android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0,
+                                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            );
+                        }
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        int flags = w.getDecorView().getSystemUiVisibility();
+                        if (isLight) flags |= android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        else flags &= ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        w.getDecorView().setSystemUiVisibility(flags);
+                    }
                 } catch (Exception ignored) {
                 }
             });
@@ -281,8 +298,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
+        if (webView != null) {
+            webView.evaluateJavascript("window.__handleAndroidBack ? window.__handleAndroidBack() : false", value -> {
+                if (!"true".equals(value)) {
+                    runOnUiThread(() -> MainActivity.super.onBackPressed());
+                }
+            });
         } else {
             super.onBackPressed();
         }
