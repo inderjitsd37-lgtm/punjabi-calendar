@@ -3356,7 +3356,7 @@
     renderAbout();
   }
 
-  // === Navigation & Swipe ===
+  // === Navigation (Buttons Only — no accidental swipe month change) ===
   function goPrevMonth() {
     if (state.mode === "greg") { state.viewGregM--; if (state.viewGregM < 0) { state.viewGregM = 11; state.viewGregY--; } }
     else { state.viewDesiM--; if (state.viewDesiM < 0) { state.viewDesiM = 11; state.viewDesiY--; } }
@@ -3367,16 +3367,6 @@
     else { state.viewDesiM++; if (state.viewDesiM > 11) { state.viewDesiM = 0; state.viewDesiY++; } }
     renderJumpControls(); renderCalendar();
   }
-
-  let touchX = null;
-  const swipeEl = $("cal-swipe-area");
-  swipeEl.addEventListener("touchstart", e => { if (e.touches.length === 1) touchX = e.touches[0].clientX; }, { passive: true });
-  swipeEl.addEventListener("touchend", e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 55) { if (dx < 0) goNextMonth(); else goPrevMonth(); }
-  }, { passive: true });
 
   // === Event Listeners ===
   $("btn-install-pwa").addEventListener("click", async () => {
@@ -4225,9 +4215,23 @@
     });
   }
 
+  window.__onNativeShareResult = (ok) => {
+    if (ok) showToast(t("WhatsApp 'ਤੇ ਸ਼ੇਅਰ ਖੁੱਲ੍ਹ ਗਿਆ! 📤", "Opened WhatsApp Share! 📤"));
+    else showToast(t("ਸ਼ੇਅਰ ਨਹੀਂ ਹੋ ਸਕਿਆ — PNG ਸੇਵ ਕਰਕੇ ਭੇਜੋ", "Could not open share — try Save PNG"));
+  };
+  window.__onNativeSaveResult = (ok) => {
+    if (ok) showToast(t("ਪੋਸਟਰ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ! 🖼️", "Poster saved to Gallery! 🖼️"));
+    else showToast(t("ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ", "Could not save poster"));
+  };
+
   function downloadPosterPng(silent) {
     renderSharePosterCanvas();
     const fname = `punjabi-calendar-${dateKey(shareState.y, shareState.m, shareState.d)}.png`;
+    if (window.AndroidApp && typeof window.AndroidApp.saveImagePng === "function") {
+      const dataUrl = shareCanvas.toDataURL("image/png");
+      window.AndroidApp.saveImagePng(dataUrl, fname);
+      return;
+    }
     canvasToPngBlob(shareCanvas).then((blob) => {
       const url = blob ? URL.createObjectURL(blob) : shareCanvas.toDataURL("image/png");
       const a = document.createElement("a");
@@ -4245,6 +4249,14 @@
     renderSharePosterCanvas();
     const fname = `punjabi-calendar-${dateKey(shareState.y, shareState.m, shareState.d)}.png`;
     const shareTxt = buildShareText(shareState.y, shareState.m, shareState.d);
+
+    // Inside Android APK: open WhatsApp DIRECTLY with poster PNG + caption!
+    if (window.AndroidApp && typeof window.AndroidApp.shareImageToWhatsApp === "function") {
+      const dataUrl = shareCanvas.toDataURL("image/png");
+      window.AndroidApp.shareImageToWhatsApp(dataUrl, fname, shareTxt);
+      return;
+    }
+
     try {
       const blob = await canvasToPngBlob(shareCanvas);
       if (blob && typeof File !== "undefined" && navigator.share) {
