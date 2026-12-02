@@ -1,0 +1,19 @@
+{
+  "version": "1.3.3",
+  "build": 7,
+  "date": "2026-12-02",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.3.3/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.3.3",
+  "titlePa": "ਇਨ-ਐਪ ਆਟੋ ਅੱਪਡੇਟ ਪੌਪਅੱਪ",
+  "titleEn": "In-App Auto Update Popup",
+  "notesPa": [
+    "ਹੁਣ ਨਵਾਂ ਵਰਜ਼ਨ ਆਉਣ 'ਤੇ ਐਪ ਖੋਲ੍ਹਦੇ ਹੀ ਆਪਣੇ-ਆਪ Update ਪੌਪਅੱਪ ਦਿਖੇਗਾ — GitHub ਲਿੰਕ 'ਤੇ ਜਾਣ ਦੀ ਲੋੜ ਨਹੀਂ।",
+    "ਪੌਪਅੱਪ ਵਿੱਚ ਨਵੇਂ ਬਦਲਾਅ ਦੇਖੋ ਤੇ 1 ਟੈਪ ਵਿੱਚ ਸਿੱਧਾ ਨਵਾਂ APK ਡਾਊਨਲੋਡ/ਅੱਪਡੇਟ ਕਰੋ।",
+    "About ਟੈਬ ਵਿੱਚ ਹੱਥੀਂ 'ਅੱਪਡੇਟ ਚੈੱਕ ਕਰੋ' ਬਟਨ ਵੀ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ।"
+  ],
+  "notesEn": [
+    "Automatically shows an Update Available popup right inside the app whenever a new version is published.",
+    "See what's new before updating and download the new APK in 1 tap without visiting GitHub manually.",
+    "Added a manual 'Check for Updates' button in the About tab."
+  ]
+}

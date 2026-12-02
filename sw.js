@@ -1,4 +1,4 @@
-const CACHE_NAME = "punjabi-calendar-v9-sangrand-whatsnew";
+const CACHE_NAME = "punjabi-calendar-v10-auto-update";
 const ASSETS = [
   "./",
   "./index.html",

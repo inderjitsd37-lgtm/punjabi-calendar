@@ -1861,6 +1861,17 @@
   </div>
 </div>
 
+<!-- In-App New Update Available Modal -->
+<div class="share-modal" id="update-modal" role="dialog" aria-modal="true" aria-labelledby="upd-modal-title">
+  <div class="share-sheet">
+    <div class="share-sheet-head">
+      <div class="share-sheet-title" id="upd-modal-title">🚀 ਨਵਾਂ ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ!</div>
+      <button class="share-close-btn" id="upd-modal-close" aria-label="Close">✕</button>
+    </div>
+    <div id="upd-modal-body"></div>
+  </div>
+</div>
+
 <div class="toast" id="ui-toast"></div>
 
 <script>
@@ -2398,8 +2409,8 @@
     $("jump-go").textContent = t("ਜਾਓ", "Go");
     $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
-      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.3.2) · ਡਿਵੈਲਪਰ: japnoordev",
-      "Punjabi Calendar v1.3.2 · Developed by japnoordev"
+      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.3.3) · ਡਿਵੈਲਪਰ: japnoordev",
+      "Punjabi Calendar v1.3.3 · Developed by japnoordev"
     );
 
     $("btn-lang-pa").classList.toggle("active", state.lang === "pa");
@@ -2955,14 +2966,29 @@
     });
   }
 
-  const APP_VERSION = "1.3.2";
-  const APP_BUILD = "6";
+  const APP_VERSION = "1.3.3";
+  const APP_BUILD = "7";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
   const APP_REPO_URL = "https://github.com/inderjitsd37-lgtm/punjabi-calendar";
+  const APP_VERSION_JSON_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/version.json";
+  const APP_LATEST_APK_URL = "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/latest/download/PunjabiCalendar.apk";
+  const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.3.3",
+      build: "7",
+      date: "Dec 2026",
+      titlePa: "ਇਨ-ਐਪ ਆਟੋ ਅੱਪਡੇਟ ਪੌਪਅੱਪ",
+      titleEn: "In-App Auto Update Popup",
+      changes: [
+        { ico: "🚀", pa: "ਹੁਣ ਨਵਾਂ ਵਰਜ਼ਨ ਆਉਣ 'ਤੇ ਐਪ ਖੋਲ੍ਹਦੇ ਹੀ ਆਪਣੇ-ਆਪ Update ਪੌਪਅੱਪ ਦਿਖੇਗਾ — GitHub ਲਿੰਕ 'ਤੇ ਜਾਣ ਦੀ ਲੋੜ ਨਹੀਂ।", en: "Automatically shows an Update Available popup inside the app whenever a new release is published — no need to visit GitHub." },
+        { ico: "⬇️", pa: "ਪੌਪਅੱਪ ਵਿੱਚ ਨਵੇਂ ਬਦਲਾਅ ਦੇਖ ਕੇ ਸਿੱਧਾ 1 ਟੈਪ ਵਿੱਚ ਨਵਾਂ APK ਡਾਊਨਲੋਡ ਤੇ ਅੱਪਡੇਟ ਕਰੋ।", en: "Preview release changes and download/install the new APK directly in 1 tap." },
+        { ico: "🔄", pa: "About ਟੈਬ ਵਿੱਚ ਹੱਥੀਂ 'ਅੱਪਡੇਟ ਚੈੱਕ ਕਰੋ' ਬਟਨ ਵੀ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ।", en: "Added a manual 'Check for Updates' button in the About tab." }
+      ]
+    },
     {
       version: "1.3.2",
       build: "6",
@@ -3097,7 +3123,8 @@
           </div>
         </div>
         <div class="about-actions">
-          <button class="btn-primary" id="btn-whats-new">✨ ${t("ਨਵੇਂ ਬਦਲਾਅ (What's New)", "What's New")}</button>
+          <button class="btn-primary" id="btn-check-update">🔄 ${t("ਅੱਪਡੇਟ ਚੈੱਕ ਕਰੋ", "Check for Updates")}</button>
+          <button class="btn-navy" id="btn-whats-new">✨ ${t("ਨਵੇਂ ਬਦਲਾਅ (What's New)", "What's New")}</button>
           <button class="btn-navy" id="btn-share-app">🔗 ${t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy App Link")}</button>
           <button class="btn-navy" id="btn-copy-repo">💻 ${t("GitHub ਲਿੰਕ", "GitHub Link")}</button>
         </div>
@@ -3105,6 +3132,7 @@
       </div>
     `;
 
+    $("btn-check-update").addEventListener("click", () => checkForAppUpdate(true));
     $("btn-whats-new").addEventListener("click", () => openWhatsNewModal(true));
     $("btn-share-app").addEventListener("click", () => {
       copyText(APP_WEB_URL, t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!", "App link copied!"));
@@ -4286,18 +4314,172 @@
     }
   }
 
+  // === In-App Auto Update Checker (Android APK + PWA) ===
+  function compareSemver(a, b) {
+    const pa = String(a || "0").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+    const pb = String(b || "0").replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const da = pa[i] || 0, db = pb[i] || 0;
+      if (da !== db) return da > db ? 1 : -1;
+    }
+    return 0;
+  }
+
+  function isRunningAndroidApk() {
+    try {
+      return Boolean(window.AndroidApp && typeof window.AndroidApp.isAndroidApk === "function" && window.AndroidApp.isAndroidApk());
+    } catch {
+      return location.protocol === "file:";
+    }
+  }
+
+  function closeUpdateModal() {
+    $("update-modal").classList.remove("open");
+  }
+
+  function openUpdateAvailableModal(info) {
+    const isApk = isRunningAndroidApk();
+    const newVer = String(info.version || "").replace(/^v/i, "");
+    const titleStr = state.lang === "pa" ? (info.titlePa || `ਨਵਾਂ ਵਰਜ਼ਨ v${newVer}`) : (info.titleEn || `New Version v${newVer}`);
+    const notes = state.lang === "pa"
+      ? (Array.isArray(info.notesPa) && info.notesPa.length ? info.notesPa : ["ਨਵੇਂ ਫ਼ੀਚਰਸ ਅਤੇ ਸੁਧਾਰ ਸ਼ਾਮਲ ਹਨ।"])
+      : (Array.isArray(info.notesEn) && info.notesEn.length ? info.notesEn : ["New features, fixes, and improvements included."]);
+    const apkUrl = info.apkUrl || APP_LATEST_APK_URL;
+
+    $("upd-modal-title").textContent = t("🚀 ਨਵਾਂ ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ!", "🚀 New Update Available!");
+    $("upd-modal-body").innerHTML = `
+      <div class="wn-hero">
+        <div class="wn-badge-ico">🚀</div>
+        <div>
+          <span class="wn-ver-pill">v${APP_VERSION}  →  v${escapeHtml(newVer)}</span>
+          <div class="wn-title">${escapeHtml(titleStr)}</div>
+          <div class="wn-sub">${t("ਨਵਾਂ ਵਰਜ਼ਨ ਤਿਆਰ ਹੈ — ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ", "A newer version is ready to install")}</div>
+        </div>
+      </div>
+      <div class="wn-list">
+        ${notes.map(n => `
+          <div class="wn-item">
+            <span class="wn-item-ico">✨</span>
+            <span class="wn-item-txt">${escapeHtml(n)}</span>
+          </div>
+        `).join("")}
+      </div>
+      <div class="share-actions-grid" style="margin-top:10px;">
+        <button class="share-act-primary" id="btn-upd-now">⬇️ ${isApk ? t("ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ (APK ਡਾਊਨਲੋਡ)", "Update Now (Download APK)") : t("ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ (Refresh)", "Update Now (Reload App)")}</button>
+        <button class="share-act-sec" id="btn-upd-later" style="grid-column:1 / -1;">${t("ਬਾਅਦ ਵਿੱਚ", "Later")}</button>
+      </div>
+    `;
+
+    $("btn-upd-now").addEventListener("click", () => {
+      if (isApk) {
+        showToast(t("ਨਵਾਂ APK ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ...", "Starting APK download..."));
+        if (window.AndroidApp && typeof window.AndroidApp.openUrl === "function") {
+          window.AndroidApp.openUrl(apkUrl);
+        } else {
+          window.location.href = apkUrl;
+        }
+        closeUpdateModal();
+      } else {
+        showToast(t("ਐਪ ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ...", "Updating app..."));
+        if ("caches" in window) {
+          caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).finally(() => location.reload());
+        } else {
+          location.reload();
+        }
+      }
+    });
+    $("btn-upd-later").addEventListener("click", closeUpdateModal);
+    $("update-modal").classList.add("open");
+  }
+
+  function parseRemoteUpdatePayload(rawText, source) {
+    if (!rawText) return null;
+    try {
+      const data = JSON.parse(rawText);
+      if (source === "github_api" || data.tag_name) {
+        const ver = String(data.tag_name || "").replace(/^v/i, "");
+        const apkAsset = Array.isArray(data.assets) ? data.assets.find(a => /\.apk$/i.test(a.name)) : null;
+        return {
+          version: ver,
+          build: 0,
+          apkUrl: (apkAsset && apkAsset.browser_download_url) || APP_LATEST_APK_URL,
+          titlePa: data.name || `ਨਵਾਂ ਵਰਜ਼ਨ v${ver}`,
+          titleEn: data.name || `New Version v${ver}`,
+          notesPa: data.body ? [data.body.replace(/\*\*/g, "").slice(0, 180)] : [],
+          notesEn: data.body ? [data.body.replace(/\*\*/g, "").slice(0, 180)] : []
+        };
+      }
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  function handleRemoteUpdateResult(rawText, source, manual) {
+    const info = parseRemoteUpdatePayload(rawText, source);
+    if (!info || !info.version) {
+      if (manual) showToast(t("ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ", "Check internet connection to check updates"));
+      return;
+    }
+    const isNewer = compareSemver(info.version, APP_VERSION) > 0 || (Number(info.build) > Number(APP_BUILD));
+    if (isNewer) {
+      openUpdateAvailableModal(info);
+    } else if (manual) {
+      showToast(t(`ਤੁਹਾਡਾ ਐਪ ਪਹਿਲਾਂ ਹੀ ਨਵੇਂ ਵਰਜ਼ਨ (v${APP_VERSION}) 'ਤੇ ਹੈ! ✅`, `You're already on the latest version (v${APP_VERSION})! ✅`));
+    }
+  }
+
+  window.__onNativeUpdateResult = (rawText, source, manual) => {
+    handleRemoteUpdateResult(rawText, source, Boolean(manual));
+  };
+
+  async function checkForAppUpdate(manual = false) {
+    if (manual) showToast(t("ਅੱਪਡੇਟ ਚੈੱਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...", "Checking for updates..."));
+    // Inside Android APK: use native Java HttpURLConnection bridge (zero CORS issues)
+    if (window.AndroidApp && typeof window.AndroidApp.checkForUpdate === "function") {
+      window.AndroidApp.checkForUpdate(Boolean(manual));
+      return;
+    }
+    // Inside Web / PWA: use fetch
+    if (typeof fetch !== "function" || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+      if (manual) showToast(t("ਆਫ਼ਲਾਈਨ — ਇੰਟਰਨੈੱਟ ਚਾਲੂ ਕਰਕੇ ਚੈੱਕ ਕਰੋ", "Offline — connect to internet to check updates"));
+      return;
+    }
+    try {
+      const res = await fetch(`${APP_VERSION_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        handleRemoteUpdateResult(await res.text(), "version_json", manual);
+        return;
+      }
+    } catch {}
+    try {
+      const res2 = await fetch(APP_GITHUB_RELEASE_API, { cache: "no-store" });
+      if (res2.ok) {
+        handleRemoteUpdateResult(await res2.text(), "github_api", manual);
+        return;
+      }
+    } catch {}
+    if (manual) showToast(t("ਅੱਪਡੇਟ ਚੈੱਕ ਨਹੀਂ ਹੋ ਸਕਿਆ", "Could not check for updates right now"));
+  }
+
+  $("upd-modal-close").addEventListener("click", closeUpdateModal);
+  $("update-modal").addEventListener("click", (e) => { if (e.target === $("update-modal")) closeUpdateModal(); });
+
   $("wn-modal-close").addEventListener("click", closeWhatsNewModal);
   $("whatsnew-modal").addEventListener("click", (e) => { if (e.target === $("whatsnew-modal")) closeWhatsNewModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (eventDatesState.open) closeEventDatesModal();
       if ($("whatsnew-modal").classList.contains("open")) closeWhatsNewModal();
+      if ($("update-modal").classList.contains("open")) closeUpdateModal();
     }
   });
 
   applyTheme();
   renderAll();
   checkAppUpdateModal();
+  setTimeout(() => checkForAppUpdate(false), 1200);
 })();
 </script>
 </body>
