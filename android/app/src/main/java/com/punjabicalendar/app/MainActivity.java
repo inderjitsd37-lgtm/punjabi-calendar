@@ -55,6 +55,17 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void setStatusBarColor(final String hex) {
+            if (hex == null || !hex.startsWith("#")) return;
+            runOnUiThread(() -> {
+                try {
+                    getWindow().setStatusBarColor(Color.parseColor(hex));
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void openUrl(String url) {
             if (url == null || (!url.startsWith("https://") && !url.startsWith("http://"))) return;
             runOnUiThread(() -> {
@@ -93,10 +104,10 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#0F1A36"));
+        window.setStatusBarColor(Color.parseColor("#0B0720"));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#FBF7F0"));
+        webView.setBackgroundColor(Color.parseColor("#0B0720"));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
