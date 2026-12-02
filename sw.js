@@ -1,4 +1,4 @@
-const CACHE_NAME = "punjabi-calendar-v11-glossy-glow";
+const CACHE_NAME = "punjabi-calendar-v12-glossy-glow";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,11 +26,14 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+  if (reqUrl.pathname.endsWith("/version.json")) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
+          if (response && response.status === 200 && response.type === "basic") {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }

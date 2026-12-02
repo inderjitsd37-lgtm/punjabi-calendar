@@ -34,13 +34,63 @@ public class MainActivity extends Activity {
     private WebView webView;
     private static final String VERSION_JSON_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/version.json";
     private static final String GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
+    private static final int MAX_HTTP_CHARS = 65536;
+    private static final int MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+    private static final byte[] PNG_MAGIC = new byte[]{(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
+
+    private boolean isTrustedHttpsUrl(String rawUrl) {
+        if (rawUrl == null || !rawUrl.startsWith("https://")) return false;
+        try {
+            Uri uri = Uri.parse(rawUrl);
+            if (!"https".equalsIgnoreCase(uri.getScheme())) return false;
+            String host = uri.getHost();
+            String path = uri.getPath();
+            if (host == null) return false;
+            if ("github.com".equalsIgnoreCase(host)) {
+                return path != null && (path.equals("/inderjitsd37-lgtm/punjabi-calendar")
+                        || path.startsWith("/inderjitsd37-lgtm/punjabi-calendar/"));
+            }
+            if ("inderjitsd37-lgtm.github.io".equalsIgnoreCase(host)) {
+                return path != null && (path.equals("/punjabi-calendar")
+                        || path.startsWith("/punjabi-calendar/"));
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private boolean isValidPngBytes(byte[] bytes) {
+        if (bytes == null || bytes.length < PNG_MAGIC.length || bytes.length > MAX_IMAGE_BYTES) return false;
+        for (int i = 0; i < PNG_MAGIC.length; i++) {
+            if (bytes[i] != PNG_MAGIC[i]) return false;
+        }
+        return true;
+    }
+
+    private void cleanupOldSharedCards(File dir) {
+        try {
+            File[] files = dir.listFiles();
+            if (files == null) return;
+            long cutoff = System.currentTimeMillis() - (10L * 60L * 1000L);
+            for (File f : files) {
+                if (f.isFile() && f.lastModified() < cutoff) {
+                    //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
 
     private String httpGet(String urlStr) {
+        if (urlStr == null || !urlStr.startsWith("https://")) return null;
         HttpURLConnection conn = null;
         try {
             URL url = new URL(urlStr + (urlStr.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis());
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
+            conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(7000);
             conn.setReadTimeout(7000);
             conn.setRequestProperty("Accept", "application/json");
@@ -48,8 +98,15 @@ public class MainActivity extends Activity {
             if (conn.getResponseCode() != 200) return null;
             BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "UTF-8"));
             StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = br.readLine()) != null) sb.append(line);
+            char[] buf = new char[2048];
+            int n;
+            while ((n = br.read(buf)) != -1) {
+                if (sb.length() + n > MAX_HTTP_CHARS) {
+                    br.close();
+                    return null;
+                }
+                sb.append(buf, 0, n);
+            }
             br.close();
             return sb.toString();
         } catch (Exception e) {
@@ -60,7 +117,11 @@ public class MainActivity extends Activity {
     }
 
     private String sanitizeFileName(String raw) {
-        String clean = (raw == null ? "punjabi-calendar-card.png" : raw).replaceAll("[^a-zA-Z0-9._-]", "_");
+        String clean = (raw == null ? "punjabi-calendar-card.png" : raw)
+                .replaceAll("[^a-zA-Z0-9._-]", "_")
+                .replaceAll("\\.{2,}", "_")
+                .replaceAll("^\\.+", "");
+        if (clean.isEmpty() || clean.equals(".png")) clean = "punjabi-calendar-card.png";
         if (!clean.endsWith(".png")) clean += ".png";
         return clean;
     }
@@ -101,7 +162,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openUrl(String url) {
-            if (url == null || (!url.startsWith("https://") && !url.startsWith("http://"))) return;
+            if (!isTrustedHttpsUrl(url)) return;
             runOnUiThread(() -> {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
@@ -115,12 +176,19 @@ public class MainActivity extends Activity {
         public void shareImageToWhatsApp(final String base64Png, final String fileName, final String caption) {
             new Thread(() -> {
                 try {
-                    String pure = base64Png != null && base64Png.contains(",")
+                    if (base64Png == null || base64Png.length() > (MAX_IMAGE_BYTES * 4 / 3) + 256) {
+                        throw new IllegalArgumentException("Image too large");
+                    }
+                    String pure = base64Png.contains(",")
                             ? base64Png.substring(base64Png.indexOf(",") + 1)
                             : base64Png;
                     byte[] bytes = Base64.decode(pure, Base64.DEFAULT);
+                    if (!isValidPngBytes(bytes)) {
+                        throw new IllegalArgumentException("Invalid PNG data");
+                    }
                     File dir = new File(getCacheDir(), "shared_cards");
                     if (!dir.exists()) dir.mkdirs();
+                    cleanupOldSharedCards(dir);
                     String safeName = sanitizeFileName(fileName);
                     File outFile = new File(dir, safeName);
                     try (FileOutputStream fos = new FileOutputStream(outFile)) {
@@ -179,10 +247,16 @@ public class MainActivity extends Activity {
             new Thread(() -> {
                 boolean ok = false;
                 try {
-                    String pure = base64Png != null && base64Png.contains(",")
+                    if (base64Png == null || base64Png.length() > (MAX_IMAGE_BYTES * 4 / 3) + 256) {
+                        throw new IllegalArgumentException("Image too large");
+                    }
+                    String pure = base64Png.contains(",")
                             ? base64Png.substring(base64Png.indexOf(",") + 1)
                             : base64Png;
                     byte[] bytes = Base64.decode(pure, Base64.DEFAULT);
+                    if (!isValidPngBytes(bytes)) {
+                        throw new IllegalArgumentException("Invalid PNG data");
+                    }
                     String safeName = sanitizeFileName(fileName);
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -243,6 +317,7 @@ public class MainActivity extends Activity {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -258,6 +333,12 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setAllowContentAccess(false);
+        settings.setGeolocationEnabled(false);
+        settings.setSaveFormData(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setDefaultTextEncodingName("UTF-8");
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
@@ -268,22 +349,24 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                String scheme = uri.getScheme();
-                if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                String urlStr = uri != null ? uri.toString() : "";
+                if (urlStr.startsWith("file:///android_asset/www/")) {
+                    return false;
+                }
+                if (isTrustedHttpsUrl(urlStr)) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                        return true;
                     } catch (Exception ignored) {
                     }
                 }
-                return false;
+                return true;
             }
         });
 
         webView.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
-                if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                if (isTrustedHttpsUrl(url)) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                     } catch (Exception ignored) {

@@ -2,6 +2,7 @@
 <html lang="pa" data-glow-theme="neon" data-glow="on" data-anim="on">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://inderjitsd37-lgtm.github.io https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0B0720" id="meta-theme-color" />
 <meta name="description" content="Punjabi Calendar (Nanakshahi & Gregorian) — Glossy Glow UI with SGPC Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter, Notes & Share Cards." />
@@ -4793,6 +4794,18 @@
     $("update-modal").classList.remove("open");
   }
 
+  function sanitizeTrustedUpdateUrl(rawUrl) {
+    if (typeof rawUrl !== "string") return APP_LATEST_APK_URL;
+    const trimmed = rawUrl.trim();
+    if (
+      trimmed.startsWith("https://github.com/inderjitsd37-lgtm/punjabi-calendar/") ||
+      trimmed.startsWith("https://inderjitsd37-lgtm.github.io/punjabi-calendar/")
+    ) {
+      return trimmed;
+    }
+    return APP_LATEST_APK_URL;
+  }
+
   function openUpdateAvailableModal(info) {
     const isApk = isRunningAndroidApk();
     const newVer = String(info.version || "").replace(/^v/i, "");
@@ -4800,7 +4813,7 @@
     const notes = state.lang === "pa"
       ? (Array.isArray(info.notesPa) && info.notesPa.length ? info.notesPa : ["ਨਵੇਂ ਫ਼ੀਚਰਸ ਅਤੇ ਸੁਧਾਰ ਸ਼ਾਮਲ ਹਨ।"])
       : (Array.isArray(info.notesEn) && info.notesEn.length ? info.notesEn : ["New features, fixes, and improvements included."]);
-    const apkUrl = info.apkUrl || APP_LATEST_APK_URL;
+    const apkUrl = sanitizeTrustedUpdateUrl(info.apkUrl);
 
     $("upd-modal-title").textContent = t("🚀 ਨਵਾਂ ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ!", "🚀 New Update Available!");
     $("upd-modal-body").innerHTML = `

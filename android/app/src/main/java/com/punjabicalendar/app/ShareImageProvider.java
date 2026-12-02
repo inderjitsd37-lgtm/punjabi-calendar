@@ -10,17 +10,28 @@ import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 
 public class ShareImageProvider extends ContentProvider {
     private File resolveFile(Uri uri) throws FileNotFoundException {
         Context ctx = getContext();
         if (ctx == null || uri == null) throw new FileNotFoundException("Invalid URI");
         String name = uri.getLastPathSegment();
-        if (name == null || name.isEmpty() || name.contains("..") || name.contains("/") || name.contains("\\")) {
+        if (name == null || name.isEmpty() || !name.endsWith(".png")
+                || name.contains("..") || name.contains("/") || name.contains("\\")) {
             throw new FileNotFoundException("Invalid filename");
         }
         File dir = new File(ctx.getCacheDir(), "shared_cards");
         File f = new File(dir, name);
+        try {
+            String canonDir = dir.getCanonicalPath();
+            String canonFile = f.getCanonicalPath();
+            if (!canonFile.startsWith(canonDir + File.separator)) {
+                throw new FileNotFoundException("Path outside shared directory");
+            }
+        } catch (IOException e) {
+            throw new FileNotFoundException("Unable to verify path");
+        }
         if (!f.exists() || !f.isFile()) throw new FileNotFoundException("File not found");
         return f;
     }

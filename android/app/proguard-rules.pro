@@ -1,0 +1,11 @@
+# Keep annotations so Android WebView can discover @JavascriptInterface methods at runtime
+-keepattributes *Annotation*
+
+# Keep JS bridge methods exposed to WebView
+-keepclassmembers class com.punjabicalendar.app.MainActivity$AndroidBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+# Keep Android entry points declared in AndroidManifest.xml
+-keep public class com.punjabicalendar.app.MainActivity
+-keep public class com.punjabicalendar.app.ShareImageProvider
