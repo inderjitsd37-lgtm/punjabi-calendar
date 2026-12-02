@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#0f1a36" id="meta-theme-color" />
+<meta name="theme-color" content="#faf5ee" id="meta-theme-color" />
 <meta name="description" content="Royal Punjabi Calendar (Nanakshahi & Gregorian) — Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter & Notes." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1118,6 +1118,314 @@
     margin-top: 14px;
     padding: 0 8px;
   }
+  /* Pearl finish: keep event colours independent from navigation and selection. */
+  :root {
+    --bg:#faf5ee; --bg-accent:radial-gradient(ellipse at 90% 0%,#efdee7,transparent 58%);
+    --card:#fffbf7; --card-soft:#f5eaf0; --card-border:#ddced6; --cell-bg:#f7f0ee;
+    --text:#432e42; --text-2:#604959; --muted:#705f6c;
+    --saffron:#805572; --saffron-2:#855876; --saffron-deep:#704460; --saffron-soft:#f3e2eb; --gold-soft:#faf0e4;
+    --dock-bg:rgba(255,249,246,.95); --dock-border:#d3bfce;
+    --shadow:inset 0 1px #fff,0 8px 24px #68425a12;
+    --shell:linear-gradient(122deg,#efd7dd,#fff4e5 39%,#f3e3ea 68%,#dac8dc);
+    --ink:linear-gradient(150deg,#805c76,#50354d); --glint:#ffffff80;
+  }
+  [data-theme="dark"] {
+    --bg:#211b22; --bg-accent:radial-gradient(ellipse at 90% 0%,#3e2e40,transparent 60%);
+    --card:#302530; --card-soft:#40313e; --card-border:#574353; --cell-bg:#392d37; --input-bg:#281f28;
+    --text:#fcf1f7; --text-2:#eddae5; --muted:#c9b6c5; --saffron:#c69ab7; --saffron-2:#d4a8c4; --saffron-deep:#efbeda; --saffron-soft:#50384b; --gold-soft:#463740;
+    --dock-bg:rgba(46,35,46,.96); --dock-border:#644d60; --shell:linear-gradient(125deg,#523c51,#392e39 48%,#564052);
+    --glint:#ffffff21; --shadow:inset 0 1px #ffffff18,0 8px 24px #130f142e;
+  }
+  .hero,.about-hero,.install-banner {background:var(--shell);color:var(--text);border-color:var(--card-border);box-shadow:var(--shadow)}
+  .hero::before,.about-hero::before {background:linear-gradient(125deg,transparent 20%,var(--glint) 38%,transparent 42%)}
+  .emblem,.about-logo {border-radius:50%;background:radial-gradient(at 30% 22%,white 2%,#fff5df 19%,#e9d4de 48%,#bca6be 75%,#f6e8dc);color:#55364c;text-shadow:none;box-shadow:inset 0 1px white,0 4px 9px #55384c30}
+  .brand-sub,.today-eyebrow,.today-greg,.about-tagline,.quote-en {color:var(--text-2)}
+  .today-desi {background:none;-webkit-text-fill-color:currentColor;line-height:1.45}
+  .today-block,.countdown-pill,.icon-pill,.lang-toggle,.version-badge {border-color:var(--card-border)}
+  .countdown-pill,.icon-pill,.lang-toggle,.version-badge {background:var(--glint);color:var(--text)}
+  .lang-btn,.quote-strip {color:var(--text)} .quote-strip {background:var(--glint);border-color:var(--saffron-2)}
+  .btn-primary,.btn-navy,.mode-btn.active,.chip.active,.dock-btn.active,[data-theme="dark"] .dock-btn.active,.today-btn,.countdown-badge,.install-banner-btn,.dev-avatar,.lang-btn.active,.day-cell.is-selected {background:var(--ink);color:white;border-color:var(--saffron-2);box-shadow:inset 0 1px #ffffff45,0 3px 9px #57334d26}
+  .day-cell.is-today {outline:1px solid var(--saffron-2);outline-offset:1px;box-shadow:none}
+  /* Finish is independent of light/dark mode and festival colours. */
+  [data-finish="chrome"] {
+    --bg:#edf0f4; --bg-accent:linear-gradient(125deg,#e0e4ea,transparent 55%); --card:#fafbfd; --card-soft:#e6e9ef; --cell-bg:#edf0f4; --card-border:#c7ced6;
+    --text:#242a33; --text-2:#46505e; --muted:#566171; --saffron:#536372; --saffron-2:#667383; --saffron-deep:#394757; --saffron-soft:#dfe5ec; --gold-soft:#f3f5f8;
+    --shell:linear-gradient(114deg,#b9c2ce,#f8fafc 27%,#c5cbd4 43%,#fafbfd 47%,#c2cad4 79%,#eff3f7); --ink:linear-gradient(156deg,#5d6877,#283340 56%,#536170); --dock-bg:#f3f5f8ef; --dock-border:#b7c0cb; --trail:#778de2;
+  }
+  [data-finish="blue"] {
+    --bg:#eaf5fc; --bg-accent:radial-gradient(at 85% 0%,#b5e5fa,transparent 60%); --card:#f5fcff; --card-soft:#e0f2fc; --cell-bg:#e9f5fc; --card-border:#bad9e9;
+    --text:#14344e; --text-2:#2c526b; --muted:#42637a; --saffron:#226990; --saffron-2:#337ba0; --saffron-deep:#185778; --saffron-soft:#d6edfa; --gold-soft:#e6f7fc;
+    --shell:linear-gradient(125deg,#a7daf5,#effcff 39%,#c7edff 58%,#9bc8e7); --ink:linear-gradient(140deg,#247599,#17446f); --dock-bg:#e8f8ffdf; --dock-border:#a9d4ec; --trail:#138fd3;
+  }
+  [data-theme="dark"][data-finish="chrome"] {--bg:#191e25;--bg-accent:none;--card:#252c35;--card-soft:#343e48;--cell-bg:#2b333d;--card-border:#53606f;--text:#f4f7fb;--text-2:#d8dee6;--muted:#b8c4ce;--shell:linear-gradient(114deg,#313a46,#536171 28%,#29323e 48%,#46525f 78%,#303944);--dock-bg:#252d37ee;--dock-border:#586674;--saffron-soft:#394653;--gold-soft:#303a45;--saffron-deep:#d4dfef;--saffron-2:#b3c1d3;--input-bg:#202730;--trail:#b6c7ff}
+  [data-theme="dark"][data-finish="blue"] {--bg:#102030;--bg-accent:none;--card:#172d40;--card-soft:#213d51;--cell-bg:#1c354a;--card-border:#38596c;--text:#effaff;--text-2:#d0e9f6;--muted:#a8c9db;--shell:linear-gradient(125deg,#244d69,#183649 48%,#305974);--dock-bg:#152e41ec;--dock-border:#426983;--saffron-soft:#284a62;--gold-soft:#203e50;--saffron-deep:#aadefb;--saffron-2:#88c8ee;--input-bg:#15293a;--trail:#75d5ff}
+  :is([data-finish="blue"],[data-finish="chrome"]) :is(.emblem,.about-logo) {background:var(--shell);color:var(--text)}
+  .days-grid {position:relative}
+  .date-comet {position:absolute;pointer-events:none;z-index:2;height:3px;border-radius:100%;transform-origin:right center;color:var(--trail,#b17fa8);background:linear-gradient(90deg,transparent,currentColor 78%,white);filter:drop-shadow(0 0 3px currentColor)}
+
+  /* Share Card Studio & Buttons */
+  .today-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .today-share-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--glint, rgba(255, 255, 255, 0.16));
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .today-share-btn:active { transform: scale(0.92); }
+
+  .detail-share-bar {
+    margin-top: 12px;
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .detail-share-bar .btn-share-main {
+    flex: 1 1 180px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--ink, linear-gradient(135deg, var(--saffron), #ea580c));
+    color: #fff;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.28), 0 4px 12px rgba(20, 28, 52, 0.16);
+    transition: transform 0.14s ease;
+  }
+  .detail-share-bar .btn-share-main:active { transform: scale(0.97); }
+  .detail-share-bar .btn-share-sub {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--card-soft);
+    color: var(--text);
+    transition: transform 0.14s ease;
+  }
+  .detail-share-bar .btn-share-sub:active { transform: scale(0.96); }
+
+  .row-share-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--saffron-deep);
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .row-share-btn:active { transform: scale(0.9); background: var(--saffron-soft); }
+
+  .share-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(8, 12, 24, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 10px;
+  }
+  .share-modal.open { display: flex; }
+  @media (min-width: 560px) {
+    .share-modal { align-items: center; padding: 18px; }
+  }
+
+  .share-sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 15px 15px 16px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    animation: shareSlideUp 0.22s ease;
+  }
+  @keyframes shareSlideUp {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .share-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .share-sheet-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .share-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .share-preview-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--card-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 12px;
+    min-height: 220px;
+  }
+  .share-preview-img {
+    display: block;
+    max-width: 100%;
+    max-height: 340px;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  }
+
+  .share-ctrl-group {
+    margin-bottom: 10px;
+  }
+  .share-ctrl-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .share-pill-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .share-opt-btn {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--card-border);
+    background: var(--card-soft);
+    color: var(--text-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .share-opt-btn.active {
+    background: var(--ink, linear-gradient(135deg, var(--saffron), #ea580c));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(20, 28, 52, 0.18);
+  }
+  .swatch-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    flex-shrink: 0;
+  }
+
+  .share-wish-input {
+    width: 100%;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg, var(--card));
+    color: var(--text);
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .share-wish-input:focus { border-color: var(--saffron); }
+
+  .share-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .share-act-primary {
+    grid-column: 1 / -1;
+    border: none;
+    border-radius: 13px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .share-act-primary:active { transform: scale(0.98); }
+  .share-act-sec {
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--card-soft);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .share-act-sec:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
@@ -1153,7 +1461,10 @@
         <div class="today-desi" id="ui-today-desi">—</div>
         <div class="today-greg" id="ui-today-greg">—</div>
       </div>
-      <button class="today-btn" id="btn-today">ਅੱਜ</button>
+      <div class="today-actions">
+        <button class="today-share-btn" id="btn-share-today" title="Share Today's Card" aria-label="Share Today's Card">📤</button>
+        <button class="today-btn" id="btn-today">ਅੱਜ</button>
+      </div>
     </div>
 
     <div class="hero-pills">
@@ -1280,6 +1591,14 @@
   <!-- TAB 5: ABOUT APP -->
   <div class="tab-pane" id="pane-about">
     <div id="ui-about-content"></div>
+    <div class="card"><label for="app-finish" id="finish-label">ਥੀਮ</label>
+      <select class="select-field" id="app-finish"><option value="pearl">Pearl</option><option value="chrome">Chrome</option><option value="blue">Blue Glass</option></select>
+    </div>
+    <div class="card"><label for="dock-motion" id="motion-label">ਟੈਬ ਐਨੀਮੇਸ਼ਨ</label>
+      <select class="select-field" id="dock-motion">
+        <option value="cycle">ਸਾਰੇ ਵਾਰੀ-ਵਾਰੀ · Cycle all</option><option>3D Flip</option><option>Glow Trail</option><option>Particle Gather</option><option>Elastic String</option><option>Seesaw Tilt</option><option>Slot Reel</option><option value="off">ਬੰਦ · Off</option>
+      </select>
+    </div>
   </div>
 
   <div class="footnote" id="ui-footnote"></div>
@@ -1308,6 +1627,57 @@
     <span id="lbl-tab-about">ਬਾਰੇ</span>
   </button>
 </nav>
+
+<!-- Share Card Studio Modal -->
+<div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+  <div class="share-sheet">
+    <div class="share-sheet-head">
+      <div class="share-sheet-title" id="share-modal-title">🖼️ ਸ਼ੇਅਰ ਕਾਰਡ · WhatsApp ਪੋਸਟਰ</div>
+      <button class="share-close-btn" id="share-modal-close" aria-label="Close">✕</button>
+    </div>
+
+    <div class="share-preview-box">
+      <img class="share-preview-img" id="share-preview-img" alt="Punjabi Calendar Share Card Preview" />
+    </div>
+
+    <div class="share-ctrl-group">
+      <span class="share-ctrl-label" id="lbl-share-format">ਆਕਾਰ · Card Size</span>
+      <div class="share-pill-row" id="share-format-row">
+        <button class="share-opt-btn active" data-fmt="square" id="btn-fmt-square">⬜ 1:1 ਪੋਸਟ</button>
+        <button class="share-opt-btn" data-fmt="story" id="btn-fmt-story">📱 9:16 ਸਟੇਟਸ</button>
+      </div>
+    </div>
+
+    <div class="share-ctrl-group">
+      <span class="share-ctrl-label" id="lbl-share-theme">ਕਾਰਡ ਥੀਮ · Poster Theme</span>
+      <div class="share-pill-row" id="share-theme-row">
+        <button class="share-opt-btn active" data-stheme="royal" id="btn-st-royal"><span class="swatch-dot" style="background:linear-gradient(135deg,#0f1a36,#f59e0b)"></span>ਸ਼ਾਹੀ</button>
+        <button class="share-opt-btn" data-stheme="kesari" id="btn-st-kesari"><span class="swatch-dot" style="background:linear-gradient(135deg,#9a3412,#f59e0b)"></span>ਕੇਸਰੀ</button>
+        <button class="share-opt-btn" data-stheme="pearl" id="btn-st-pearl"><span class="swatch-dot" style="background:linear-gradient(135deg,#fff5eb,#c9a2b8)"></span>ਪਰਲ</button>
+        <button class="share-opt-btn" data-stheme="moon" id="btn-st-moon"><span class="swatch-dot" style="background:linear-gradient(135deg,#0a1428,#64748b)"></span>ਚੰਨ ਰਾਤ</button>
+      </div>
+    </div>
+
+    <div class="share-ctrl-group">
+      <span class="share-ctrl-label" id="lbl-share-options">ਵਿਕਲਪ · Options</span>
+      <div class="share-pill-row">
+        <button class="share-opt-btn active" id="btn-share-quote">✦ ਵਿਚਾਰ / Quote</button>
+        <button class="share-opt-btn active" id="btn-share-bilingual">🌐 ਪੰਜਾਬੀ + EN</button>
+      </div>
+    </div>
+
+    <div class="share-ctrl-group">
+      <label class="share-ctrl-label" for="share-wish-input" id="lbl-share-wish">ਵਧਾਈ / ਸੁਨੇਹਾ (ਵਿਕਲਪਿਕ) · Custom Wish</label>
+      <input class="share-wish-input" id="share-wish-input" type="text" maxlength="90" placeholder="ਸਭ ਨੂੰ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ..." />
+    </div>
+
+    <div class="share-actions-grid">
+      <button class="share-act-primary" id="btn-share-native">📤 WhatsApp / ਸ਼ੇਅਰ ਕਰੋ</button>
+      <button class="share-act-sec" id="btn-share-download">⬇️ PNG ਸੇਵ ਕਰੋ</button>
+      <button class="share-act-sec" id="btn-share-copy-txt">📋 ਟੈਕਸਟ ਕਾਪੀ</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="ui-toast"></div>
 
@@ -1661,10 +2031,15 @@
   const $ = (id) => document.getElementById(id);
   const t = (pa, en) => (state.lang === "pa" ? pa : en);
 
+  const finishPicker = $('app-finish');
+  const savedFinish = safeGet('calendar-finish');
+  finishPicker.value = ['chrome','blue'].includes(savedFinish) ? savedFinish : 'pearl';
+  finishPicker.onchange = () => {safeSet('calendar-finish',finishPicker.value); applyTheme();};
   function applyTheme() {
+    document.documentElement.dataset.finish = finishPicker.value;
     document.documentElement.setAttribute("data-theme", state.theme);
     $("btn-theme").textContent = state.theme === "dark" ? "☀️" : "🌙";
-    $("meta-theme-color").setAttribute("content", state.theme === "dark" ? "#090f1d" : "#0f1a36");
+    $("meta-theme-color").setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
     safeSet(THEME_KEY, state.theme);
   }
 
@@ -1687,6 +2062,11 @@
     $("ui-app-sub").textContent = t("ਨਾਨਕਸ਼ਾਹੀ · ਅੰਗਰੇਜ਼ੀ", "Nanakshahi · Gregorian");
     $("ui-today-eyebrow").textContent = t("ਅੱਜ ਦੀ ਤਾਰੀਖ", "TODAY");
     $("btn-today").textContent = t("ਅੱਜ", "Today");
+    const shareTodayLbl = t("ਅੱਜ ਦਾ ਸ਼ੇਅਰ ਕਾਰਡ", "Share Today's Card");
+    $("btn-share-today").title = shareTodayLbl;
+    $("btn-share-today").setAttribute("aria-label", shareTodayLbl);
+    $('finish-label').textContent = t('ਥੀਮ', 'Theme');
+    $("motion-label").textContent = t("ਟੈਬ ਐਨੀਮੇਸ਼ਨ", "Tab animation");
     $("lbl-tab-cal").textContent = t("ਕੈਲੰਡਰ", "Calendar");
     $("lbl-tab-conv").textContent = t("ਬਦਲੋ", "Convert");
     $("lbl-tab-fest").textContent = t("ਤਿਉਹਾਰ", "Festivals");
@@ -1697,8 +2077,8 @@
     $("jump-go").textContent = t("ਜਾਓ", "Go");
     $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
-      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.2.0) · ਡਿਵੈਲਪਰ: japnoordev",
-      "Punjabi Calendar v1.2.0 · Developed by japnoordev"
+      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.3.0) · ਡਿਵੈਲਪਰ: japnoordev",
+      "Punjabi Calendar v1.3.0 · Developed by japnoordev"
     );
 
     $("btn-lang-pa").classList.toggle("active", state.lang === "pa");
@@ -1804,6 +2184,18 @@
     return days;
   }
 
+  function showDateTrail(grid, oldCell, newCell) {
+    if (!newCell || !newCell.offsetWidth || !grid.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const x = newCell.offsetLeft + newCell.offsetWidth/2, y = newCell.offsetTop + newCell.offsetHeight/2;
+    const dx = x - (oldCell ? oldCell.x : x - newCell.offsetWidth/2), dy = y - (oldCell ? oldCell.y : y);
+    const length = Math.min(45, Math.hypot(dx,dy)), angle = Math.atan2(dy,dx);
+    if (length < 2) return;
+    const comet = document.createElement('i'); comet.className = 'date-comet'; comet.setAttribute('aria-hidden','true');
+    Object.assign(comet.style,{left:(x-length)+'px',top:(y-1.5)+'px',width:length+'px'}); grid.append(comet);
+    const pose = t => `translate(${-dx*(1-t)}px,${-dy*(1-t)}px) rotate(${angle}rad)`;
+    const anim = comet.animate([{transform:pose(0),opacity:0},{transform:pose(.2),opacity:1,offset:.2},{transform:pose(.85),opacity:1,offset:.85},{transform:pose(1),opacity:0}],{duration:390,easing:'ease-out'});
+    anim.onfinish = anim.oncancel = () => comet.remove();
+  }
   function renderCalendar() {
     const days = buildMonthDays();
     const first = days[0], last = days[days.length - 1];
@@ -1884,7 +2276,13 @@
       `);
     }
 
+    const selectedKey = dateKey(state.selectedY,state.selectedM,state.selectedD);
+    const changed = grid.dataset.selection && grid.dataset.selection !== selectedKey;
+    const old = changed && grid.querySelector('.is-selected');
+    const origin = old && old.offsetWidth ? {x:old.offsetLeft+old.offsetWidth/2,y:old.offsetTop+old.offsetHeight/2} : null;
+    grid.dataset.selection = selectedKey;
     grid.innerHTML = cellsHtml.join("");
+    if (changed) showDateTrail(grid, origin, grid.querySelector('.is-selected'));
     grid.querySelectorAll(".day-cell[data-y]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.selectedY = Number(btn.dataset.y);
@@ -1947,6 +2345,10 @@
         </div>
       </div>
       ${eventsHtml}
+      <div class="detail-share-bar">
+        <button class="btn-share-main" id="detail-share-card-btn">🖼️ ${t("ਸ਼ੇਅਰ ਕਾਰਡ / WhatsApp ਪੋਸਟਰ", "Share Card / WhatsApp Poster")}</button>
+        <button class="btn-share-sub" id="detail-copy-txt-btn">📋 ${t("ਕਾਪੀ", "Copy")}</button>
+      </div>
       <div class="day-notes-box">
         <div class="day-notes-head">📝 ${t("ਇਸ ਦਿਨ ਦੇ ਨੋਟਸ / ਯਾਦਦਾਸ਼ਤ", "Notes & Reminders for this day")}</div>
         ${notesHtml}
@@ -1956,6 +2358,11 @@
         </div>
       </div>
     `;
+
+    $("detail-share-card-btn").addEventListener("click", () => openShareModal(y, m, d));
+    $("detail-copy-txt-btn").addEventListener("click", () => {
+      copyText(buildShareText(y, m, d), t("ਤਾਰੀਖ਼ ਵੇਰਵਾ ਕਾਪੀ ਹੋ ਗਿਆ!", "Date summary copied!"));
+    });
 
     const submitDayNote = () => {
       const inp = $("detail-note-input");
@@ -2009,14 +2416,22 @@
             <div class="event-row-sub">${subDate}</div>
           </div>
           <span class="tag ${ev.type}">${tagNames[ev.type]}</span>
+          <button class="row-share-btn" data-share-y="${item.y}" data-share-m="${item.m}" data-share-d="${item.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
         </div>
       `;
     }).join("");
     listEl.querySelectorAll(".event-row").forEach(row => {
-      row.addEventListener("click", () => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".row-share-btn")) return;
         state.selectedY = Number(row.dataset.y); state.selectedM = Number(row.dataset.m); state.selectedD = Number(row.dataset.d);
         renderCalendar(); renderDetail();
         $("ui-detail-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+    listEl.querySelectorAll(".row-share-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openShareModal(Number(btn.dataset.shareY), Number(btn.dataset.shareM), Number(btn.dataset.shareD));
       });
     });
   }
@@ -2186,16 +2601,26 @@
             <div class="event-row-sub">${sub}</div>
           </div>
           <span class="tag ${r.ev.type}">${tagNames[r.ev.type]}</span>
+          <button class="row-share-btn" data-share-y="${r.y}" data-share-m="${r.m}" data-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
         </div>
       `;
     }).join("");
     listEl.querySelectorAll(".event-row").forEach(row => {
-      row.addEventListener("click", () => jumpToDate(Number(row.dataset.y), Number(row.dataset.m), Number(row.dataset.d)));
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".row-share-btn")) return;
+        jumpToDate(Number(row.dataset.y), Number(row.dataset.m), Number(row.dataset.d));
+      });
+    });
+    listEl.querySelectorAll(".row-share-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openShareModal(Number(btn.dataset.shareY), Number(btn.dataset.shareM), Number(btn.dataset.shareD));
+      });
     });
   }
 
-  const APP_VERSION = "1.2.0";
-  const APP_BUILD = "3";
+  const APP_VERSION = "1.3.0";
+  const APP_BUILD = "4";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
   const APP_REPO_URL = "https://github.com/inderjitsd37-lgtm/punjabi-calendar";
@@ -2228,6 +2653,7 @@
       { ico: "🌕", pa: "ਪੂਰਨਮਾਸ਼ੀ · ਮੱਸਿਆ (IST)", en: "Full & New Moon (IST)" },
       { ico: "🎉", pa: "ਗੁਰਪੁਰਬ ਤੇ ਪੰਜਾਬੀ ਤਿਉਹਾਰ", en: "Gurpurabs & Festivals" },
       { ico: "🔄", pa: "ਤਾਰੀਖ ਬਦਲੋ (Converter)", en: "Date Converter" },
+      { ico: "🖼️", pa: "WhatsApp ਸ਼ੇਅਰ ਕਾਰਡ / ਪੋਸਟਰ", en: "WhatsApp Share Cards & Posters" },
       { ico: "📝", pa: "ਆਫ਼ਲਾਈਨ ਨੋਟਸ ਤੇ ਡਾਰਕ ਮੋਡ", en: "Offline Notes & Dark Mode" }
     ];
 
@@ -2358,6 +2784,45 @@
   $("ui-countdown").addEventListener("click", () => { if (nextUp) jumpToDate(nextUp.y, nextUp.m, nextUp.d); });
   $("btn-today").addEventListener("click", () => jumpToDate(todayY, todayM, todayD));
 
+  // Motion is decorative: route changes never wait for an animation.
+  const dock = document.querySelector('.bottom-dock'), motion = $('dock-motion');
+  const effects = Array.from(motion.options).slice(1,-1).map(o => o.value);
+  let cycle = 0, running = [], decorations = [];
+  try { const v = localStorage.getItem('dock-motion'); if (Array.from(motion.options).some(o=>o.value===v)) motion.value=v; } catch {}
+  motion.onchange = () => { try { localStorage.setItem('dock-motion',motion.value); } catch {} };
+  function clearDockFX() { running.splice(0).forEach(a=>a.cancel()); decorations.splice(0).forEach(e=>e.remove()); }
+  dock.addEventListener('click', event => {
+    const next = event.target.closest('.dock-btn'), prev = dock.querySelector('.active');
+    if (!next || !prev || next===prev) return;
+    clearDockFX();
+    if (motion.value==='off' || matchMedia('(prefers-reduced-motion: reduce)').matches || !dock.animate) return;
+    const fx = motion.value==='cycle' ? effects[cycle++ % effects.length] : motion.value;
+    const icon = next.querySelector('.dock-ico'), oldIcon=prev.querySelector('.dock-ico');
+    const box=dock.getBoundingClientRect();
+    const center = el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2-box.left,r.top+r.height/2-box.top]};
+    const [x,y]=center(oldIcon), [tx,ty]=center(icon), dx=tx-x, dy=ty-y;
+    function animate(el, frames, duration=490) { const a=el.animate(frames,{duration,easing:'ease-in-out'});running.push(a);return a; }
+    function piece(css) { const e=document.createElement('i');e.setAttribute('aria-hidden','true');e.style.cssText='position:absolute;pointer-events:none;z-index:2;'+css;dock.append(e);decorations.push(e);return e; }
+    const travel=(a,b)=>`translate(${a}px,${b}px)`;
+    if (fx==='3D Flip') {
+      animate(next,[{transform:'perspective(350px) rotateY(0)'},{transform:'perspective(350px) rotateY(88deg)',filter:'brightness(1.5)'},{transform:'perspective(350px) rotateY(0)'}]);
+    } else if (fx==='Glow Trail') {
+      const w=Math.min(52,Math.abs(dx));const tail=piece(`top:${y-2}px;left:${dx>0?x-w:x}px;width:${w}px;height:4px;border-radius:100%;background:linear-gradient(${dx>0?90:270}deg,transparent,#c28bee,#fff);filter:drop-shadow(0 0 4px #aa68c8)`);
+      animate(tail,[{opacity:0},{opacity:1,offset:.22},{transform:travel(dx,dy),opacity:0}],540);
+    } else if (fx==='Particle Gather') {
+      for(let i=0;i<10;i++){const a=i*Math.PI/5;const p=piece(`left:${x-2}px;top:${y-2}px;width:5px;height:5px;border-radius:50%;background:${i%2?'#bc80ba':'#f4c7db'};box-shadow:0 0 4px #b983c1`);animate(p,[{opacity:0},{transform:travel(12*Math.cos(a),12*Math.sin(a)),opacity:1,offset:.22},{transform:travel(dx*.65,dy*.65+15*Math.sin(a)),opacity:1,offset:.66},{transform:travel(dx,dy),opacity:0}],530);}
+    } else if (fx==='Elastic String') {
+      const ns='http://www.w3.org/2000/svg', sheet=piece('inset:0'), svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path'),bead=document.createElementNS(ns,'circle');
+      svg.setAttribute('width','100%');svg.setAttribute('height','100%');svg.style.overflow='visible';sheet.append(svg);svg.append(path,bead);path.setAttribute('stroke','#b582b3');path.setAttribute('fill','none');path.setAttribute('stroke-width','2');bead.setAttribute('r','4');bead.setAttribute('fill','#ebc5ea');
+      const start=performance.now();function draw(now){if(!sheet.isConnected)return;const t=Math.min(1,(now-start)/540),bend=17*Math.sin(3*Math.PI*t)*(1-t),base=5;path.setAttribute('d',`M${x} ${base} Q${x+dx/2} ${base+bend} ${tx} ${base}`);bead.setAttribute('cx',x+dx*t);bead.setAttribute('cy',base+2*t*(1-t)*bend);if(t<1)requestAnimationFrame(draw)}draw(start);
+    } else if (fx==='Seesaw Tilt') {
+      const tilt=Math.sign(dx)*Math.max(2,6*Math.abs(tx-box.width/2)/(box.width/2));animate(dock,[0,tilt,-tilt*.42,0].map(a=>({transform:`translateX(-50%) perspective(420px) rotateY(${a}deg) rotateZ(${a*.35}deg)`})),510);
+    } else if (fx==='Slot Reel') {
+      const r=icon.getBoundingClientRect(), mask=piece(`left:${tx-r.width/2}px;top:${ty-r.height/2}px;width:${r.width}px;height:${r.height}px;overflow:hidden`),strip=document.createElement('span');mask.append(strip);
+      [oldIcon,icon,oldIcon,icon].forEach(src=>{const cell=src.cloneNode(true);cell.style.cssText=`display:block;height:${r.height}px`;strip.append(cell)});animate(icon,[{opacity:0},{opacity:0}],510);animate(strip,[{transform:travel(0,0)},{transform:travel(0,-3*r.height)}],510);
+    }
+    const last=running[running.length-1] || animate(decorations[0],[{opacity:1},{opacity:1,offset:.8},{opacity:0}],550); last.onfinish=clearDockFX;
+  },true);
   $("tab-cal").addEventListener("click", () => { state.tab = "cal"; renderHeader(); });
   $("tab-conv").addEventListener("click", () => { state.tab = "conv"; renderHeader(); renderConverter(); });
   $("tab-fest").addEventListener("click", () => { state.tab = "fest"; renderHeader(); renderYearFestivals(); });
@@ -2422,6 +2887,816 @@
 
   $("fest-yr-prev").addEventListener("click", () => { if (state.festYear > 1900) { state.festYear--; renderYearFestivals(); } });
   $("fest-yr-next").addEventListener("click", () => { if (state.festYear < 2100) { state.festYear++; renderYearFestivals(); } });
+
+  // === Share Card / WhatsApp Image Export Studio ===
+  const SHARE_THEMES = {
+    royal: {
+      bg: ["#0a1328", "#1a284e", "#351e42"],
+      glowTop: "rgba(251, 191, 36, 0.28)",
+      glowBot: "rgba(217, 107, 22, 0.22)",
+      pattern: "rgba(255, 220, 140, 0.055)",
+      borderOuter: "rgba(251, 191, 36, 0.55)",
+      borderInner: "rgba(254, 240, 138, 0.28)",
+      emblemBg: ["#fde68a", "#f59e0b", "#b45309"],
+      emblemText: "#1a1025",
+      brandText: "rgba(254, 240, 138, 0.85)",
+      desiText: "#fff7db",
+      accent: "#fcd34d",
+      gregText: "rgba(255, 255, 255, 0.92)",
+      subText: "rgba(226, 232, 240, 0.78)",
+      pillBg: "rgba(251, 191, 36, 0.16)",
+      pillBorder: "rgba(251, 191, 36, 0.48)",
+      pillText: "#fde68a",
+      eventBg: "rgba(217, 107, 22, 0.28)",
+      eventBorder: "rgba(251, 191, 36, 0.65)",
+      eventText: "#fffbeb",
+      quoteBg: "rgba(255, 255, 255, 0.08)",
+      quoteBorder: "rgba(251, 191, 36, 0.35)",
+      quoteText: "#fff8e7",
+      quoteSub: "rgba(254, 243, 199, 0.8)",
+      footerText: "rgba(254, 240, 138, 0.68)",
+      stars: false
+    },
+    kesari: {
+      bg: ["#6c2208", "#b8450b", "#d97706"],
+      glowTop: "rgba(254, 240, 138, 0.34)",
+      glowBot: "rgba(124, 45, 18, 0.36)",
+      pattern: "rgba(255, 245, 210, 0.075)",
+      borderOuter: "rgba(254, 240, 138, 0.68)",
+      borderInner: "rgba(255, 251, 235, 0.32)",
+      emblemBg: ["#fffbeb", "#fde68a", "#f59e0b"],
+      emblemText: "#7c2d12",
+      brandText: "rgba(255, 251, 235, 0.9)",
+      desiText: "#ffffff",
+      accent: "#fef08a",
+      gregText: "rgba(255, 251, 235, 0.94)",
+      subText: "rgba(255, 237, 213, 0.86)",
+      pillBg: "rgba(124, 45, 18, 0.38)",
+      pillBorder: "rgba(254, 240, 138, 0.55)",
+      pillText: "#fef9c3",
+      eventBg: "rgba(88, 22, 6, 0.42)",
+      eventBorder: "rgba(254, 240, 138, 0.72)",
+      eventText: "#ffffff",
+      quoteBg: "rgba(88, 22, 6, 0.28)",
+      quoteBorder: "rgba(254, 240, 138, 0.42)",
+      quoteText: "#fffbeb",
+      quoteSub: "rgba(254, 243, 199, 0.88)",
+      footerText: "rgba(255, 251, 235, 0.76)",
+      stars: false
+    },
+    pearl: {
+      bg: ["#fff9f2", "#f5e3ec", "#e7d8ea"],
+      glowTop: "rgba(255, 255, 255, 0.85)",
+      glowBot: "rgba(196, 152, 182, 0.28)",
+      pattern: "rgba(112, 68, 96, 0.055)",
+      borderOuter: "rgba(128, 85, 114, 0.48)",
+      borderInner: "rgba(180, 130, 160, 0.32)",
+      emblemBg: ["#fffdf9", "#f4dfea", "#c7a3be"],
+      emblemText: "#4b2e44",
+      brandText: "#6f4a64",
+      desiText: "#3a2238",
+      accent: "#805572",
+      gregText: "#4d3549",
+      subText: "#6d5568",
+      pillBg: "rgba(128, 85, 114, 0.12)",
+      pillBorder: "rgba(128, 85, 114, 0.36)",
+      pillText: "#5a3450",
+      eventBg: "rgba(128, 85, 114, 0.14)",
+      eventBorder: "rgba(128, 85, 114, 0.48)",
+      eventText: "#3a2238",
+      quoteBg: "rgba(255, 255, 255, 0.62)",
+      quoteBorder: "rgba(128, 85, 114, 0.3)",
+      quoteText: "#3f263b",
+      quoteSub: "#6c5367",
+      footerText: "rgba(75, 46, 68, 0.68)",
+      stars: false
+    },
+    moon: {
+      bg: ["#060c19", "#101f3b", "#1c3259"],
+      glowTop: "rgba(148, 197, 255, 0.22)",
+      glowBot: "rgba(251, 191, 36, 0.14)",
+      pattern: "rgba(203, 213, 225, 0.04)",
+      borderOuter: "rgba(186, 214, 247, 0.45)",
+      borderInner: "rgba(251, 191, 36, 0.28)",
+      emblemBg: ["#f8fafc", "#cbd5e1", "#64748b"],
+      emblemText: "#0f172a",
+      brandText: "rgba(203, 213, 225, 0.84)",
+      desiText: "#f8fafc",
+      accent: "#fbbf24",
+      gregText: "rgba(226, 232, 240, 0.92)",
+      subText: "rgba(148, 163, 184, 0.92)",
+      pillBg: "rgba(148, 197, 255, 0.14)",
+      pillBorder: "rgba(186, 214, 247, 0.42)",
+      pillText: "#e0f2fe",
+      eventBg: "rgba(251, 191, 36, 0.16)",
+      eventBorder: "rgba(251, 191, 36, 0.55)",
+      eventText: "#fef3c7",
+      quoteBg: "rgba(255, 255, 255, 0.07)",
+      quoteBorder: "rgba(186, 214, 247, 0.28)",
+      quoteText: "#f1f5f9",
+      quoteSub: "rgba(203, 213, 225, 0.8)",
+      footerText: "rgba(186, 214, 247, 0.68)",
+      stars: true
+    }
+  };
+
+  const shareState = {
+    open: false,
+    y: todayY,
+    m: todayM,
+    d: todayD,
+    format: "square",
+    theme: "royal",
+    showQuote: true,
+    bilingual: true,
+    wish: ""
+  };
+  const shareCanvas = document.createElement("canvas");
+  let shareWishTimer = null;
+
+  function isSolemnEvent(ev) {
+    return /ਸ਼ਹੀਦੀ|Shaheedi|Chali Mukte|ਚਾਲੀ ਮੁਕਤੇ/i.test(`${ev.pa} ${ev.en}`);
+  }
+
+  function getDefaultWish(events) {
+    if (!events.length) return "";
+    const prio = events.find(e => e.type === "gurpurab") || events.find(e => e.type === "festival") || events[0];
+    if (isSolemnEvent(prio)) {
+      return t("ਕੋਟਿ-ਕੋਟਿ ਪ੍ਰਣਾਮ · ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ 🙏", "Humble Tribute · Satnam Waheguru 🙏");
+    }
+    if (/ਵੈਸਾਖੀ|Vaisakhi/i.test(prio.pa + prio.en)) {
+      return t("ਵੈਸਾਖੀ ਅਤੇ ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! 🌾", "Happy Vaisakhi & Khalsa Sajna Divas! 🌾");
+    }
+    if (/ਲੋਹੜੀ|Lohri/i.test(prio.pa + prio.en)) {
+      return t("ਲੋਹੜੀ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! 🔥", "Happy Lohri to You & Your Family! 🔥");
+    }
+    if (/ਦੀਵਾਲੀ|Diwali|Bandi Chhor/i.test(prio.pa + prio.en)) {
+      return t("ਬੰਦੀ ਛੋੜ ਦਿਵਸ ਅਤੇ ਦੀਵਾਲੀ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! 🪔", "Happy Bandi Chhor Divas & Diwali! 🪔");
+    }
+    if (prio.type === "gurpurab") {
+      return t("ਸਭ ਨੂੰ ਗੁਰਪੁਰਬ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! 🙏", "Warm Gurpurab Greetings to All! 🙏");
+    }
+    if (prio.type === "sangrand") {
+      return t("ਨਵੇਂ ਦੇਸੀ ਮਹੀਨੇ (ਸੰਗਰਾਂਦ) ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! 🌅", "Blessed Sangrand & Happy New Desi Month! 🌅");
+    }
+    if (prio.type === "festival") {
+      return t("ਤਿਉਹਾਰ ਦੀਆਂ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ! ✨", "Warm Festive Wishes to All! ✨");
+    }
+    if (prio.type === "puranmashi") {
+      return t("ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਪਾਵਨ ਦਿਹਾੜਾ ਮੁਬਾਰਕ! 🌕", "Blessed Puranmashi! 🌕");
+    }
+    return "";
+  }
+
+  function buildShareText(y, m, d) {
+    const dt = new Date(y, m, d);
+    const ns = gregorianToNanakshahi(y, m, d);
+    const dm = DESI_MONTHS[ns.nsMonthIdx];
+    const gm = GREG_MONTHS[m];
+    const wd = WEEKDAYS[dt.getDay()];
+    const moon = getMoonPhaseInfo(y, m, d);
+    const events = getEventsForDate(y, m, d);
+    const doy = Math.floor((dt - new Date(y, 0, 0)) / 86400000);
+    const q = DAILY_QUOTES[Math.abs(doy) % DAILY_QUOTES.length];
+    const lines = [
+      `ੴ ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}`,
+      `📅 ${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ (${ns.nsDay} ${dm.en} ${ns.nsYear} NS)`,
+      `🗓️ ${wd.pa}, ${d} ${gm.pa} ${y} · ${wd.en}, ${d} ${gm.en} ${y}`,
+      `${dm.ruttPa} · ${moon.icon} ${state.lang === "pa" ? moon.pa : moon.en}`
+    ];
+    if (events.length) {
+      lines.push("");
+      events.forEach(ev => {
+        lines.push(`${ev.icon} ${state.lang === "pa" ? ev.pa : ev.en}`);
+      });
+    }
+    const wish = shareState.open && shareState.wish.trim() ? shareState.wish.trim() : getDefaultWish(events);
+    if (wish) {
+      lines.push("", wish);
+    }
+    lines.push("", `✦ ${state.lang === "pa" ? q.pa : q.en}`, `— ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")} (japnoordev)`);
+    return lines.join("\n");
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let curr = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const test = curr + " " + words[i];
+      if (ctx.measureText(test).width <= maxWidth) {
+        curr = test;
+      } else {
+        lines.push(curr);
+        curr = words[i];
+        if (lines.length >= maxLines - 1) {
+          const rest = [curr, ...words.slice(i + 1)].join(" ");
+          let trimmed = rest;
+          while (trimmed.length > 1 && ctx.measureText(trimmed + "…").width > maxWidth) {
+            trimmed = trimmed.slice(0, -1).trim();
+          }
+          lines.push(trimmed === rest ? rest : trimmed + "…");
+          return lines;
+        }
+      }
+    }
+    lines.push(curr);
+    return lines;
+  }
+
+  function drawCornerOrnament(ctx, cx, cy, sx, sy, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(sx, sy);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 44);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(44, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(12, 26);
+    ctx.lineTo(12, 12);
+    ctx.lineTo(26, 12);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(12, 4);
+    ctx.lineTo(17, 12);
+    ctx.lineTo(12, 20);
+    ctx.lineTo(7, 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderSharePosterCanvas() {
+    const isStory = shareState.format === "story";
+    const W = 1080;
+    const H = isStory ? 1920 : 1080;
+    shareCanvas.width = W;
+    shareCanvas.height = H;
+    const ctx = shareCanvas.getContext("2d");
+    const pal = SHARE_THEMES[shareState.theme] || SHARE_THEMES.royal;
+    const FONT = "'Noto Sans Gurmukhi', 'Lohit Gurmukhi', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
+    const y = shareState.y, m = shareState.m, d = shareState.d;
+    const dt = new Date(y, m, d);
+    const ns = gregorianToNanakshahi(y, m, d);
+    const dm = DESI_MONTHS[ns.nsMonthIdx];
+    const gm = GREG_MONTHS[m];
+    const wd = WEEKDAYS[dt.getDay()];
+    const moon = getMoonPhaseInfo(y, m, d);
+    const events = getEventsForDate(y, m, d);
+    const doy = Math.floor((dt - new Date(y, 0, 0)) / 86400000);
+    const quote = DAILY_QUOTES[Math.abs(doy) % DAILY_QUOTES.length];
+
+    // 1. Background gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, W * 0.85, H);
+    bgGrad.addColorStop(0, pal.bg[0]);
+    bgGrad.addColorStop(0.52, pal.bg[1]);
+    bgGrad.addColorStop(1, pal.bg[2]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ambient radial glows
+    const gTop = ctx.createRadialGradient(W * 0.5, isStory ? 260 : 170, 20, W * 0.5, isStory ? 260 : 170, 560);
+    gTop.addColorStop(0, pal.glowTop);
+    gTop.addColorStop(1, "transparent");
+    ctx.fillStyle = gTop;
+    ctx.fillRect(0, 0, W, H);
+
+    const gBot = ctx.createRadialGradient(W * 0.5, H * 0.84, 20, W * 0.5, H * 0.84, 520);
+    gBot.addColorStop(0, pal.glowBot);
+    gBot.addColorStop(1, "transparent");
+    ctx.fillStyle = gBot;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Phulkari geometric diamond lattice
+    ctx.save();
+    ctx.strokeStyle = pal.pattern;
+    ctx.lineWidth = 1.5;
+    const step = 64;
+    for (let px = -H; px < W + H; px += step) {
+      ctx.beginPath();
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px + H, H);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(px, H);
+      ctx.lineTo(px + H, 0);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Starlight dots for Midnight Moon theme
+    if (pal.stars) {
+      ctx.save();
+      for (let i = 0; i < 65; i++) {
+        const sx = ((i * 197 + 53) % (W - 140)) + 70;
+        const sy = ((i * 311 + 89) % (H - 180)) + 90;
+        const sr = (i % 3 === 0) ? 2.4 : 1.3;
+        ctx.fillStyle = i % 5 === 0 ? "rgba(251,191,36,0.55)" : "rgba(226,232,240,0.42)";
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 2. Heritage double frame & corner ornaments
+    const pad = 42;
+    ctx.save();
+    drawRoundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 42);
+    ctx.strokeStyle = pal.borderOuter;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    drawRoundRect(ctx, pad + 14, pad + 14, W - (pad + 14) * 2, H - (pad + 14) * 2, 32);
+    ctx.strokeStyle = pal.borderInner;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const cOff = pad + 32;
+    drawCornerOrnament(ctx, cOff, cOff, 1, 1, pal.borderOuter);
+    drawCornerOrnament(ctx, W - cOff, cOff, -1, 1, pal.borderOuter);
+    drawCornerOrnament(ctx, cOff, H - cOff, 1, -1, pal.borderOuter);
+    drawCornerOrnament(ctx, W - cOff, H - cOff, -1, -1, pal.borderOuter);
+    ctx.restore();
+
+    // 3. Top Emblem & Brand
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const emblemY = isStory ? 210 : 134;
+    const emblemR = isStory ? 66 : 48;
+
+    ctx.save();
+    ctx.shadowColor = pal.glowTop;
+    ctx.shadowBlur = 32;
+    const embGrad = ctx.createLinearGradient(W / 2 - emblemR, emblemY - emblemR, W / 2 + emblemR, emblemY + emblemR);
+    embGrad.addColorStop(0, pal.emblemBg[0]);
+    embGrad.addColorStop(0.5, pal.emblemBg[1]);
+    embGrad.addColorStop(1, pal.emblemBg[2]);
+    ctx.fillStyle = embGrad;
+    ctx.beginPath();
+    ctx.arc(W / 2, emblemY, emblemR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = pal.borderOuter;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = pal.emblemText;
+    ctx.font = `800 ${isStory ? 66 : 48}px ${FONT}`;
+    ctx.fillText("ੴ", W / 2, emblemY + 3);
+
+    const brandY = emblemY + emblemR + (isStory ? 44 : 30);
+    ctx.fillStyle = pal.brandText;
+    ctx.font = `700 ${isStory ? 28 : 21}px ${FONT}`;
+    const brandStr = shareState.bilingual
+      ? "ਪੰਜਾਬੀ ਕੈਲੰਡਰ  ·  PUNJABI CALENDAR"
+      : t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "PUNJABI CALENDAR");
+    ctx.fillText(brandStr, W / 2, brandY);
+
+    // 4. Measure & Vertically Center Core Content Block
+    const contentTop = brandY + (isStory ? 56 : 26);
+    const footerY = H - (isStory ? 115 : 82);
+    const contentBottom = footerY - (isStory ? 52 : 30);
+    const availH = contentBottom - contentTop;
+    const maxTextW = W - 180;
+
+    // Prepare primary & secondary event lines
+    const prioEv = events.find(e => e.type === "gurpurab") || events.find(e => e.type === "festival") || events[0] || null;
+    const extraEvs = prioEv ? events.filter(e => e !== prioEv) : [];
+
+    let evMainLines = [];
+    let evSubLines = [];
+    let evBoxH = 0;
+    if (prioEv) {
+      ctx.font = `800 ${isStory ? 42 : 33}px ${FONT}`;
+      const mainEvTxt = `${prioEv.icon} ${state.lang === "pa" ? prioEv.pa : prioEv.en}`;
+      evMainLines = wrapCanvasLines(ctx, mainEvTxt, maxTextW - 60, 2);
+      if (shareState.bilingual) {
+        ctx.font = `600 ${isStory ? 27 : 22}px ${FONT}`;
+        const secEvTxt = state.lang === "pa" ? prioEv.en : prioEv.pa;
+        evSubLines = wrapCanvasLines(ctx, secEvTxt, maxTextW - 60, 2);
+      }
+      const lineH1 = isStory ? 52 : 41;
+      const lineH2 = isStory ? 36 : 29;
+      evBoxH = 34 + evMainLines.length * lineH1 + (evSubLines.length ? 8 + evSubLines.length * lineH2 : 0) + (extraEvs.length ? (isStory ? 38 : 30) : 0);
+    }
+
+    // Hero Desi Date metrics
+    const desiPrimary = state.lang === "pa" ? `${ns.nsDay} ${dm.pa}` : `${ns.nsDay} ${dm.en}`;
+    const desiFontSize = isStory ? 114 : 88;
+    const nsPillH = isStory ? 56 : 46;
+    const dividerGap = isStory ? 54 : 36;
+    const gregLine1 = state.lang === "pa"
+      ? `${wd.pa}, ${d} ${gm.pa} ${y}`
+      : `${wd.en}, ${d} ${gm.en} ${y}`;
+    const gregLine2 = shareState.bilingual
+      ? (state.lang === "pa" ? `${wd.en}, ${d} ${gm.en} ${y}` : `${wd.pa}, ${d} ${gm.pa} ${y}`)
+      : "";
+    const metaPillH = isStory ? 52 : 42;
+
+    // Wish / Quote panel metrics
+    const wishText = shareState.wish.trim();
+    const showQuoteBox = Boolean(wishText || shareState.showQuote);
+    let wishLines = [];
+    let qLines1 = [];
+    let qLines2 = [];
+    let quoteBoxH = 0;
+    if (showQuoteBox) {
+      if (wishText) {
+        ctx.font = `800 ${isStory ? 34 : 26}px ${FONT}`;
+        wishLines = wrapCanvasLines(ctx, wishText, maxTextW - 72, 2);
+      }
+      if (shareState.showQuote) {
+        ctx.font = `700 ${isStory ? 31 : 24}px ${FONT}`;
+        qLines1 = wrapCanvasLines(ctx, `✦ ${state.lang === "pa" ? quote.pa : quote.en}`, maxTextW - 72, 2);
+        if (shareState.bilingual) {
+          ctx.font = `600 ${isStory ? 24 : 19}px ${FONT}`;
+          qLines2 = wrapCanvasLines(ctx, state.lang === "pa" ? quote.en : quote.pa, maxTextW - 72, 2);
+        }
+      }
+      const wLH = isStory ? 44 : 34;
+      const qLH1 = isStory ? 42 : 32;
+      const qLH2 = isStory ? 32 : 25;
+      quoteBoxH = 38;
+      if (wishLines.length) quoteBoxH += wishLines.length * wLH;
+      if (wishLines.length && qLines1.length) quoteBoxH += 16;
+      if (qLines1.length) quoteBoxH += qLines1.length * qLH1;
+      if (qLines2.length) quoteBoxH += 8 + qLines2.length * qLH2;
+    }
+
+    // Sum total height of middle blocks
+    const gapSM = isStory ? 30 : 18;
+    const gapMD = isStory ? 46 : 26;
+    let totalH = 0;
+    if (evBoxH) totalH += evBoxH + gapMD;
+    totalH += desiFontSize + 18 + nsPillH;
+    totalH += dividerGap;
+    totalH += (isStory ? 44 : 34) + (gregLine2 ? (isStory ? 38 : 30) : 0);
+    totalH += gapSM + metaPillH;
+    if (quoteBoxH) totalH += gapMD + quoteBoxH;
+
+    const fitScale = totalH > availH ? availH / totalH : 1;
+    let cy = contentTop + Math.max(0, (availH - totalH) / 2);
+
+    ctx.save();
+    if (fitScale < 1) {
+      ctx.translate(W / 2, contentTop + availH / 2);
+      ctx.scale(fitScale, fitScale);
+      ctx.translate(-W / 2, -(contentTop + totalH / 2));
+      cy = contentTop;
+    }
+
+    // Draw Event Banner
+    if (prioEv) {
+      const boxW = Math.min(W - 140, maxTextW + 24);
+      const bx = (W - boxW) / 2;
+      drawRoundRect(ctx, bx, cy, boxW, evBoxH, 26);
+      ctx.fillStyle = pal.eventBg;
+      ctx.fill();
+      ctx.strokeStyle = pal.eventBorder;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      let ey = cy + 20;
+      const lineH1 = isStory ? 52 : 41;
+      const lineH2 = isStory ? 36 : 29;
+      ctx.fillStyle = pal.eventText;
+      ctx.font = `800 ${isStory ? 42 : 33}px ${FONT}`;
+      evMainLines.forEach((ln) => {
+        ctx.fillText(ln, W / 2, ey + lineH1 / 2);
+        ey += lineH1;
+      });
+      if (evSubLines.length) {
+        ey += 6;
+        ctx.fillStyle = pal.subText;
+        ctx.font = `600 ${isStory ? 27 : 22}px ${FONT}`;
+        evSubLines.forEach((ln) => {
+          ctx.fillText(ln, W / 2, ey + lineH2 / 2);
+          ey += lineH2;
+        });
+      }
+      if (extraEvs.length) {
+        const extraTxt = extraEvs.map(e => `${e.icon} ${state.lang === "pa" ? e.pa : e.en}`).join("  ·  ");
+        ctx.fillStyle = pal.accent;
+        ctx.font = `700 ${isStory ? 24 : 19}px ${FONT}`;
+        const clipped = wrapCanvasLines(ctx, extraTxt, boxW - 48, 1)[0];
+        ctx.fillText(clipped, W / 2, ey + (isStory ? 20 : 16));
+      }
+      cy += evBoxH + gapMD;
+    }
+
+    // Draw Hero Desi Date
+    let dFont = desiFontSize;
+    ctx.font = `800 ${dFont}px ${FONT}`;
+    while (ctx.measureText(desiPrimary).width > maxTextW && dFont > 54) {
+      dFont -= 4;
+      ctx.font = `800 ${dFont}px ${FONT}`;
+    }
+    ctx.fillStyle = pal.desiText;
+    ctx.fillText(desiPrimary, W / 2, cy + desiFontSize * 0.5);
+    cy += desiFontSize + 18;
+
+    // Draw Nanakshahi Year Pill
+    const nsPillTxt = shareState.bilingual
+      ? `ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}  ·  ${ns.nsDay} ${dm.en} ${ns.nsYear} NS`
+      : t(`ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ${ns.nsYear}`, `Nanakshahi Year ${ns.nsYear}`);
+    ctx.font = `800 ${isStory ? 28 : 23}px ${FONT}`;
+    const nsPillW = Math.min(maxTextW, ctx.measureText(nsPillTxt).width + 64);
+    drawRoundRect(ctx, (W - nsPillW) / 2, cy, nsPillW, nsPillH, nsPillH / 2);
+    ctx.fillStyle = pal.pillBg;
+    ctx.fill();
+    ctx.strokeStyle = pal.pillBorder;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = pal.pillText;
+    ctx.fillText(nsPillTxt, W / 2, cy + nsPillH / 2 + 1);
+    cy += nsPillH;
+
+    // Draw Ornamental Divider
+    const divY = cy + dividerGap / 2;
+    ctx.save();
+    ctx.strokeStyle = pal.borderOuter;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 210, divY);
+    ctx.lineTo(W / 2 - 26, divY);
+    ctx.moveTo(W / 2 + 26, divY);
+    ctx.lineTo(W / 2 + 210, divY);
+    ctx.stroke();
+    ctx.fillStyle = pal.accent;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, divY - 10);
+    ctx.lineTo(W / 2 + 10, divY);
+    ctx.lineTo(W / 2, divY + 10);
+    ctx.lineTo(W / 2 - 10, divY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    cy += dividerGap;
+
+    // Draw Gregorian Date
+    ctx.fillStyle = pal.gregText;
+    ctx.font = `700 ${isStory ? 40 : 32}px ${FONT}`;
+    ctx.fillText(gregLine1, W / 2, cy + (isStory ? 22 : 17));
+    cy += isStory ? 44 : 34;
+
+    if (gregLine2) {
+      ctx.fillStyle = pal.subText;
+      ctx.font = `600 ${isStory ? 30 : 24}px ${FONT}`;
+      ctx.fillText(gregLine2, W / 2, cy + (isStory ? 19 : 15));
+      cy += isStory ? 38 : 30;
+    }
+
+    // Draw Season & Moon Phase Pill
+    cy += gapSM;
+    const seasonTxt = state.lang === "pa" ? dm.ruttPa : dm.ruttEn;
+    const moonTxt = `${moon.icon} ${state.lang === "pa" ? moon.pa : moon.en}`;
+    const metaTxt = `${seasonTxt}   ·   ${moonTxt}`;
+    ctx.font = `700 ${isStory ? 25 : 21}px ${FONT}`;
+    const metaW = Math.min(maxTextW, ctx.measureText(metaTxt).width + 56);
+    drawRoundRect(ctx, (W - metaW) / 2, cy, metaW, metaPillH, metaPillH / 2);
+    ctx.fillStyle = pal.quoteBg;
+    ctx.fill();
+    ctx.strokeStyle = pal.quoteBorder;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.fillStyle = pal.gregText;
+    ctx.fillText(metaTxt, W / 2, cy + metaPillH / 2 + 1);
+    cy += metaPillH;
+
+    // Draw Wish & Daily Quote Panel
+    if (showQuoteBox) {
+      cy += gapMD;
+      const qBoxW = W - 148;
+      const qx = (W - qBoxW) / 2;
+      drawRoundRect(ctx, qx, cy, qBoxW, quoteBoxH, 26);
+      ctx.fillStyle = pal.quoteBg;
+      ctx.fill();
+      ctx.strokeStyle = pal.quoteBorder;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Top accent bar inside quote box
+      drawRoundRect(ctx, W / 2 - 48, cy + 10, 96, 4, 2);
+      ctx.fillStyle = pal.accent;
+      ctx.fill();
+
+      let qy = cy + 24;
+      const wLH = isStory ? 44 : 34;
+      const qLH1 = isStory ? 42 : 32;
+      const qLH2 = isStory ? 32 : 25;
+
+      if (wishLines.length) {
+        ctx.fillStyle = pal.accent;
+        ctx.font = `800 ${isStory ? 34 : 26}px ${FONT}`;
+        wishLines.forEach(ln => {
+          ctx.fillText(ln, W / 2, qy + wLH / 2);
+          qy += wLH;
+        });
+      }
+      if (wishLines.length && qLines1.length) qy += 14;
+      if (qLines1.length) {
+        ctx.fillStyle = pal.quoteText;
+        ctx.font = `700 ${isStory ? 31 : 24}px ${FONT}`;
+        qLines1.forEach(ln => {
+          ctx.fillText(ln, W / 2, qy + qLH1 / 2);
+          qy += qLH1;
+        });
+      }
+      if (qLines2.length) {
+        qy += 6;
+        ctx.fillStyle = pal.quoteSub;
+        ctx.font = `600 ${isStory ? 24 : 19}px ${FONT}`;
+        qLines2.forEach(ln => {
+          ctx.fillText(ln, W / 2, qy + qLH2 / 2);
+          qy += qLH2;
+        });
+      }
+    }
+
+    ctx.restore();
+
+    // 5. Footer Credit
+    ctx.fillStyle = pal.footerText;
+    ctx.font = `700 ${isStory ? 25 : 21}px ${FONT}`;
+    ctx.fillText(
+      shareState.bilingual
+        ? `ਪੰਜਾਬੀ ਕੈਲੰਡਰ · Punjabi Calendar  |  ${DEV_NAME}`
+        : `${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")} · ${DEV_NAME}`,
+      W / 2,
+      footerY
+    );
+
+    return shareCanvas;
+  }
+
+  function updateShareModalUI() {
+    $("share-modal-title").textContent = t("🖼️ ਸ਼ੇਅਰ ਕਾਰਡ · WhatsApp ਪੋਸਟਰ", "🖼️ Share Card · WhatsApp Poster");
+    $("lbl-share-format").textContent = t("ਆਕਾਰ (Card Size)", "Card Size");
+    $("btn-fmt-square").textContent = t("⬜ 1:1 ਪੋਸਟ", "⬜ 1:1 Post");
+    $("btn-fmt-story").textContent = t("📱 9:16 ਸਟੇਟਸ", "📱 9:16 Status");
+    $("lbl-share-theme").textContent = t("ਕਾਰਡ ਥੀਮ (Poster Theme)", "Poster Theme");
+    $("btn-st-royal").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#0f1a36,#f59e0b)"></span>${t("ਸ਼ਾਹੀ", "Royal")}`;
+    $("btn-st-kesari").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#9a3412,#f59e0b)"></span>${t("ਕੇਸਰੀ", "Kesari")}`;
+    $("btn-st-pearl").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#fff5eb,#c9a2b8)"></span>${t("ਪਰਲ", "Pearl")}`;
+    $("btn-st-moon").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#0a1428,#64748b)"></span>${t("ਚੰਨ ਰਾਤ", "Moon")}`;
+    $("lbl-share-options").textContent = t("ਵਿਕਲਪ (Options)", "Options");
+    $("btn-share-quote").textContent = t("✦ ਵਿਚਾਰ / Quote", "✦ Daily Quote");
+    $("btn-share-bilingual").textContent = t("🌐 ਪੰਜਾਬੀ + EN", "🌐 Bilingual");
+    $("lbl-share-wish").textContent = t("ਵਧਾਈ / ਸੁਨੇਹਾ (ਵਿਕਲਪਿਕ)", "Custom Wish / Message (Optional)");
+    $("share-wish-input").placeholder = t("ਸਭ ਨੂੰ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ...", "Write a custom greeting...");
+    $("btn-share-native").textContent = t("📤 WhatsApp / ਸ਼ੇਅਰ ਕਰੋ", "📤 Share Image / WhatsApp");
+    $("btn-share-download").textContent = t("⬇️ PNG ਸੇਵ ਕਰੋ", "⬇️ Save PNG");
+    $("btn-share-copy-txt").textContent = t("📋 ਟੈਕਸਟ ਕਾਪੀ", "📋 Copy Text");
+
+    document.querySelectorAll("#share-format-row [data-fmt]").forEach(b => {
+      b.classList.toggle("active", b.dataset.fmt === shareState.format);
+    });
+    document.querySelectorAll("#share-theme-row [data-stheme]").forEach(b => {
+      b.classList.toggle("active", b.dataset.stheme === shareState.theme);
+    });
+    $("btn-share-quote").classList.toggle("active", shareState.showQuote);
+    $("btn-share-bilingual").classList.toggle("active", shareState.bilingual);
+
+    renderSharePosterCanvas();
+    $("share-preview-img").src = shareCanvas.toDataURL("image/png");
+  }
+
+  function openShareModal(y, m, d) {
+    shareState.open = true;
+    shareState.y = y;
+    shareState.m = m;
+    shareState.d = d;
+    const events = getEventsForDate(y, m, d);
+    if (events.some(e => e.type === "gurpurab" || e.type === "festival")) {
+      shareState.theme = events.some(isSolemnEvent) ? "royal" : "kesari";
+    } else if (events.some(e => e.type === "puranmashi" || e.type === "massya")) {
+      shareState.theme = "moon";
+    } else {
+      shareState.theme = finishPicker.value === "pearl" && state.theme === "light" ? "pearl" : "royal";
+    }
+    shareState.wish = getDefaultWish(events);
+    $("share-wish-input").value = shareState.wish;
+    $("share-modal").classList.add("open");
+    updateShareModalUI();
+  }
+
+  function closeShareModal() {
+    shareState.open = false;
+    $("share-modal").classList.remove("open");
+  }
+
+  function canvasToPngBlob(canvas) {
+    return new Promise((resolve) => {
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => resolve(blob), "image/png");
+      } else {
+        const dataUrl = canvas.toDataURL("image/png");
+        const bin = atob(dataUrl.split(",")[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], { type: "image/png" }));
+      }
+    });
+  }
+
+  function downloadPosterPng(silent) {
+    renderSharePosterCanvas();
+    const fname = `punjabi-calendar-${dateKey(shareState.y, shareState.m, shareState.d)}.png`;
+    canvasToPngBlob(shareCanvas).then((blob) => {
+      const url = blob ? URL.createObjectURL(blob) : shareCanvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (blob) setTimeout(() => URL.revokeObjectURL(url), 4000);
+      if (!silent) showToast(t("ਪੋਸਟਰ PNG ਸੇਵ ਹੋ ਗਿਆ! 🖼️", "Poster PNG saved! 🖼️"));
+    });
+  }
+
+  async function sharePosterNative() {
+    renderSharePosterCanvas();
+    const fname = `punjabi-calendar-${dateKey(shareState.y, shareState.m, shareState.d)}.png`;
+    const shareTxt = buildShareText(shareState.y, shareState.m, shareState.d);
+    try {
+      const blob = await canvasToPngBlob(shareCanvas);
+      if (blob && typeof File !== "undefined" && navigator.share) {
+        const file = new File([blob], fname, { type: "image/png" });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
+            text: shareTxt
+          });
+          showToast(t("ਸ਼ੇਅਰ ਕੀਤਾ ਗਿਆ! ✅", "Shared successfully! ✅"));
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    downloadPosterPng(true);
+    showToast(t("PNG ਸੇਵ ਹੋ ਗਿਆ — WhatsApp 'ਤੇ ਭੇਜੋ! 📤", "PNG saved — ready to share on WhatsApp! 📤"));
+  }
+
+  $("btn-share-today").addEventListener("click", () => openShareModal(todayY, todayM, todayD));
+  $("share-modal-close").addEventListener("click", closeShareModal);
+  $("share-modal").addEventListener("click", (e) => { if (e.target === $("share-modal")) closeShareModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && shareState.open) closeShareModal(); });
+
+  document.querySelectorAll("#share-format-row [data-fmt]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      shareState.format = btn.dataset.fmt;
+      updateShareModalUI();
+    });
+  });
+  document.querySelectorAll("#share-theme-row [data-stheme]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      shareState.theme = btn.dataset.stheme;
+      updateShareModalUI();
+    });
+  });
+  $("btn-share-quote").addEventListener("click", () => {
+    shareState.showQuote = !shareState.showQuote;
+    updateShareModalUI();
+  });
+  $("btn-share-bilingual").addEventListener("click", () => {
+    shareState.bilingual = !shareState.bilingual;
+    updateShareModalUI();
+  });
+  $("share-wish-input").addEventListener("input", () => {
+    shareState.wish = $("share-wish-input").value;
+    clearTimeout(shareWishTimer);
+    shareWishTimer = setTimeout(() => {
+      renderSharePosterCanvas();
+      $("share-preview-img").src = shareCanvas.toDataURL("image/png");
+    }, 120);
+  });
+  $("btn-share-native").addEventListener("click", sharePosterNative);
+  $("btn-share-download").addEventListener("click", () => downloadPosterPng(false));
+  $("btn-share-copy-txt").addEventListener("click", () => {
+    copyText(buildShareText(shareState.y, shareState.m, shareState.d), t("WhatsApp ਟੈਕਸਟ ਕਾਪੀ ਹੋ ਗਿਆ! 📋", "WhatsApp text copied! 📋"));
+  });
 
   applyTheme();
   renderAll();
