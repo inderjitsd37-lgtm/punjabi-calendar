@@ -1426,6 +1426,166 @@
     gap: 5px;
   }
   .share-act-sec:active { transform: scale(0.97); }
+
+  /* Clickable Event Pills & Festival Schedule Modal */
+  .event-pill.clickable {
+    cursor: pointer;
+    align-items: center;
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .event-pill.clickable:active { transform: scale(0.985); filter: brightness(0.97); }
+  .event-pill-main { flex: 1; min-width: 0; }
+  .event-pill-hint {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--saffron-deep);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ed-hero {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 15px;
+    background: var(--card-soft);
+    border: 1px solid var(--card-border);
+    margin-bottom: 11px;
+  }
+  .ed-hero-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    flex-shrink: 0;
+  }
+  .ed-hero-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.25; }
+  .ed-hero-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .ed-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0 9px;
+  }
+  .ed-subhead {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--saffron-deep);
+  }
+  .ed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 46vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .ed-section-gap {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px dashed var(--card-border);
+  }
+
+  /* What's New Changelog Modal */
+  .wn-hero {
+    background: var(--shell, linear-gradient(145deg, #0d1730, #1d2b52));
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 14px 14px 13px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .wn-badge-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    flex-shrink: 0;
+  }
+  .wn-ver-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--ink, linear-gradient(135deg, var(--saffron), #ea580c));
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .wn-title { font-size: 16px; font-weight: 800; line-height: 1.25; }
+  .wn-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+  .wn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .wn-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 13px;
+    background: var(--card-soft);
+    border: 1px solid var(--card-border);
+  }
+  .wn-item-ico { font-size: 17px; line-height: 1.25; flex-shrink: 0; }
+  .wn-item-txt { font-size: 12.5px; color: var(--text); line-height: 1.38; font-weight: 600; }
+  .wn-history-block {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--card-border);
+  }
+  .wn-hist-head {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .wn-hist-row {
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: var(--card-soft);
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .wn-hist-ver {
+    font-weight: 800;
+    color: var(--saffron-deep);
+    margin-bottom: 2px;
+  }
+  .wn-ok-btn {
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--ink, linear-gradient(135deg, var(--saffron), #ea580c));
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(20, 28, 52, 0.18);
+  }
+  .wn-ok-btn:active { transform: scale(0.98); }
 </style>
 </head>
 <body>
@@ -1541,7 +1701,7 @@
       <div class="conv-grid">
         <div class="field-wrap">
           <label id="lbl-d-day">ਦਿਨ</label>
-          <input class="input-field" id="conv-d-day" type="number" min="1" max="31" />
+          <input class="input-field" id="conv-d-day" type="number" min="1" max="32" />
         </div>
         <div class="field-wrap">
           <label id="lbl-d-mon">ਦੇਸੀ ਮਹੀਨਾ</label>
@@ -1679,6 +1839,28 @@
   </div>
 </div>
 
+<!-- Festival / Event Dates Modal -->
+<div class="share-modal" id="event-dates-modal" role="dialog" aria-modal="true" aria-labelledby="ed-modal-title">
+  <div class="share-sheet">
+    <div class="share-sheet-head">
+      <div class="share-sheet-title" id="ed-modal-title">📆 ਤਿਉਹਾਰ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ</div>
+      <button class="share-close-btn" id="ed-modal-close" aria-label="Close">✕</button>
+    </div>
+    <div id="ed-modal-body"></div>
+  </div>
+</div>
+
+<!-- What's New / App Update Changelog Modal -->
+<div class="share-modal" id="whatsnew-modal" role="dialog" aria-modal="true" aria-labelledby="wn-modal-title">
+  <div class="share-sheet">
+    <div class="share-sheet-head">
+      <div class="share-sheet-title" id="wn-modal-title">✨ ਨਵੇਂ ਅੱਪਡੇਟ ਵਿੱਚ ਕੀ ਨਵਾਂ ਹੈ</div>
+      <button class="share-close-btn" id="wn-modal-close" aria-label="Close">✕</button>
+    </div>
+    <div id="wn-modal-body"></div>
+  </div>
+</div>
+
 <div class="toast" id="ui-toast"></div>
 
 <script>
@@ -1704,18 +1886,18 @@
 
   // === Data ===
   const DESI_MONTHS = [
-    { pa: "ਚੇਤ", en: "Chet", shortEn: "Cht", startM: 2, startD: 14, ruttPa: "🌸 ਬਸੰਤ ਰੁੱਤ", ruttEn: "🌸 Spring (Basant)" },
-    { pa: "ਵੈਸਾਖ", en: "Vaisakh", shortEn: "Vai", startM: 3, startD: 14, ruttPa: "🌾 ਬਸੰਤ / ਵਾਢੀ", ruttEn: "🌾 Harvest Spring" },
-    { pa: "ਜੇਠ", en: "Jeth", shortEn: "Jet", startM: 4, startD: 15, ruttPa: "☀️ ਗਰਮੀ ਰੁੱਤ", ruttEn: "☀️ Early Summer" },
-    { pa: "ਹਾੜ੍ਹ", en: "Harh", shortEn: "Har", startM: 5, startD: 15, ruttPa: "☀️ ਤਪਦੀ ਗਰਮੀ", ruttEn: "☀️ Peak Summer" },
-    { pa: "ਸਾਵਣ", en: "Sawan", shortEn: "Saw", startM: 6, startD: 16, ruttPa: "🌧️ ਬਰਸਾਤ ਰੁੱਤ", ruttEn: "🌧️ Monsoon" },
-    { pa: "ਭਾਦੋਂ", en: "Bhadon", shortEn: "Bha", startM: 7, startD: 16, ruttPa: "🌦️ ਬਰਸਾਤ / ਹੁੰਮਸ", ruttEn: "🌦️ Late Monsoon" },
-    { pa: "ਅੱਸੂ", en: "Assu", shortEn: "Ass", startM: 8, startD: 15, ruttPa: "🍂 ਸ਼ਰਦ ਰੁੱਤ", ruttEn: "🍂 Autumn" },
-    { pa: "ਕੱਤਕ", en: "Katak", shortEn: "Kat", startM: 9, startD: 15, ruttPa: "🪔 ਸੁਹਾਵਣੀ ਸ਼ਰਦ", ruttEn: "🪔 Festive Autumn" },
-    { pa: "ਮੱਘਰ", en: "Maghar", shortEn: "Mag", startM: 10, startD: 14, ruttPa: "❄️ ਹੇਮੰਤ / ਠੰਢ", ruttEn: "❄️ Early Winter" },
-    { pa: "ਪੋਹ", en: "Poh", shortEn: "Poh", startM: 11, startD: 14, ruttPa: "❄️ ਕੜਾਕੇ ਦੀ ਸਰਦੀ", ruttEn: "❄️ Deep Winter" },
-    { pa: "ਮਾਘ", en: "Magh", shortEn: "Mgh", startM: 0, startD: 13, ruttPa: "🔥 ਸ਼ਿਸ਼ਿਰ / ਸਰਦੀ", ruttEn: "🔥 Late Winter" },
-    { pa: "ਫੱਗਣ", en: "Phagan", shortEn: "Pha", startM: 1, startD: 12, ruttPa: "🌼 ਬਸੰਤ ਦੀ ਆਮਦ", ruttEn: "🌼 Pre-Spring" }
+    { pa: "ਚੇਤ", en: "Chet", shortEn: "Cht", rashiDeg: 330, startM: 2, startD: 14, ruttPa: "🌸 ਬਸੰਤ ਰੁੱਤ", ruttEn: "🌸 Spring (Basant)" },
+    { pa: "ਵੈਸਾਖ", en: "Vaisakh", shortEn: "Vai", rashiDeg: 0, startM: 3, startD: 14, ruttPa: "🌾 ਬਸੰਤ / ਵਾਢੀ", ruttEn: "🌾 Harvest Spring" },
+    { pa: "ਜੇਠ", en: "Jeth", shortEn: "Jet", rashiDeg: 30, startM: 4, startD: 15, ruttPa: "☀️ ਗਰਮੀ ਰੁੱਤ", ruttEn: "☀️ Early Summer" },
+    { pa: "ਹਾੜ੍ਹ", en: "Harh", shortEn: "Har", rashiDeg: 60, startM: 5, startD: 15, ruttPa: "☀️ ਤਪਦੀ ਗਰਮੀ", ruttEn: "☀️ Peak Summer" },
+    { pa: "ਸਾਵਣ", en: "Sawan", shortEn: "Saw", rashiDeg: 90, startM: 6, startD: 16, ruttPa: "🌧️ ਬਰਸਾਤ ਰੁੱਤ", ruttEn: "🌧️ Monsoon" },
+    { pa: "ਭਾਦੋਂ", en: "Bhadon", shortEn: "Bha", rashiDeg: 120, startM: 7, startD: 17, ruttPa: "🌦️ ਬਰਸਾਤ / ਹੁੰਮਸ", ruttEn: "🌦️ Late Monsoon" },
+    { pa: "ਅੱਸੂ", en: "Assu", shortEn: "Ass", rashiDeg: 150, startM: 8, startD: 17, ruttPa: "🍂 ਸ਼ਰਦ ਰੁੱਤ", ruttEn: "🍂 Autumn" },
+    { pa: "ਕੱਤਕ", en: "Katak", shortEn: "Kat", rashiDeg: 180, startM: 9, startD: 17, ruttPa: "🪔 ਸੁਹਾਵਣੀ ਸ਼ਰਦ", ruttEn: "🪔 Festive Autumn" },
+    { pa: "ਮੱਘਰ", en: "Maghar", shortEn: "Mag", rashiDeg: 210, startM: 10, startD: 16, ruttPa: "❄️ ਹੇਮੰਤ / ਠੰਢ", ruttEn: "❄️ Early Winter" },
+    { pa: "ਪੋਹ", en: "Poh", shortEn: "Poh", rashiDeg: 240, startM: 11, startD: 16, ruttPa: "❄️ ਕੜਾਕੇ ਦੀ ਸਰਦੀ", ruttEn: "❄️ Deep Winter" },
+    { pa: "ਮਾਘ", en: "Magh", shortEn: "Mgh", rashiDeg: 270, startM: 0, startD: 14, ruttPa: "🔥 ਸ਼ਿਸ਼ਿਰ / ਸਰਦੀ", ruttEn: "🔥 Late Winter" },
+    { pa: "ਫੱਗਣ", en: "Phagan", shortEn: "Pha", rashiDeg: 300, startM: 1, startD: 13, ruttPa: "🌼 ਬਸੰਤ ਦੀ ਆਮਦ", ruttEn: "🌼 Pre-Spring" }
   ];
 
   const GREG_MONTHS = [
@@ -1753,24 +1935,15 @@
     { pa: "ਵਿਦਿਆ ਵੀਚਾਰੀ ਤਾਂ ਪਰਉਪਕਾਰੀ।", en: "True wisdom inspires selfless service to humanity." }
   ];
 
+  // Solar-fixed SGPC / Punjabi events (by Desi month index & day); lunar Gurpurabs & festivals are computed astronomically below
   const FIXED_NS_EVENTS = [
-    [0, 1, "gurpurab", "⭐", "ਨਾਨਕਸ਼ਾਹੀ ਨਵਾਂ ਸਾਲ · ਗੁਰਗੱਦੀ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ", "Nanakshahi New Year · Gurgaddi Guru Har Rai Ji", "ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ਦਾ ਪਹਿਲਾ ਦਿਨ (1 ਚੇਤ)", "First day of the Nanakshahi New Year (1 Chet)"],
-    [1, 1, "gurpurab", "🌾", "ਵੈਸਾਖੀ · ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ", "Vaisakhi · Khalsa Sajna Divas", "1699 ਵਿੱਚ ਖ਼ਾਲਸਾ ਪੰਥ ਦੀ ਸਾਜਨਾ ਤੇ ਪੰਜਾਬ ਦਾ ਵਾਢੀ ਦਾ ਤਿਉਹਾਰ", "Creation of the Khalsa (1699) & Punjabi harvest festival"],
-    [1, 5, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਤੇ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", "Parkash Guru Angad Dev Ji & Guru Tegh Bahadur Ji", "ਦੂਜੇ ਤੇ ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", "Birth anniversary of Guru Angad Dev Ji & Guru Tegh Bahadur Ji"],
-    [2, 9, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "Parkash Guru Amar Das Ji", "ਤੀਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 3rd Guru, Guru Amar Das Ji"],
-    [3, 2, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", "Shaheedi Guru Arjan Dev Ji", "ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ", "Martyrdom day of the 5th Guru, Guru Arjan Dev Ji"],
-    [3, 21, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ", "Parkash Guru Hargobind Sahib Ji", "ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਮੀਰੀ-ਪੀਰੀ ਦੇ ਮਾਲਕ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 6th Guru, Guru Hargobind Sahib Ji"],
-    [4, 8, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ", "Parkash Guru Harkrishan Sahib Ji", "ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 8th Guru, Guru Harkrishan Sahib Ji"],
-    [5, 17, "gurpurab", "⭐", "ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", "First Parkash Sri Guru Granth Sahib Ji", "ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਵਿਖੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਦਾ ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ (1604)", "First installation of Adi Granth at Sri Harmandir Sahib (1604)"],
-    [6, 25, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "Parkash Guru Ram Das Ji", "ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਤੇ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਦੇ ਬਾਨੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 4th Guru & founder of Amritsar"],
-    [7, 6, "gurpurab", "⭐", "ਗੁਰਗੱਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", "Gurgaddi Divas Sri Guru Granth Sahib Ji", "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਨੂੰ ਸਦੀਵੀ ਗੁਰਗੱਦੀ ਪ੍ਰਾਪਤ ਹੋਈ", "Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji"],
-    [8, 11, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", "Shaheedi Guru Tegh Bahadur Ji", "ਹਿੰਦ ਦੀ ਚਾਦਰ ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ", "Martyrdom day of the 9th Guru, Guru Tegh Bahadur Ji"],
-    [9, 8, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ (ਚਮਕੌਰ ਸਾਹਿਬ)", "Shaheedi Vadde Sahibzade (Chamkaur Sahib)", "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦੀ ਸ਼ਹਾਦਤ", "Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji"],
-    [9, 13, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ", "Shaheedi Chhote Sahibzade & Mata Gujri Ji", "ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ, ਬਾਬਾ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਸ਼ਹਾਦਤ", "Martyrdom of Baba Zorawar Singh Ji, Baba Fateh Singh Ji & Mata Gujri Ji"],
-    [9, 23, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ", "Parkash Guru Gobind Singh Ji", "ਦਸਮੇਸ਼ ਪਿਤਾ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", "Birth anniversary of the 10th Guru, Guru Gobind Singh Ji"],
-    [10, 1, "festival", "🔥", "ਲੋਹੜੀ", "Lohri", "ਪੰਜਾਬ ਦਾ ਪ੍ਰਸਿੱਧ ਸਰਦੀਆਂ ਦਾ ਤਿਉਹਾਰ — ਅੱਗ, ਰਿਉੜੀਆਂ ਤੇ ਖੁਸ਼ੀਆਂ", "Iconic Punjabi winter bonfire festival celebrated across Punjab"],
-    [10, 1, "gurpurab", "⭐", "ਮਾਘੀ (ਚਾਲੀ ਮੁਕਤੇ)", "Maghi (Chali Mukte)", "ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਵਿਖੇ ਚਾਲੀ ਮੁਕਤਿਆਂ ਦੀ ਸ਼ਹੀਦੀ ਯਾਦਗਾਰ", "Commemoration of the 40 Mukte at Sri Muktsar Sahib"],
-    [10, 19, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ", "Parkash Guru Har Rai Ji", "ਸੱਤਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 7th Guru, Guru Har Rai Ji"]
+    [0, 1, "gurpurab", "⭐", "ਨਾਨਕਸ਼ਾਹੀ ਨਵਾਂ ਸਾਲ (1 ਚੇਤ)", "Nanakshahi New Year (1 Chet)", "ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ਦਾ ਪਹਿਲਾ ਦਿਨ", "First day of the Nanakshahi New Year", "nanakshahi_new_year"],
+    [1, 1, "gurpurab", "🌾", "ਵੈਸਾਖੀ · ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ", "Vaisakhi · Khalsa Sajna Divas", "1699 ਵਿੱਚ ਖ਼ਾਲਸਾ ਪੰਥ ਦੀ ਸਾਜਨਾ ਤੇ ਪੰਜਾਬ ਦਾ ਵਾਢੀ ਦਾ ਤਿਉਹਾਰ", "Creation of the Khalsa (1699) & Punjabi harvest festival", "vaisakhi"],
+    [1, 5, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "Parkash Sri Guru Angad Dev Ji", "ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 2nd Guru, Sri Guru Angad Dev Ji", "gp_angad"],
+    [9, 8, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ (ਚਮਕੌਰ ਸਾਹਿਬ)", "Shaheedi Vadde Sahibzade (Chamkaur Sahib)", "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦੀ ਸ਼ਹਾਦਤ (8 ਪੋਹ)", "Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)", "shaheedi_vadde_sahibzade"],
+    [9, 13, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ", "Shaheedi Chhote Sahibzade & Mata Gujri Ji", "ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ, ਬਾਬਾ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਸ਼ਹਾਦਤ (13 ਪੋਹ)", "Martyrdom of Baba Zorawar Singh Ji, Baba Fateh Singh Ji & Mata Gujri Ji (13 Poh)", "shaheedi_chhote_sahibzade"],
+    [10, 1, "gurpurab", "⭐", "ਮਾਘੀ (ਚਾਲੀ ਮੁਕਤੇ)", "Maghi (Chali Mukte)", "ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਵਿਖੇ ਚਾਲੀ ਮੁਕਤਿਆਂ ਦੀ ਸ਼ਹੀਦੀ ਯਾਦਗਾਰ (1 ਮਾਘ)", "Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)", "maghi"],
+    [10, 19, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ", "Parkash Sri Guru Har Rai Ji", "ਸੱਤਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 7th Guru, Sri Guru Har Rai Ji", "gp_harrai"]
   ];
 
   // === Storage ===
@@ -1813,36 +1986,12 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
-  // === Nanakshahi Conversion ===
-  function isGregLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
-  function nanakshahiMonthLength(nsYear, nsMonthIdx) {
-    if (nsMonthIdx <= 4) return 31;
-    if (nsMonthIdx <= 10) return 30;
-    return isGregLeap(nsYear + 1469) ? 31 : 30;
-  }
-
-  function gregorianToNanakshahi(y, m, d) {
-    let nsYear, nsMonthIdx, nsDay;
-    if (m === 0) { nsYear = y - 1469; if (d <= 12) { nsMonthIdx = 9; nsDay = d + 18; } else { nsMonthIdx = 10; nsDay = d - 12; } }
-    else if (m === 1) { nsYear = y - 1469; if (d <= 11) { nsMonthIdx = 10; nsDay = d + 19; } else { nsMonthIdx = 11; nsDay = d - 11; } }
-    else if (m === 2) { if (d <= 13) { nsYear = y - 1469; nsMonthIdx = 11; nsDay = d + (isGregLeap(y) ? 18 : 17); } else { nsYear = y - 1468; nsMonthIdx = 0; nsDay = d - 13; } }
-    else if (m === 3) { nsYear = y - 1468; if (d <= 13) { nsMonthIdx = 0; nsDay = d + 18; } else { nsMonthIdx = 1; nsDay = d - 13; } }
-    else if (m === 4) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 1; nsDay = d + 17; } else { nsMonthIdx = 2; nsDay = d - 14; } }
-    else if (m === 5) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 2; nsDay = d + 17; } else { nsMonthIdx = 3; nsDay = d - 14; } }
-    else if (m === 6) { nsYear = y - 1468; if (d <= 15) { nsMonthIdx = 3; nsDay = d + 16; } else { nsMonthIdx = 4; nsDay = d - 15; } }
-    else if (m === 7) { nsYear = y - 1468; if (d <= 15) { nsMonthIdx = 4; nsDay = d + 16; } else { nsMonthIdx = 5; nsDay = d - 15; } }
-    else if (m === 8) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 5; nsDay = d + 16; } else { nsMonthIdx = 6; nsDay = d - 14; } }
-    else if (m === 9) { nsYear = y - 1468; if (d <= 14) { nsMonthIdx = 6; nsDay = d + 16; } else { nsMonthIdx = 7; nsDay = d - 14; } }
-    else if (m === 10) { nsYear = y - 1468; if (d <= 13) { nsMonthIdx = 7; nsDay = d + 17; } else { nsMonthIdx = 8; nsDay = d - 13; } }
-    else { nsYear = y - 1468; if (d <= 13) { nsMonthIdx = 8; nsDay = d + 17; } else { nsMonthIdx = 9; nsDay = d - 13; } }
-    return { nsYear, nsMonthIdx, nsDay };
-  }
-
-  function nanakshahiToGregorian(nsYear, nsMonthIdx, nsDay) {
-    const info = DESI_MONTHS[nsMonthIdx];
-    const gregYear = nsMonthIdx <= 9 ? nsYear + 1468 : nsYear + 1469;
-    return new Date(gregYear, info.startM, info.startD + (nsDay - 1));
-  }
+  // === Astronomical Core: SGPC / Punjabi Bikrami Solar Sankranti & Exact Lunar Tithi (IST / Amritsar) ===
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const samvatCache = new Map();
+  const lunarYearCache = new Map();
+  const RASHI_MONTH = ["Vaisakh", "Jeth", "Harh", "Sawan", "Bhadon", "Assu", "Katak", "Maghar", "Poh", "Magh", "Phagan", "Chet"];
 
   function dateKey(y, m, d) { return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`; }
   function parseDateKey(key) { const [y, m, d] = key.split("-").map(Number); return { y, m: m - 1, d }; }
@@ -1850,14 +1999,154 @@
     return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
 
-  // === Moon Phase Display for Any Day ===
+  function jdUTC(y, m, d, hUTC = 0) {
+    return Date.UTC(y, m, d) / 86400000 + 2440587.5 + hUTC / 24;
+  }
+
+  function jdeToISTParts(jde) {
+    const ms = (jde - 2440587.5) * 86400000 + 5.5 * 3600000;
+    const dt = new Date(ms);
+    const y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
+    const hh = dt.getUTCHours(), mm = dt.getUTCMinutes();
+    const ampm = hh >= 12 ? "PM" : "AM";
+    const h12 = hh % 12 || 12;
+    return { y, m, d, hh, mm, key: dateKey(y, m, d), timeStr: `${h12}:${String(mm).padStart(2, "0")} ${ampm} IST`, ms };
+  }
+
+  function sunApparentLon(jd) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * DEG;
+    const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+            + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+            + 0.000289 * Math.sin(3 * M);
+    const omega = (125.04 - 1934.136 * T) * DEG;
+    return ((L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) % 360 + 360) % 360;
+  }
+
+  function sunSiderealLon(jd) {
+    const T = (jd - 2451545.0) / 36525.0;
+    // Lahiri Chitrapaksha Ayanamsa
+    const ayan = 23.853056 + (50.290966 / 3600) * (T * 100);
+    return ((sunApparentLon(jd) - ayan) % 360 + 360) % 360;
+  }
+
+  // High-accuracy Moon apparent ecliptic longitude (Meeus Ch.47 main terms)
+  function moonLon(jd) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T;
+    const D  = (297.8501921 + 445267.1114034 * T - 0.0018819 * T * T) * DEG;
+    const M  = (357.5291092 + 35999.0502909 * T - 0.0001536 * T * T) * DEG;
+    const Mp = (134.9633964 + 477198.8675055 * T + 0.0087414 * T * T) * DEG;
+    const F  = (93.2720950  + 483202.0175233 * T - 0.0036539 * T * T) * DEG;
+    const E  = 1 - 0.002516 * T - 0.0000074 * T * T;
+    const s = 6.288774 * Math.sin(Mp) + 1.274027 * Math.sin(2 * D - Mp) + 0.658314 * Math.sin(2 * D)
+      + 0.213618 * Math.sin(2 * Mp) - 0.185116 * E * Math.sin(M) - 0.114332 * Math.sin(2 * F)
+      + 0.058793 * Math.sin(2 * D - 2 * Mp) + 0.057066 * E * Math.sin(2 * D - M - Mp) + 0.053322 * Math.sin(2 * D + Mp)
+      + 0.045758 * E * Math.sin(2 * D - M) - 0.040923 * E * Math.sin(M - Mp) - 0.034720 * Math.sin(D)
+      - 0.030383 * E * Math.sin(M + Mp) + 0.015327 * Math.sin(2 * D - 2 * F) - 0.012528 * Math.sin(Mp + 2 * F)
+      + 0.010980 * Math.sin(Mp - 2 * F) + 0.010675 * Math.sin(4 * D - Mp) + 0.010034 * Math.sin(3 * Mp)
+      + 0.008548 * Math.sin(4 * D - 2 * Mp) - 0.007888 * E * Math.sin(2 * D + M - Mp) - 0.006766 * E * Math.sin(2 * D + M)
+      - 0.005163 * Math.sin(D - Mp) + 0.004987 * E * Math.sin(D + M) + 0.004036 * E * Math.sin(2 * D - M + Mp);
+    return ((Lp + s) % 360 + 360) % 360;
+  }
+
+  // Amritsar (31.634 N, 74.872 E) sunrise, noon & sunset JD
+  function amritsarSun(y, m, d) {
+    const doy = Math.floor((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 86400000);
+    const decl = 23.44 * Math.sin((360 / 365 * (doy - 81)) * DEG) * DEG;
+    const lat = 31.634 * DEG;
+    const cosH = (Math.sin(-0.833 * DEG) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
+    const Hdeg = Math.acos(Math.max(-1, Math.min(1, cosH))) * RAD;
+    const noonIST = 12 + (82.5 - 74.872) / 15;
+    return {
+      srJD: jdUTC(y, m, d, noonIST - Hdeg / 15 - 5.5),
+      ssJD: jdUTC(y, m, d, noonIST + Hdeg / 15 - 5.5),
+      noonJD: jdUTC(y, m, d, noonIST - 5.5)
+    };
+  }
+
+  // Exact Sangrand (Sankranti) civil date using Amritsar Sunrise-to-Sunrise (Punjab Udayadina / SGPC Bikrami) rule
+  function findSangrandForMonth(gregYear, nsMonthIdx) {
+    const info = DESI_MONTHS[nsMonthIdx];
+    let lo = jdUTC(gregYear, info.startM, info.startD - 4);
+    let hi = jdUTC(gregYear, info.startM, info.startD + 4);
+    const diff = (lon) => {
+      let d = lon - info.rashiDeg;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      return d;
+    };
+    for (let i = 0; i < 42; i++) {
+      const mid = (lo + hi) / 2;
+      if (diff(sunSiderealLon(mid)) < 0) lo = mid; else hi = mid;
+    }
+    const jd = (lo + hi) / 2;
+    const ist = jdeToISTParts(jd);
+    const sun = amritsarSun(ist.y, ist.m, ist.d);
+    const obsDayNum = Math.floor(Date.UTC(ist.y, ist.m, ist.d - (jd < sun.srJD ? 1 : 0)) / 86400000);
+    const dt = new Date(obsDayNum * 86400000);
+    return {
+      dayNum: obsDayNum,
+      y: dt.getUTCFullYear(),
+      m: dt.getUTCMonth(),
+      d: dt.getUTCDate(),
+      timeStr: ist.timeStr
+    };
+  }
+
+  function getSamvatInfo(nsYear) {
+    if (samvatCache.has(nsYear)) return samvatCache.get(nsYear);
+    const starts = [];
+    for (let idx = 0; idx < 12; idx++) {
+      const gy = idx <= 9 ? nsYear + 1468 : nsYear + 1469;
+      starts.push(findSangrandForMonth(gy, idx));
+    }
+    const nextChet = findSangrandForMonth(nsYear + 1469, 0);
+    const lengths = [];
+    for (let idx = 0; idx < 12; idx++) {
+      const nextDayNum = idx < 11 ? starts[idx + 1].dayNum : nextChet.dayNum;
+      lengths.push(nextDayNum - starts[idx].dayNum);
+    }
+    const info = { nsYear, starts, lengths, endDayNum: nextChet.dayNum };
+    samvatCache.set(nsYear, info);
+    return info;
+  }
+
+  function nanakshahiMonthLength(nsYear, nsMonthIdx) {
+    return getSamvatInfo(nsYear).lengths[nsMonthIdx];
+  }
+
+  function gregorianToNanakshahi(y, m, d) {
+    const dayNum = Math.floor(Date.UTC(y, m, d) / 86400000);
+    let nsYear = m < 2 ? y - 1469 : y - 1468;
+    let sv = getSamvatInfo(nsYear);
+    if (dayNum < sv.starts[0].dayNum) { nsYear--; sv = getSamvatInfo(nsYear); }
+    else if (dayNum >= sv.endDayNum) { nsYear++; sv = getSamvatInfo(nsYear); }
+    let nsMonthIdx = 11;
+    for (let i = 0; i < 12; i++) {
+      const endN = i < 11 ? sv.starts[i + 1].dayNum : sv.endDayNum;
+      if (dayNum >= sv.starts[i].dayNum && dayNum < endN) {
+        nsMonthIdx = i;
+        break;
+      }
+    }
+    const nsDay = dayNum - sv.starts[nsMonthIdx].dayNum + 1;
+    return { nsYear, nsMonthIdx, nsDay };
+  }
+
+  function nanakshahiToGregorian(nsYear, nsMonthIdx, nsDay) {
+    const sv = getSamvatInfo(nsYear);
+    const start = sv.starts[nsMonthIdx];
+    const dt = new Date((start.dayNum + (nsDay - 1)) * 86400000);
+    return new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+  }
+
+  // === Exact Moon Phase Display for Any Day ===
   function getMoonPhaseInfo(y, m, d) {
-    const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
-    const synodic = 29.530588861;
-    const noonIST = Date.UTC(y, m, d, 6, 30, 0);
-    let age = ((noonIST - refNewMoon) / 86400000) % synodic;
-    if (age < 0) age += synodic;
-    const frac = age / synodic;
+    const jdNoonIST = jdUTC(y, m, d, 6.5);
+    const elong = ((moonLon(jdNoonIST) - sunApparentLon(jdNoonIST)) % 360 + 360) % 360;
+    const frac = elong / 360;
     let icon = "🌑";
     if (frac < 0.03 || frac > 0.97) icon = "🌑";
     else if (frac < 0.22) icon = "🌒";
@@ -1876,99 +2165,110 @@
     };
   }
 
-  // === Astronomical Lunar Phases & Festivals (IST) ===
-  const DEG = Math.PI / 180;
-  const lunarYearCache = new Map();
-  const RASHI_MONTH = ["Vaisakh", "Jeth", "Harh", "Sawan", "Bhadon", "Assu", "Katak", "Maghar", "Poh", "Magh", "Phagan", "Chet"];
-
-  function lunarPhaseJDE(k) {
-    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
-    const JDE0 = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
-    const E = 1 - 0.002516 * T - 0.0000074 * T2;
-    const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * DEG;
-    const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * DEG;
-    const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * DEG;
-    const O = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * DEG;
-    const isFull = Math.abs(k - Math.floor(k) - 0.5) < 0.01;
-    const corr =
-      (isFull ? -0.40614 : -0.40720) * Math.sin(Mp) +
-      (isFull ? 0.17302 : 0.17241) * E * Math.sin(M) +
-      (isFull ? 0.01614 : 0.01608) * Math.sin(2 * Mp) +
-      (isFull ? 0.01043 : 0.01039) * Math.sin(2 * F) +
-      (isFull ? 0.00734 : 0.00739) * E * Math.sin(Mp - M) -
-      (isFull ? 0.00515 : 0.00514) * E * Math.sin(Mp + M) +
-      (isFull ? 0.00209 : 0.00208) * E * E * Math.sin(2 * M) -
-      0.00111 * Math.sin(Mp - 2 * F) -
-      0.00057 * Math.sin(Mp + 2 * F) +
-      0.00056 * E * Math.sin(2 * Mp + M) -
-      0.00042 * Math.sin(3 * Mp) +
-      0.00042 * E * Math.sin(M + 2 * F) +
-      0.00038 * E * Math.sin(M - 2 * F) -
-      0.00024 * E * Math.sin(2 * Mp - M) -
-      0.00017 * Math.sin(O);
-    return JDE0 + corr;
+  function findElongJD(approxJD, targetDeg) {
+    let lo = approxJD - 2.2, hi = approxJD + 2.2;
+    const diff = (jd) => {
+      let e = ((moonLon(jd) - sunApparentLon(jd)) % 360 + 360) % 360;
+      let d = e - targetDeg;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      return d;
+    };
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (diff(mid) < 0) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
   }
 
-  function sunSiderealLon(jde) {
-    const T = (jde - 2451545.0) / 36525.0;
-    const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
-    const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * DEG;
-    const C = (1.914602 - 0.004817 * T) * Math.sin(M) + 0.019993 * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
-    const ayan = 23.853 + 1.39697 * T;
-    return ((L0 + C - ayan) % 360 + 360) % 360;
+  function findTithiDay(nmJD, tithiNum, mode = "sunrise") {
+    const approxJD = nmJD + (tithiNum - 0.5) * 0.98435;
+    const tStart = findElongJD(approxJD - 0.4, ((tithiNum - 1) * 12) % 360);
+    const tEnd = findElongJD(approxJD + 0.4, (tithiNum * 12) % 360);
+    const base = jdeToISTParts(approxJD);
+    for (const off of [-1, 0, 1]) {
+      const dt = new Date(Date.UTC(base.y, base.m, base.d + off));
+      const y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
+      const sun = amritsarSun(y, m, d);
+      let checkJD = sun.srJD;
+      if (mode === "noon") checkJD = sun.noonJD;
+      else if (mode === "afternoon") checkJD = sun.noonJD + 2.5 / 24;
+      else if (mode === "pradosh") checkJD = sun.ssJD + 0.75 / 24;
+      else if (mode === "moonrise") checkJD = sun.ssJD + 2.2 / 24;
+      else if (mode === "midnight") checkJD = jdUTC(y, m, d, 18.5); // 00:00 IST next night
+      if (checkJD >= tStart && checkJD < tEnd) return { y, m, d, key: dateKey(y, m, d) };
+    }
+    const mid = jdeToISTParts((tStart + tEnd) / 2);
+    return { y: mid.y, m: mid.m, d: mid.d, key: mid.key };
   }
 
-  function jdeToISTParts(jde) {
-    const ms = (jde - 2440587.5) * 86400000 + 5.5 * 3600000;
-    const dt = new Date(ms);
+  function nextDayParts(parts) {
+    const dt = new Date(Date.UTC(parts.y, parts.m, parts.d + 1));
     const y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
-    const hh = dt.getUTCHours(), mm = dt.getUTCMinutes();
-    const ampm = hh >= 12 ? "PM" : "AM";
-    const h12 = hh % 12 || 12;
-    return { y, m, d, key: dateKey(y, m, d), timeStr: `${h12}:${String(mm).padStart(2, "0")} ${ampm} IST`, ms };
+    return { y, m, d, key: dateKey(y, m, d) };
   }
 
   function getLunarEventsForYear(year) {
     if (lunarYearCache.has(year)) return lunarYearCache.get(year);
     const map = new Map();
-    const addEv = (key, ev) => { if (!map.has(key)) map.set(key, []); map.get(key).push(ev); };
+    const addEv = (parts, ev) => {
+      if (parts.y !== year) return;
+      if (!map.has(parts.key)) map.set(parts.key, []);
+      map.get(parts.key).push(ev);
+    };
     const kStart = Math.floor((year - 2000) * 12.3685) - 2;
 
     for (let i = 0; i < 17; i++) {
       const k = kStart + i;
-      const prevFM = lunarPhaseJDE(k - 0.5);
-      const nm1JDE = lunarPhaseJDE(k);
-      const fmJDE = lunarPhaseJDE(k + 0.5);
-      const nm2JDE = lunarPhaseJDE(k + 1);
+      const nm1JDE = findElongJD(2451550.09766 + 29.530588861 * k, 0);
+      const fmJDE = findElongJD(2451550.09766 + 29.530588861 * (k + 0.5), 180);
+      const nm2JDE = findElongJD(2451550.09766 + 29.530588861 * (k + 1), 0);
       const nm = jdeToISTParts(nm1JDE), fm = jdeToISTParts(fmJDE);
 
-      if (nm.y === year) addEv(nm.key, { type: "massya", icon: "🌑", pa: "ਮੱਸਿਆ", en: "Massya (New Moon)", paDesc: `ਮੱਸਿਆ ਦਾ ਸਿਖਰ: ${nm.timeStr}`, enDesc: `New Moon peak at ${nm.timeStr}` });
-      if (fm.y === year) addEv(fm.key, { type: "puranmashi", icon: "🌕", pa: "ਪੂਰਨਮਾਸ਼ੀ", en: "Puranmashi (Full Moon)", paDesc: `ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਸਿਖਰ: ${fm.timeStr}`, enDesc: `Full Moon peak at ${fm.timeStr}` });
+      addEv(nm, { id: "massya", type: "massya", icon: "🌑", pa: "ਮੱਸਿਆ", en: "Massya (New Moon)", paDesc: `ਮੱਸਿਆ ਦਾ ਸਿਖਰ: ${nm.timeStr}`, enDesc: `New Moon peak at ${nm.timeStr}` });
+      addEv(fm, { id: "puranmashi", type: "puranmashi", icon: "🌕", pa: "ਪੂਰਨਮਾਸ਼ੀ", en: "Puranmashi (Full Moon)", paDesc: `ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਸਿਖਰ: ${fm.timeStr}`, enDesc: `Full Moon peak at ${fm.timeStr}` });
 
       const r1 = Math.floor(sunSiderealLon(nm1JDE) / 30);
       const r2 = Math.floor(sunSiderealLon(nm2JDE) / 30);
-      if (r1 !== r2) {
+      if (r1 !== r2) { // Skip Adhik Maas (leap lunar month) automatically
         const mn = RASHI_MONTH[r1];
-        if (mn === "Magh") {
-          const bp = jdeToISTParts(nm1JDE + 4.3);
-          if (bp.y === year) addEv(bp.key, { type: "festival", icon: "🌼", pa: "ਬਸੰਤ ਪੰਚਮੀ", en: "Basant Panchami", paDesc: "ਬਸੰਤ ਰੁੱਤ ਦੀ ਆਮਦ, ਪੀਲੇ ਰੰਗ ਤੇ ਪਤੰਗਬਾਜ਼ੀ ਦਾ ਪੰਜਾਬੀ ਤਿਉਹਾਰ", enDesc: "Punjabi festival of spring, yellow attire, and kite flying" });
-        } else if (mn === "Phagan") {
-          if (fm.y === year) addEv(fm.key, { type: "festival", icon: "🎨", pa: "ਹੋਲੀ", en: "Holi", paDesc: "ਰੰਗਾਂ ਅਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ (ਫੱਗਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Festival of colours on Phagan Puranmashi" });
-          const hola = jdeToISTParts(fmJDE + 1);
-          if (hola.y === year) addEv(hola.key, { type: "gurpurab", icon: "⚔️", pa: "ਹੋਲਾ ਮਹੱਲਾ", en: "Hola Mohalla", paDesc: "ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਦਾ ਖ਼ਾਲਸਾਈ ਜੋੜ ਮੇਲਾ ਤੇ ਬਹਾਦਰੀ ਦਾ ਤਿਉਹਾਰ", enDesc: "Sikh festival of martial spirit at Sri Anandpur Sahib" });
+        if (mn === "Chet") {
+          addEv(findTithiDay(nm1JDE, 20, "sunrise"), { id: "gp_teghbahadur_parkash", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", en: "Parkash Sri Guru Tegh Bahadur Ji", paDesc: "ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਵਦੀ 5)", enDesc: "Birth anniversary of the 9th Guru, Sri Guru Tegh Bahadur Ji" });
+          addEv(findTithiDay(nm1JDE, 22, "sunrise"), { id: "gp_arjan_parkash", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Arjan Dev Ji", paDesc: "ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਵਦੀ 7)", enDesc: "Birth anniversary of the 5th Guru, Sri Guru Arjan Dev Ji" });
+        } else if (mn === "Vaisakh") {
+          addEv(findTithiDay(nm1JDE, 14, "sunrise"), { id: "gp_amardas", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", en: "Parkash Sri Guru Amar Das Ji", paDesc: "ਤੀਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਸੁਦੀ 14)", enDesc: "Birth anniversary of the 3rd Guru, Sri Guru Amar Das Ji" });
+        } else if (mn === "Jeth") {
+          addEv(findTithiDay(nm1JDE, 4, "sunrise"), { id: "gp_arjan_shaheedi", type: "gurpurab", icon: "⭐", pa: "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", en: "Shaheedi Sri Guru Arjan Dev Ji", paDesc: "ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ (ਜੇਠ ਸੁਦੀ 4)", enDesc: "Martyrdom day of the 5th Guru, Sri Guru Arjan Dev Ji" });
+          addEv(findTithiDay(nm1JDE, 21, "sunrise"), { id: "gp_hargobind", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ", en: "Parkash Sri Guru Hargobind Sahib Ji", paDesc: "ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਮੀਰੀ-ਪੀਰੀ ਦੇ ਮਾਲਕ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਹਾੜ੍ਹ ਵਦੀ 6)", enDesc: "Birth anniversary of the 6th Guru, Sri Guru Hargobind Sahib Ji" });
+        } else if (mn === "Harh") {
+          addEv(findTithiDay(nm1JDE, 23, "sunrise"), { id: "gp_harkrishan", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ", en: "Parkash Sri Guru Harkrishan Sahib Ji", paDesc: "ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਸਾਵਣ ਵਦੀ 8)", enDesc: "Birth anniversary of the 8th Guru, Sri Guru Harkrishan Sahib Ji" });
         } else if (mn === "Sawan") {
-          const teeyan = jdeToISTParts(nm1JDE + 2.4);
-          if (teeyan.y === year) addEv(teeyan.key, { type: "festival", icon: "🌿", pa: "ਤੀਆਂ (ਤੀਜ)", en: "Teeyan (Teej)", paDesc: "ਸਾਵਣ ਮਹੀਨੇ ਵਿੱਚ ਪੰਜਾਬਣਾਂ ਦਾ ਪੀਂਘਾਂ, ਗਿੱਧੇ ਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Punjabi monsoon festival of swings, Giddha, and family gatherings" });
-          if (fm.y === year) addEv(fm.key, { type: "festival", icon: "🧵", pa: "ਰੱਖੜੀ (ਰਕਸ਼ਾ ਬੰਧਨ)", en: "Rakhri (Raksha Bandhan)", paDesc: "ਭੈਣ-ਭਰਾ ਦੇ ਪਿਆਰ ਦਾ ਤਿਉਹਾਰ (ਸਾਵਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Festival celebrating the bond between sisters and brothers" });
+          addEv(findTithiDay(nm1JDE, 3, "sunrise"), { id: "teeyan", type: "festival", icon: "🌿", pa: "ਤੀਆਂ (ਹਰਿਆਲੀ ਤੀਜ)", en: "Teeyan (Hariyali Teej)", paDesc: "ਸਾਵਣ ਮਹੀਨੇ ਵਿੱਚ ਪੰਜਾਬਣਾਂ ਦਾ ਪੀਂਘਾਂ, ਗਿੱਧੇ ਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Punjabi monsoon festival of swings, Giddha, and family gatherings" });
+          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "rakhri", type: "festival", icon: "🧵", pa: "ਰੱਖੜੀ (ਰਕਸ਼ਾ ਬੰਧਨ)", en: "Rakhri (Raksha Bandhan)", paDesc: "ਭੈਣ-ਭਰਾ ਦੇ ਪਿਆਰ ਦਾ ਤਿਉਹਾਰ (ਸਾਵਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Festival celebrating the bond between sisters and brothers" });
+          addEv(findTithiDay(nm1JDE, 23, "midnight"), { id: "janmashtami", type: "festival", icon: "🦚", pa: "ਜਨਮ ਅਸ਼ਟਮੀ", en: "Janmashtami", paDesc: "ਭਗਵਾਨ ਸ੍ਰੀ ਕ੍ਰਿਸ਼ਨ ਜਨਮ ਅਸ਼ਟਮੀ (ਭਾਦੋਂ ਵਦੀ 8)", enDesc: "Celebration of Krishna Janmashtami" });
+        } else if (mn === "Bhadon") {
+          addEv(findTithiDay(nm1JDE, 1, "sunrise"), { id: "sggs_first_parkash", type: "gurpurab", icon: "⭐", pa: "ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", en: "First Parkash Sri Guru Granth Sahib Ji", paDesc: "ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਵਿਖੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਦਾ ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ (ਭਾਦੋਂ ਸੁਦੀ 1)", enDesc: "First installation of Adi Granth at Sri Harmandir Sahib (1604)" });
         } else if (mn === "Assu") {
-          const dussehra = jdeToISTParts(nm1JDE + 9.5);
-          if (dussehra.y === year) addEv(dussehra.key, { type: "festival", icon: "🏹", pa: "ਦੁਸਹਿਰਾ (ਵਿਜੈਦਸ਼ਮੀ)", en: "Dussehra (Vijayadashami)", paDesc: "ਬੁਰਾਈ ਉੱਤੇ ਚੰਗਿਆਈ ਦੀ ਜਿੱਤ ਦਾ ਤਿਉਹਾਰ", enDesc: "Festival celebrating the victory of good over evil" });
+          addEv(findTithiDay(nm1JDE, 10, "afternoon"), { id: "dussehra", type: "festival", icon: "🏹", pa: "ਦੁਸਹਿਰਾ (ਵਿਜੈਦਸ਼ਮੀ)", en: "Dussehra (Vijayadashami)", paDesc: "ਬੁਰਾਈ ਉੱਤੇ ਚੰਗਿਆਈ ਦੀ ਜਿੱਤ ਦਾ ਤਿਉਹਾਰ (ਅੱਸੂ ਸੁਦੀ 10)", enDesc: "Festival celebrating the victory of good over evil" });
+          addEv(findTithiDay(nm1JDE, 17, "sunrise"), { id: "gp_ramdas", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", en: "Parkash Sri Guru Ram Das Ji", paDesc: "ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਤੇ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਦੇ ਬਾਨੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਕੱਤਕ ਵਦੀ 2)", enDesc: "Birth anniversary of the 4th Guru & founder of Amritsar" });
+          addEv(findTithiDay(nm1JDE, 19, "moonrise"), { id: "karwa_chauth", type: "festival", icon: "🌙", pa: "ਕਰਵਾ ਚੌਥ", en: "Karwa Chauth", paDesc: "ਪੰਜਾਬ ਅਤੇ ਉੱਤਰ ਭਾਰਤ ਵਿੱਚ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਪਰੰਪਰਾਗਤ ਵਰਤ (ਕੱਤਕ ਵਦੀ 4)", enDesc: "Traditional Punjabi & North Indian fasting festival" });
         } else if (mn === "Katak") {
-          const karwa = jdeToISTParts(prevFM + 3.4);
-          if (karwa.y === year) addEv(karwa.key, { type: "festival", icon: "🌙", pa: "ਕਰਵਾ ਚੌਥ", en: "Karwa Chauth", paDesc: "ਪੰਜਾਬ ਅਤੇ ਉੱਤਰ ਭਾਰਤ ਵਿੱਚ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਪਰੰਪਰਾਗਤ ਵਰਤ", enDesc: "Traditional Punjabi & North Indian fasting festival" });
-          const diwali = jdeToISTParts(nm1JDE - 0.25);
-          if (diwali.y === year) addEv(diwali.key, { type: "gurpurab", icon: "🪔", pa: "ਬੰਦੀ ਛੋੜ ਦਿਵਸ · ਦੀਵਾਲੀ", en: "Bandi Chhor Divas · Diwali", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗਵਾਲੀਅਰ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਤੇ ਦੀਪਮਾਲਾ", enDesc: "Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Lights" });
-          if (fm.y === year) addEv(fm.key, { type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Nanak Dev Ji (Gurpurab)", paDesc: "ਕੱਤਕ ਦੀ ਪੂਰਨਮਾਸ਼ੀ · ਪਹਿਲੇ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", enDesc: "Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji" });
+          addEv(findTithiDay(nm1JDE - 29.53, 30, "pradosh"), { id: "diwali", type: "gurpurab", icon: "🪔", pa: "ਬੰਦੀ ਛੋੜ ਦਿਵਸ · ਦੀਵਾਲੀ", en: "Bandi Chhor Divas · Diwali", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗਵਾਲੀਅਰ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਤੇ ਦੀਪਮਾਲਾ", enDesc: "Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Lights" });
+          addEv(findTithiDay(nm1JDE, 2, "sunrise"), { id: "sggs_gurgaddi", type: "gurpurab", icon: "⭐", pa: "ਗੁਰਗੱਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", en: "Gurgaddi Divas Sri Guru Granth Sahib Ji", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਨੂੰ ਸਦੀਵੀ ਗੁਰਗੱਦੀ ਪ੍ਰਾਪਤ ਹੋਈ (ਕੱਤਕ ਸੁਦੀ 2)", enDesc: "Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji" });
+          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "gp_nanak", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Nanak Dev Ji (Gurpurab)", paDesc: "ਕੱਤਕ ਦੀ ਪੂਰਨਮਾਸ਼ੀ · ਪਹਿਲੇ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", enDesc: "Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji" });
+        } else if (mn === "Maghar") {
+          addEv(findTithiDay(nm1JDE, 5, "sunrise"), { id: "gp_teghbahadur_shaheedi", type: "gurpurab", icon: "⭐", pa: "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", en: "Shaheedi Sri Guru Tegh Bahadur Ji", paDesc: "ਹਿੰਦ ਦੀ ਚਾਦਰ ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ (ਮੱਘਰ ਸੁਦੀ 5)", enDesc: "Martyrdom day of the 9th Guru, Sri Guru Tegh Bahadur Ji" });
+        } else if (mn === "Poh") {
+          addEv(findTithiDay(nm1JDE, 7, "sunrise"), { id: "gp_gobindsingh", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ", en: "Parkash Sri Guru Gobind Singh Ji", paDesc: "ਦਸਮੇਸ਼ ਪਿਤਾ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਪੋਹ ਸੁਦੀ 7)", enDesc: "Birth anniversary of the 10th Guru, Sri Guru Gobind Singh Ji" });
+        } else if (mn === "Magh") {
+          addEv(findTithiDay(nm1JDE, 5, "noon"), { id: "basant_panchami", type: "festival", icon: "🌼", pa: "ਬਸੰਤ ਪੰਚਮੀ", en: "Basant Panchami", paDesc: "ਬਸੰਤ ਰੁੱਤ ਦੀ ਆਮਦ, ਪੀਲੇ ਰੰਗ ਤੇ ਪਤੰਗਬਾਜ਼ੀ ਦਾ ਪੰਜਾਬੀ ਤਿਉਹਾਰ (ਮਾਘ ਸੁਦੀ 5)", enDesc: "Punjabi festival of spring, yellow attire, and kite flying" });
+          addEv(findTithiDay(nm1JDE, 29, "midnight"), { id: "maha_shivratri", type: "festival", icon: "🔱", pa: "ਮਹਾਂ ਸ਼ਿਵਰਾਤਰੀ", en: "Maha Shivratri", paDesc: "ਫੱਗਣ ਕ੍ਰਿਸ਼ਨ ਚਤੁਰਦਸ਼ੀ ਦਾ ਪਾਵਨ ਤਿਉਹਾਰ", enDesc: "Sacred festival of Maha Shivratri" });
+        } else if (mn === "Phagan") {
+          const holika = findTithiDay(nm1JDE, 15, "pradosh");
+          const holiDay = nextDayParts(holika);
+          addEv(holika, { id: "holika_dahan", type: "festival", icon: "🔥", pa: "ਹੋਲਿਕਾ ਦਹਨ", en: "Holika Dahan", paDesc: "ਫੱਗਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ ਦੀ ਸ਼ਾਮ ਹੋਲਿਕਾ ਦਹਨ", enDesc: "Bonfire evening on Phagan Puranmashi before Holi" });
+          addEv(holiDay, { id: "holi", type: "festival", icon: "🎨", pa: "ਹੋਲੀ", en: "Holi", paDesc: "ਰੰਗਾਂ ਅਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Festival of colours and joy" });
+          addEv(holiDay, { id: "hola_mohalla", type: "gurpurab", icon: "⚔️", pa: "ਹੋਲਾ ਮਹੱਲਾ", en: "Hola Mohalla", paDesc: "ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਦਾ ਖ਼ਾਲਸਾਈ ਜੋੜ ਮੇਲਾ ਤੇ ਬਹਾਦਰੀ ਦਾ ਤਿਉਹਾਰ (ਚੇਤ ਵਦੀ 1)", enDesc: "Sikh festival of martial spirit at Sri Anandpur Sahib" });
         }
       }
     }
@@ -1981,11 +2281,32 @@
     const events = [];
     if (ns.nsDay === 1) {
       const dm = DESI_MONTHS[ns.nsMonthIdx];
-      events.push({ type: "sangrand", icon: "🌅", pa: `ਸੰਗਰਾਂਦ · ${dm.pa}`, en: `Sangrand · ${dm.en}`, paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ`, enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear})` });
+      const sangTime = getSamvatInfo(ns.nsYear).starts[ns.nsMonthIdx].timeStr;
+      events.push({
+        id: "sangrand",
+        type: "sangrand",
+        icon: "🌅",
+        pa: `ਸੰਗਰਾਂਦ · ${dm.pa}`,
+        en: `Sangrand · ${dm.en}`,
+        paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ · ਸੰਕ੍ਰਾਂਤੀ: ${sangTime}`,
+        enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear}) · Sankranti: ${sangTime}`
+      });
+    }
+    // Lohri is always the last day of Poh (the evening before Magh Sangrand / Maghi)
+    if (ns.nsMonthIdx === 9 && ns.nsDay === nanakshahiMonthLength(ns.nsYear, 9)) {
+      events.push({
+        id: "lohri",
+        type: "festival",
+        icon: "🔥",
+        pa: "ਲੋਹੜੀ",
+        en: "Lohri",
+        paDesc: "ਪੋਹ ਮਹੀਨੇ ਦਾ ਆਖ਼ਰੀ ਦਿਨ · ਪੰਜਾਬ ਦਾ ਪ੍ਰਸਿੱਧ ਸਰਦੀਆਂ ਦਾ ਤਿਉਹਾਰ",
+        enDesc: "Last day of Poh · Iconic Punjabi winter bonfire festival"
+      });
     }
     for (const fe of FIXED_NS_EVENTS) {
       if (fe[0] === ns.nsMonthIdx && fe[1] === ns.nsDay) {
-        events.push({ type: fe[2], icon: fe[3], pa: fe[4], en: fe[5], paDesc: fe[6], enDesc: fe[7] });
+        events.push({ id: fe[8], type: fe[2], icon: fe[3], pa: fe[4], en: fe[5], paDesc: fe[6], enDesc: fe[7] });
       }
     }
     const lEvents = getLunarEventsForYear(y).get(dateKey(y, m, d));
@@ -2077,8 +2398,8 @@
     $("jump-go").textContent = t("ਜਾਓ", "Go");
     $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
-      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.3.1) · ਡਿਵੈਲਪਰ: japnoordev",
-      "Punjabi Calendar v1.3.1 · Developed by japnoordev"
+      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.3.2) · ਡਿਵੈਲਪਰ: japnoordev",
+      "Punjabi Calendar v1.3.2 · Developed by japnoordev"
     );
 
     $("btn-lang-pa").classList.toggle("active", state.lang === "pa");
@@ -2312,13 +2633,14 @@
     const gregTitle = state.lang === "pa" ? `${wd.pa}, ${d} ${gm.pa} ${y}` : `${wd.en}, ${d} ${gm.en} ${y}`;
 
     const eventsHtml = events.length
-      ? `<div class="detail-events">${events.map(ev => `
-          <div class="event-pill type-${ev.type}">
+      ? `<div class="detail-events">${events.map((ev, idx) => `
+          <div class="event-pill clickable type-${ev.type}" data-ev-idx="${idx}" role="button" tabindex="0">
             <div class="event-icon">${ev.icon}</div>
-            <div>
+            <div class="event-pill-main">
               <div class="event-title">${state.lang === "pa" ? ev.pa : ev.en}</div>
               <div class="event-desc">${state.lang === "pa" ? ev.paDesc : ev.enDesc}</div>
             </div>
+            <span class="event-pill-hint">📆 ${t("ਤਾਰੀਖ਼ਾਂ", "Dates")} ›</span>
           </div>
         `).join("")}</div>`
       : `<div class="no-event-txt">${t(
@@ -2363,6 +2685,12 @@
     $("detail-copy-txt-btn").addEventListener("click", () => {
       copyText(buildShareText(y, m, d), t("ਤਾਰੀਖ਼ ਵੇਰਵਾ ਕਾਪੀ ਹੋ ਗਿਆ!", "Date summary copied!"));
     });
+    $("ui-detail-card").querySelectorAll(".event-pill[data-ev-idx]").forEach(el => {
+      el.addEventListener("click", () => {
+        const ev = events[Number(el.dataset.evIdx)];
+        if (ev) openEventDatesModal(ev, y);
+      });
+    });
 
     const submitDayNote = () => {
       const inp = $("detail-note-input");
@@ -2396,7 +2724,7 @@
       puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
       massya: t("ਮੱਸਿਆ", "New Moon")
     };
-    listEl.innerHTML = monthEvents.map(({ item, ev }) => {
+    listEl.innerHTML = monthEvents.map(({ item, ev }, idx) => {
       const dm = DESI_MONTHS[item.ns.nsMonthIdx], gm = GREG_MONTHS[item.m];
       const boxNum = state.mode === "greg" ? item.d : item.ns.nsDay;
       const boxMon = state.mode === "greg"
@@ -2406,7 +2734,7 @@
         ? `${item.ns.nsDay} ${dm.pa} · ${item.d} ${gm.pa} (${WEEKDAYS[item.wd].shortPa})`
         : `${item.ns.nsDay} ${dm.en} · ${item.d} ${gm.shortEn} (${WEEKDAYS[item.wd].shortEn})`;
       return `
-        <div class="event-row" data-y="${item.y}" data-m="${item.m}" data-d="${item.d}">
+        <div class="event-row" data-y="${item.y}" data-m="${item.m}" data-d="${item.d}" data-mev-idx="${idx}">
           <div class="event-date-box">
             <div class="event-date-num">${boxNum}</div>
             <div class="event-date-mon">${boxMon}</div>
@@ -2416,6 +2744,7 @@
             <div class="event-row-sub">${subDate}</div>
           </div>
           <span class="tag ${ev.type}">${tagNames[ev.type]}</span>
+          <button class="row-share-btn row-dates-btn" data-dates-idx="${idx}" title="${t("ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ", "All Year Dates")}" aria-label="${t("ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ", "All Year Dates")}">📆</button>
           <button class="row-share-btn" data-share-y="${item.y}" data-share-m="${item.m}" data-share-d="${item.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
         </div>
       `;
@@ -2423,12 +2752,18 @@
     listEl.querySelectorAll(".event-row").forEach(row => {
       row.addEventListener("click", (e) => {
         if (e.target.closest(".row-share-btn")) return;
-        state.selectedY = Number(row.dataset.y); state.selectedM = Number(row.dataset.m); state.selectedD = Number(row.dataset.d);
-        renderCalendar(); renderDetail();
-        $("ui-detail-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const entry = monthEvents[Number(row.dataset.mevIdx)];
+        if (entry) openEventDatesModal(entry.ev, entry.item.y);
       });
     });
-    listEl.querySelectorAll(".row-share-btn").forEach(btn => {
+    listEl.querySelectorAll(".row-dates-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const entry = monthEvents[Number(btn.dataset.datesIdx)];
+        if (entry) openEventDatesModal(entry.ev, entry.item.y);
+      });
+    });
+    listEl.querySelectorAll(".row-share-btn:not(.row-dates-btn)").forEach(btn => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         openShareModal(Number(btn.dataset.shareY), Number(btn.dataset.shareM), Number(btn.dataset.shareD));
@@ -2585,13 +2920,13 @@
       massya: t("ਮੱਸਿਆ", "New Moon")
     };
     const listEl = $("ui-year-fest-list");
-    listEl.innerHTML = rows.map(r => {
+    listEl.innerHTML = rows.map((r, idx) => {
       const dm = DESI_MONTHS[r.ns.nsMonthIdx], gm = GREG_MONTHS[r.m];
       const sub = state.lang === "pa"
         ? `${r.ns.nsDay} ${dm.pa} ${r.ns.nsYear} · ${r.d} ${gm.pa} (${WEEKDAYS[r.wd].shortPa})`
         : `${r.ns.nsDay} ${dm.en} ${r.ns.nsYear} NS · ${r.d} ${gm.shortEn} (${WEEKDAYS[r.wd].shortEn})`;
       return `
-        <div class="event-row" data-y="${r.y}" data-m="${r.m}" data-d="${r.d}">
+        <div class="event-row" data-y="${r.y}" data-m="${r.m}" data-d="${r.d}" data-fidx="${idx}">
           <div class="event-date-box">
             <div class="event-date-num">${r.d}</div>
             <div class="event-date-mon">${state.lang === "pa" ? gm.shortPa : gm.shortEn}</div>
@@ -2608,7 +2943,8 @@
     listEl.querySelectorAll(".event-row").forEach(row => {
       row.addEventListener("click", (e) => {
         if (e.target.closest(".row-share-btn")) return;
-        jumpToDate(Number(row.dataset.y), Number(row.dataset.m), Number(row.dataset.d));
+        const r = rows[Number(row.dataset.fidx)];
+        if (r) openEventDatesModal(r.ev, state.festYear);
       });
     });
     listEl.querySelectorAll(".row-share-btn").forEach(btn => {
@@ -2619,11 +2955,59 @@
     });
   }
 
-  const APP_VERSION = "1.3.1";
-  const APP_BUILD = "5";
+  const APP_VERSION = "1.3.2";
+  const APP_BUILD = "6";
+  const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
   const APP_REPO_URL = "https://github.com/inderjitsd37-lgtm/punjabi-calendar";
+
+  const RELEASE_NOTES = [
+    {
+      version: "1.3.2",
+      build: "6",
+      date: "Dec 2026",
+      titlePa: "ਸਹੀ ਸੰਗਰਾਂਦ, ਤਿਉਹਾਰ ਤਾਰੀਖ਼ਾਂ ਅਤੇ ਨਵੇਂ ਫ਼ੀਚਰ",
+      titleEn: "Accurate Sangrand, Festival Lookup & Update Notes",
+      changes: [
+        { ico: "🌅", pa: "SGPC / ਪੰਜਾਬੀ ਜੰਤਰੀ ਅਨੁਸਾਰ ਸਾਰੇ 12 ਮਹੀਨਿਆਂ ਦੀਆਂ ਸੰਗਰਾਂਦ ਤਾਰੀਖ਼ਾਂ (IST ਸਮੇਂ ਸਮੇਤ) ਬਿਲਕੁਲ ਸਹੀ ਕੀਤੀਆਂ ਗਈਆਂ।", en: "Fixed all 12 monthly Sangrand dates to match official SGPC / Punjabi Bikrami calendar with exact IST Sankranti timings." },
+        { ico: "🎉", pa: "ਲੋਹੜੀ, ਮਾਘੀ, ਹੋਲੀ, ਹੋਲਾ ਮਹੱਲਾ, ਤੀਆਂ, ਰੱਖੜੀ, ਦੁਸਹਿਰਾ, ਕਰਵਾ ਚੌਥ, ਬੰਦੀ ਛੋੜ ਦਿਵਸ/ਦੀਵਾਲੀ, ਮਹਾਂ ਸ਼ਿਵਰਾਤਰੀ, ਜਨਮ ਅਸ਼ਟਮੀ ਅਤੇ ਸਾਰੇ ਗੁਰਪੁਰਬਾਂ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਸਹੀ ਕੀਤੀਆਂ।", en: "Fixed all Punjabi festival & Gurpurab dates using exact lunar Tithi + Adhik Maas astronomical calculations." },
+        { ico: "📆", pa: "ਹੁਣ ਕਿਸੇ ਵੀ ਤਿਉਹਾਰ, ਗੁਰਪੁਰਬ, ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ ਜਾਂ ਮੱਸਿਆ 'ਤੇ ਟੈਪ ਕਰਕੇ ਪੂਰੇ ਸਾਲ (ਅਤੇ ਅਗਲੇ ਸਾਲਾਂ) ਦੀਆਂ ਸਾਰੀਆਂ ਤਾਰੀਖ਼ਾਂ ਦੇਖੋ।", en: "Tap any festival, Gurpurab, Sangrand, Puranmashi or Massya to view all its dates across the entire year and upcoming years." },
+        { ico: "✨", pa: "ਨਵਾਂ What's New ਪੌਪਅੱਪ: ਹਰ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਯੂਜ਼ਰਸ ਨੂੰ ਆਪਣੇ-ਆਪ ਪਤਾ ਲੱਗੇਗਾ ਕਿ ਐਪ ਵਿੱਚ ਕੀ-ਕੀ ਨਵਾਂ ਆਇਆ ਹੈ।", en: "Added automatic What's New popup after every app update so users always see what changed." }
+      ]
+    },
+    {
+      version: "1.3.1",
+      build: "5",
+      date: "Dec 2026",
+      titlePa: "ਸਥਾਈ Release Signing (ਆਸਾਨ APK ਅੱਪਡੇਟ)",
+      titleEn: "Permanent Release Signing for Seamless APK Updates",
+      changes: [
+        { ico: "🔐", pa: "ਐਂਡਰਾਇਡ APK ਨੂੰ ਸਥਾਈ Release Key ਨਾਲ ਸਾਈਨ ਕੀਤਾ ਗਿਆ ਤਾਂ ਜੋ ਭਵਿੱਖ ਦੇ ਸਾਰੇ ਅੱਪਡੇਟ ਬਿਨਾਂ ਅਨਇੰਸਟਾਲ ਕੀਤੇ ਸਿੱਧੇ Update ਹੋਣ।", en: "Signed Android APK with a permanent release keystore so all future updates install smoothly without uninstalling." }
+      ]
+    },
+    {
+      version: "1.3.0",
+      build: "4",
+      date: "Dec 2026",
+      titlePa: "WhatsApp ਸ਼ੇਅਰ ਕਾਰਡ / ਪੋਸਟਰ ਅਤੇ ਨਵੇਂ ਥੀਮ",
+      titleEn: "WhatsApp Share Cards & New Finishes",
+      changes: [
+        { ico: "🖼️", pa: "ਕਿਸੇ ਵੀ ਦੇਸੀ ਤਾਰੀਖ਼, ਗੁਰਪੁਰਬ ਜਾਂ ਤਿਉਹਾਰ ਦਾ 1:1 ਪੋਸਟ ਜਾਂ 9:16 WhatsApp ਸਟੇਟਸ ਕਾਰਡ ਬਣਾ ਕੇ ਸ਼ੇਅਰ ਕਰੋ।", en: "Create & share 1:1 Post or 9:16 WhatsApp Status cards for any Desi date, Gurpurab or festival." },
+        { ico: "🎨", pa: "Pearl, Chrome ਅਤੇ Blue Glass ਥੀਮ + ਟੈਬ ਐਨੀਮੇਸ਼ਨ ਸ਼ਾਮਲ ਕੀਤੇ।", en: "Added Pearl, Chrome & Blue Glass finishes and customizable tab animations." }
+      ]
+    },
+    {
+      version: "1.2.0",
+      build: "3",
+      date: "Dec 2026",
+      titlePa: "About ਸਕ੍ਰੀਨ ਅਤੇ ਐਪ ਜਾਣਕਾਰੀ",
+      titleEn: "About Screen & App Info",
+      changes: [
+        { ico: "ℹ️", pa: "ਐਪ ਵਰਜ਼ਨ, ਫ਼ੀਚਰਸ ਅਤੇ ਡਿਵੈਲਪਰ ਜਾਣਕਾਰੀ (japnoordev) ਲਈ ਨਵਾਂ About ਟੈਬ।", en: "Added dedicated About tab with version, features & developer info (japnoordev)." }
+      ]
+    }
+  ];
 
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2713,13 +3097,15 @@
           </div>
         </div>
         <div class="about-actions">
-          <button class="btn-primary" id="btn-share-app">🔗 ${t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy App Link")}</button>
-          <button class="btn-navy" id="btn-copy-repo">💻 ${t("GitHub ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy GitHub Link")}</button>
+          <button class="btn-primary" id="btn-whats-new">✨ ${t("ਨਵੇਂ ਬਦਲਾਅ (What's New)", "What's New")}</button>
+          <button class="btn-navy" id="btn-share-app">🔗 ${t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy App Link")}</button>
+          <button class="btn-navy" id="btn-copy-repo">💻 ${t("GitHub ਲਿੰਕ", "GitHub Link")}</button>
         </div>
         <div class="about-copy">© ${todayY} ${DEV_NAME} · ${t("ਸਭ ਹੱਕ ਰਾਖਵੇਂ ਹਨ", "All rights reserved")}</div>
       </div>
     `;
 
+    $("btn-whats-new").addEventListener("click", () => openWhatsNewModal(true));
     $("btn-share-app").addEventListener("click", () => {
       copyText(APP_WEB_URL, t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ!", "App link copied!"));
     });
@@ -3698,8 +4084,220 @@
     copyText(buildShareText(shareState.y, shareState.m, shareState.d), t("WhatsApp ਟੈਕਸਟ ਕਾਪੀ ਹੋ ਗਿਆ! 📋", "WhatsApp text copied! 📋"));
   });
 
+  // === Festival / Event All-Dates Schedule Modal ===
+  const eventDatesState = { open: false, ev: null, year: todayY };
+
+  function findEventDatesInYear(evId, year) {
+    const out = [];
+    for (let m = 0; m < 12; m++) {
+      const dim = new Date(year, m + 1, 0).getDate();
+      for (let d = 1; d <= dim; d++) {
+        for (const ev of getEventsForDate(year, m, d)) {
+          if (ev.id === evId) {
+            out.push({ y: year, m, d, wd: new Date(year, m, d).getDay(), ns: gregorianToNanakshahi(year, m, d), ev });
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function renderEventDatesModal() {
+    if (!eventDatesState.ev) return;
+    const ev = eventDatesState.ev;
+    const yr = eventDatesState.year;
+    const isMonthly = ev.id === "sangrand" || ev.id === "puranmashi" || ev.id === "massya";
+    const heroTitle = ev.id === "sangrand"
+      ? t("ਸੰਗਰਾਂਦ (ਸਾਰੇ 12 ਦੇਸੀ ਮਹੀਨੇ)", "Sangrand (All 12 Desi Months)")
+      : (state.lang === "pa" ? ev.pa : ev.en);
+    const heroDesc = ev.id === "sangrand"
+      ? t("ਹਰ ਦੇਸੀ ਮਹੀਨੇ ਦਾ ਪਹਿਲਾ ਦਿਨ (SGPC / ਪੰਜਾਬੀ ਜੰਤਰੀ)", "First day of every Desi month (SGPC / Punjabi Bikrami)")
+      : (state.lang === "pa" ? ev.paDesc : ev.enDesc);
+
+    $("ed-modal-title").textContent = t(`📆 ${yr} ਦੀਆਂ ਸਾਰੀਆਂ ਤਾਰੀਖ਼ਾਂ`, `📆 All Dates in ${yr}`);
+
+    const inYear = findEventDatesInYear(ev.id, yr);
+    const makeRow = (r, showYearBadge = false) => {
+      const dm = DESI_MONTHS[r.ns.nsMonthIdx], gm = GREG_MONTHS[r.m];
+      const wd = WEEKDAYS[r.wd];
+      const mainTitle = ev.id === "sangrand"
+        ? (state.lang === "pa" ? `${r.ev.pa}` : `${r.ev.en}`)
+        : (state.lang === "pa" ? `${wd.pa}, ${r.d} ${gm.pa} ${r.y}` : `${wd.en}, ${r.d} ${gm.en} ${r.y}`);
+      const subTxt = ev.id === "sangrand"
+        ? (state.lang === "pa"
+            ? `${wd.pa}, ${r.d} ${gm.pa} ${r.y} · ${r.ev.paDesc.split("· ").pop()}`
+            : `${wd.en}, ${r.d} ${gm.en} ${r.y} · ${r.ev.enDesc.split("· ").pop()}`)
+        : (state.lang === "pa"
+            ? `${r.ns.nsDay} ${dm.pa} ${r.ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ${ev.id === "puranmashi" || ev.id === "massya" ? " · " + r.ev.paDesc : ""}`
+            : `${r.ns.nsDay} ${dm.en} ${r.ns.nsYear} NS${ev.id === "puranmashi" || ev.id === "massya" ? " · " + r.ev.enDesc : ""}`);
+      return `
+        <div class="event-row" data-ed-y="${r.y}" data-ed-m="${r.m}" data-ed-d="${r.d}">
+          <div class="event-date-box">
+            <div class="event-date-num">${showYearBadge ? r.y : r.d}</div>
+            <div class="event-date-mon">${showYearBadge ? (r.d + " " + (state.lang === "pa" ? gm.shortPa : gm.shortEn)) : (state.lang === "pa" ? gm.shortPa : gm.shortEn)}</div>
+          </div>
+          <div class="event-row-body">
+            <div class="event-row-title">${r.ev.icon} ${mainTitle}</div>
+            <div class="event-row-sub">${subTxt}</div>
+          </div>
+          <button class="row-share-btn" data-ed-share-y="${r.y}" data-ed-share-m="${r.m}" data-ed-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
+        </div>
+      `;
+    };
+
+    const yearListHtml = inYear.length
+      ? inYear.map(r => makeRow(r, false)).join("")
+      : `<div class="no-event-txt">${t(
+          `${yr} ਵਿੱਚ ਚੰਦਰ ਤਿੱਥੀ ਕਾਰਨ ਇਹ ਦਿਹਾੜਾ ਨਹੀਂ ਆਉਂਦਾ — ਹੇਠਾਂ ਹੋਰ ਸਾਲਾਂ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਦੇਖੋ।`,
+          `Due to lunar tithi alignment, this date does not occur in ${yr} — see adjacent years below.`
+        )}</div>`;
+
+    let multiYearHtml = "";
+    if (!isMonthly) {
+      const otherRows = [];
+      for (let y2 = Math.max(1900, yr - 1); y2 <= Math.min(2100, yr + 4); y2++) {
+        if (y2 === yr) continue;
+        for (const r of findEventDatesInYear(ev.id, y2)) otherRows.push(r);
+      }
+      multiYearHtml = `
+        <div class="ed-section-gap">
+          <div class="ed-bar">
+            <span class="ed-subhead">${t("📅 ਹੋਰ ਸਾਲਾਂ ਵਿੱਚ ਤਾਰੀਖ਼ਾਂ", "📅 Dates in Other Years")} (${yr - 1}–${yr + 4})</span>
+          </div>
+          <div class="event-list">
+            ${otherRows.map(r => makeRow(r, true)).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    $("ed-modal-body").innerHTML = `
+      <div class="ed-hero">
+        <div class="ed-hero-ico">${ev.icon}</div>
+        <div style="min-width:0;">
+          <div class="ed-hero-title">${heroTitle}</div>
+          <div class="ed-hero-desc">${heroDesc}</div>
+        </div>
+      </div>
+      <div class="ed-bar">
+        <span class="ed-subhead">${t(`${yr} ਵਿੱਚ ਕੁੱਲ: ${inYear.length} ${inYear.length === 1 ? "ਤਾਰੀਖ਼" : "ਤਾਰੀਖ਼ਾਂ"}`, `In ${yr}: ${inYear.length} ${inYear.length === 1 ? "date" : "dates"}`)}</span>
+        <div class="year-stepper">
+          <button class="mini-btn" id="ed-yr-prev">‹</button>
+          <span style="font-size:13.5px;font-weight:800;min-width:42px;text-align:center;">${yr}</span>
+          <button class="mini-btn" id="ed-yr-next">›</button>
+        </div>
+      </div>
+      <div class="ed-list">
+        ${yearListHtml}
+        ${multiYearHtml}
+      </div>
+      <div style="margin-top:9px;text-align:center;font-size:11px;color:var(--muted);">
+        ${t("ਕਿਸੇ ਵੀ ਤਾਰੀਖ਼ 'ਤੇ ਟੈਪ ਕਰਕੇ ਸਿੱਧੇ ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Tap any date to jump directly to it on the calendar")}
+      </div>
+    `;
+
+    $("ed-yr-prev").addEventListener("click", () => {
+      if (eventDatesState.year > 1900) { eventDatesState.year--; renderEventDatesModal(); }
+    });
+    $("ed-yr-next").addEventListener("click", () => {
+      if (eventDatesState.year < 2100) { eventDatesState.year++; renderEventDatesModal(); }
+    });
+    $("ed-modal-body").querySelectorAll(".event-row[data-ed-y]").forEach(row => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".row-share-btn")) return;
+        closeEventDatesModal();
+        jumpToDate(Number(row.dataset.edY), Number(row.dataset.edM), Number(row.dataset.edD));
+      });
+    });
+    $("ed-modal-body").querySelectorAll("[data-ed-share-y]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeEventDatesModal();
+        openShareModal(Number(btn.dataset.edShareY), Number(btn.dataset.edShareM), Number(btn.dataset.edShareD));
+      });
+    });
+  }
+
+  function openEventDatesModal(ev, year) {
+    eventDatesState.open = true;
+    eventDatesState.ev = ev;
+    eventDatesState.year = year || todayY;
+    $("event-dates-modal").classList.add("open");
+    renderEventDatesModal();
+  }
+
+  function closeEventDatesModal() {
+    eventDatesState.open = false;
+    $("event-dates-modal").classList.remove("open");
+  }
+
+  $("ed-modal-close").addEventListener("click", closeEventDatesModal);
+  $("event-dates-modal").addEventListener("click", (e) => { if (e.target === $("event-dates-modal")) closeEventDatesModal(); });
+
+  // === What's New / App Update Changelog Modal ===
+  function openWhatsNewModal(showHistory = false) {
+    const latest = RELEASE_NOTES[0];
+    $("wn-modal-title").textContent = t("✨ ਐਪ ਅੱਪਡੇਟ — ਕੀ ਨਵਾਂ ਹੈ", "✨ What's New in This Update");
+    const historyHtml = showHistory && RELEASE_NOTES.length > 1
+      ? `<div class="wn-history-block">
+          <div class="wn-hist-head">${t("ਪਿਛਲੇ ਅੱਪਡੇਟ (Previous Updates)", "Previous Updates")}</div>
+          ${RELEASE_NOTES.slice(1).map(rel => `
+            <div class="wn-hist-row">
+              <div class="wn-hist-ver">v${rel.version} · ${state.lang === "pa" ? rel.titlePa : rel.titleEn}</div>
+              <div>${rel.changes.map(c => `${c.ico} ${state.lang === "pa" ? c.pa : c.en}`).join("<br/>")}</div>
+            </div>
+          `).join("")}
+        </div>`
+      : "";
+
+    $("wn-modal-body").innerHTML = `
+      <div class="wn-hero">
+        <div class="wn-badge-ico">🎉</div>
+        <div>
+          <span class="wn-ver-pill">v${latest.version} · Build ${latest.build}</span>
+          <div class="wn-title">${state.lang === "pa" ? latest.titlePa : latest.titleEn}</div>
+          <div class="wn-sub">${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ · ਨਵਾਂ ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ", "Punjabi Calendar · Updated & Ready")}</div>
+        </div>
+      </div>
+      <div class="wn-list">
+        ${latest.changes.map(c => `
+          <div class="wn-item">
+            <span class="wn-item-ico">${c.ico}</span>
+            <span class="wn-item-txt">${state.lang === "pa" ? c.pa : c.en}</span>
+          </div>
+        `).join("")}
+      </div>
+      <button class="wn-ok-btn" id="wn-ok-btn">${t("ਬਹੁਤ ਵਧੀਆ! ਸ਼ੁਰੂ ਕਰੋ ✓", "Awesome, Got It! ✓")}</button>
+      ${historyHtml}
+    `;
+    $("wn-ok-btn").addEventListener("click", closeWhatsNewModal);
+    $("whatsnew-modal").classList.add("open");
+  }
+
+  function closeWhatsNewModal() {
+    safeSet(LAST_SEEN_VER_KEY, APP_VERSION);
+    $("whatsnew-modal").classList.remove("open");
+  }
+
+  function checkAppUpdateModal() {
+    const lastSeen = safeGet(LAST_SEEN_VER_KEY);
+    if (lastSeen !== APP_VERSION) {
+      setTimeout(() => openWhatsNewModal(false), 380);
+    }
+  }
+
+  $("wn-modal-close").addEventListener("click", closeWhatsNewModal);
+  $("whatsnew-modal").addEventListener("click", (e) => { if (e.target === $("whatsnew-modal")) closeWhatsNewModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (eventDatesState.open) closeEventDatesModal();
+      if ($("whatsnew-modal").classList.contains("open")) closeWhatsNewModal();
+    }
+  });
+
   applyTheme();
   renderAll();
+  checkAppUpdateModal();
 })();
 </script>
 </body>
