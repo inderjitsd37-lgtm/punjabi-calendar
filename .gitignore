@@ -8,3 +8,5 @@ android/local.properties
 *.apk
 *.keystore
 *.jks
+*.p12
+*.pem
