@@ -73,6 +73,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
-          gh release create "$TAG" PunjabiCalendar.apk \
-            --title "Punjabi Calendar $TAG" \
-            --notes "Download **PunjabiCalendar.apk** to install on Android."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Release was already made on the GitHub website: just attach the APK
+            gh release upload "$TAG" PunjabiCalendar.apk --clobber
+          else
+            gh release create "$TAG" PunjabiCalendar.apk \
+              --title "Punjabi Calendar $TAG" \
+              --notes "Download **PunjabiCalendar.apk** to install on Android."
+          fi
