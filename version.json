@@ -1,22 +1,26 @@
 {
-  "version": "1.4.0",
-  "build": 10,
+  "version": "1.5.0",
+  "build": 13,
   "webVersion": "1.5.0",
   "webBuild": 13,
   "minNativeBuild": 12,
-  "date": "2026-12-10",
-  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.4.0/PunjabiCalendar.apk",
-  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.4.0",
-  "titlePa": "ਨਵਾਂ Glossy ਡਿਜ਼ਾਈਨ + ਐਪ ਦੇ ਅੰਦਰ ਅੱਪਡੇਟ",
-  "titleEn": "New Glossy Design + In-App Updates",
+  "date": "2026-12-11",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.0/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.0",
+  "titlePa": "ਵੱਡਾ ਅੱਪਡੇਟ: ਰੀਮਾਈਂਡਰ, ਵਿਜੇਟ, ਇਤਿਹਾਸ ਤੇ 4 ਭਾਸ਼ਾਵਾਂ",
+  "titleEn": "Big Update: Reminders, Widget, History & 4 Languages",
   "notesPa": [
-    "ਨਵਾਂ Glossy ਡਿਜ਼ਾਈਨ, 7 ਥੀਮਾਂ ਅਤੇ ਸਾਈਡ ਮੀਨੂ — ਅਤੇ ਹੁਣ ਤੋਂ ਹਰ ਅੱਪਡੇਟ ਐਪ ਦੇ ਅੰਦਰ ਹੀ।",
-    "ਸਿਰਫ਼ ਇਸ ਵਾਰ: 'ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ' ਦਬਾਓ → ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋਣ 'ਤੇ 'Open' ਦਬਾਓ → ਫਿਰ 'Update' ਦਬਾਓ।",
-    "ਅਗਲੀ ਵਾਰ ਤੋਂ Chrome ਦੀ ਲੋੜ ਨਹੀਂ ਪਵੇਗੀ — ਅੱਪਡੇਟ ਐਪ ਦੇ ਅੰਦਰ ਹੀ 1 ਟੈਪ ਵਿੱਚ ਹੋਵੇਗਾ।"
+    "ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ, ਸੰਗਰਾਂਦ ਤੇ ਆਪਣੇ ਨੋਟਸ ਦੇ ਰੀਮਾਈਂਡਰ (ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਵੀ) — ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।",
+    "ਹੋਮ ਸਕ੍ਰੀਨ ਵਿਜੇਟ: ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਤੇ ਅਗਲਾ ਗੁਰਪੁਰਬ।",
+    "ਹਰ ਗੁਰਪੁਰਬ ਦਾ ਛੋਟਾ ਇਤਿਹਾਸ, 'ਇਤਿਹਾਸ ਵਿੱਚ ਇਸ ਦਿਨ' ਅਤੇ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ (SGPC)।",
+    "ਪੂਰੇ ਸਾਲ ਦੀ ਜੰਤਰੀ PDF ਵਿੱਚ, Google Calendar ਵਿੱਚ ਸਾਰੇ ਦਿਹਾੜੇ, ਅਤੇ ਨੋਟਸ ਦਾ ਬੈਕਅੱਪ।",
+    "ਹਿੰਦੀ ਤੇ ਸ਼ਾਹਮੁਖੀ ਭਾਸ਼ਾ, ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ, ਅਤੇ ਲਾਈਵ ਅੱਪਡੇਟ।"
   ],
   "notesEn": [
-    "New Glossy design, 7 themes and a side menu — and from now on every update happens inside the app.",
-    "Just this once: tap 'Update Now' → when the file finishes downloading tap 'Open' → then tap 'Update'.",
-    "From next time Chrome is not needed — updates happen inside the app in one tap."
+    "Reminders for Gurpurabs, festivals, Sangrand and your own notes (also a day before) — no internet needed.",
+    "Home screen widget: today's Desi date and the next Gurpurab.",
+    "A short history of every Gurpurab, 'On this day in history' and today's Hukamnama Sahib (SGPC).",
+    "The whole year's Jantri as a PDF, all occasions in Google Calendar, and backup of your notes.",
+    "Hindi and Shahmukhi languages, adjustable text size, and Live Update."
   ]
 }
