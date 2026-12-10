@@ -2980,8 +2980,8 @@
     });
   }
 
-  const APP_VERSION = "1.3.4";
-  const APP_BUILD = "8";
+  const APP_VERSION = "1.3.5";
+  const APP_BUILD = "9";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -2991,6 +2991,18 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.3.5",
+      build: "9",
+      date: "Dec 2026",
+      titlePa: "ਐਪ ਦੇ ਅੰਦਰ ਹੀ ਅੱਪਡੇਟ",
+      titleEn: "Update Right Inside the App",
+      changes: [
+        { ico: "⬇️", pa: "ਹੁਣ ਅੱਪਡੇਟ ਲਈ Chrome ਨਹੀਂ ਖੁੱਲ੍ਹਦਾ — 'ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ' ਦਬਾਓ, ਨਵਾਂ ਵਰਜ਼ਨ ਐਪ ਦੇ ਅੰਦਰ ਹੀ ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ ਅਤੇ ਸਿੱਧਾ Android ਦੀ 'Update' ਸਕ੍ਰੀਨ ਖੁੱਲ੍ਹਦੀ ਹੈ।", en: "Updates no longer open Chrome — tap 'Update Now', the new version downloads inside the app and Android's 'Update' screen opens directly." },
+        { ico: "📶", pa: "ਡਾਊਨਲੋਡ ਦੀ ਪ੍ਰਗਤੀ (%) ਅੱਪਡੇਟ ਪੌਪਅੱਪ ਵਿੱਚ ਹੀ ਦਿਖਦੀ ਹੈ।", en: "Download progress (%) is shown right in the update popup." },
+        { ico: "🔐", pa: "ਪਹਿਲੀ ਵਾਰ Android ਇੱਕ ਵਾਰ 'ਇਸ ਸਰੋਤ ਤੋਂ ਇਜਾਜ਼ਤ' ਮੰਗੇਗਾ — ਉਸ ਤੋਂ ਬਾਅਦ ਹਰ ਅੱਪਡੇਟ 1 ਟੈਪ ਵਿੱਚ।", en: "The first time, Android asks once to 'Allow from this source' — after that every update is one tap." }
+      ]
+    },
     {
       version: "1.3.4",
       build: "8",
@@ -4403,6 +4415,51 @@
     $("update-modal").classList.remove("open");
   }
 
+  // === In-app APK update: status callbacks from MainActivity ===
+  function setUpdateStatus(msg) {
+    const el = $("upd-status");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.style.display = msg ? "block" : "none";
+  }
+  function openApkInBrowser(url) {
+    if (window.AndroidApp && typeof window.AndroidApp.openUrl === "function") window.AndroidApp.openUrl(url);
+    else window.location.href = url;
+  }
+  window.__onNativeUpdateProgress = (pct) => {
+    setUpdateStatus(t(`ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… ${pct}%`, `Downloading… ${pct}%`));
+  };
+  window.__onNativeUpdateStatus = (status) => {
+    const btn = $("btn-upd-now");
+    const browserBtn = $("btn-upd-browser");
+    const retry = () => {
+      if (btn) { btn.disabled = false; btn.textContent = t("🔄 ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ", "🔄 Try Again"); }
+    };
+    switch (status) {
+      case "installing":
+        setUpdateStatus(t("✅ ਹੁਣ ਸਕ੍ਰੀਨ 'ਤੇ ਆਏ Android ਬਾਕਸ ਵਿੱਚ 'Update' ਦਬਾਓ — ਬੱਸ!", "✅ Now tap 'Update' on the Android screen that just opened — that's it!"));
+        if (btn) { btn.disabled = false; btn.textContent = t("⬇️ ਅੱਪਡੇਟ ਸਕ੍ਰੀਨ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ", "⬇️ Open Update Screen Again"); }
+        break;
+      case "permission":
+        setUpdateStatus(t(
+          "ਸਿਰਫ਼ ਪਹਿਲੀ ਵਾਰ: ਖੁੱਲ੍ਹੀ ਸੈਟਿੰਗ ਵਿੱਚ 'ਇਸ ਸਰੋਤ ਤੋਂ ਇਜਾਜ਼ਤ ਦਿਓ' (Allow from this source) ਚਾਲੂ ਕਰੋ ਅਤੇ ਵਾਪਸ ਆਓ — ਅੱਪਡੇਟ ਆਪਣੇ-ਆਪ ਅੱਗੇ ਵਧੇਗਾ।",
+          "One-time step: in the settings screen, turn on 'Allow from this source', then come back — the update continues automatically."
+        ));
+        retry();
+        break;
+      case "not_newer":
+        setUpdateStatus(t(`ਤੁਹਾਡਾ ਐਪ ਪਹਿਲਾਂ ਹੀ ਨਵੇਂ ਵਰਜ਼ਨ 'ਤੇ ਹੈ ✅`, `Your app is already up to date ✅`));
+        if (btn) btn.disabled = false;
+        break;
+      default: // download_failed, bad_apk, install_failed
+        setUpdateStatus(status === "download_failed"
+          ? t("ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਦਬਾਓ।", "Download failed — check your internet and try again.")
+          : t("ਅੱਪਡੇਟ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "The update could not start — please try again."));
+        retry();
+        if (browserBtn) browserBtn.style.display = "";
+    }
+  };
+
   function openUpdateAvailableModal(info) {
     const isApk = isRunningAndroidApk();
     const newVer = String(info.version || "").replace(/^v/i, "");
@@ -4431,12 +4488,26 @@
         `).join("")}
       </div>
       <div class="share-actions-grid" style="margin-top:10px;">
-        <button class="share-act-primary" id="btn-upd-now">⬇️ ${isApk ? t("ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ (APK ਡਾਊਨਲੋਡ)", "Update Now (Download APK)") : t("ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ (Refresh)", "Update Now (Reload App)")}</button>
+        <button class="share-act-primary" id="btn-upd-now">⬇️ ${isApk ? t("ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ", "Update Now") : t("ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ (Refresh)", "Update Now (Reload App)")}</button>
+        <button class="share-act-sec" id="btn-upd-browser" style="grid-column:1 / -1;display:none;">🌐 ${t("Browser ਰਾਹੀਂ ਡਾਊਨਲੋਡ ਕਰੋ", "Download via Browser instead")}</button>
         <button class="share-act-sec" id="btn-upd-later" style="grid-column:1 / -1;">${t("ਬਾਅਦ ਵਿੱਚ", "Later")}</button>
       </div>
+      <div id="upd-status" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2, rgba(127,127,127,0.12));font-size:13.5px;font-weight:700;text-align:center;line-height:1.45;"></div>
     `;
 
+    $("btn-upd-browser").addEventListener("click", () => openApkInBrowser(apkUrl));
     $("btn-upd-now").addEventListener("click", () => {
+      // In-app update (APK 1.3.5+): download inside the app and open Android's own "Update" screen.
+      if (isApk && nativeBridgeHas("downloadAndInstallUpdate")) {
+        let started = false;
+        try { started = Boolean(window.AndroidApp.downloadAndInstallUpdate(apkUrl)); } catch {}
+        if (started) {
+          $("btn-upd-now").disabled = true;
+          $("btn-upd-now").textContent = t("⏳ ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ…", "⏳ Updating…");
+          setUpdateStatus(t("ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", "Downloading…"));
+          return;
+        }
+      }
       if (isApk) {
         showToast(t("ਨਵਾਂ APK ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ...", "Starting APK download..."));
         if (window.AndroidApp && typeof window.AndroidApp.openUrl === "function") {

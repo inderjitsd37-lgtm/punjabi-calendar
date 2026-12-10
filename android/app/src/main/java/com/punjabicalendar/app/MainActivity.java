@@ -6,12 +6,15 @@ import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.Window;
 import android.webkit.DownloadListener;
@@ -25,6 +28,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -35,6 +39,11 @@ public class MainActivity extends Activity {
     private WebView webView;
     private static final String VERSION_JSON_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/version.json";
     private static final String GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
+    // Only APKs from this repo's GitHub Releases may be downloaded by the in-app updater.
+    private static final String APK_URL_PREFIX = "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/";
+    private static final String UPDATE_APK_NAME = "PunjabiCalendar-update.apk";
+    private volatile boolean updateRunning = false;
+    private File pendingInstallApk = null;
 
     private String httpGet(String urlStr) {
         HttpURLConnection conn = null;
@@ -122,6 +131,130 @@ public class MainActivity extends Activity {
         resolver.update(item, values, null, null);
     }
 
+    // ---- In-app update: download the new APK here and hand it to Android's installer ----
+    // (Before 1.3.5 the "Update" button sent users to Chrome to download the APK.)
+
+    private void jsCall(final String js) {
+        runOnUiThread(() -> {
+            if (webView != null) webView.evaluateJavascript(js, null);
+        });
+    }
+
+    private void jsUpdateStatus(String status) {
+        jsCall("window.__onNativeUpdateStatus && window.__onNativeUpdateStatus(" + JSONObject.quote(status) + ");");
+    }
+
+    private File updateApkFile() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            // Android 7+: served to the installer through ShareProvider (content:// URI).
+            return new File(new File(getCacheDir(), ShareProvider.UPDATE_DIR), UPDATE_APK_NAME);
+        }
+        // Android 5-6: the installer needs a plain file it can read.
+        File ext = getExternalFilesDir(null);
+        return ext == null ? null : new File(new File(ext, ShareProvider.UPDATE_DIR), UPDATE_APK_NAME);
+    }
+
+    private File downloadUpdateApk(String apkUrl) throws IOException {
+        File target = updateApkFile();
+        if (target == null) throw new IOException("No storage");
+        File dir = target.getParentFile();
+        if (dir == null || (!dir.isDirectory() && !dir.mkdirs())) throw new IOException("Cannot create update folder");
+        File part = new File(dir, UPDATE_APK_NAME + ".part");
+        //noinspection ResultOfMethodCallIgnored
+        part.delete();
+        //noinspection ResultOfMethodCallIgnored
+        target.delete();
+
+        HttpURLConnection conn = (HttpURLConnection) new URL(apkUrl).openConnection();
+        try {
+            conn.setInstanceFollowRedirects(true); // github.com -> release asset CDN (both https)
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(30000);
+            conn.setRequestProperty("User-Agent", "PunjabiCalendar-Android");
+            if (conn.getResponseCode() != 200) throw new IOException("HTTP " + conn.getResponseCode());
+            long total = conn.getContentLength();
+            try (InputStream in = conn.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
+                byte[] buf = new byte[16384];
+                long done = 0;
+                int lastPct = -1;
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    out.write(buf, 0, n);
+                    done += n;
+                    if (total > 0) {
+                        int pct = (int) Math.min(100, done * 100 / total);
+                        if (pct >= lastPct + 5 || pct == 100) {
+                            lastPct = pct;
+                            jsCall("window.__onNativeUpdateProgress && window.__onNativeUpdateProgress(" + pct + ");");
+                        }
+                    }
+                }
+            }
+        } finally {
+            conn.disconnect();
+        }
+        if (!part.renameTo(target)) throw new IOException("Cannot finish download");
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            //noinspection ResultOfMethodCallIgnored
+            target.setReadable(true, false);
+        }
+        return target;
+    }
+
+    /** Returns null if the APK is a newer build of this same app, otherwise a status code for the page. */
+    @SuppressWarnings("deprecation")
+    private String checkDownloadedApk(File apk) {
+        PackageManager pm = getPackageManager();
+        PackageInfo info = pm.getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+        if (info == null || !getPackageName().equals(info.packageName)) return "bad_apk";
+        try {
+            PackageInfo current = pm.getPackageInfo(getPackageName(), 0);
+            if (info.versionCode <= current.versionCode) return "not_newer";
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        return null;
+    }
+
+    private void launchInstaller(File apk) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            // One-time Android permission ("Install unknown apps" for this app). Resume in onResume().
+            pendingInstallApk = apk;
+            jsUpdateStatus("permission");
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+            } catch (Exception e) {
+                pendingInstallApk = null;
+                jsUpdateStatus("install_failed");
+            }
+            return;
+        }
+        pendingInstallApk = null;
+        Uri uri = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
+            ? ShareProvider.updateUriFor(this, apk.getName())
+            : Uri.fromFile(apk);
+        Intent install = new Intent(Intent.ACTION_VIEW);
+        install.setDataAndType(uri, "application/vnd.android.package-archive");
+        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(install);
+            jsUpdateStatus("installing");
+        } catch (Exception e) {
+            jsUpdateStatus("install_failed");
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Coming back from the "Install unknown apps" settings screen: continue the update automatically.
+        if (pendingInstallApk != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && getPackageManager().canRequestPackageInstalls()) {
+            File apk = pendingInstallApk;
+            pendingInstallApk = null;
+            if (apk.isFile()) launchInstaller(apk);
+        }
+    }
+
     public class AndroidBridge {
         @JavascriptInterface
         public boolean isAndroidApk() {
@@ -173,6 +306,36 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "error";
             }
+        }
+
+        /** Downloads the update APK inside the app, then opens Android's install/update screen. */
+        @JavascriptInterface
+        public boolean downloadAndInstallUpdate(final String apkUrl) {
+            if (apkUrl == null || !apkUrl.startsWith(APK_URL_PREFIX) || !apkUrl.endsWith(".apk")) return false;
+            if (updateRunning) return true;
+            // An APK already downloaded and waiting (e.g. after the permission screen): just reopen the installer.
+            final File waiting = pendingInstallApk;
+            if (waiting != null && waiting.isFile()) {
+                runOnUiThread(() -> launchInstaller(waiting));
+                return true;
+            }
+            updateRunning = true;
+            new Thread(() -> {
+                try {
+                    final File apk = downloadUpdateApk(apkUrl);
+                    String problem = checkDownloadedApk(apk);
+                    if (problem != null) {
+                        jsUpdateStatus(problem);
+                        return;
+                    }
+                    runOnUiThread(() -> launchInstaller(apk));
+                } catch (Exception e) {
+                    jsUpdateStatus("download_failed");
+                } finally {
+                    updateRunning = false;
+                }
+            }).start();
+            return true;
         }
 
         @JavascriptInterface

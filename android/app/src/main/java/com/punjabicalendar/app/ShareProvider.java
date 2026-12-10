@@ -18,6 +18,7 @@ import java.io.IOException;
  */
 public class ShareProvider extends ContentProvider {
     static final String DIR_NAME = "shared";
+    static final String UPDATE_DIR = "update";
 
     static String authority(android.content.Context ctx) {
         return ctx.getPackageName() + ".share";
@@ -27,10 +28,26 @@ public class ShareProvider extends ContentProvider {
         return new Uri.Builder().scheme("content").authority(authority(ctx)).appendPath(fileName).build();
     }
 
+    /** content://<pkg>.share/update/<name> — the downloaded update APK, read by Android's installer. */
+    static Uri updateUriFor(android.content.Context ctx, String fileName) {
+        return new Uri.Builder().scheme("content").authority(authority(ctx)).appendPath(UPDATE_DIR).appendPath(fileName).build();
+    }
+
     private File fileFor(Uri uri) throws FileNotFoundException {
-        String name = uri.getLastPathSegment();
-        if (name == null || getContext() == null) throw new FileNotFoundException("No file");
-        File dir = new File(getContext().getCacheDir(), DIR_NAME);
+        java.util.List<String> segs = uri.getPathSegments();
+        if (segs == null || getContext() == null) throw new FileNotFoundException("No file");
+        String dirName;
+        String name;
+        if (segs.size() == 1) {
+            dirName = DIR_NAME;
+            name = segs.get(0);
+        } else if (segs.size() == 2 && (DIR_NAME.equals(segs.get(0)) || UPDATE_DIR.equals(segs.get(0)))) {
+            dirName = segs.get(0);
+            name = segs.get(1);
+        } else {
+            throw new FileNotFoundException("Unknown path");
+        }
+        File dir = new File(getContext().getCacheDir(), dirName);
         File file = new File(dir, name);
         try {
             // Never serve anything outside cache/shared (e.g. "../" tricks).
@@ -75,6 +92,10 @@ public class ShareProvider extends ContentProvider {
 
     @Override
     public String getType(Uri uri) {
+        String last = uri.getLastPathSegment();
+        if (last != null && last.toLowerCase(java.util.Locale.ROOT).endsWith(".apk")) {
+            return "application/vnd.android.package-archive";
+        }
         return "image/png";
     }
 
