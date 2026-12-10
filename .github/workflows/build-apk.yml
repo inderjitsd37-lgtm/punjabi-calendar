@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
     tags: ["v*"]
+  # Every pull request gets a test APK (Actions → this run → Artifacts) to try before merging
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -73,11 +76,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
+          # Test tags (v1.6.0-test, v1.6.0-beta …) become pre-releases, so "latest" — which the app
+          # and the download link use — always stays on a real release.
+          EXTRA=""
+          case "$TAG" in *-*) EXTRA="--prerelease --latest=false" ;; esac
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Release was already made on the GitHub website: just attach the APK
             gh release upload "$TAG" PunjabiCalendar.apk --clobber
           else
-            gh release create "$TAG" PunjabiCalendar.apk \
+            gh release create "$TAG" PunjabiCalendar.apk $EXTRA \
               --title "Punjabi Calendar $TAG" \
               --notes "Download **PunjabiCalendar.apk** to install on Android."
           fi

@@ -23,6 +23,17 @@ An offline-first **Nanakshahi & Gregorian Punjabi Calendar** available both as a
 - `APP_VERSION` / `APP_BUILD` in `index.html` = the web page version; `versionCode` / `versionName` in `android/app/build.gradle` = the APK.
 - `version.json` → `version` / `build` / `apkUrl` describe the **APK** (old app versions read these); `webVersion` / `webBuild` describe the **page** for Live Update; `minNativeBuild` = the oldest APK `versionCode` the page works with. Only raise `build` after the release APK exists.
 - A page change that needs new Android code must raise `<meta name="min-native-build">` in `index.html` and `minNativeBuild` in `version.json`.
+- Every pull request builds a test APK: open the PR's **Checks → Build Android APK → Artifacts**.
+
+### Release checklist (APK)
+1. Merge the pull request into `main` (the page goes live on GitHub Pages; Live Update reaches APKs that have it).
+2. Push the tag: `git tag v1.5.0 && git push origin v1.5.0` — wait until the workflow has attached `PunjabiCalendar.apk` to the release.
+3. Only then update `version.json`: `version`, `build` (= `versionCode`), `apkUrl`, `releaseUrl`, `date`, titles and notes. Now older apps offer the update.
+4. Tags with a dash (`v1.6.0-test`) are published as pre-releases automatically, so they are never "latest".
+
+### Security
+- Turn on two-factor login for the GitHub account and protect the `main` branch: whoever can push to `main` can change the page every installed app runs (Live Update).
+- The Android WebView blocks all network and file access for the page itself; updates and downloads go through Java only.
 
 ## How to Publish on GitHub
 1. Push this repository to GitHub (`main` branch).
