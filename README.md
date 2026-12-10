@@ -9,6 +9,20 @@ An offline-first **Nanakshahi & Gregorian Punjabi Calendar** available both as a
 - **Gurpurabs & Punjabi Festivals** — Vaisakhi, Lohri, Maghi, Basant Panchami, Holi, Hola Mohalla, Teeyan, Rakhri, Dussehra, Karwa Chauth, Bandi Chhor Divas / Diwali, Guru Nanak Dev Ji Gurpurab, and all major Gurpurabs.
 - **Date Converter** — Gregorian ↔ Nanakshahi (Desi) date converter.
 - **Personal Notes & Reminders** — saved locally on your device.
+- **Reminder notifications** (Android) for Gurpurabs, festivals, Sangrand and your notes — also a day before, no internet needed.
+- **Home-screen widget** (Android) with today's Desi date and the next Gurpurab.
+- **Local time abroad** — Sankranti / Puranmashi / Massya moments also shown in the phone's own time zone.
+- **Gurpurab history**, **On this day in Sikh & Punjab history**, and a link to **today's Hukamnama Sahib (SGPC)**.
+- **Yearly Jantri** — save as PDF or print.
+- **Calendar feeds** for Google Calendar / iPhone / Outlook (`calendar/*.ics`, rebuilt by the Pages workflow).
+- **Backup & restore** of notes and settings.
+- **Live Update** (Android) — the newest page from GitHub Pages is used without a new APK.
+- **4 languages**: ਪੰਜਾਬੀ, English, हिन्दी, شاہمکھی — and adjustable text size.
+
+## Releasing (maintainer notes)
+- `APP_VERSION` / `APP_BUILD` in `index.html` = the web page version; `versionCode` / `versionName` in `android/app/build.gradle` = the APK.
+- `version.json` → `version` / `build` / `apkUrl` describe the **APK** (old app versions read these); `webVersion` / `webBuild` describe the **page** for Live Update; `minNativeBuild` = the oldest APK `versionCode` the page works with. Only raise `build` after the release APK exists.
+- A page change that needs new Android code must raise `<meta name="min-native-build">` in `index.html` and `minNativeBuild` in `version.json`.
 
 ## How to Publish on GitHub
 1. Push this repository to GitHub (`main` branch).

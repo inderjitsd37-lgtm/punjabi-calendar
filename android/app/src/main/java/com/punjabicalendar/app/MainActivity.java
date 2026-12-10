@@ -7,15 +7,26 @@ import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.media.MediaScannerConnection;
+import android.app.NotificationManager;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.Environment;
+import android.os.ParcelFileDescriptor;
+import android.print.PageRange;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Base64;
@@ -28,6 +39,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.json.JSONObject;
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -36,7 +48,10 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -52,6 +67,25 @@ public class MainActivity extends Activity {
     private static final long MAX_APK_BYTES = 50L * 1024L * 1024L;
     private volatile boolean updateRunning = false;
     private File pendingInstallApk;
+
+    // Live Update: the newest index.html from this app's own GitHub Pages site, used without a new APK
+    private static final String WEB_INDEX_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/index.html";
+    private static final String ASSET_INDEX_URL = "file:///android_asset/www/index.html";
+    private static final int MAX_LIVE_HTML_CHARS = 4 * 1024 * 1024;
+    private static final long LIVE_CHECK_EVERY_MS = 6L * 60L * 60L * 1000L;
+    private static final Pattern APP_BUILD_RE = Pattern.compile("const APP_BUILD = \"(\\d+)\"");
+    private static final Pattern MIN_NATIVE_RE = Pattern.compile("<meta name=\"min-native-build\" content=\"(\\d+)\"");
+    private boolean runningLive = false;
+    private int runningWebBuild = 0;
+    private volatile boolean liveCheckRunning = false;
+
+    private static final int REQ_NOTIF = 4202;
+    private static final int REQ_WRITE_TEXT = 4203;
+    private static final int REQ_PICK_FILE = 4204;
+    private static final int MAX_PICKED_BYTES = 2 * 1024 * 1024;
+    // Backup file waiting for the storage permission answer (Android 6-9 only)
+    private String pendingTextName;
+    private String pendingTextContent;
 
     // Poster waiting for the storage permission answer (Android 6-9 only)
     private byte[] pendingSaveBytes;
@@ -143,6 +177,22 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Our own GitHub links plus the Hukamnama (SGPC) and Google Calendar pages opened from the app. */
+    private boolean isAllowedExternalUrl(String rawUrl) {
+        if (isTrustedHttpsUrl(rawUrl)) return true;
+        if (rawUrl == null || !rawUrl.startsWith("https://")) return false;
+        try {
+            Uri uri = Uri.parse(rawUrl);
+            String host = uri.getHost();
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null) return false;
+            host = host.toLowerCase(Locale.ROOT);
+            return host.equals("hs.sgpc.net") || host.equals("sgpc.net") || host.equals("www.sgpc.net")
+                    || host.equals("calendar.google.com");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private boolean isValidPngBytes(byte[] bytes) {
         if (bytes == null || bytes.length < PNG_MAGIC.length || bytes.length > MAX_IMAGE_BYTES) return false;
         for (int i = 0; i < PNG_MAGIC.length; i++) {
@@ -167,6 +217,10 @@ public class MainActivity extends Activity {
     }
 
     private String httpGet(String urlStr) {
+        return httpGetLimited(urlStr, MAX_HTTP_CHARS, "application/json");
+    }
+
+    private String httpGetLimited(String urlStr, int maxChars, String accept) {
         if (urlStr == null || !urlStr.startsWith("https://")) return null;
         HttpURLConnection conn = null;
         try {
@@ -176,15 +230,15 @@ public class MainActivity extends Activity {
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(7000);
             conn.setReadTimeout(7000);
-            conn.setRequestProperty("Accept", "application/json");
+            conn.setRequestProperty("Accept", accept);
             conn.setRequestProperty("User-Agent", "PunjabiCalendar-Android");
             if (conn.getResponseCode() != 200) return null;
             BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "UTF-8"));
             StringBuilder sb = new StringBuilder();
-            char[] buf = new char[2048];
+            char[] buf = new char[8192];
             int n;
             while ((n = br.read(buf)) != -1) {
-                if (sb.length() + n > MAX_HTTP_CHARS) {
+                if (sb.length() + n > maxChars) {
                     br.close();
                     return null;
                 }
@@ -342,6 +396,240 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---- Versions ----
+    @SuppressWarnings("deprecation")
+    private int nativeBuild() {
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : pi.versionCode;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private String nativeVersion() {
+        try {
+            String v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            return v == null ? "" : v;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private SharedPreferences livePrefs() {
+        return getSharedPreferences("pc_live", Context.MODE_PRIVATE);
+    }
+
+    private static int matchInt(Pattern p, String text) {
+        if (text == null) return -1;
+        Matcher m = p.matcher(text);
+        return m.find() ? Integer.parseInt(m.group(1)) : -1;
+    }
+
+    /** APP_BUILD of the page inside the APK (read once per installed version). */
+    private int bundledWebBuild() {
+        SharedPreferences p = livePrefs();
+        int vc = nativeBuild();
+        if (p.getInt("bundled_vc", -1) == vc && p.getInt("bundled_build", -1) > 0) return p.getInt("bundled_build", 0);
+        int build = 0;
+        try (InputStream in = getAssets().open("www/index.html")) {
+            build = Math.max(0, matchInt(APP_BUILD_RE, readAllUtf8(in, MAX_LIVE_HTML_CHARS)));
+        } catch (Exception ignored) {
+        }
+        p.edit().putInt("bundled_vc", vc).putInt("bundled_build", build).apply();
+        return build;
+    }
+
+    private static String readAllUtf8(InputStream in, int maxBytes) throws IOException {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) != -1) {
+            if (bos.size() + n > maxBytes) throw new IOException("Too large");
+            bos.write(buf, 0, n);
+        }
+        return new String(bos.toByteArray(), StandardCharsets.UTF_8);
+    }
+
+    private File liveFile() {
+        return new File(new File(getFilesDir(), "live"), "index.html");
+    }
+
+    /** The downloaded page must be a complete page of this app, for exactly the expected build. */
+    private boolean isValidLivePage(String html, int expectedBuild) {
+        if (html == null || html.length() < 1000 || html.length() > MAX_LIVE_HTML_CHARS) return false;
+        String head = html.substring(0, Math.min(64, html.length())).trim().toLowerCase(Locale.ROOT);
+        if (head.startsWith("﻿")) head = head.substring(1);
+        if (!head.startsWith("<!doctype html")) return false;
+        if (!html.trim().endsWith("</html>")) return false;
+        if (matchInt(APP_BUILD_RE, html) != expectedBuild) return false;
+        int minNative = matchInt(MIN_NATIVE_RE, html);
+        return minNative > 0 && minNative <= nativeBuild();
+    }
+
+    /** Loads the Live Update page when there is a good, newer one; otherwise the page inside the APK. */
+    private void loadAppPage() {
+        SharedPreferences p = livePrefs();
+        int bundled = bundledWebBuild();
+        File live = liveFile();
+        int liveBuild = p.getInt("live_build", 0);
+        int pending = p.getInt("live_pending_boot", 0);
+        if (pending != 0) {
+            // The last Live Update start never reported "ready": try once more, then give up on that build
+            int fails = p.getInt("live_fail_count", 0) + 1;
+            SharedPreferences.Editor ed = p.edit().remove("live_pending_boot").putInt("live_fail_count", fails);
+            if (fails >= 2) {
+                ed.putInt("live_bad_build", pending).remove("live_build").putInt("live_fail_count", 0);
+                //noinspection ResultOfMethodCallIgnored
+                live.delete();
+                liveBuild = 0;
+            }
+            ed.apply();
+        }
+        boolean enabled = p.getBoolean("live_enabled", true);
+        if (enabled && liveBuild > bundled && live.isFile()) {
+            try (InputStream in = new java.io.FileInputStream(live)) {
+                String html = readAllUtf8(in, MAX_LIVE_HTML_CHARS);
+                if (isValidLivePage(html, liveBuild)) {
+                    p.edit().putInt("live_pending_boot", liveBuild).apply();
+                    runningLive = true;
+                    runningWebBuild = liveBuild;
+                    // Same base URL as the built-in page, so saved notes/settings (localStorage) stay the same
+                    webView.loadDataWithBaseURL(ASSET_INDEX_URL, html, "text/html", "UTF-8", null);
+                    return;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (liveBuild > 0 && liveBuild <= bundled) {
+            // The APK itself is now as new as the downloaded page: drop the old download
+            //noinspection ResultOfMethodCallIgnored
+            live.delete();
+            p.edit().remove("live_build").remove("live_version").apply();
+        }
+        runningLive = false;
+        runningWebBuild = bundled;
+        webView.loadUrl(ASSET_INDEX_URL);
+    }
+
+    private void jsLiveStatus(String status, String version) {
+        jsCall("window.__onLiveUpdateStatus && window.__onLiveUpdateStatus(" + JSONObject.quote(status) + ", "
+                + JSONObject.quote(version == null ? "" : version) + ");");
+    }
+
+    /** Checks version.json and downloads the newer page in the background (used next start or on "Apply"). */
+    private void checkLiveUpdate(final boolean manual) {
+        final SharedPreferences p = livePrefs();
+        if (!p.getBoolean("live_enabled", true)) {
+            if (manual) jsLiveStatus("disabled", null);
+            return;
+        }
+        if (liveCheckRunning) return;
+        liveCheckRunning = true;
+        new Thread(() -> {
+            String status = "failed";
+            String version = "";
+            try {
+                String vj = httpGet(VERSION_JSON_URL);
+                if (vj != null) {
+                    JSONObject o = new JSONObject(vj);
+                    int webBuild = o.optInt("webBuild", o.optInt("build", 0));
+                    version = o.optString("webVersion", o.optString("version", ""));
+                    int minNative = o.optInt("minNativeBuild", 1);
+                    int have = Math.max(Math.max(bundledWebBuild(), runningWebBuild), p.getInt("live_build", 0));
+                    if (webBuild <= have || webBuild == p.getInt("live_bad_build", -1)) {
+                        status = p.getInt("live_build", 0) > runningWebBuild ? "ready" : "none";
+                        if (status.equals("ready")) version = p.getString("live_version", version);
+                    } else if (minNative > nativeBuild()) {
+                        status = "needs_apk";
+                    } else {
+                        String html = httpGetLimited(WEB_INDEX_URL, MAX_LIVE_HTML_CHARS, "text/html");
+                        if (isValidLivePage(html, webBuild)) {
+                            File target = liveFile();
+                            File dir = target.getParentFile();
+                            if (dir != null && (dir.isDirectory() || dir.mkdirs())) {
+                                File tmp = new File(dir, "index.html.tmp");
+                                try (FileOutputStream out = new FileOutputStream(tmp)) {
+                                    out.write(html.getBytes(StandardCharsets.UTF_8));
+                                }
+                                if (tmp.renameTo(target)) {
+                                    p.edit().putInt("live_build", webBuild).putString("live_version", version)
+                                            .putInt("live_fail_count", 0).apply();
+                                    status = "ready";
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (Exception ignored) {
+                status = "failed";
+            } finally {
+                p.edit().putLong("live_last_check", System.currentTimeMillis()).apply();
+                liveCheckRunning = false;
+            }
+            if (manual || "ready".equals(status)) jsLiveStatus(status, version);
+        }).start();
+    }
+
+    // ---- Backup file: save to Downloads/PunjabiCalendar ----
+    private void notifyTextSaveResult(boolean ok, String where) {
+        jsCall("window.__onNativeTextSaveResult && window.__onNativeTextSaveResult(" + ok + ", "
+                + JSONObject.quote(where == null ? "" : where) + ");");
+    }
+
+    private static String sanitizeJsonFileName(String raw) {
+        String clean = (raw == null ? "" : raw).replaceAll("[^a-zA-Z0-9._-]", "_").replaceAll("\\.{2,}", "_").replaceAll("^\\.+", "");
+        if (clean.isEmpty()) clean = "punjabi-calendar-backup.json";
+        if (!clean.endsWith(".json")) clean += ".json";
+        return clean;
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean writeTextToDownloads(String name, String content) {
+        byte[] bytes = content.getBytes(StandardCharsets.UTF_8);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                cv.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/PunjabiCalendar");
+                ContentResolver cr = getContentResolver();
+                Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                if (uri == null) return false;
+                try (OutputStream os = cr.openOutputStream(uri)) {
+                    if (os == null) throw new IOException("No output stream");
+                    os.write(bytes);
+                    return true;
+                } catch (Exception e) {
+                    try {
+                        cr.delete(uri, null, null);
+                    } catch (Exception ignored) {
+                    }
+                    return false;
+                }
+            }
+            File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PunjabiCalendar");
+            if (!dir.exists() && !dir.mkdirs()) return false;
+            File f = new File(dir, name);
+            try (FileOutputStream fos = new FileOutputStream(f)) {
+                fos.write(bytes);
+            }
+            MediaScannerConnection.scanFile(getApplicationContext(), new String[]{f.getAbsolutePath()}, new String[]{"application/json"}, null);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // ---- Notifications permission (Android 13+) ----
+    private boolean notificationsAllowed() {
+        return NativeStore.canNotify(this);
+    }
+
+    private void jsNotifPermission(boolean granted) {
+        jsCall("window.__onNotifPermission && window.__onNotifPermission(" + granted + ");");
+    }
+
     public class AndroidBridge {
         @JavascriptInterface
         public boolean isAndroidApk() {
@@ -378,7 +666,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openUrl(String url) {
-            if (!isTrustedHttpsUrl(url)) return;
+            if (!isAllowedExternalUrl(url)) return;
             runOnUiThread(() -> {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
@@ -531,6 +819,208 @@ public class MainActivity extends Activity {
                 });
             }).start();
         }
+
+        // ---------------- v1.5 ----------------
+
+        @JavascriptInterface
+        public int getNativeBuild() {
+            return nativeBuild();
+        }
+
+        @JavascriptInterface
+        public String getNativeVersion() {
+            return nativeVersion();
+        }
+
+        /** Reminder + widget data from the page (400 days, already in the chosen language). */
+        @JavascriptInterface
+        public void syncNativeData(final String json) {
+            final Context app = getApplicationContext();
+            new Thread(() -> {
+                if (NativeStore.saveFromPage(app, json)) {
+                    NativeStore.scheduleAll(app);
+                    TodayWidget.updateAll(app);
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public boolean areNotificationsEnabled() {
+            return notificationsAllowed();
+        }
+
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+                } else {
+                    jsNotifPermission(notificationsAllowed());
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openNotificationSettings() {
+            runOnUiThread(() -> {
+                try {
+                    Intent i;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                        i.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    } else {
+                        i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+                    }
+                    startActivity(i);
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean showTestNotification(String title, String body) {
+            String t = title == null ? "" : (title.length() > 120 ? title.substring(0, 120) : title);
+            String b = body == null ? "" : (body.length() > 600 ? body.substring(0, 600) : body);
+            return NativeStore.postNotification(getApplicationContext(), NativeStore.NOTIF_TEST, t, b);
+        }
+
+        /** Android 8+: asks the launcher to place the widget on the home screen. */
+        @JavascriptInterface
+        public boolean requestPinWidget() {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
+            try {
+                AppWidgetManager awm = getSystemService(AppWidgetManager.class);
+                if (awm == null || !awm.isRequestPinAppWidgetSupported()) return false;
+                return awm.requestPinAppWidget(new ComponentName(MainActivity.this, TodayWidget.class), null, null);
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Yearly Jantri: Android's print screen, which also offers "Save as PDF". */
+        @JavascriptInterface
+        public void printPage(final String jobName) {
+            runOnUiThread(() -> {
+                try {
+                    PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                    if (pm == null || webView == null) throw new IllegalStateException("No print");
+                    String name = jobName == null ? "Punjabi-Jantri" : jobName.replaceAll("[^a-zA-Z0-9._-]", "_");
+                    final PrintDocumentAdapter inner = webView.createPrintDocumentAdapter(name);
+                    PrintDocumentAdapter adapter = new PrintDocumentAdapter() {
+                        @Override
+                        public void onStart() {
+                            inner.onStart();
+                        }
+
+                        @Override
+                        public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                                             CancellationSignal cancellationSignal, LayoutResultCallback callback, Bundle extras) {
+                            inner.onLayout(oldAttributes, newAttributes, cancellationSignal, callback, extras);
+                        }
+
+                        @Override
+                        public void onWrite(PageRange[] pages, ParcelFileDescriptor destination,
+                                            CancellationSignal cancellationSignal, WriteResultCallback callback) {
+                            inner.onWrite(pages, destination, cancellationSignal, callback);
+                        }
+
+                        @Override
+                        public void onFinish() {
+                            inner.onFinish();
+                            jsCall("window.__onPrintDone && window.__onPrintDone();");
+                        }
+                    };
+                    pm.print(name, adapter, new PrintAttributes.Builder()
+                            .setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+                } catch (Exception e) {
+                    jsCall("window.__onPrintDone && window.__onPrintDone();");
+                }
+            });
+        }
+
+        /** Backup: saves a .json file to Downloads/PunjabiCalendar. */
+        @JavascriptInterface
+        public void saveTextFile(final String fileName, final String content) {
+            if (content == null || content.length() > MAX_PICKED_BYTES) {
+                notifyTextSaveResult(false, null);
+                return;
+            }
+            final String name = sanitizeJsonFileName(fileName);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                    && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                synchronized (MainActivity.this) {
+                    pendingTextName = name;
+                    pendingTextContent = content;
+                }
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_WRITE_TEXT));
+                return;
+            }
+            new Thread(() -> notifyTextSaveResult(writeTextToDownloads(name, content), "Download/PunjabiCalendar")).start();
+        }
+
+        /** Restore: lets the user pick the backup file; the text goes back to the page. */
+        @JavascriptInterface
+        public void pickTextFile() {
+            runOnUiThread(() -> {
+                try {
+                    Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    startActivityForResult(Intent.createChooser(i, "Backup"), REQ_PICK_FILE);
+                } catch (Exception e) {
+                    jsCall("window.__onNativeFilePicked && window.__onNativeFilePicked(null, \"failed\");");
+                }
+            });
+        }
+
+        // ---- Live Update ----
+
+        /** The page calls this once it has started; a page that never does is rolled back next time. */
+        @JavascriptInterface
+        public void webReady(String build) {
+            SharedPreferences p = livePrefs();
+            p.edit().remove("live_pending_boot").putInt("live_fail_count", 0).apply();
+            long last = p.getLong("live_last_check", 0);
+            if (System.currentTimeMillis() - last > LIVE_CHECK_EVERY_MS) checkLiveUpdate(false);
+        }
+
+        @JavascriptInterface
+        public String getLiveUpdateInfo() {
+            SharedPreferences p = livePrefs();
+            try {
+                JSONObject o = new JSONObject();
+                o.put("enabled", p.getBoolean("live_enabled", true));
+                o.put("running", runningLive ? "live" : "bundled");
+                o.put("runningBuild", runningWebBuild);
+                o.put("liveBuild", p.getInt("live_build", 0));
+                o.put("bundledBuild", bundledWebBuild());
+                o.put("nativeBuild", nativeBuild());
+                o.put("nativeVersion", nativeVersion());
+                return o.toString();
+            } catch (Exception e) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void setLiveUpdateEnabled(boolean enabled) {
+            livePrefs().edit().putBoolean("live_enabled", enabled).apply();
+        }
+
+        @JavascriptInterface
+        public void checkLiveUpdateNow() {
+            checkLiveUpdate(true);
+        }
+
+        /** Restarts the page with the downloaded update (or the built-in page if none). */
+        @JavascriptInterface
+        public boolean applyLiveUpdate() {
+            SharedPreferences p = livePrefs();
+            boolean available = p.getBoolean("live_enabled", true) && p.getInt("live_build", 0) > runningWebBuild && liveFile().isFile();
+            if (available) runOnUiThread(MainActivity.this::loadAppPage);
+            return available;
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -569,7 +1059,7 @@ public class MainActivity extends Activity {
                 if (urlStr.startsWith("file:///android_asset/www/")) {
                     return false;
                 }
-                if (isTrustedHttpsUrl(urlStr)) {
+                if (isAllowedExternalUrl(urlStr)) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
                     } catch (Exception ignored) {
@@ -591,8 +1081,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl("file:///android_asset/www/index.html");
         setContentView(webView);
+        loadAppPage();
     }
 
     @Override
@@ -614,6 +1104,31 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        boolean grantedNow = grantResults != null && grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+        if (requestCode == REQ_NOTIF) {
+            jsNotifPermission(grantedNow && notificationsAllowed());
+            final Context app = getApplicationContext();
+            new Thread(() -> NativeStore.scheduleAll(app)).start();
+            return;
+        }
+        if (requestCode == REQ_WRITE_TEXT) {
+            final String name;
+            final String content;
+            synchronized (this) {
+                name = pendingTextName;
+                content = pendingTextContent;
+                pendingTextName = null;
+                pendingTextContent = null;
+            }
+            if (name == null || content == null) return;
+            if (!grantedNow) {
+                notifyTextSaveResult(false, null);
+                return;
+            }
+            new Thread(() -> notifyTextSaveResult(writeTextToDownloads(name, content), "Download/PunjabiCalendar")).start();
+            return;
+        }
         if (requestCode != REQ_WRITE_STORAGE) return;
         final byte[] bytes;
         final String name;
@@ -631,6 +1146,26 @@ public class MainActivity extends Activity {
             return;
         }
         new Thread(() -> notifySaveResult(writePngToGallery(bytes, name), null)).start();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_PICK_FILE) return;
+        final Uri uri = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
+        if (uri == null) {
+            jsCall("window.__onNativeFilePicked && window.__onNativeFilePicked(null, \"cancelled\");");
+            return;
+        }
+        new Thread(() -> {
+            String text = null;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in != null) text = readAllUtf8(in, MAX_PICKED_BYTES);
+            } catch (Exception ignored) {
+            }
+            jsCall("window.__onNativeFilePicked && window.__onNativeFilePicked("
+                    + (text == null ? "null" : JSONObject.quote(text)) + ", " + (text == null ? "\"failed\"" : "null") + ");");
+        }).start();
     }
 
     @Override

@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # Once a year: rebuild the calendar feeds so Google Calendar always has the coming years
+  schedule:
+    - cron: "17 3 1 1 *"
 
 permissions:
   contents: read
@@ -26,6 +29,12 @@ jobs:
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js version.json _site/
           cp -r icons _site/
+
+      - name: Calendar feeds (Google Calendar / iPhone / Outlook)
+        run: |
+          # Built from the same astronomy code as the app; falls back to the files in the repo
+          node tools/gen-ics.js _site/calendar || { mkdir -p _site/calendar && cp calendar/*.ics _site/calendar/; }
+          ls -la _site/calendar
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

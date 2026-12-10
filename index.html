@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://inderjitsd37-lgtm.github.io https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0B0720" id="meta-theme-color" />
+<meta name="min-native-build" content="12" />
 <meta name="description" content="Punjabi Calendar (Nanakshahi & Gregorian) — Glossy Glow UI with SGPC Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter, Notes & Share Cards." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -319,12 +320,12 @@
     margin-bottom: 12px;
   }
   .install-banner.show { display: flex; }
-  .install-banner-txt { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .install-banner-txt { font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; color: var(--text); }
   .install-banner-btn {
     border: none;
     background: var(--grad);
     color: var(--grad-text);
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     font-weight: 800;
     padding: 7px 14px;
     border-radius: 14px;
@@ -363,14 +364,14 @@
     color: var(--grad-text);
     display: grid;
     place-items: center;
-    font-size: 24px;
+    font-size: calc(24px * var(--fs, 1));
     font-weight: 800;
     box-shadow: var(--glow-shadow);
     flex-shrink: 0;
   }
 
   .brand-title {
-    font-size: 19px;
+    font-size: calc(19px * var(--fs, 1));
     font-weight: 800;
     letter-spacing: -0.1px;
     line-height: 1.2;
@@ -379,7 +380,7 @@
   }
 
   .brand-sub {
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--fs, 1));
     font-weight: 600;
     color: var(--accent);
     margin-top: 2px;
@@ -404,7 +405,7 @@
     border: none;
     background: transparent;
     color: var(--text-2);
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--fs, 1));
     font-weight: 700;
     padding: 5px 9px;
     border-radius: 10px;
@@ -457,7 +458,7 @@
   }
 
   .today-eyebrow {
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--fs, 1));
     text-transform: uppercase;
     letter-spacing: 0.9px;
     color: var(--accent);
@@ -465,7 +466,7 @@
   }
 
   .today-desi {
-    font-size: 24px;
+    font-size: calc(24px * var(--fs, 1));
     font-weight: 800;
     color: var(--text);
     text-shadow: var(--title-glow);
@@ -474,7 +475,7 @@
   }
 
   .today-greg {
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     color: var(--text-2);
     margin-top: 3px;
     font-weight: 500;
@@ -494,7 +495,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.10);
     color: var(--text);
-    font-size: 15px;
+    font-size: calc(15px * var(--fs, 1));
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -507,7 +508,7 @@
     border: none;
     background: var(--grad);
     color: var(--grad-text);
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     font-weight: 800;
     padding: 9px 14px;
     border-radius: 13px;
@@ -536,7 +537,7 @@
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 15px;
     padding: 8px 12px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     color: var(--text);
     cursor: pointer;
     transition: background 0.15s ease;
@@ -546,7 +547,7 @@
   .countdown-badge {
     background: var(--grad);
     color: var(--grad-text);
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     font-weight: 800;
     padding: 3px 9px;
     border-radius: 999px;
@@ -560,12 +561,12 @@
     border-left: 3px solid var(--accent);
     border-radius: 14px;
     padding: 8px 12px;
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     color: var(--text);
     line-height: 1.4;
   }
   .quote-en {
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     color: var(--muted);
     margin-top: 2px;
   }
@@ -624,7 +625,7 @@
     border-radius: 18px;
     background: var(--grad);
     color: var(--grad-text);
-    font-size: 27px;
+    font-size: calc(27px * var(--fs, 1));
     font-weight: 800;
     display: grid;
     place-items: center;
@@ -632,13 +633,13 @@
     flex-shrink: 0;
   }
   .drawer-brand {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs, 1));
     font-weight: 800;
     color: var(--text);
     line-height: 1.2;
   }
   .drawer-sub {
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     color: var(--accent);
     font-weight: 600;
     margin-top: 3px;
@@ -651,7 +652,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
-    font-size: 15px;
+    font-size: calc(15px * var(--fs, 1));
     font-weight: 700;
     cursor: pointer;
     display: grid;
@@ -678,7 +679,7 @@
     background: transparent;
     color: var(--text);
     font-family: inherit;
-    font-size: 15px;
+    font-size: calc(15px * var(--fs, 1));
     font-weight: 600;
     text-align: left;
     cursor: pointer;
@@ -698,7 +699,7 @@
     margin-top: 16px;
     padding: 12px 10px 2px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     color: var(--muted);
     display: flex;
     justify-content: space-between;
@@ -738,7 +739,7 @@
     border: none;
     background: transparent;
     color: var(--text-2);
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     font-weight: 700;
     padding: 9px 10px;
     border-radius: 13px;
@@ -771,7 +772,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
-    font-size: 20px;
+    font-size: calc(20px * var(--fs, 1));
     font-weight: 700;
     cursor: pointer;
     display: grid;
@@ -787,14 +788,14 @@
     min-width: 0;
   }
   .month-primary {
-    font-size: 22px;
+    font-size: calc(22px * var(--fs, 1));
     font-weight: 800;
     color: var(--text);
     text-shadow: var(--title-glow);
     line-height: 1.2;
   }
   .month-secondary {
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     font-weight: 600;
     color: var(--accent);
     margin-top: 2px;
@@ -802,7 +803,7 @@
   .season-badge {
     display: inline-block;
     margin-top: 4px;
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--fs, 1));
     font-weight: 700;
     color: var(--text-2);
     background: rgba(255, 255, 255, 0.08);
@@ -831,7 +832,7 @@
     color: var(--text);
     border-radius: 14px;
     padding: 9px 12px;
-    font-size: 13.5px;
+    font-size: calc(13.5px * var(--fs, 1));
     font-weight: 600;
     font-family: inherit;
     outline: none;
@@ -851,7 +852,7 @@
     border: none;
     border-radius: 14px;
     padding: 9px 14px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
@@ -877,7 +878,7 @@
     margin-bottom: 6px;
   }
   .weekday {
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--fs-grid, 1));
     font-weight: 700;
     color: var(--accent);
     padding: 5px 0;
@@ -938,12 +939,12 @@
   }
 
   .d-main {
-    font-size: 16px;
+    font-size: calc(16px * var(--fs-grid, 1));
     font-weight: 800;
     line-height: 1.1;
   }
   .d-sub {
-    font-size: 9px;
+    font-size: calc(9px * var(--fs-grid, 1));
     font-weight: 600;
     color: var(--muted);
     line-height: 1.1;
@@ -963,7 +964,7 @@
     justify-content: center;
     gap: 2.5px;
     min-height: 9px;
-    font-size: 8.5px;
+    font-size: calc(8.5px * var(--fs, 1));
     line-height: 1;
   }
 
@@ -989,7 +990,7 @@
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     color: var(--text-2);
     font-weight: 600;
   }
@@ -1015,14 +1016,14 @@
     gap: 10px;
   }
   .detail-desi {
-    font-size: 20px;
+    font-size: calc(20px * var(--fs, 1));
     font-weight: 800;
     color: var(--text);
     text-shadow: var(--title-glow);
     line-height: 1.25;
   }
   .detail-greg {
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     color: var(--text-2);
     margin-top: 3px;
     font-weight: 500;
@@ -1037,7 +1038,7 @@
   .pill-gold {
     background: var(--grad);
     color: var(--grad-text);
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     font-weight: 800;
     padding: 4px 10px;
     border-radius: 999px;
@@ -1048,7 +1049,7 @@
     background: rgba(255, 255, 255, 0.08);
     color: var(--text-2);
     border: 1px solid var(--glass-border);
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--fs, 1));
     font-weight: 600;
     padding: 3px 9px;
     border-radius: 999px;
@@ -1081,12 +1082,12 @@
     transition: transform 0.14s ease, background 0.14s ease;
   }
   .event-pill.clickable:active { transform: scale(0.985); }
-  .event-icon { font-size: 19px; line-height: 1.2; flex-shrink: 0; }
+  .event-icon { font-size: calc(19px * var(--fs, 1)); line-height: 1.2; flex-shrink: 0; }
   .event-pill-main { flex: 1; min-width: 0; }
-  .event-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
-  .event-desc { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+  .event-title { font-size: calc(13.5px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .event-desc { font-size: calc(11.5px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .event-pill-hint {
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     font-weight: 700;
     color: var(--accent);
     background: rgba(255, 255, 255, 0.09);
@@ -1099,7 +1100,7 @@
 
   .no-event-txt {
     margin-top: 10px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     color: var(--text-2);
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1123,7 +1124,7 @@
     border: none;
     border-radius: 15px;
     padding: 10px 14px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
@@ -1141,7 +1142,7 @@
     border: 1px solid var(--glass-border);
     border-radius: 15px;
     padding: 10px 14px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
@@ -1157,7 +1158,7 @@
     border-top: 1px dashed rgba(255, 255, 255, 0.18);
   }
   .day-notes-head {
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     font-weight: 800;
     color: var(--text);
     margin-bottom: 8px;
@@ -1177,14 +1178,14 @@
     background: rgba(96, 165, 250, 0.14);
     border-left: 3px solid var(--note);
     margin-bottom: 7px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     color: var(--text);
   }
   .note-del {
     border: none;
     background: rgba(248, 113, 113, 0.22);
     color: #FCA5A5;
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     font-weight: 800;
     padding: 5px 10px;
     border-radius: 9px;
@@ -1195,7 +1196,7 @@
 
   /* Section Titles & Event Rows (Glossy Festival List style) */
   .section-title {
-    font-size: 16px;
+    font-size: calc(16px * var(--fs, 1));
     font-weight: 800;
     color: var(--text);
     text-shadow: var(--title-glow);
@@ -1236,15 +1237,15 @@
     flex-shrink: 0;
     box-shadow: var(--glow-shadow);
   }
-  .event-date-num { font-size: 18px; font-weight: 800; line-height: 1.05; }
-  .event-date-mon { font-size: 10px; font-weight: 700; opacity: 0.9; }
+  .event-date-num { font-size: calc(18px * var(--fs, 1)); font-weight: 800; line-height: 1.05; }
+  .event-date-mon { font-size: calc(10px * var(--fs, 1)); font-weight: 700; opacity: 0.9; }
 
   .event-row-body { flex: 1; min-width: 0; }
-  .event-row-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.28; }
-  .event-row-sub { font-size: 11.5px; color: var(--accent); margin-top: 2px; font-weight: 500; }
+  .event-row-title { font-size: calc(14px * var(--fs, 1)); font-weight: 700; color: var(--text); line-height: 1.28; }
+  .event-row-sub { font-size: calc(11.5px * var(--fs, 1)); color: var(--accent); margin-top: 2px; font-weight: 500; }
 
   .tag {
-    font-size: 10px;
+    font-size: calc(10px * var(--fs, 1));
     font-weight: 800;
     padding: 3px 8px;
     border-radius: 999px;
@@ -1263,7 +1264,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -1281,7 +1282,7 @@
   }
   .field-wrap label {
     display: block;
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     font-weight: 700;
     color: var(--accent);
     margin-bottom: 4px;
@@ -1296,8 +1297,8 @@
     padding: 14px;
     margin-top: 8px;
   }
-  .conv-res-big { font-size: 20px; font-weight: 800; color: var(--text); text-shadow: var(--title-glow); }
-  .conv-res-sub { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+  .conv-res-big { font-size: calc(20px * var(--fs, 1)); font-weight: 800; color: var(--text); text-shadow: var(--title-glow); }
+  .conv-res-sub { font-size: calc(12.5px * var(--fs, 1)); color: var(--accent); font-weight: 600; margin-top: 4px; }
   .conv-actions { margin-top: 11px; display: flex; gap: 8px; flex-wrap: wrap; }
 
   /* Filter Chips */
@@ -1306,7 +1307,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     font-weight: 700;
     padding: 7px 14px;
     border-radius: 999px;
@@ -1330,7 +1331,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
-    font-size: 16px;
+    font-size: calc(16px * var(--fs, 1));
     font-weight: 700;
     cursor: pointer;
     display: grid;
@@ -1365,11 +1366,11 @@
     border-radius: 18px;
     flex-shrink: 0;
   }
-  .theme-pick-name { font-size: 17px; font-weight: 800; color: var(--text); }
-  .theme-pick-desc { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .theme-pick-name { font-size: calc(17px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .theme-pick-desc { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .theme-check {
     margin-left: auto;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     font-weight: 800;
     color: var(--accent);
   }
@@ -1383,7 +1384,7 @@
     justify-content: space-between;
     background: var(--glass);
     border: 1px solid var(--glass-border);
-    font-size: 15px;
+    font-size: calc(15px * var(--fs, 1));
     font-weight: 700;
     color: var(--text);
     cursor: pointer;
@@ -1437,16 +1438,16 @@
     color: var(--grad-text);
     display: grid;
     place-items: center;
-    font-size: 34px;
+    font-size: calc(34px * var(--fs, 1));
     font-weight: 800;
     box-shadow: var(--glow-shadow);
   }
-  .about-app-name { font-size: 22px; font-weight: 800; color: var(--text); text-shadow: var(--title-glow); }
-  .about-tagline { font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
+  .about-app-name { font-size: calc(22px * var(--fs, 1)); font-weight: 800; color: var(--text); text-shadow: var(--title-glow); }
+  .about-tagline { font-size: calc(12.5px * var(--fs, 1)); color: var(--text-2); margin-top: 4px; }
   .version-badge {
     display: inline-block;
     margin-top: 10px;
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--fs, 1));
     font-weight: 800;
     padding: 4px 12px;
     border-radius: 999px;
@@ -1464,15 +1465,15 @@
     color: var(--grad-text);
     display: grid;
     place-items: center;
-    font-size: 18px;
+    font-size: calc(18px * var(--fs, 1));
     font-weight: 800;
     flex-shrink: 0;
     box-shadow: var(--glow-shadow);
   }
-  .dev-role { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
-  .dev-name { font-size: 18px; font-weight: 800; color: var(--text); }
-  .dev-note { font-size: 12px; color: var(--text-2); margin-top: 2px; }
-  .about-desc { font-size: 13px; color: var(--text-2); margin: 0 0 12px; line-height: 1.5; }
+  .dev-role { font-size: calc(11px * var(--fs, 1)); color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+  .dev-name { font-size: calc(18px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .dev-note { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
+  .about-desc { font-size: calc(13px * var(--fs, 1)); color: var(--text-2); margin: 0 0 12px; line-height: 1.5; }
   .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .feat-item {
     display: flex;
@@ -1482,7 +1483,7 @@
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     font-weight: 600;
     color: var(--text);
   }
@@ -1494,18 +1495,18 @@
     gap: 10px;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
   }
   .info-row:last-child { border-bottom: none; padding-bottom: 0; }
   .info-k { color: var(--muted); font-weight: 600; }
   .info-v { color: var(--text); font-weight: 700; text-align: right; }
   .about-actions { margin-top: 13px; display: flex; gap: 8px; flex-wrap: wrap; }
   .about-actions button { flex: 1 1 140px; }
-  .about-copy { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
+  .about-copy { text-align: center; font-size: calc(11.5px * var(--fs, 1)); color: var(--muted); margin-top: 14px; }
 
   .footnote {
     text-align: center;
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--fs, 1));
     color: var(--muted);
     margin-top: 10px;
     padding: 4px 8px;
@@ -1523,7 +1524,7 @@
     box-shadow: var(--glow-soft), 0 12px 28px rgba(0, 0, 0, 0.45);
     padding: 10px 18px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     font-weight: 700;
     opacity: 0;
     pointer-events: none;
@@ -1578,7 +1579,7 @@
     gap: 8px;
     margin-bottom: 12px;
   }
-  .share-sheet-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .share-sheet-title { font-size: calc(16px * var(--fs, 1)); font-weight: 800; color: var(--text); }
   .share-close-btn {
     width: 34px;
     height: 34px;
@@ -1586,7 +1587,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
-    font-size: 15px;
+    font-size: calc(15px * var(--fs, 1));
     font-weight: 800;
     cursor: pointer;
     display: grid;
@@ -1615,7 +1616,7 @@
   }
   .share-ctrl-group { margin-bottom: 10px; }
   .share-ctrl-label {
-    font-size: 11px;
+    font-size: calc(11px * var(--fs, 1));
     font-weight: 700;
     color: var(--accent);
     margin-bottom: 5px;
@@ -1631,7 +1632,7 @@
     border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--fs, 1));
     font-weight: 700;
     padding: 8px 10px;
     border-radius: 12px;
@@ -1659,7 +1660,7 @@
     color: var(--text);
     border-radius: 13px;
     padding: 9px 12px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     font-family: inherit;
     outline: none;
   }
@@ -1675,7 +1676,7 @@
     border: none;
     border-radius: 16px;
     padding: 12px 14px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs, 1));
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
@@ -1691,7 +1692,7 @@
     border: 1px solid var(--glass-border);
     border-radius: 14px;
     padding: 10px 11px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--fs, 1));
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
@@ -1720,14 +1721,14 @@
     border-radius: 14px;
     display: grid;
     place-items: center;
-    font-size: 22px;
+    font-size: calc(22px * var(--fs, 1));
     background: var(--grad);
     color: var(--grad-text);
     flex-shrink: 0;
     box-shadow: var(--glow-soft);
   }
-  .ed-hero-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
-  .ed-hero-desc { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .ed-hero-title { font-size: calc(15.5px * var(--fs, 1)); font-weight: 800; color: var(--text); line-height: 1.25; }
+  .ed-hero-desc { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .ed-bar {
     display: flex;
     align-items: center;
@@ -1735,7 +1736,7 @@
     gap: 8px;
     margin: 4px 0 10px;
   }
-  .ed-subhead { font-size: 12.5px; font-weight: 800; color: var(--accent); }
+  .ed-subhead { font-size: calc(12.5px * var(--fs, 1)); font-weight: 800; color: var(--accent); }
   .ed-list {
     display: flex;
     flex-direction: column;
@@ -1767,7 +1768,7 @@
     border-radius: 15px;
     display: grid;
     place-items: center;
-    font-size: 24px;
+    font-size: calc(24px * var(--fs, 1));
     background: var(--grad);
     color: var(--grad-text);
     flex-shrink: 0;
@@ -1775,7 +1776,7 @@
   }
   .wn-ver-pill {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--fs, 1));
     font-weight: 800;
     padding: 3px 9px;
     border-radius: 999px;
@@ -1783,8 +1784,8 @@
     color: var(--grad-text);
     margin-bottom: 4px;
   }
-  .wn-title { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--text); }
-  .wn-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .wn-title { font-size: calc(16px * var(--fs, 1)); font-weight: 800; line-height: 1.25; color: var(--text); }
+  .wn-sub { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .wn-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .wn-item {
     display: flex;
@@ -1795,20 +1796,20 @@
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
-  .wn-item-ico { font-size: 17px; line-height: 1.25; flex-shrink: 0; }
-  .wn-item-txt { font-size: 12.5px; color: var(--text); line-height: 1.42; font-weight: 500; }
+  .wn-item-ico { font-size: calc(17px * var(--fs, 1)); line-height: 1.25; flex-shrink: 0; }
+  .wn-item-txt { font-size: calc(12.5px * var(--fs, 1)); color: var(--text); line-height: 1.42; font-weight: 500; }
   .wn-history-block {
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px dashed rgba(255, 255, 255, 0.18);
   }
-  .wn-hist-head { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 7px; }
+  .wn-hist-head { font-size: calc(12px * var(--fs, 1)); font-weight: 800; color: var(--accent); margin-bottom: 7px; }
   .wn-hist-row {
     padding: 9px 11px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.06);
     margin-bottom: 7px;
-    font-size: 12px;
+    font-size: calc(12px * var(--fs, 1));
     color: var(--text-2);
   }
   .wn-hist-ver { font-weight: 800; color: var(--text); margin-bottom: 3px; }
@@ -1819,7 +1820,7 @@
     background: var(--glass-soft);
     border: 1px solid var(--glass-border);
     color: var(--text);
-    font-size: 13.5px;
+    font-size: calc(13.5px * var(--fs, 1));
     font-weight: 700;
     text-align: center;
     line-height: 1.45;
@@ -1829,13 +1830,142 @@
     border: none;
     border-radius: 16px;
     padding: 12px 14px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs, 1));
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
     background: var(--grad);
     color: var(--grad-text);
     box-shadow: var(--glow-shadow);
+  }
+
+  /* ===== v1.5: language menu ===== */
+  /* The menu opens over the "today" block below, so the top row must paint above its siblings */
+  .hero > .hero-top { z-index: 6; }
+  .lang-wrap { position: relative; }
+  .lang-trigger {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer;
+    font-size: calc(11.5px * var(--fs, 1)); padding: 7px 9px; max-width: 112px;
+  }
+  .lang-trigger #lbl-lang-cur { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lang-caret { opacity: 0.7; font-size: calc(9px * var(--fs, 1)); }
+  .lang-menu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 120;
+    display: none; flex-direction: column; min-width: 150px; padding: 6px;
+    background: var(--sheet-bg); border: 1px solid var(--drawer-border); border-radius: 14px;
+    box-shadow: var(--glow-soft), 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+  .lang-menu.open { display: flex; }
+  .lang-opt {
+    border: none; background: transparent; color: var(--text); text-align: start; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: calc(14px * var(--fs, 1)); padding: 10px 12px; border-radius: 10px;
+  }
+  .lang-opt:hover { background: rgba(255, 255, 255, 0.08); }
+  .lang-opt.active { background: var(--grad); color: var(--grad-text); }
+  #btn-lang-ur, #lbl-lang-cur[lang="pa-Arab"] { font-family: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif; }
+
+  /* ===== v1.5: Hukamnama link ===== */
+  .hukam-pill {
+    display: flex; align-items: center; gap: 6px; width: 100%; cursor: pointer;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px; padding: 8px 12px; color: var(--text); font-family: inherit;
+    font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; text-align: start;
+  }
+  .hukam-pill .hukam-src { margin-inline-start: auto; color: var(--accent); font-size: calc(11px * var(--fs, 1)); }
+  .hukam-pill:active { transform: scale(0.98); }
+
+  /* ===== v1.5: history ===== */
+  .otd-box, .ed-history {
+    margin-top: 12px; padding: 11px 12px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 3px solid var(--accent);
+  }
+  .otd-head, .ed-history-head { font-weight: 800; font-size: calc(13px * var(--fs, 1)); color: var(--accent); margin-bottom: 6px; }
+  .otd-item { display: flex; gap: 9px; align-items: baseline; font-size: calc(12.5px * var(--fs, 1)); line-height: 1.45; color: var(--text); padding: 4px 0; }
+  .otd-item + .otd-item { border-top: 1px dashed rgba(255, 255, 255, 0.12); }
+  .otd-year { flex-shrink: 0; font-weight: 800; color: var(--accent); min-width: 38px; }
+  .otd-ago { color: var(--muted); font-size: calc(11px * var(--fs, 1)); white-space: nowrap; }
+  .ed-history p { margin: 0; font-size: calc(13px * var(--fs, 1)); line-height: 1.6; color: var(--text); }
+  .ed-history-src { margin-top: 6px; font-size: calc(10.5px * var(--fs, 1)); color: var(--muted); }
+
+  /* ===== v1.5: settings ===== */
+  .set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .set-choice {
+    border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.07); color: var(--text);
+    border-radius: 13px; padding: 11px 8px; font-family: inherit; font-weight: 800; cursor: pointer;
+    font-size: calc(14px * var(--fs, 1));
+  }
+  .set-choice.active { background: var(--grad); color: var(--grad-text); border-color: rgba(255, 255, 255, 0.5); box-shadow: var(--glow-soft); }
+  .set-hint { margin-top: 9px; font-size: calc(12px * var(--fs, 1)); color: var(--muted); line-height: 1.5; }
+  .set-hint.warn { color: #FCA5A5; }
+  .set-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; }
+  .set-row > label, .set-row > span { font-size: calc(13px * var(--fs, 1)); font-weight: 700; color: var(--text); }
+  .set-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+  .set-actions > button { flex: 1 1 140px; }
+  .ts-row { display: flex; align-items: center; gap: 10px; }
+  .ts-btn { min-width: 52px; font-weight: 800; }
+  .ts-steps { flex: 1; display: flex; gap: 5px; }
+  .ts-step { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); border: none; padding: 0; cursor: pointer; }
+  .ts-step.on { background: var(--grad); box-shadow: var(--glow-soft); }
+  .ts-preview { margin-top: 10px; padding: 10px 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.06); font-size: calc(14px * var(--fs, 1)); color: var(--text); line-height: 1.5; }
+  .set-textarea {
+    width: 100%; min-height: 88px; margin-top: 9px; resize: vertical; box-sizing: border-box;
+    border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.22); color: var(--text);
+    padding: 9px 11px; font-family: inherit; font-size: calc(12.5px * var(--fs, 1));
+  }
+  .set-select {
+    border-radius: 11px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.25); color: var(--text);
+    padding: 8px 10px; font-family: inherit; font-size: calc(13px * var(--fs, 1)); font-weight: 700;
+  }
+  .set-select option { color: #111; }
+  .set-url { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: calc(11px * var(--fs, 1)); color: var(--text-2); word-break: break-all; }
+  .jantri-btn { width: 100%; margin: 0 0 12px; }
+  html[data-fs-big] .event-row .tag { display: none; }
+
+  /* ===== v1.5: live update banner ===== */
+  .live-banner {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(140%);
+    display: flex; align-items: center; gap: 8px; z-index: 190; max-width: 94vw;
+    background: var(--sheet-bg); color: var(--text); border: 1px solid var(--drawer-border);
+    box-shadow: var(--glow-soft), 0 12px 28px rgba(0, 0, 0, 0.45);
+    border-radius: 999px; padding: 7px 8px 7px 16px; font-weight: 700; font-size: calc(13px * var(--fs, 1));
+    transition: transform 0.25s ease, opacity 0.25s ease; pointer-events: none; opacity: 0; visibility: hidden;
+  }
+  .live-banner.show { transform: translateX(-50%) translateY(0); pointer-events: auto; opacity: 1; visibility: visible; }
+  .live-banner button { border: none; border-radius: 999px; padding: 7px 12px; font-family: inherit; font-weight: 800; cursor: pointer; }
+  #live-banner-apply { background: var(--grad); color: var(--grad-text); }
+  #live-banner-close { background: rgba(255, 255, 255, 0.1); color: var(--text); padding: 7px 10px; }
+
+  /* ===== v1.5: Shahmukhi — right-to-left text inside the normal layout ===== */
+  html[data-lang="ur"] body { font-family: system-ui, -apple-system, Roboto, 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', 'Noto Sans Gurmukhi', sans-serif; }
+  html[data-lang="ur"] :is(p, h3, label, .event-title, .event-desc, .event-row-title, .event-row-sub, .no-event-txt,
+    .ed-hero-title, .ed-hero-desc, .otd-item, .wn-item-txt, .about-desc, .set-hint, .quote-strip > div,
+    .today-desi, .today-greg, .detail-desi, .detail-greg, .section-title > span, .theme-pick-desc, .info-k, .info-v,
+    .drawer-item > span, .brand-title, .brand-sub, .countdown-pill > span, .toast, .ed-subhead, .feat-item > span:last-child) { unicode-bidi: plaintext; }
+  html[data-lang="hi"] body { font-family: system-ui, -apple-system, Roboto, 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', sans-serif; }
+
+  /* ===== v1.5: yearly Jantri print / PDF ===== */
+  #print-jantri { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    html.printing-jantri, html.printing-jantri body { background: #fff !important; color: #111 !important; }
+    html.printing-jantri body > *:not(#print-jantri) { display: none !important; }
+    html.printing-jantri #print-jantri { display: block !important; }
+    #print-jantri { font-family: 'Noto Sans Gurmukhi', 'Noto Sans Devanagari', 'Noto Naskh Arabic', system-ui, sans-serif; color: #111; font-size: 10.5pt; }
+    #print-jantri .pj-head { text-align: center; border-bottom: 2px solid #b45309; padding-bottom: 6px; margin-bottom: 8px; }
+    #print-jantri .pj-title { font-size: 19pt; font-weight: 800; color: #7c2d12; }
+    #print-jantri .pj-sub { font-size: 10pt; color: #444; margin-top: 2px; }
+    #print-jantri h2 { font-size: 12.5pt; margin: 10px 0 4px; color: #7c2d12; break-after: avoid; page-break-after: avoid; }
+    #print-jantri table { width: 100%; border-collapse: collapse; break-inside: auto; }
+    #print-jantri tr { break-inside: avoid; page-break-inside: avoid; }
+    #print-jantri th, #print-jantri td { border: 1px solid #d6d3d1; padding: 3px 6px; text-align: start; vertical-align: top; font-size: 9.5pt; }
+    #print-jantri th { background: #fef3c7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-jantri td.pj-date { white-space: nowrap; font-weight: 700; width: 18%; }
+    #print-jantri td.pj-desi { white-space: nowrap; width: 17%; }
+    #print-jantri .pj-time { color: #555; font-size: 8.5pt; }
+    #print-jantri .pj-gp { font-weight: 700; }
+    #print-jantri .pj-foot { margin-top: 10px; font-size: 8.5pt; color: #555; text-align: center; }
   }
 </style>
 </head>
@@ -1872,6 +2002,14 @@
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="8.5" cy="10" r="1"></circle><circle cx="12" cy="7.5" r="1"></circle><circle cx="15.5" cy="10" r="1"></circle></svg>
       <span id="lbl-tab-themes">Themes & Glow</span>
     </button>
+    <button class="drawer-item" id="tab-settings">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+      <span id="lbl-tab-settings">Settings</span>
+    </button>
+    <button class="drawer-item" id="drawer-hukam">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>
+      <span id="lbl-drawer-hukam">Hukamnama Sahib</span>
+    </button>
     <button class="drawer-item" id="tab-about">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
       <span id="lbl-tab-about">About & Updates</span>
@@ -1901,9 +2039,16 @@
         </div>
       </div>
       <div class="hero-controls">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button class="lang-btn active" id="btn-lang-pa">ਪੰਜਾਬੀ</button>
-          <button class="lang-btn" id="btn-lang-en">EN</button>
+        <div class="lang-wrap">
+          <button class="lang-toggle lang-trigger" id="btn-lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+            <span aria-hidden="true">🌐</span><span id="lbl-lang-cur" data-noconv>ਪੰਜਾਬੀ</span><span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu">
+            <button class="lang-opt" role="menuitem" id="btn-lang-pa" data-lang="pa" data-noconv>ਪੰਜਾਬੀ</button>
+            <button class="lang-opt" role="menuitem" id="btn-lang-en" data-lang="en">English</button>
+            <button class="lang-opt" role="menuitem" id="btn-lang-hi" data-lang="hi">हिन्दी</button>
+            <button class="lang-opt" role="menuitem" id="btn-lang-ur" data-lang="ur" data-noconv>شاہمکھی</button>
+          </div>
         </div>
         <button class="menu-btn" id="btn-menu-open" title="Menu" aria-label="Open Navigation Menu">
           <span></span><span></span><span></span>
@@ -1925,7 +2070,8 @@
 
     <div class="hero-pills">
       <div class="countdown-pill" id="ui-countdown"></div>
-      <div class="quote-strip" id="ui-quote"></div>
+      <div class="quote-strip" id="ui-quote" data-gurbani></div>
+      <button class="hukam-pill" id="btn-hukamnama"><span aria-hidden="true">📜</span> <span id="lbl-hukam">Today's Hukamnama</span> <span class="hukam-src">SGPC ↗</span></button>
     </div>
   </div>
 
@@ -1965,7 +2111,7 @@
     <div class="card">
       <h3 class="section-title">
         <span id="ui-list-heading">Special Days This Month</span>
-        <span id="ui-list-count" style="font-size:12px;color:var(--accent);font-weight:700;"></span>
+        <span id="ui-list-count" style="font-size: calc(12px * var(--fs, 1));color:var(--accent);font-weight:700;"></span>
       </h3>
       <div class="event-list" id="ui-event-list"></div>
     </div>
@@ -2019,11 +2165,12 @@
         <span id="lbl-year-fest">Punjabi Festivals & Gurpurabs</span>
         <div class="year-stepper">
           <button class="mini-btn" id="fest-yr-prev">‹</button>
-          <span id="fest-yr-label" style="font-size:14px;font-weight:800;min-width:44px;text-align:center;"></span>
+          <span id="fest-yr-label" style="font-size: calc(14px * var(--fs, 1));font-weight:800;min-width:44px;text-align:center;"></span>
           <button class="mini-btn" id="fest-yr-next">›</button>
         </div>
       </div>
       <div class="chip-row" id="fest-filter-chips"></div>
+      <button class="btn-navy jantri-btn" id="btn-jantri">📄 Jantri PDF</button>
       <div class="event-list" id="ui-year-fest-list"></div>
     </div>
   </div>
@@ -2033,7 +2180,7 @@
     <div class="card">
       <h3 class="section-title">
         <span id="lbl-my-notes">Notes & Reminders</span>
-        <span id="ui-notes-count" style="font-size:12px;color:var(--accent);"></span>
+        <span id="ui-notes-count" style="font-size: calc(12px * var(--fs, 1));color:var(--accent);"></span>
       </h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
         <input class="input-field" id="quick-note-date" type="date" style="flex:0 0 auto;" />
@@ -2060,6 +2207,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- TAB 7: SETTINGS -->
+  <div class="tab-pane" id="pane-settings">
+    <div id="ui-settings-content"></div>
   </div>
 
   <!-- TAB 6: ABOUT APP -->
@@ -2155,6 +2307,16 @@
 </div>
 
 <div class="toast" id="ui-toast"></div>
+
+<!-- Live update ready banner (Android app) -->
+<div class="live-banner" id="live-banner" role="status">
+  <span id="live-banner-txt">✨ New version ready</span>
+  <button id="live-banner-apply">Apply</button>
+  <button id="live-banner-close" aria-label="Close">✕</button>
+</div>
+
+<!-- Yearly Jantri: only visible when printing / saving as PDF -->
+<div id="print-jantri" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -2252,7 +2414,11 @@
     if (!raw) return memoryNotes;
     try { return JSON.parse(raw); } catch { return memoryNotes; }
   }
-  function saveNotes(obj) { memoryNotes = obj; safeSet(STORAGE_KEY, JSON.stringify(obj)); }
+  function saveNotes(obj) {
+    memoryNotes = obj;
+    safeSet(STORAGE_KEY, JSON.stringify(obj));
+    if (typeof onNotesChanged === "function") onNotesChanged();
+  }
 
   let notesMap = loadNotes();
   function addNote(key, text) {
@@ -2303,7 +2469,7 @@
     const hh = dt.getUTCHours(), mm = dt.getUTCMinutes();
     const ampm = hh >= 12 ? "PM" : "AM";
     const h12 = hh % 12 || 12;
-    return { y, m, d, hh, mm, key: dateKey(y, m, d), timeStr: `${h12}:${String(mm).padStart(2, "0")} ${ampm} IST`, ms };
+    return { y, m, d, hh, mm, key: dateKey(y, m, d), timeStr: `${h12}:${String(mm).padStart(2, "0")} ${ampm} IST`, ms, utcMs: ms - 5.5 * 3600000 };
   }
 
   function sunApparentLon(jd) {
@@ -2386,6 +2552,7 @@
       m: dt.getUTCMonth(),
       d: dt.getUTCDate(),
       timeStr: ist.timeStr,
+      utcMs: ist.utcMs,
       // Sankranti after midnight but before sunrise falls on the next calendar date; shown with the time
       preDawn: beforeSunrise ? { d: ist.d, m: ist.m } : null
     };
@@ -2521,8 +2688,8 @@
       const nm2JDE = findElongJD(2451550.09766 + 29.530588861 * (k + 1), 0);
       const nm = jdeToISTParts(nm1JDE), fm = jdeToISTParts(fmJDE);
 
-      addEv(nm, { id: "massya", type: "massya", icon: "🌑", pa: "ਮੱਸਿਆ", en: "Massya (New Moon)", paDesc: `ਮੱਸਿਆ ਦਾ ਸਿਖਰ: ${nm.timeStr}`, enDesc: `New Moon peak at ${nm.timeStr}` });
-      addEv(fm, { id: "puranmashi", type: "puranmashi", icon: "🌕", pa: "ਪੂਰਨਮਾਸ਼ੀ", en: "Puranmashi (Full Moon)", paDesc: `ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਸਿਖਰ: ${fm.timeStr}`, enDesc: `Full Moon peak at ${fm.timeStr}` });
+      addEv(nm, { id: "massya", type: "massya", icon: "🌑", timeStr: nm.timeStr, utcMs: nm.utcMs, pa: "ਮੱਸਿਆ", en: "Massya (New Moon)", paDesc: `ਮੱਸਿਆ ਦਾ ਸਿਖਰ: ${nm.timeStr}`, enDesc: `New Moon peak at ${nm.timeStr}` });
+      addEv(fm, { id: "puranmashi", type: "puranmashi", icon: "🌕", timeStr: fm.timeStr, utcMs: fm.utcMs, pa: "ਪੂਰਨਮਾਸ਼ੀ", en: "Puranmashi (Full Moon)", paDesc: `ਪੂਰਨਮਾਸ਼ੀ ਦਾ ਸਿਖਰ: ${fm.timeStr}`, enDesc: `Full Moon peak at ${fm.timeStr}` });
 
       const r1 = Math.floor(sunSiderealLon(nm1JDE) / 30);
       const r2 = Math.floor(sunSiderealLon(nm2JDE) / 30);
@@ -2572,6 +2739,33 @@
     return map;
   }
 
+  // Feature: users outside India also see the Sankranti / Puranmashi / Massya moment in their own time
+  let localTzFmt = null;
+  function localTimeNote(utcMs) {
+    if (typeof window === "undefined" || !Number.isFinite(utcMs)) return null;
+    const dt = new Date(utcMs);
+    if (-dt.getTimezoneOffset() === 330) return null; // phone is already on Indian time
+    const h = dt.getHours(), mi = dt.getMinutes();
+    const time = `${h % 12 || 12}:${String(mi).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+    let tz = "";
+    try {
+      if (!localTzFmt) localTzFmt = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" });
+      const part = localTzFmt.formatToParts(dt).find(p => p.type === "timeZoneName");
+      tz = part ? part.value : "";
+    } catch {}
+    const ist = new Date(utcMs + 5.5 * 3600000);
+    const sameDay = ist.getUTCFullYear() === dt.getFullYear() && ist.getUTCMonth() === dt.getMonth() && ist.getUTCDate() === dt.getDate();
+    const dPa = sameDay ? "" : `, ${dt.getDate()} ${GREG_MONTHS[dt.getMonth()].shortPa}`;
+    const dEn = sameDay ? "" : `, ${dt.getDate()} ${GREG_MONTHS[dt.getMonth()].shortEn}`;
+    const tzTxt = tz ? ` ${tz}` : "";
+    return { pa: ` · ਤੁਹਾਡਾ ਸਮਾਂ: ${time}${tzTxt}${dPa}`, en: ` · Your time: ${time}${tzTxt}${dEn}` };
+  }
+  function withLocalTime(ev) {
+    const note = localTimeNote(ev.utcMs);
+    if (!note) return ev;
+    return Object.assign({}, ev, { paDesc: ev.paDesc + note.pa, enDesc: ev.enDesc + note.en, hasLocalTime: true });
+  }
+
   function getEventsForDate(y, m, d) {
     const ns = gregorianToNanakshahi(y, m, d);
     const events = [];
@@ -2580,15 +2774,17 @@
       const st = getSamvatInfo(ns.nsYear).starts[ns.nsMonthIdx];
       const sangTimePa = st.timeStr + (st.preDawn ? ` (${st.preDawn.d} ${GREG_MONTHS[st.preDawn.m].shortPa} ਤੜਕੇ)` : "");
       const sangTimeEn = st.timeStr + (st.preDawn ? ` (pre-dawn, ${st.preDawn.d} ${GREG_MONTHS[st.preDawn.m].shortEn})` : "");
-      events.push({
+      events.push(withLocalTime({
         id: "sangrand",
         type: "sangrand",
         icon: "🌅",
+        timeStr: st.timeStr,
+        utcMs: st.utcMs,
         pa: `ਸੰਗਰਾਂਦ · ${dm.pa}`,
         en: `Sangrand · ${dm.en}`,
         paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ · ਸੰਕ੍ਰਾਂਤੀ: ${sangTimePa}`,
         enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear}) · Sankranti: ${sangTimeEn}`
-      });
+      }));
     }
     // Lohri is always the last day of Poh (the evening before Magh Sangrand / Maghi)
     if (ns.nsMonthIdx === 9 && ns.nsDay === nanakshahiMonthLength(ns.nsYear, 9)) {
@@ -2608,7 +2804,7 @@
       }
     }
     const lEvents = getLunarEventsForYear(y).get(dateKey(y, m, d));
-    if (lEvents) for (const le of lEvents) events.push(le);
+    if (lEvents) for (const le of lEvents) events.push(le.utcMs ? withLocalTime(le) : le);
     return events;
   }
 
@@ -2626,6 +2822,706 @@
   }
 
   // === State ===
+  // === Languages: ਪੰਜਾਬੀ (Gurmukhi) · English · हिन्दी · شاہمکھی ===
+  // Hindi and Shahmukhi are produced from the Punjabi text: a word list gives proper Hindi / Shahmukhi
+  // spellings for common words, and every other word is converted letter by letter (same language,
+  // other script). Gurbani lines are only converted letter by letter, never "translated".
+  const LANG_LIST = ["pa", "en", "hi", "ur"];
+  const LANG_NAMES = { pa: "ਪੰਜਾਬੀ", en: "English", hi: "हिन्दी", ur: "شاہمکھی" };
+  const LANG_SHORT = { pa: "ਪੰਜਾਬੀ", en: "EN", hi: "हिन्दी", ur: "شاہمکھی" };
+  const LANG_HTML = { pa: "pa", en: "en", hi: "hi", ur: "pa-Arab" };
+  const GURMUKHI_RE = /[਀-ੳੵ-੿]/;
+  const GUR_WORD_RE = /[਀-੿]+/g;
+
+  const DEVA_UNASP = { "ख": "क", "घ": "ग", "छ": "च", "झ": "ज", "ठ": "ट", "ढ": "ड", "थ": "त", "ध": "द", "फ": "प", "भ": "ब" };
+  function gurToDeva(word) {
+    const w = word.normalize("NFC");
+    let out = "";
+    for (let i = 0; i < w.length; i++) {
+      const ch = w[i];
+      const nx = w[i + 1];
+      if (ch === "ਸ" && nx === "਼") { out += "श"; i++; continue; }
+      if (ch === "ਲ" && nx === "਼") { out += "ल"; i++; continue; }
+      if (ch === "ੜ" && nx === "੍" && w[i + 2] === "ਹ") { out += "ढ़"; i += 2; continue; }
+      if (ch === "ੱ") { // addak: doubles the next consonant
+        const c = nx ? nx.charCodeAt(0) : 0;
+        if (c >= 0x0A15 && c <= 0x0A39) {
+          const dv = String.fromCharCode(c - 0x100);
+          out += (DEVA_UNASP[dv] || dv) + "्";
+        }
+        continue;
+      }
+      if (ch === "ੰ" || ch === "ਂ") { out += "ं"; continue; }
+      if (ch === "ਁ") { out += "ँ"; continue; }
+      if (ch === "ੴ") { out += ch; continue; } // ੴ stays as it is
+      if (ch === "ੲ") { out += "इ"; continue; }
+      if (ch === "ੳ") { out += "उ"; continue; }
+      if (ch === "ੵ" || ch === "ੑ") continue;
+      const code = ch.charCodeAt(0);
+      if (code >= 0x0A01 && code <= 0x0A6F) out += String.fromCharCode(code - 0x100);
+      else out += ch;
+    }
+    return out;
+  }
+
+  const SHAH_CONS = {
+    "ਕ": "ک", "ਖ": "کھ", "ਗ": "گ", "ਘ": "گھ", "ਙ": "نگ", "ਚ": "چ", "ਛ": "چھ", "ਜ": "ج", "ਝ": "جھ", "ਞ": "ن",
+    "ਟ": "ٹ", "ਠ": "ٹھ", "ਡ": "ڈ", "ਢ": "ڈھ", "ਣ": "ن", "ਤ": "ت", "ਥ": "تھ", "ਦ": "د", "ਧ": "دھ", "ਨ": "ن",
+    "ਪ": "پ", "ਫ": "پھ", "ਬ": "ب", "ਭ": "بھ", "ਮ": "م", "ਯ": "ی", "ਰ": "ر", "ਲ": "ل", "ਵ": "و", "ੜ": "ڑ",
+    "ਸ": "س", "ਹ": "ہ"
+  };
+  const SHAH_NUKTA = { "ਸ": "ش", "ਖ": "خ", "ਗ": "غ", "ਜ": "ز", "ਫ": "ف", "ਲ": "ل", "ਕ": "ق" };
+  const GUR_INDEP = "ਅਆਇਈਉਊਏਐਓਔ";
+  function gurToShah(word) {
+    const w = word.normalize("NFC");
+    let out = "";
+    const isLetter = (c) => c && ((c >= "ਅ" && c <= "ਹ") || c === "ੜ");
+    for (let i = 0; i < w.length; i++) {
+      const ch = w[i];
+      const nx = w[i + 1];
+      const atEnd = i === w.length - 1 || !GURMUKHI_RE.test(w.slice(i + 1, i + 2)) || (i + 1 < w.length && /[੦-੯]/.test(nx));
+      const lastWord = i === w.length - 1;
+      if (SHAH_CONS[ch]) {
+        if (nx === "਼" && SHAH_NUKTA[ch]) { out += SHAH_NUKTA[ch]; i++; }
+        else out += SHAH_CONS[ch];
+        // ੍ਰ ੍ਹ ੍ਵ (pairin) forms
+        if (w[i + 1] === "੍") {
+          const sub = w[i + 2];
+          if (sub === "ਰ") { out += "ر"; i += 2; }
+          else if (sub === "ਹ") { out += "ھ"; i += 2; }
+          else if (sub === "ਵ") { out += "و"; i += 2; }
+          else i += 1;
+        }
+        continue;
+      }
+      const start = out.length === 0;
+      switch (ch) {
+        case "ਾ": out += "ا"; break;
+        case "ਿ": if (nx && GUR_INDEP.includes(nx)) out += "ی"; break;
+        case "ੀ": out += "ی"; break;
+        case "ੁ": break;
+        case "ੂ": out += "و"; break;
+        case "ੇ": case "ੈ": out += lastWord || atEnd ? "ے" : "ی"; break;
+        case "ੋ": case "ੌ": out += "و"; break;
+        case "ਅ": out += "ا"; break;
+        case "ਆ": out += start ? "آ" : "ا"; break;
+        case "ਇ": out += start ? "ا" : "ئ"; break;
+        case "ਈ": out += start ? "ای" : "ئی"; break;
+        case "ਉ": out += start ? "ا" : "و"; break;
+        case "ਊ": out += start ? "او" : "و"; break;
+        case "ਏ": case "ਐ": out += start ? (lastWord ? "اے" : "ای") : (lastWord ? "ئے" : "ئی"); break;
+        case "ਓ": case "ਔ": out += start ? "او" : "و"; break;
+        case "ੰ": case "ਂ": case "ਁ":
+          if (nx === "ਮ" || nx === "ਨ") break;
+          out += isLetter(nx) ? "ن" : "ں";
+          break;
+        case "ੱ": case "਼": case "੍": case "ੑ": case "ੵ": break;
+        case "ੲ": out += "ا"; break;
+        case "ੳ": out += "ا"; break;
+        default: {
+          const code = ch.charCodeAt(0);
+          if (code >= 0x0A66 && code <= 0x0A6F) out += String.fromCharCode(0x06F0 + code - 0x0A66);
+          else out += ch;
+        }
+      }
+    }
+    return out;
+  }
+
+  // Common words whose Hindi form differs from a letter-by-letter conversion
+  const HI_LEX_SRC = {
+    "ਦਾ": "का", "ਦੀ": "की", "ਦੇ": "के", "ਦੀਆਂ": "की", "ਤੇ": "और", "ਅਤੇ": "और", "ਵਿੱਚ": "में", "ਵਿਚ": "में", "ਨੂੰ": "को",
+    "ਤੋਂ": "से", "ਨਾਲ": "से", "ਲਈ": "के लिए", "ਹਨ": "हैं", "ਸਨ": "थे", "ਸੀ": "था", "ਹੋ": "हो", "ਕਰੋ": "करें",
+    "ਗਿਆ": "गया", "ਗਈ": "गई", "ਗਏ": "गए", "ਰਿਹਾ": "रहा", "ਰਹੀ": "रही", "ਰਹੇ": "रहे", "ਹੋਇਆ": "हुआ", "ਹੋਈ": "हुई", "ਹੋਏ": "हुए",
+    "ਕੀਤਾ": "किया", "ਕੀਤੀ": "की", "ਕੀਤੇ": "किए", "ਕੀਤੀਆਂ": "कीं", "ਦਿੱਤਾ": "दिया", "ਦਿੱਤੀ": "दी", "ਦਿੱਤੇ": "दिए",
+    "ਜਾਂ": "या", "ਵੀ": "भी", "ਸਾਰੇ": "सभी", "ਸਾਰੀਆਂ": "सभी", "ਇਹ": "यह", "ਉਹ": "वह", "ਕੀ": "क्या", "ਕਿ": "कि",
+    "ਤੁਹਾਡਾ": "आपका", "ਤੁਹਾਡੀ": "आपकी", "ਤੁਹਾਡੇ": "आपके", "ਤੁਸੀਂ": "आप", "ਆਪਣੇ": "अपने", "ਆਪਣਾ": "अपना", "ਆਪਣੀ": "अपनी",
+    "ਅੱਜ": "आज", "ਕੱਲ੍ਹ": "कल", "ਹੁਣ": "अब", "ਹੁਣੇ": "अभी", "ਪਹਿਲਾਂ": "पहले", "ਬਾਅਦ": "बाद", "ਉੱਤੇ": "पर", "ਵਿਖੇ": "में",
+    "ਨਵਾਂ": "नया", "ਨਵੇਂ": "नए", "ਨਵੀਂ": "नई", "ਨਹੀਂ": "नहीं", "ਕਿਸੇ": "किसी", "ਜਿਸ": "जिस", "ਜਿਨ੍ਹਾਂ": "जिन्होंने", "ਉਨ੍ਹਾਂ": "उन्हें",
+    "ਇਸੇ": "इसी", "ਕਰਕੇ": "करके", "ਕਰਦਿਆਂ": "करते हुए", "ਹੁੰਦਾ": "होता", "ਹੁੰਦੀ": "होती", "ਹੁੰਦੇ": "होते", "ਜਾਂਦਾ": "जाता",
+    "ਜਾਂਦੀ": "जाती", "ਜਾਂਦੇ": "जाते", "ਜਾਂਦੀਆਂ": "जाती", "ਆਉਂਦਾ": "आता", "ਦੇਖੋ": "देखें", "ਜਾਓ": "जाएँ", "ਹਟਾਓ": "हटाएँ",
+    "ਜੋੜੋ": "जोड़ें", "ਚੁਣੋ": "चुनें", "ਭਰੋ": "भरें", "ਦਬਾਓ": "दबाएँ", "ਬਦਲੋ": "बदलें", "ਖੋਲ੍ਹੋ": "खोलें", "ਲਗਾਓ": "लगाएँ",
+    "ਰੱਖੋ": "रखें", "ਭੇਜੋ": "भेजें", "ਦਿਓ": "दें", "ਪੜ੍ਹੋ": "पढ़ें", "ਲਿਖੋ": "लिखें", "ਚਲਾਓ": "चलाएँ", "ਬਣਾਓ": "बनाएँ",
+    "ਸ੍ਰੀ": "श्री", "ਗੁਰੂ": "गुरु", "ਗੁਰਪੁਰਬ": "गुरपर्व", "ਪੁਰਬ": "पर्व", "ਤਿਉਹਾਰ": "त्योहार", "ਤਿਉਹਾਰਾਂ": "त्योहारों",
+    "ਦਿਹਾੜਾ": "दिवस", "ਦਿਹਾੜੇ": "दिवस", "ਪਾਤਸ਼ਾਹ": "पातशाह", "ਸਾਹਿਬ": "साहिब", "ਮਹਾਰਾਜਾ": "महाराजा",
+    "ਤਾਰੀਖ਼": "तारीख़", "ਤਾਰੀਖ": "तारीख़", "ਤਾਰੀਖ਼ਾਂ": "तारीख़ें", "ਮਹੀਨਾ": "महीना", "ਮਹੀਨੇ": "महीने", "ਮਹੀਨਿਆਂ": "महीनों",
+    "ਸਾਲਾਂ": "सालों", "ਦਿਨਾਂ": "दिनों", "ਕੈਲੰਡਰ": "कैलेंडर", "ਅੰਗਰੇਜ਼ੀ": "अंग्रेज़ी", "ਅੱਪਡੇਟ": "अपडेट", "ਐਪ": "ऐप",
+    "ਸ਼ੇਅਰ": "शेयर", "ਕਾਪੀ": "कॉपी", "ਡਾਊਨਲੋਡ": "डाउनलोड", "ਸੇਵ": "सेव", "ਚੈੱਕ": "चेक", "ਸਕ੍ਰੀਨ": "स्क्रीन",
+    "ਇੰਟਰਨੈੱਟ": "इंटरनेट", "ਆਫ਼ਲਾਈਨ": "ऑफ़लाइन", "ਔਨਲਾਈਨ": "ऑनलाइन", "ਫ਼ੋਨ": "फ़ोन", "ਨੋਟਸ": "नोट्स",
+    "ਰੀਮਾਈਂਡਰ": "रिमाइंडर", "ਸੈਟਿੰਗਾਂ": "सेटिंग्स", "ਸੈਟਿੰਗ": "सेटिंग", "ਵਰਜ਼ਨ": "वर्ज़न", "ਸੰਸਕਰਣ": "संस्करण",
+    "ਡਿਵੈਲਪਰ": "डेवलपर", "ਪੋਸਟਰ": "पोस्टर", "ਟੈਪ": "टैप", "ਟੈਬ": "टैब", "ਵਿਜੇਟ": "विजेट", "ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ": "नोटिफ़िकेशन",
+    "ਪੂਰਨਮਾਸ਼ੀ": "पूर्णिमा", "ਮੱਸਿਆ": "अमावस्या", "ਸੰਗਰਾਂਦ": "संक्रांति", "ਸੰਕ੍ਰਾਂਤੀ": "संक्रांति", "ਸੰਮਤ": "संवत",
+    "ਚੰਦ": "चाँद", "ਚੰਨ": "चाँद", "ਰੁੱਤ": "ऋतु", "ਰੁੱਤਾਂ": "ऋतुएँ", "ਵਾਢੀ": "कटाई", "ਗਰਮੀ": "गर्मी", "ਸਰਦੀ": "सर्दी",
+    "ਸਰਦੀਆਂ": "सर्दियों", "ਬਰਸਾਤ": "बरसात", "ਠੰਢ": "ठंड", "ਕੜਾਕੇ": "कड़ाके", "ਤਪਦੀ": "तपती", "ਸੁਹਾਵਣੀ": "सुहावनी",
+    "ਐਤਵਾਰ": "रविवार", "ਸੋਮਵਾਰ": "सोमवार", "ਮੰਗਲਵਾਰ": "मंगलवार", "ਬੁੱਧਵਾਰ": "बुधवार", "ਵੀਰਵਾਰ": "गुरुवार",
+    "ਸ਼ੁੱਕਰਵਾਰ": "शुक्रवार", "ਸ਼ਨੀਵਾਰ": "शनिवार", "ਐਤ": "रवि", "ਸੋਮ": "सोम", "ਮੰਗਲ": "मंगल", "ਬੁੱਧ": "बुध",
+    "ਵੀਰ": "गुरु", "ਸ਼ੁੱਕਰ": "शुक्र", "ਸ਼ਨੀ": "शनि",
+    "ਜਨਵਰੀ": "जनवरी", "ਫ਼ਰਵਰੀ": "फ़रवरी", "ਮਾਰਚ": "मार्च", "ਅਪ੍ਰੈਲ": "अप्रैल", "ਮਈ": "मई", "ਜੂਨ": "जून",
+    "ਜੁਲਾਈ": "जुलाई", "ਅਗਸਤ": "अगस्त", "ਸਤੰਬਰ": "सितंबर", "ਅਕਤੂਬਰ": "अक्टूबर", "ਨਵੰਬਰ": "नवंबर", "ਦਸੰਬਰ": "दिसंबर",
+    "ਜਨ": "जन", "ਫ਼ਰ": "फ़र", "ਮਾਰ": "मार्च", "ਅਪ੍ਰੈ": "अप्रै", "ਜੁਲਾ": "जुला", "ਅਗ": "अग", "ਸਤੰ": "सित", "ਅਕ": "अक्टू",
+    "ਨਵੰ": "नव", "ਦਸੰ": "दिस",
+    "ਸਾਵਣ": "सावन", "ਫੱਗਣ": "फागुन", "ਅੱਸੂ": "असू", "ਹਾੜ੍ਹ": "हाड़",
+    "ਅੰਮ੍ਰਿਤਸਰ": "अमृतसर", "ਅੰਮ੍ਰਿਤ": "अमृत", "ਗ੍ਰੰਥ": "ग्रंथ", "ਖ਼ਾਲਸਾ": "ख़ालसा", "ਸਿੱਖ": "सिख", "ਸਿੱਖਾਂ": "सिखों",
+    "ਸਿੱਖੀ": "सिखी", "ਪੰਜਾਬ": "पंजाब", "ਪੰਜਾਬੀ": "पंजाबी", "ਸ਼ਹੀਦੀ": "शहीदी", "ਸ਼ਹੀਦ": "शहीद", "ਸ਼ਹਾਦਤ": "शहादत",
+    "ਜਨਮ": "जन्म", "ਪ੍ਰਕਾਸ਼": "प्रकाश", "ਪਹਿਲਾ": "पहला", "ਪਹਿਲੀ": "पहली", "ਪਹਿਲੇ": "पहले", "ਦੂਜੇ": "दूसरे",
+    "ਤੀਜੇ": "तीसरे", "ਚੌਥੇ": "चौथे", "ਪੰਜਵੇਂ": "पाँचवें", "ਛੇਵੇਂ": "छठे", "ਸੱਤਵੇਂ": "सातवें", "ਅੱਠਵੇਂ": "आठवें",
+    "ਨੌਵੇਂ": "नौवें", "ਦਸਵੇਂ": "दसवें", "ਵੱਡੇ": "बड़े", "ਛੋਟੇ": "छोटे", "ਬਹੁਤ": "बहुत", "ਵਧੀਆ": "बढ़िया",
+    "ਸਮੇਂ": "समय", "ਸਮਾਂ": "समय", "ਸਮੇਤ": "सहित", "ਸ਼ਾਮਲ": "शामिल", "ਜਾਣਕਾਰੀ": "जानकारी", "ਨਾਮ": "नाम",
+    "ਭਾਸ਼ਾ": "भाषा", "ਅੱਖਰ": "अक्षर", "ਆਕਾਰ": "आकार", "ਹੁਕਮਨਾਮਾ": "हुक्मनामा", "ਇਤਿਹਾਸ": "इतिहास",
+    "ਯਾਦ": "याद", "ਯਾਦਦਾਸ਼ਤਾਂ": "यादें", "ਹਟਾ": "हटा", "ਬੰਦ": "बंद", "ਚਾਲੂ": "चालू", "ਮਨਜ਼ੂਰੀ": "अनुमति",
+    "ਇਜਾਜ਼ਤ": "अनुमति", "ਮਿਲੀ": "मिली", "ਮਿਲਿਆ": "मिला", "ਸਕਦੇ": "सकते", "ਸਕਦਾ": "सकता", "ਸਕਿਆ": "सका",
+    "ਲੱਖ": "लाख", "ਹਜ਼ਾਰਾਂ": "हज़ारों", "ਉਮਰ": "उम्र", "ਲਗਭਗ": "लगभग", "ਸਿਰਫ਼": "सिर्फ़", "ਫ਼ੌਜ": "फ़ौज",
+    "ਜੰਗ": "जंग", "ਕਿਲ੍ਹੇ": "क़िले", "ਬਾਦਸ਼ਾਹ": "बादशाह", "ਹੁਕਮ": "हुक्म", "ਰਾਹੀਂ": "द्वारा", "ਵਜੋਂ": "के रूप में",
+    "ਥਾਂ": "जगह", "ਜ਼ਮੀਨ": "ज़मीन", "ਸੰਗਤ": "संगत", "ਸੰਗਤਾਂ": "संगतें", "ਸੇਵਾ": "सेवा", "ਬਾਣੀ": "बाणी",
+    "ਸ਼ੁਰੂ": "शुरू", "ਸ਼ੁਰੂਆਤ": "शुरुआत", "ਖ਼ਾਸ": "ख़ास", "ਬਾਰੇ": "बारे", "ਬਦਲਾਅ": "बदलाव", "ਸੁਧਾਰ": "सुधार",
+    "ਕੋਸ਼ਿਸ਼": "कोशिश", "ਤਿਆਰ": "तैयार", "ਪੂਰਾ": "पूरा", "ਪੂਰੇ": "पूरे", "ਪੂਰੀ": "पूरी", "ਕੁੱਲ": "कुल",
+    "ਹਰ": "हर", "ਹਰੇਕ": "हर एक", "ਕੋਈ": "कोई", "ਕੁਝ": "कुछ", "ਹੋਰ": "और", "ਦੁਬਾਰਾ": "दोबारा", "ਬਾਹਰ": "बाहर",
+    "ਨਿਕਲਣ": "निकलने", "ਦੇਸੀ": "देसी", "ਨਾਨਕਸ਼ਾਹੀ": "नानकशाही", "ਵਧਾਈਆਂ": "बधाइयाँ", "ਮੁਬਾਰਕਾਂ": "मुबारकबाद",
+    "ਪਿਆਰ": "प्यार", "ਭੈਣ": "बहन", "ਭਰਾ": "भाई", "ਰੱਖੜੀ": "राखी", "ਲੋਹੜੀ": "लोहड़ी", "ਦੀਵਾਲੀ": "दीवाली",
+    "ਵੈਸਾਖੀ": "वैसाखी", "ਹੋਲੀ": "होली", "ਦੁਸਹਿਰਾ": "दशहरा", "ਚੜ੍ਹਦੀ": "चढ़दी", "ਭਲਾ": "भला",
+    "ਸਵੇਰੇ": "सुबह", "ਸ਼ਾਮ": "शाम", "ਰਾਤ": "रात", "ਵਜੇ": "बजे", "ਘੰਟੇ": "घंटे", "ਮਿੰਟ": "मिनट",
+    "ਫ਼ਾਈਲ": "फ़ाइल", "ਬੈਕਅੱਪ": "बैकअप", "ਰੀਸਟੋਰ": "रीस्टोर", "ਪੇਸਟ": "पेस्ट", "ਗੂਗਲ": "गूगल",
+    "ਜੰਤਰੀ": "जंत्री", "ਪ੍ਰਿੰਟ": "प्रिंट", "ਵੱਡਾ": "बड़ा", "ਛੋਟਾ": "छोटा", "ਇੱਕ": "एक", "ਦੋ": "दो",
+    "ਆਪ": "आप", "ਜੀ": "जी", "ਨੇੜੇ": "के पास",
+    "ਸਥਾਪਨਾ": "स्थापना", "ਰਿਹਾਈ": "रिहाई", "ਦਿਵਸ": "दिवस", "ਸਾਜਨਾ": "स्थापना", "ਜੋਤੀ": "ज्योति", "ਜੋਤਿ": "ज्योति",
+    "ਗੁਰਗੱਦੀ": "गुरुगद्दी", "ਗੁਰਦੁਆਰਾ": "गुरुद्वारा", "ਸਾਹਿਬਜ਼ਾਦੇ": "साहिबज़ादे", "ਮਾਤਾ": "माता",
+    "ਸਿੰਘ": "सिंह",
+    "ਕਾਰਡ": "कार्ड",
+    "ਇੰਸਟਾਲ": "इंस्टॉल",
+    "ਗਲੋ": "ग्लो",
+    "ਪੌਪਅੱਪ": "पॉपअप",
+    "ਲਾਈਵ": "लाइव",
+    "ਬਿਨਾਂ": "बिना",
+    "ਤਾਂ": "तो",
+    "ਸਭ": "सब",
+    "ਕਰਨ": "करने",
+    "ਲਿਖਤ": "पाठ",
+    "ਤੱਕ": "तक",
+    "ਕਿਹਾ": "कहा",
+    "ਧਰਮ": "धर्म",
+    "ਗਈਆਂ": "गईं",
+    "ਸਿੱਧਾ": "सीधा",
+    "ਸਿੱਧੇ": "सीधे",
+    "ਲੱਗ": "लग",
+    "ਪੱਖ": "पक्ष",
+    "ਸਿਖਰ": "शिखर",
+    "ਤੀਆਂ": "तीज",
+    "ਬਾਨੀ": "संस्थापक",
+    "ਜਾਣ": "जाने",
+    "ਸਦੀਵੀ": "शाश्वत",
+    "ਸ਼ਿਵਰਾਤਰੀ": "शिवरात्रि",
+    "ਬਹਾਦਰੀ": "बहादुरी",
+    "ਬਹਾਦਰ": "बहादुर",
+    "ਸੁਨੇਹਾ": "संदेश",
+    "ਲਿਪੀ": "लिपि",
+    "ਰੀਤ": "रीति",
+    "ਵਸਾਇਆ": "बसाया",
+    "ਸ਼ਹੀਦਾਂ": "शहीदों",
+    "ਠੰਢੇ": "ठंडे",
+    "ਰਾਜਿਆਂ": "राजाओं",
+    "ਡੂੰਘਾ": "गहरा",
+    "ਕਰਦੇ": "करते",
+    "ਪੰਜ": "पाँच",
+    "ਸ਼ਬਦ": "शब्द",
+    "ਦਰਜ": "दर्ज",
+    "ਸਾਜਿਆ": "रचा",
+    "ਵੱਖ": "अलग",
+    "ਵੱਡੀ": "बड़ी",
+    "ਗਿਣਤੀ": "संख्या",
+    "ਲੈ": "ले",
+    "ਜੇਲ੍ਹ": "जेल",
+    "ਯੂਨੀਵਰਸਿਟੀ": "यूनिवर्सिटी",
+    "ਪਹੁੰਚਿਆ": "पहुँचा",
+    "ਖੁੱਲ੍ਹਿਆ": "खुला",
+    "ਅੱਖਰਾਂ": "अक्षरों",
+    "ਸਾਈਡ": "साइड",
+    "ਮੀਨੂ": "मेन्यू",
+    "ਸਟੈਪ": "स्टेप",
+    "ਬਣਾਇਆ": "बनाया",
+    "ਗੁਰਪੁਰਬਾਂ": "गुरपर्वों",
+    "ਸਥਾਈ": "स्थायी",
+    "ਪੋਸਟ": "पोस्ट",
+    "ਸਟੇਟਸ": "स्टेटस",
+    "ਐਨੀਮੇਸ਼ਨ": "एनिमेशन",
+    "ਫ਼ੀਚਰਸ": "फ़ीचर्स",
+    "ਚੰਦਰ": "चंद्र",
+    "ਟੈਕਸਟ": "टेक्स्ट",
+    "ਹੇਠਾਂ": "नीचे",
+    "ਵਰਤੋ": "इस्तेमाल करें",
+    "ਟੈਸਟ": "टेस्ट",
+    "ਸ਼ੁਕਲ": "शुक्ल",
+    "ਵਧਦਾ": "बढ़ता",
+    "ਘਟਦਾ": "घटता",
+    "ਮਾਲਕ": "मालिक",
+    "ਪੰਜਾਬਣਾਂ": "पंजाबी महिलाओं",
+    "ਪੀਂਘਾਂ": "झूलों",
+    "ਰਕਸ਼ਾ": "रक्षा",
+    "ਵਿਜੈਦਸ਼ਮੀ": "विजयादशमी",
+    "ਜਿੱਤ": "जीत",
+    "ਮਨਾਇਆ": "मनाया",
+    "ਪ੍ਰਾਪਤ": "प्राप्त",
+    "ਚਤੁਰਦਸ਼ੀ": "चतुर्दशी",
+    "ਮੁਕਤੇ": "मुक्ते",
+    "ਮੁਕਤਸਰ": "मुक्तसर",
+    "ਤਖ਼ਤ": "तख़्त",
+    "ਕ੍ਰਿਸ਼ਨ": "कृष्ण",
+    "ਹਰਿਕ੍ਰਿਸ਼ਨ": "हरिकृष्ण",
+    "ਅਸ਼ਟਮੀ": "अष्टमी",
+    "ਮਹਾਂ": "महा",
+    "ਮਹੱਲਾ": "मोहल्ला",
+    "ਪਾਕਿਸਤਾਨ": "पाकिस्तान",
+    "ਨਨਕਾਣਾ": "ननकाना",
+    "ਮੱਲ": "मल",
+    "ਫਾਂਸੀ": "फाँसी",
+    "ਮੁਸਾਫ਼ਰਾਂ": "मुसाफ़िरों",
+    "ਆਮਦ": "आगमन",
+    "ਫ਼ਤਿਹ": "फ़तेह",
+    "ਫ਼ੌਜਾਂ": "फ़ौजों",
+    "ਵੰਡ": "बाँट",
+    "ਸਿੰਘਾਂ": "सिंहों",
+    "ਐਂਗਲੋ": "एंग्लो",
+    "ਗੁੱਜਰਾਂਵਾਲਾ": "गुजराँवाला",
+    "ਵਾਇਲੇਟ": "वायलेट",
+    "ਪੰਨਾ": "पन्ना",
+    "ਪਰਲ": "पर्ल",
+    "ਨੀਓਨ": "नियॉन",
+    "ਸੁਨਹਿਰੀ": "सुनहरी",
+    "ਰੌਸ਼ਨੀ": "रोशनी",
+    "ਇਲੈਕਟ੍ਰਿਕ": "इलेक्ट्रिक",
+    "ਸਕਾਈ": "स्काई",
+    "ਚਿੱਟਾ": "सफ़ेद",
+    "ਗਲਾਸ": "ग्लास",
+    "ਗਲੌਸੀ": "ग्लॉसी",
+    "ਵੇਰਵਾ": "विवरण",
+    "ਯਾਦਦਾਸ਼ਤ": "याद",
+    "ਅਜੇ": "अभी",
+    "ਉਪਰ": "ऊपर",
+    "ਚੁਣ": "चुन",
+    "ਭਾਸ਼ਾਵਾਂ": "भाषाएँ",
+    "ਰਹਿਣ": "रहने",
+    "ਵਾਲਿਆਂ": "वालों",
+    "ਸਹੂਲਤ": "सुविधा",
+    "ਕਾਲਮ": "कॉलम",
+    "ਕੱਟਿਆ": "कटा",
+    "ਬਦਲਣ": "बदलने",
+    "ਉਵੇਂ": "वैसे",
+    "ਰਹਿੰਦਾ": "रहता",
+    "ਵਰਗੇ": "जैसे",
+    "ਦੇਸ਼ਾਂ": "देशों",
+    "ਗਰਮੀਆਂ": "गर्मियों",
+    "ਇੱਕੋ": "एक",
+    "ਜਿਹਾ": "जैसा",
+    "ਖੁੱਲ੍ਹਦਾ": "खुलता",
+    "ਖੁੱਲ੍ਹਦੀ": "खुलती",
+    "ਖੁੱਲ੍ਹੇ": "खुले",
+    "ਖੁੱਲ੍ਹੀ": "खुली",
+    "ਡਿਜ਼ਾਈਨ": "डिज़ाइन",
+    "ਥੀਮਾਂ": "थीम",
+    "ਹੇਠਲੇ": "नीचे के",
+    "ਟੈਬਸ": "टैब्स",
+    "ਨੈਵੀਗੇਸ਼ਨ": "नेविगेशन",
+    "ਡਿਫ਼ਾਲਟ": "डिफ़ॉल्ट",
+    "ਫ਼ੌਂਟਸ": "फ़ॉन्ट्स",
+    "ਸਪਸ਼ਟ": "स्पष्ट",
+    "ਉੱਥੇ": "वहाँ",
+    "ਦਿਖਣਗੇ": "दिखेंगे",
+    "ਸੁਰੱਖਿਅਤ": "सुरक्षित",
+    "ਭਰੋਸੇਯੋਗ": "भरोसेमंद",
+    "ਪੁਰਾਣੇ": "पुराने",
+    "ਆਟੋ": "ऑटो",
+    "ਆਉਣ": "आने",
+    "ਖੋਲ੍ਹਦੇ": "खोलते",
+    "ਲੋੜ": "ज़रूरत",
+    "ਹੱਥੀਂ": "हाथ से",
+    "ਯੂਜ਼ਰਸ": "यूज़र्स",
+    "ਲੱਗੇਗਾ": "लगेगा",
+    "ਆਇਆ": "आया",
+    "ਐਂਡਰਾਇਡ": "एंड्रॉइड",
+    "ਸਾਈਨ": "साइन",
+    "ਭਵਿੱਖ": "भविष्य",
+    "ਅਨਇੰਸਟਾਲ": "अनइंस्टॉल",
+    "ਹੋਣ": "होने",
+    "ਬਣਾ": "बना",
+    "ਬਿਲਡ": "बिल्ड",
+    "ਭਾਈਚਾਰੇ": "समुदाय",
+    "ਇਕੱਠੇ": "एक साथ",
+    "ਦਿਖਾਉਂਦਾ": "दिखाता",
+    "ਪ੍ਰਮੁੱਖ": "प्रमुख",
+    "ਕਨਵਰਟਰ": "कन्वर्टर",
+    "ਨਿੱਜੀ": "निजी",
+    "ਸਪੋਰਟ": "सपोर्ट",
+    "ਹਾਂ": "हाँ",
+    "ਹੱਕ": "अधिकार",
+    "ਰਾਖਵੇਂ": "सुरक्षित",
+    "ਇਫੈਕਟ": "इफ़ेक्ट",
+    "ਚੁਣਿਆ": "चुना",
+    "ਵਾਹਿਗੁਰੂ": "वाहेगुरु",
+    "ਵਧਾਈ": "बधाई",
+    "ਵਿਕਲਪਿਕ": "वैकल्पिक",
+    "ਤਿੱਥੀ": "तिथि",
+    "ਕਾਰਨ": "कारण",
+    "ਸੰਖੇਪ": "संक्षिप्त",
+    "ਇਤਿਹਾਸਕ": "ऐतिहासिक",
+    "ਅੱਗੇ": "आगे",
+    "ਵਧੇਗਾ": "बढ़ेगा",
+    "ਉਪਲਬਧ": "उपलब्ध",
+    "ਕਨੈਕਸ਼ਨ": "कनेक्शन",
+    "ਦੇਖਣ": "देखने",
+    "ਚਾਹੀਦਾ": "चाहिए",
+    "ਖੋਲ੍ਹਣ": "खोलने",
+    "ਜਾਵੇਗਾ": "जाएगा",
+    "ਤੁਕਾਂ": "पंक्तियाँ",
+    "ਬਦਲਦੀਆਂ": "बदलती",
+    "ਕਰਵਾਓ": "करवाएँ",
+    "ਆਉਂਦੇ": "आते",
+    "ਬਚਾਉਣ": "बचाने",
+    "ਮਿਲਦੇ": "मिलते",
+    "ਵੈੱਬ": "वेब",
+    "ਕਰਵਾਉਂਦਾ": "करवाता",
+    "ਸੰਗਰਾਂਦਾਂ": "संक्रांतियाँ",
+    "ਲੌਗਇਨ": "लॉगिन",
+    "ਜੇ": "अगर",
+    "ਕੰਪਿਊਟਰ": "कंप्यूटर",
+    "ਸਕੋ": "सकें",
+    "ਇੱਥੇ": "यहाँ",
+    "ਸਾਈਟ": "साइट",
+    "ਚੱਲ": "चल",
+    "ਕਿਤੇ": "कहीं",
+    "ਹੁੰਮਸ": "उमस",
+    "ਹਰਿਆਲੀ": "हरियाली",
+    "ਚੰਗਿਆਈ": "अच्छाई",
+    "ਵਰਤ": "व्रत",
+    "ਸੱਚ": "सच",
+    "ਪਹੁੰਚਾਇਆ": "पहुँचाया",
+    "ਕੰਢੇ": "किनारे",
+    "ਅਖਾੜਿਆਂ": "अखाड़ों",
+    "ਸਰੀਰਕ": "शारीरिक",
+    "ਤੰਦਰੁਸਤੀ": "तंदुरुस्ती",
+    "ਬਾਉਲੀ": "बावली",
+    "ਬਣਵਾਈ": "बनवाई",
+    "ਥਾਪੀਆਂ": "स्थापित कीं",
+    "ਅਨੰਦ": "आनंद",
+    "ਪੜ੍ਹੀਆਂ": "पढ़ी",
+    "ਉਸਾਰੀ": "निर्माण",
+    "ਸੰਪਾਦਨਾ": "संपादन",
+    "ਵਸਾਏ": "बसाए",
+    "ਤੱਤੀ": "तपती",
+    "ਤਸੀਹੇ": "यातनाएँ",
+    "ਮਿੱਠੇ": "मीठे",
+    "ਛਬੀਲਾਂ": "छबीलें",
+    "ਲਗਾਈਆਂ": "लगाई",
+    "ਤਲਵਾਰਾਂ": "तलवारें",
+    "ਧਾਰਨ": "धारण",
+    "ਲਿਆਏ": "लाए",
+    "ਦਇਆਵਾਨ": "दयावान",
+    "ਚਲਾਇਆ": "चलाया",
+    "ਕਾਇਮ": "क़ायम",
+    "ਰੱਖਿਆ": "रखा",
+    "ਮਹਾਂਮਾਰੀ": "महामारी",
+    "ਰੋਗੀਆਂ": "रोगियों",
+    "ਦਿਵਾਉਂਦਾ": "दिलाता",
+    "ਤਿਆਗ": "त्याग",
+    "ਦਿਖਾਉਣ": "दिखाने",
+    "ਪਿਆ": "पड़ा",
+    "ਚੱਕ": "चक",
+    "ਪੰਡਤਾਂ": "पंडितों",
+    "ਫ਼ਰਿਆਦ": "फ़रियाद",
+    "ਖੜ੍ਹਨ": "खड़े होने",
+    "ਦਿਆਲਾ": "दयाला",
+    "ਸਮਾਉਣ": "समाने",
+    "ਪਿਛੋਕੜ": "पृष्ठभूमि",
+    "ਭਗਤਾਂ": "भक्तों",
+    "ਥਾਪੇ": "नियुक्त किए",
+    "ਥਾਪਿਆ": "स्थापित किया",
+    "ਉਦੋਂ": "तब",
+    "ਪਿਆਰਿਆਂ": "प्यारों",
+    "ਦਇਆ": "दया",
+    "ਛਕਿਆ": "छका",
+    "ਕਣਕ": "गेहूँ",
+    "ਜੂਝਦਿਆਂ": "जूझते हुए",
+    "ਛੱਡਣ": "छोड़ने",
+    "ਨੀਹਾਂ": "नींव",
+    "ਚਿਣ": "चुन",
+    "ਮੋਹਰਾਂ": "मोहरें",
+    "ਵਿਛਾ": "बिछा",
+    "ਸਸਕਾਰ": "अंतिम संस्कार",
+    "ਪ੍ਰੇਰਨਾ": "प्रेरणा",
+    "ਲੜਦਿਆਂ": "लड़ते हुए",
+    "ਸਾਹਾਂ": "साँसों",
+    "ਵੇਲੇ": "समय",
+    "ਪਾੜ": "फाड़",
+    "ਮਾਣ": "सम्मान",
+    "ਬਖ਼ਸ਼ਿਆ": "बख़्शा",
+    "ਜੰਗੀ": "युद्ध",
+    "ਅਭਿਆਸ": "अभ्यास",
+    "ਜੋੜਿਆ": "जोड़ा",
+    "ਜਾਵੇ": "जाए",
+    "ਲੜਾਈਆਂ": "लड़ाइयों",
+    "ਦਿਖਾਉਂਦੇ": "दिखाते",
+    "ਜੁੜਦੀਆਂ": "जुटती",
+    "ਜਦੋਂ": "जब",
+    "ਪਹੁੰਚੇ": "पहुँचे",
+    "ਮਨਾਉਂਦੇ": "मनाते",
+    "ਮਲੇਰਕੋਟਲੇ": "मलेरकोटला",
+    "ਅਹਿਮਦ": "अहमद",
+    "ਸਭਰਾਵਾਂ": "सभराँव",
+    "ਅਸਥਾਨ": "अस्थान",
+    "ਸ਼ਾਂਤਮਈ": "शांतिपूर्ण",
+    "ਨਰਾਇਣ": "नारायण",
+    "ਬੰਦਿਆਂ": "आदमियों",
+    "ਕੈਕਸਟਨ": "कैक्सटन",
+    "ਓਡਵਾਇਰ": "ओ'डायर",
+    "ਜਲ੍ਹਿਆਂਵਾਲੇ": "जलियाँवाले",
+    "ਜਲ੍ਹਿਆਂਵਾਲਾ": "जलियाँवाला",
+    "ਲੈਫ਼ਟੀਨੈਂਟ": "लेफ़्टिनेंट",
+    "ਗਵਰਨਰ": "गवर्नर",
+    "ਨੌਸ਼ਹਿਰੇ": "नौशहरा",
+    "ਰਾਜਗੁਰੂ": "राजगुरु",
+    "ਦੂਜੀ": "दूसरी",
+    "ਅੰਗਰੇਜ਼ਾਂ": "अंग्रेज़ों",
+    "ਲਾਹ": "उतार",
+    "ਐਲਾਨਿਆ": "घोषित किया",
+    "ਡਾਇਰ": "डायर",
+    "ਲੋਕਾਂ": "लोगों",
+    "ਗੋਲੀਆਂ": "गोलियाँ",
+    "ਚਲਾਈਆਂ": "चलाईं",
+    "ਜਰਨੈਲ": "जनरल",
+    "ਨਲੂਆ": "नलवा",
+    "ਪਟਿਆਲਾ": "पटियाला",
+    "ਬਣੀ": "बनी",
+    "ਦੁਨੀਆ": "दुनिया",
+    "ਪਹਿਲੀਆਂ": "पहली",
+    "ਯੂਨੀਵਰਸਿਟੀਆਂ": "यूनिवर्सिटियों",
+    "ਵਿੱਚੋਂ": "में से",
+    "ਵੈਨਕੂਵਰ": "वैंकूवर",
+    "ਜਿੱਥੇ": "जहाँ",
+    "ਬਹੁਤੇ": "अधिकतर",
+    "ਉਤਰਨ": "उतरने",
+    "ਲੁਧਿਆਣਾ": "लुधियाना",
+    "ਸਮੂਹ": "परिसर",
+    "ਉੱਡਣਾ": "उड़न",
+    "ਪੈਂਟਨਵਿਲ": "पेंटनविल",
+    "ਲੱਖਾਂ": "लाखों",
+    "ਲੋਕ": "लोग",
+    "ਉੱਜੜੇ": "उजड़े",
+    "ਜਾਨਾਂ": "जानें",
+    "ਕਵਿੱਤਰੀ": "कवयित्री",
+    "ਅੰਮ੍ਰਿਤਾ": "अमृता",
+    "ਰੈਜੀਮੈਂਟ": "रेजिमेंट",
+    "ਜਵਾਨਾਂ": "जवानों",
+    "ਹੌਲਦਾਰ": "हवलदार",
+    "ਸਾਹ": "साँस",
+    "ਲਾਇਲਪੁਰ": "लायलपुर",
+    "ਪਰਤੇ": "लौटे",
+    "ਸਟੇਸ਼ਨ": "स्टेशन",
+    "ਗੱਡੀ": "गाड़ी",
+    "ਰੋਕਣ": "रोकने",
+    "ਅਜੋਕੇ": "वर्तमान",
+    "ਹਰਿਆਣਾ": "हरियाणा",
+    "ਵੱਖਰਾ": "अलग",
+    "ਬਣਿਆ": "बना",
+    "ਮੰਤਰੀ": "मंत्री",
+    "ਕਤਲ": "हत्या",
+    "ਸ਼ਹਿਰਾਂ": "शहरों",
+    "ਲਾਂਘਾ": "कॉरिडोर",
+    "ਸਾਹਮਣੇ": "सामने",
+    "ਇਕੱਠ": "सभा",
+    "ਸ਼੍ਰੋਮਣੀ": "शिरोमणि",
+    "ਲਾਠੀਚਾਰਜ": "लाठीचार्ज",
+    "ਸੱਟਾਂ": "चोटों",
+    "ਸਾਹਿਤ": "साहित्य",
+    "ਜਥਿਆਂ": "जत्थों",
+    "ਸਾਹਿਬਾਨ": "साहिबान",
+    "ਜਿਨ੍ਹਾਂ": "जिन",
+    "ਉਨ੍ਹਾਂ": "उन",
+    "ਕੀਰਤਪੁਰ": "कीरतपुर",
+    "ਗੁਰਮੁਖੀ": "गुरमुखी",
+    "ਮਸਜਿਦ": "मस्जिद",
+    "ਸਿਰਤਾਜ": "सिरताज",
+    "ਸਾਕਾ": "साका",
+    "ਪ੍ਰਥਾ": "प्रथा",
+    "ਕਸ਼ਮੀਰੀ": "कश्मीरी",
+    "ਨਿਹੰਗ": "निहंग",
+    "ਕਿਲ੍ਹਾ": "क़िला",
+    "ਪਹੁੰਚ": "पहुँच",
+    "ਪਤੰਗਬਾਜ਼ੀ": "पतंगबाज़ी",
+    "ਮਹੀਨਿਆਂ": "महीनों",
+    "ਛੋੜ": "छोड़",
+    "ਬੰਦੀ": "बंदी"
+  };
+  // Shahmukhi spellings that differ from letter-by-letter conversion
+  const UR_LEX_SRC = {
+    "ਸਾਹਿਬ": "صاحب", "ਸਾਹਿਬਜ਼ਾਦੇ": "صاحبزادے", "ਸਾਹਿਬਜ਼ਾਦਿਆਂ": "صاحبزادیاں", "ਖ਼ਾਲਸਾ": "خالصہ", "ਖ਼ਾਲਸਾਈ": "خالصائی",
+    "ਤਿਉਹਾਰ": "تہوار", "ਤਿਉਹਾਰਾਂ": "تہواراں", "ਇਹ": "ایہہ", "ਉਹ": "اوہ", "ਇਸ": "اس", "ਇਤਿਹਾਸ": "اتہاس",
+    "ਸ਼ਹੀਦ": "شہید", "ਸ਼ਹਾਦਤ": "شہادت", "ਤਾਰੀਖ਼": "تاریخ", "ਤਾਰੀਖ": "تاریخ", "ਤਾਰੀਖ਼ਾਂ": "تاریخاں",
+    "ਸਿੱਖ": "سکھ", "ਸਿੱਖਾਂ": "سکھاں", "ਜ਼ਮੀਨ": "زمین", "ਖ਼ਾਸ": "خاص", "ਹੁਕਮ": "حکم", "ਹੁਕਮਨਾਮਾ": "حکم نامہ",
+    "ਮੁਗ਼ਲ": "مغل", "ਬਾਦਸ਼ਾਹ": "بادشاہ", "ਫ਼ੌਜ": "فوج", "ਫ਼ੌਜਾਂ": "فوجاں", "ਹਜ਼ਾਰਾਂ": "ہزاراں", "ਕਿਲ੍ਹੇ": "قلعے",
+    "ਕਿਲ੍ਹਾ": "قلعہ", "ਤਖ਼ਤ": "تخت", "ਵਜ਼ੀਰ": "وزیر", "ਖ਼ਾਨ": "خان", "ਸੂਬੇਦਾਰ": "صوبیدار", "ਦੀਵਾਨ": "دیوان",
+    "ਮਹੀਨਾ": "مہینہ", "ਸਾਲ": "سال", "ਐਪ": "ایپ", "ਜੀ": "جی", "ਰੁੱਤ": "رت", "ਸ਼ਾਮਲ": "شامل",
+    "ਅੰਮ੍ਰਿਤਸਰ": "امرتسر", "ਲਾਹੌਰ": "لاہور", "ਦਿੱਲੀ": "دلی", "ਪਾਕਿਸਤਾਨ": "پاکستان", "ਸ੍ਰੀ": "سری",
+    "ਮਹਾਰਾਜਾ": "مہاراجہ", "ਨਨਕਾਣਾ": "ننکانہ", "ਮਸਜਿਦ": "مسجد", "ਇਜਾਜ਼ਤ": "اجازت", "ਜਾਣਕਾਰੀ": "جانکاری",
+    "ਹਿੰਦ": "ہند", "ਹਿੰਦੀ": "ہندی", "ਅੰਗਰੇਜ਼ੀ": "انگریزی", "ਜ਼ਰੂਰ": "ضرور", "ਮੁਬਾਰਕਾਂ": "مبارکاں", "ਮੁਕਤਸਰ": "مکتسر"
+  };
+  const HI_LEX = new Map(Object.entries(HI_LEX_SRC).map(([k, v]) => [k.normalize("NFC"), v]));
+  const UR_LEX = new Map(Object.entries(UR_LEX_SRC).map(([k, v]) => [k.normalize("NFC"), v]));
+
+  function hiSpelling(dv) {
+    return dv
+      .replace(/ीआं$/, "ियाँ").replace(/ईआं$/, "इयाँ").replace(/िआं$/, "ियों")
+      .replace(/([\u0915-\u0939\u093C])ां$/, "$1ों")
+      .replace(/[िी]आ/g, "िया")
+      .replace(/ाउंदा$/, "ाता").replace(/ाउंदे$/, "ाते").replace(/ाउंदी$/, "ाती")
+      .replace(/([\u0905-\u0914\u0915-\u0939])हि(?=[\u0915-\u0939])/g, "$1ह");
+  }
+
+  function convScript(str, lang, pure) {
+    if (str == null) return str;
+    str = String(str);
+    if ((lang !== "hi" && lang !== "ur") || !GURMUKHI_RE.test(str)) return str;
+    const s = str.normalize("NFC");
+    if (lang === "hi") {
+      const t1 = pure ? s : s.replace(/['’]ਤੇ(?![਀-੿])/g, "पर").replace(/ਦੇ ਲਈ/g, "के लिए").replace(/ਦੇ ਨਾਲ/g, "के साथ")
+        .replace(/ਦੇ ਬਾਅਦ/g, "के बाद").replace(/ਜਿਨ੍ਹਾਂ ਨੇ/g, "जिन्होंने").replace(/ਉਨ੍ਹਾਂ ਨੂੰ/g, "उन्हें").replace(/ਉਨ੍ਹਾਂ ਤੋਂ/g, "उनसे")
+        .replace(/ਅਕਾਲ ਚਲਾਣਾ ਕਰ ਗਏ/g, "स्वर्ग सिधार गईं")
+        .replace(/ਨਾਮ ਜਪੋ, ਕਿਰਤ ਕਰੋ, ਵੰਡ ਛਕੋ/g, "नाम जपो, किरत करो, वंड छको").replace(/ਪਹਿਲੇ ਪੰਗਤ ਪਾਛੈ ਸੰਗਤ/g, "पहिले पंगत पाछै संगत").replace(/ਕਰ ਕੇ/g, "करके");
+      if (pure) return t1.replace(GUR_WORD_RE, w => gurToDeva(w));
+      return t1.replace(GUR_WORD_RE, w => HI_LEX.get(w) || hiSpelling(gurToDeva(w)));
+    }
+    const t2 = pure ? s : s.replace(/['’]ਤੇ(?![਀-੿])/g, "تے");
+    return t2.replace(GUR_WORD_RE, w => (!pure && UR_LEX.get(w)) || gurToShah(w));
+  }
+
+  // === Gurpurab history (short, well-established facts only) ===
+  const EVENT_HISTORY = {
+    gp_nanak: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ 1469 ਈ. ਵਿੱਚ ਰਾਇ ਭੋਇ ਦੀ ਤਲਵੰਡੀ (ਹੁਣ ਸ੍ਰੀ ਨਨਕਾਣਾ ਸਾਹਿਬ, ਪਾਕਿਸਤਾਨ) ਵਿਖੇ ਹੋਇਆ। ਆਪ ਜੀ ਸਿੱਖ ਧਰਮ ਦੇ ਬਾਨੀ ਹਨ ਅਤੇ ਆਪ ਜੀ ਨੇ 'ਨਾਮ ਜਪੋ, ਕਿਰਤ ਕਰੋ, ਵੰਡ ਛਕੋ' ਦਾ ਉਪਦੇਸ਼ ਦਿੱਤਾ। ਚਾਰ ਉਦਾਸੀਆਂ ਰਾਹੀਂ ਆਪ ਜੀ ਨੇ ਦੂਰ-ਦੂਰ ਤੱਕ ਸੱਚ ਦਾ ਸੁਨੇਹਾ ਪਹੁੰਚਾਇਆ ਅਤੇ ਜੀਵਨ ਦੇ ਆਖ਼ਰੀ ਸਾਲ ਰਾਵੀ ਕੰਢੇ ਕਰਤਾਰਪੁਰ ਵਿਖੇ ਖੇਤੀ ਕਰਦਿਆਂ ਬਿਤਾਏ।",
+      en: "Sri Guru Nanak Dev Ji was born in 1469 at Rai Bhoi di Talwandi (now Sri Nankana Sahib, Pakistan). He founded the Sikh faith and taught Naam Japo, Kirat Karo, Vand Chhako — remember God, earn honestly, share with others. Through four long journeys (Udasis) he carried his message far and wide, and he spent his last years farming at Kartarpur on the bank of the Ravi."
+    },
+    gp_angad: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (ਪਹਿਲਾ ਨਾਮ ਭਾਈ ਲਹਿਣਾ) ਦਾ ਜਨਮ 1504 ਈ. ਵਿੱਚ ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਨੇੜੇ ਮੱਤੇ ਦੀ ਸਰਾਂ ਵਿਖੇ ਹੋਇਆ। 1539 ਵਿੱਚ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ ਆਪ ਜੀ ਨੂੰ ਗੁਰਗੱਦੀ ਸੌਂਪੀ। ਖਡੂਰ ਸਾਹਿਬ ਤੋਂ ਆਪ ਜੀ ਨੇ ਗੁਰਮੁਖੀ ਲਿਪੀ ਦਾ ਪ੍ਰਚਾਰ ਕੀਤਾ, ਮਾਤਾ ਖੀਵੀ ਜੀ ਦੀ ਸੇਵਾ ਨਾਲ ਲੰਗਰ ਦੀ ਰੀਤ ਨੂੰ ਮਜ਼ਬੂਤ ਕੀਤਾ ਅਤੇ ਮੱਲ ਅਖਾੜਿਆਂ ਰਾਹੀਂ ਸਰੀਰਕ ਤੰਦਰੁਸਤੀ 'ਤੇ ਜ਼ੋਰ ਦਿੱਤਾ।",
+      en: "Sri Guru Angad Dev Ji (born Bhai Lehna) was born in 1504 at Matte di Sarai near Sri Muktsar Sahib. Guru Nanak Dev Ji passed the Guruship to him in 1539. From Khadur Sahib he spread the Gurmukhi script, strengthened the langar with Mata Khivi Ji's famous seva, and encouraged physical fitness through wrestling arenas (mal akhare)."
+    },
+    gp_amardas: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦਾ ਜਨਮ 1479 ਈ. ਵਿੱਚ ਅੰਮ੍ਰਿਤਸਰ ਨੇੜੇ ਬਾਸਰਕੇ ਵਿਖੇ ਹੋਇਆ ਅਤੇ 1552 ਵਿੱਚ 73 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ। ਆਪ ਜੀ ਨੇ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਬਾਉਲੀ ਬਣਵਾਈ, 'ਪਹਿਲੇ ਪੰਗਤ ਪਾਛੈ ਸੰਗਤ' ਦੀ ਰੀਤ ਪੱਕੀ ਕੀਤੀ ਅਤੇ ਪ੍ਰਚਾਰ ਲਈ 22 ਮੰਜੀਆਂ ਥਾਪੀਆਂ। ਆਪ ਜੀ ਨੇ ਸਤੀ ਪ੍ਰਥਾ ਅਤੇ ਪਰਦੇ ਦਾ ਵਿਰੋਧ ਕੀਤਾ।",
+      en: "Sri Guru Amar Das Ji was born in 1479 at Basarke near Amritsar and became Guru in 1552 at the age of 73. He built the Baoli (step-well) at Goindwal Sahib, made 'first sit together in the pangat, then join the sangat' the rule of langar, and set up 22 manjis (preaching centres). He spoke out against sati and purdah."
+    },
+    gp_ramdas: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ (ਪਹਿਲਾ ਨਾਮ ਭਾਈ ਜੇਠਾ) ਦਾ ਜਨਮ 1534 ਈ. ਵਿੱਚ ਚੂਨਾ ਮੰਡੀ, ਲਾਹੌਰ ਵਿਖੇ ਹੋਇਆ ਅਤੇ 1574 ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ। ਆਪ ਜੀ ਨੇ ਰਾਮਦਾਸਪੁਰ ਨਗਰ ਵਸਾਇਆ, ਜੋ ਅੱਜ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਹੈ, ਅਤੇ ਅੰਮ੍ਰਿਤ ਸਰੋਵਰ ਦੀ ਖੁਦਾਈ ਸ਼ੁਰੂ ਕਰਵਾਈ। ਅਨੰਦ ਕਾਰਜ ਵਿੱਚ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ ਚਾਰ ਲਾਵਾਂ ਆਪ ਜੀ ਦੀ ਬਾਣੀ ਹਨ।",
+      en: "Sri Guru Ram Das Ji (born Bhai Jetha) was born in 1534 in Chuna Mandi, Lahore, and became Guru in 1574. He founded the town of Ramdaspur — today's Sri Amritsar — and began the digging of the sacred pool, the Amrit Sarovar. The four Laavan recited at the Anand Karaj (Sikh wedding) are his bani."
+    },
+    gp_arjan_parkash: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਜਨਮ 1563 ਈ. ਵਿੱਚ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਹੋਇਆ ਅਤੇ 1581 ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ। ਆਪ ਜੀ ਨੇ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੀ ਉਸਾਰੀ ਕਰਵਾਈ ਅਤੇ 1604 ਵਿੱਚ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਤੋਂ ਲਿਖਵਾ ਕੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਦੀ ਸੰਪਾਦਨਾ ਕੀਤੀ। ਸੁਖਮਨੀ ਸਾਹਿਬ ਆਪ ਜੀ ਦੀ ਬਾਣੀ ਹੈ; ਤਰਨ ਤਾਰਨ ਸਾਹਿਬ ਅਤੇ ਕਰਤਾਰਪੁਰ (ਜਲੰਧਰ) ਵੀ ਆਪ ਜੀ ਨੇ ਵਸਾਏ।",
+      en: "Sri Guru Arjan Dev Ji was born in 1563 at Goindwal Sahib and became Guru in 1581. He had Sri Harmandir Sahib built and compiled the Adi Granth in 1604, with Bhai Gurdas Ji as scribe. Sukhmani Sahib is his bani, and he founded Tarn Taran Sahib and Kartarpur (Jalandhar)."
+    },
+    gp_arjan_shaheedi: {
+      pa: "1606 ਈ. ਵਿੱਚ ਮੁਗ਼ਲ ਬਾਦਸ਼ਾਹ ਜਹਾਂਗੀਰ ਦੇ ਹੁਕਮ ਨਾਲ ਲਾਹੌਰ ਵਿਖੇ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਨੂੰ ਤੱਤੀ ਤਵੀ 'ਤੇ ਬਿਠਾ ਕੇ ਤਸੀਹੇ ਦਿੱਤੇ ਗਏ ਅਤੇ ਸ਼ਹੀਦ ਕੀਤਾ ਗਿਆ। ਆਪ ਜੀ ਨੂੰ 'ਸ਼ਹੀਦਾਂ ਦੇ ਸਿਰਤਾਜ' ਕਿਹਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਲਾਹੌਰ ਦਾ ਗੁਰਦੁਆਰਾ ਡੇਰਾ ਸਾਹਿਬ ਇਸ ਸ਼ਹਾਦਤ ਦੀ ਯਾਦ ਵਿੱਚ ਹੈ। ਇਸ ਦਿਨ ਗਰਮੀ ਵਿੱਚ ਠੰਢੇ-ਮਿੱਠੇ ਜਲ ਦੀਆਂ ਛਬੀਲਾਂ ਲਗਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+      en: "In 1606 Sri Guru Arjan Dev Ji was tortured — made to sit on a red-hot iron plate — and martyred in Lahore on the orders of the Mughal emperor Jahangir. He is remembered as Shaheedan de Sirtaj, the crown of martyrs, and Gurdwara Dera Sahib in Lahore marks the place. On this day sangats serve chilled sweet water (chhabeel) in the summer heat."
+    },
+    gp_hargobind: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦਾ ਜਨਮ 1595 ਈ. ਵਿੱਚ ਗੁਰੂ ਕੀ ਵਡਾਲੀ (ਅੰਮ੍ਰਿਤਸਰ) ਵਿਖੇ ਹੋਇਆ ਅਤੇ 1606 ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ। ਆਪ ਜੀ ਨੇ ਮੀਰੀ ਅਤੇ ਪੀਰੀ ਦੀਆਂ ਦੋ ਤਲਵਾਰਾਂ ਧਾਰਨ ਕੀਤੀਆਂ ਅਤੇ ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਦੀ ਸਥਾਪਨਾ ਕੀਤੀ। ਗਵਾਲੀਅਰ ਦੇ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਸਮੇਂ ਆਪ ਜੀ 52 ਰਾਜਿਆਂ ਨੂੰ ਵੀ ਨਾਲ ਰਿਹਾ ਕਰਵਾ ਕੇ ਲਿਆਏ, ਇਸੇ ਕਰਕੇ ਆਪ ਜੀ ਨੂੰ 'ਬੰਦੀ ਛੋੜ' ਕਿਹਾ ਜਾਂਦਾ ਹੈ।",
+      en: "Sri Guru Hargobind Sahib Ji was born in 1595 at Guru Ki Wadali (Amritsar) and became Guru in 1606. He wore two swords, Miri and Piri — worldly and spiritual authority — and established Sri Akal Takht Sahib. When he was released from Gwalior Fort he secured the freedom of 52 kings along with him, which is why he is called Bandi Chhor."
+    },
+    gp_harrai: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ ਦਾ ਜਨਮ 1630 ਈ. ਵਿੱਚ ਕੀਰਤਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਹੋਇਆ ਅਤੇ 1644 ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ। ਆਪ ਜੀ ਬਹੁਤ ਦਇਆਵਾਨ ਸਨ ਅਤੇ ਕੁਦਰਤ ਨਾਲ ਡੂੰਘਾ ਪਿਆਰ ਕਰਦੇ ਸਨ; ਕੀਰਤਪੁਰ ਵਿਖੇ ਆਪ ਜੀ ਨੇ ਜੜੀ-ਬੂਟੀਆਂ ਦਾ ਦਵਾਖ਼ਾਨਾ ਚਲਾਇਆ। ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਘੋੜਸਵਾਰ ਫ਼ੌਜ ਨੂੰ ਵੀ ਆਪ ਜੀ ਨੇ ਕਾਇਮ ਰੱਖਿਆ।",
+      en: "Sri Guru Har Rai Ji was born in 1630 at Kiratpur Sahib and became Guru in 1644. Known for his deep compassion and love of nature, he ran a herbal dispensary at Kiratpur, and he kept up the mounted troops raised by Guru Hargobind Sahib Ji."
+    },
+    gp_harkrishan: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਦਾ ਜਨਮ 1656 ਈ. ਵਿੱਚ ਕੀਰਤਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਹੋਇਆ ਅਤੇ 1661 ਵਿੱਚ ਸਿਰਫ਼ ਪੰਜ ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ — ਆਪ ਜੀ 'ਬਾਲ ਗੁਰੂ' ਹਨ। ਦਿੱਲੀ ਵਿੱਚ ਚੇਚਕ ਦੀ ਮਹਾਂਮਾਰੀ ਸਮੇਂ ਆਪ ਜੀ ਨੇ ਰੋਗੀਆਂ ਦੀ ਸੇਵਾ ਕੀਤੀ ਅਤੇ 1664 ਵਿੱਚ ਦਿੱਲੀ ਵਿਖੇ ਜੋਤੀ ਜੋਤਿ ਸਮਾ ਗਏ। ਗੁਰਦੁਆਰਾ ਬੰਗਲਾ ਸਾਹਿਬ ਇਸ ਸੇਵਾ ਦੀ ਯਾਦ ਦਿਵਾਉਂਦਾ ਹੈ।",
+      en: "Sri Guru Harkrishan Sahib Ji was born in 1656 at Kiratpur Sahib and became Guru in 1661 at just five years of age — the Bal Guru (child Guru). He served the sick during a smallpox epidemic in Delhi and merged with the Divine there in 1664. Gurdwara Bangla Sahib in Delhi recalls that seva."
+    },
+    gp_teghbahadur_parkash: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ (ਬਚਪਨ ਦਾ ਨਾਮ ਤਿਆਗ ਮੱਲ) ਦਾ ਜਨਮ 1621 ਈ. ਵਿੱਚ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਵਿਖੇ ਹੋਇਆ। ਕਰਤਾਰਪੁਰ ਦੀ ਜੰਗ (1635) ਵਿੱਚ ਤੇਗ਼ ਦੇ ਜੌਹਰ ਦਿਖਾਉਣ ਕਰਕੇ ਨਾਮ 'ਤੇਗ਼ ਬਹਾਦਰ' ਪਿਆ। 1664 ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ ਅਤੇ 1665 ਵਿੱਚ ਆਪ ਜੀ ਨੇ ਚੱਕ ਨਾਨਕੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ) ਵਸਾਇਆ। ਆਪ ਜੀ ਦੀ ਬਾਣੀ (59 ਸ਼ਬਦ ਅਤੇ 57 ਸਲੋਕ) ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚ ਦਰਜ ਹੈ।",
+      en: "Sri Guru Tegh Bahadur Ji (childhood name Tyag Mal) was born in 1621 at Sri Amritsar. His swordsmanship in the battle of Kartarpur (1635) earned him the name Tegh Bahadur, 'brave of the sword'. He became Guru in 1664 and founded Chakk Nanaki (Sri Anandpur Sahib) in 1665. His bani — 59 shabads and 57 saloks — is in Sri Guru Granth Sahib Ji."
+    },
+    gp_teghbahadur_shaheedi: {
+      pa: "1675 ਈ. ਵਿੱਚ ਕਸ਼ਮੀਰੀ ਪੰਡਤਾਂ ਦੀ ਫ਼ਰਿਆਦ 'ਤੇ ਉਨ੍ਹਾਂ ਦੀ ਧਾਰਮਿਕ ਆਜ਼ਾਦੀ ਲਈ ਖੜ੍ਹਨ ਕਰਕੇ ਔਰੰਗਜ਼ੇਬ ਦੇ ਹੁਕਮ ਨਾਲ ਦਿੱਲੀ ਦੇ ਚਾਂਦਨੀ ਚੌਕ ਵਿਖੇ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਨੂੰ ਸ਼ਹੀਦ ਕੀਤਾ ਗਿਆ। ਆਪ ਜੀ ਤੋਂ ਪਹਿਲਾਂ ਭਾਈ ਮਤੀ ਦਾਸ, ਭਾਈ ਸਤੀ ਦਾਸ ਅਤੇ ਭਾਈ ਦਿਆਲਾ ਜੀ ਸ਼ਹੀਦ ਹੋਏ। ਆਪ ਜੀ ਨੂੰ 'ਹਿੰਦ ਦੀ ਚਾਦਰ' ਕਿਹਾ ਜਾਂਦਾ ਹੈ; ਸ਼ਹਾਦਤ ਵਾਲੀ ਥਾਂ ਗੁਰਦੁਆਰਾ ਸੀਸ ਗੰਜ ਸਾਹਿਬ ਹੈ।",
+      en: "In 1675 Sri Guru Tegh Bahadur Ji was martyred at Chandni Chowk, Delhi, on Aurangzeb's orders, after he stood up for the religious freedom of Kashmiri Pandits who had come to him for help. Bhai Mati Das, Bhai Sati Das and Bhai Dayala Ji were martyred before him. He is honoured as Hind di Chadar, 'the shield of India'; Gurdwara Sis Ganj Sahib stands at the site."
+    },
+    gp_gobindsingh: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ 1666 ਈ. ਵਿੱਚ ਪਟਨਾ ਸਾਹਿਬ ਵਿਖੇ ਹੋਇਆ ਅਤੇ ਪਿਤਾ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦੀ ਸ਼ਹਾਦਤ ਤੋਂ ਬਾਅਦ 1675 ਵਿੱਚ ਗੁਰਗੱਦੀ ਮਿਲੀ। 1699 ਦੀ ਵੈਸਾਖੀ ਨੂੰ ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਆਪ ਜੀ ਨੇ ਖ਼ਾਲਸਾ ਪੰਥ ਸਾਜਿਆ। 1708 ਵਿੱਚ ਨਾਂਦੇੜ ਵਿਖੇ ਜੋਤੀ ਜੋਤਿ ਸਮਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪ ਜੀ ਨੇ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਨੂੰ ਗੁਰਗੱਦੀ ਸੌਂਪੀ।",
+      en: "Sri Guru Gobind Singh Ji was born in 1666 at Patna Sahib and became Guru in 1675 after the martyrdom of his father, Guru Tegh Bahadur Ji. On Vaisakhi 1699 at Sri Anandpur Sahib he created the Khalsa Panth. Before merging with the Divine at Nanded in 1708, he passed the Guruship to Sri Guru Granth Sahib Ji."
+    },
+    sggs_first_parkash: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਨੇ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਤੋਂ ਲਿਖਵਾ ਕੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਤਿਆਰ ਕੀਤਾ, ਜਿਸ ਵਿੱਚ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਨਾਲ ਵੱਖ-ਵੱਖ ਪਿਛੋਕੜ ਵਾਲੇ ਭਗਤਾਂ ਦੀ ਬਾਣੀ ਵੀ ਦਰਜ ਹੈ। 1604 ਈ. ਵਿੱਚ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਵਿਖੇ ਇਸ ਦਾ ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ ਹੋਇਆ ਅਤੇ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਪਹਿਲੇ ਗ੍ਰੰਥੀ ਥਾਪੇ ਗਏ।",
+      en: "Sri Guru Arjan Dev Ji compiled the Adi Granth, written down by Bhai Gurdas Ji, bringing together the bani of the Gurus and of Bhagats (saints) from many different backgrounds. It was first installed at Sri Harmandir Sahib in 1604, with Baba Buddha Ji appointed as the first Granthi."
+    },
+    sggs_gurgaddi: {
+      pa: "1708 ਈ. ਵਿੱਚ ਹਜ਼ੂਰ ਸਾਹਿਬ (ਨਾਂਦੇੜ) ਵਿਖੇ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਨੇ ਦੇਹਧਾਰੀ ਗੁਰੂ ਦੀ ਪਰੰਪਰਾ ਸੰਪੂਰਨ ਕਰਕੇ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਨੂੰ ਸਦੀਵੀ ਗੁਰੂ ਥਾਪਿਆ। ਉਦੋਂ ਤੋਂ ਸਿੱਖਾਂ ਲਈ ਸ਼ਬਦ ਹੀ ਸਦਾ ਲਈ ਗੁਰੂ ਹੈ।",
+      en: "In 1708 at Hazur Sahib (Nanded), Sri Guru Gobind Singh Ji completed the line of human Gurus and installed Sri Guru Granth Sahib Ji as the eternal Guru. Since then the Shabad — the Word — has been the Guru of the Sikhs forever."
+    },
+    vaisakhi: {
+      pa: "1699 ਦੀ ਵੈਸਾਖੀ ਨੂੰ ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (ਕੇਸਗੜ੍ਹ ਸਾਹਿਬ) ਵਿਖੇ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਨੇ ਪੰਜ ਪਿਆਰਿਆਂ — ਭਾਈ ਦਇਆ ਸਿੰਘ, ਭਾਈ ਧਰਮ ਸਿੰਘ, ਭਾਈ ਹਿੰਮਤ ਸਿੰਘ, ਭਾਈ ਮੋਹਕਮ ਸਿੰਘ ਅਤੇ ਭਾਈ ਸਾਹਿਬ ਸਿੰਘ — ਨੂੰ ਖੰਡੇ ਬਾਟੇ ਦਾ ਅੰਮ੍ਰਿਤ ਛਕਾ ਕੇ ਖ਼ਾਲਸਾ ਪੰਥ ਸਾਜਿਆ ਅਤੇ ਫਿਰ ਆਪ ਉਨ੍ਹਾਂ ਤੋਂ ਅੰਮ੍ਰਿਤ ਛਕਿਆ। ਪੰਜਾਬ ਵਿੱਚ ਇਹ ਕਣਕ ਦੀ ਵਾਢੀ ਦਾ ਤਿਉਹਾਰ ਵੀ ਹੈ।",
+      en: "On Vaisakhi 1699 at Sri Anandpur Sahib (Kesgarh Sahib), Sri Guru Gobind Singh Ji initiated the Panj Pyare — Bhai Daya Singh, Bhai Dharam Singh, Bhai Himmat Singh, Bhai Mohkam Singh and Bhai Sahib Singh — with Khande di Pahul, creating the Khalsa, and then took Amrit from them himself. In Punjab it is also the festival of the wheat harvest."
+    },
+    shaheedi_vadde_sahibzade: {
+      pa: "ਚਮਕੌਰ ਦੀ ਜੰਗ ਵਿੱਚ ਕੱਚੀ ਗੜ੍ਹੀ ਤੋਂ ਨਿਕਲ ਕੇ ਮੁਗ਼ਲ ਫ਼ੌਜਾਂ ਨਾਲ ਜੂਝਦਿਆਂ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ — ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ (ਲਗਭਗ 18 ਸਾਲ) ਅਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ (ਲਗਭਗ 14 ਸਾਲ) — ਕੁਝ ਸਿੰਘਾਂ ਸਮੇਤ ਸ਼ਹੀਦ ਹੋਏ। ਇਸ ਥਾਂ ਗੁਰਦੁਆਰਾ ਕਤਲਗੜ੍ਹ ਸਾਹਿਬ ਸੁਸ਼ੋਭਿਤ ਹੈ।",
+      en: "In the battle of Chamkaur, the elder Sahibzade of Sri Guru Gobind Singh Ji — Baba Ajit Singh Ji (about 18) and Baba Jujhar Singh Ji (about 14) — rode out of the mud fortress (kachi garhi) and fell fighting the Mughal forces, together with a few Singhs. Gurdwara Katalgarh Sahib stands at the site."
+    },
+    shaheedi_chhote_sahibzade: {
+      pa: "ਸਰਹਿੰਦ ਦੇ ਸੂਬੇਦਾਰ ਵਜ਼ੀਰ ਖ਼ਾਨ ਦੇ ਹੁਕਮ ਨਾਲ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ — ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ (ਲਗਭਗ 9 ਸਾਲ) ਅਤੇ ਬਾਬਾ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ (ਲਗਭਗ 6 ਸਾਲ) — ਧਰਮ ਛੱਡਣ ਤੋਂ ਇਨਕਾਰ ਕਰਨ 'ਤੇ ਨੀਹਾਂ ਵਿੱਚ ਚਿਣ ਕੇ ਸ਼ਹੀਦ ਕੀਤੇ ਗਏ। ਠੰਢੇ ਬੁਰਜ ਵਿੱਚ ਕੈਦ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਵੀ ਇਸੇ ਸਮੇਂ ਅਕਾਲ ਚਲਾਣਾ ਕਰ ਗਏ। ਦੀਵਾਨ ਟੋਡਰ ਮੱਲ ਨੇ ਸੋਨੇ ਦੀਆਂ ਮੋਹਰਾਂ ਵਿਛਾ ਕੇ ਸਸਕਾਰ ਲਈ ਜ਼ਮੀਨ ਖ਼ਰੀਦੀ; ਇਹ ਥਾਂ ਹੁਣ ਸ੍ਰੀ ਫ਼ਤਿਹਗੜ੍ਹ ਸਾਹਿਬ ਹੈ।",
+      en: "On the orders of Wazir Khan, governor of Sirhind, the younger Sahibzade — Baba Zorawar Singh Ji (about 9) and Baba Fateh Singh Ji (about 6) — were bricked alive for refusing to give up their faith. Mata Gujri Ji, held in the cold tower (Thanda Burj), passed away at the same time. Diwan Todar Mal bought land for their cremation by covering it with gold coins; the place is now Sri Fatehgarh Sahib."
+    },
+    maghi: {
+      pa: "1705 ਈ. ਵਿੱਚ ਖਿਦਰਾਣੇ ਦੀ ਢਾਬ (ਹੁਣ ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ) ਵਿਖੇ ਉਹ ਚਾਲੀ ਸਿੰਘ, ਜਿਨ੍ਹਾਂ ਨੇ ਪਹਿਲਾਂ ਬੇਦਾਵਾ ਲਿਖ ਕੇ ਦਿੱਤਾ ਸੀ, ਮਾਈ ਭਾਗੋ ਜੀ ਦੀ ਪ੍ਰੇਰਨਾ ਨਾਲ ਵਾਪਸ ਆਏ ਅਤੇ ਮੁਗ਼ਲ ਫ਼ੌਜ ਨਾਲ ਲੜਦਿਆਂ ਸ਼ਹੀਦ ਹੋਏ। ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਨੇ ਭਾਈ ਮਹਾਂ ਸਿੰਘ ਜੀ ਦੇ ਆਖ਼ਰੀ ਸਾਹਾਂ ਵੇਲੇ ਬੇਦਾਵਾ ਪਾੜ ਦਿੱਤਾ ਅਤੇ ਸ਼ਹੀਦਾਂ ਨੂੰ 'ਚਾਲੀ ਮੁਕਤੇ' ਦਾ ਮਾਣ ਬਖ਼ਸ਼ਿਆ।",
+      en: "In 1705, at the pool of Khidrana (now Sri Muktsar Sahib), the forty Singhs who had earlier signed a disclaimer (bedava) disowning the Guru returned, inspired by Mai Bhago Ji, and fell fighting the Mughal army. Sri Guru Gobind Singh Ji tore up the bedava as Bhai Maha Singh Ji breathed his last, and blessed the martyrs as the Chali Mukte — the Forty Liberated Ones."
+    },
+    hola_mohalla: {
+      pa: "ਹੋਲਾ ਮਹੱਲਾ ਦੀ ਸ਼ੁਰੂਆਤ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਨੇ ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਹੋਲੀ ਤੋਂ ਅਗਲੇ ਦਿਨ ਕੀਤੀ, ਤਾਂ ਜੋ ਰੰਗਾਂ ਦੇ ਤਿਉਹਾਰ ਨੂੰ ਬਹਾਦਰੀ ਅਤੇ ਜੰਗੀ ਅਭਿਆਸ ਨਾਲ ਜੋੜਿਆ ਜਾਵੇ। ਅੱਜ ਵੀ ਨਿਹੰਗ ਸਿੰਘ ਗਤਕਾ, ਘੋੜਸਵਾਰੀ ਅਤੇ ਨਕਲੀ ਲੜਾਈਆਂ ਦੇ ਜੌਹਰ ਦਿਖਾਉਂਦੇ ਹਨ ਅਤੇ ਵੱਡੀ ਗਿਣਤੀ ਵਿੱਚ ਸੰਗਤਾਂ ਜੁੜਦੀਆਂ ਹਨ।",
+      en: "Sri Guru Gobind Singh Ji started Hola Mohalla at Sri Anandpur Sahib on the day after Holi, turning the festival of colours into a day of courage and martial practice. Nihang Singhs still display gatka, horsemanship and mock battles, and huge sangats gather for the mela."
+    },
+    diwali: {
+      pa: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਗਵਾਲੀਅਰ ਦੇ ਕਿਲ੍ਹੇ ਤੋਂ 52 ਰਾਜਿਆਂ ਨੂੰ ਨਾਲ ਲੈ ਕੇ ਰਿਹਾ ਹੋਏ। ਜਦੋਂ ਆਪ ਜੀ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਪਹੁੰਚੇ ਤਾਂ ਸੰਗਤ ਨੇ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਵਿਖੇ ਦੀਪਮਾਲਾ ਕੀਤੀ। ਇਸੇ ਕਰਕੇ ਸਿੱਖ ਇਹ ਦਿਨ ਬੰਦੀ ਛੋੜ ਦਿਵਸ ਵਜੋਂ ਮਨਾਉਂਦੇ ਹਨ।",
+      en: "Sri Guru Hargobind Sahib Ji was freed from Gwalior Fort together with 52 kings. When he reached Sri Amritsar the sangat lit up Sri Harmandir Sahib with lamps, so Sikhs celebrate this day as Bandi Chhor Divas — the Day of Liberation."
+    },
+    nanakshahi_new_year: {
+      pa: "ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ਦੀ ਗਿਣਤੀ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਪ੍ਰਕਾਸ਼ ਦੇ ਸਾਲ 1469 ਈ. ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਸਾਲ ਦਾ ਪਹਿਲਾ ਮਹੀਨਾ ਚੇਤ ਹੈ, ਇਸ ਲਈ 1 ਚੇਤ ਨੂੰ ਨਵਾਂ ਸਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।",
+      en: "The Nanakshahi era counts its years from 1469, the year Sri Guru Nanak Dev Ji was born. Chet is the first month of the year, so the new year begins on 1 Chet."
+    }
+  };
+
+  // === Sikh & Punjab history on this day (Gregorian dates of well-documented events) ===
+  // [month (1-12), day, year, Punjabi, English]
+  const ON_THIS_DAY = [
+    [2, 5, 1762, "ਵੱਡਾ ਘੱਲੂਘਾਰਾ: ਮਲੇਰਕੋਟਲੇ ਨੇੜੇ ਕੁੱਪ-ਰਹੀੜਾ ਵਿਖੇ ਅਹਿਮਦ ਸ਼ਾਹ ਅਬਦਾਲੀ ਦੀ ਫ਼ੌਜ ਦੇ ਹਮਲੇ ਵਿੱਚ ਹਜ਼ਾਰਾਂ ਸਿੱਖ ਸ਼ਹੀਦ ਹੋਏ।", "Vadda Ghallughara: thousands of Sikhs were killed when Ahmad Shah Abdali's army attacked them at Kup-Rahira near Malerkotla."],
+    [2, 10, 1846, "ਸਭਰਾਵਾਂ ਦੀ ਜੰਗ (ਪਹਿਲੀ ਐਂਗਲੋ-ਸਿੱਖ ਜੰਗ) — ਸ. ਸ਼ਾਮ ਸਿੰਘ ਅਟਾਰੀਵਾਲਾ ਸ਼ਹੀਦ ਹੋਏ।", "Battle of Sobraon (First Anglo-Sikh War) — S. Sham Singh Attariwala fell in battle."],
+    [2, 20, 1921, "ਸਾਕਾ ਨਨਕਾਣਾ ਸਾਹਿਬ: ਗੁਰਦੁਆਰਾ ਜਨਮ ਅਸਥਾਨ ਵਿਖੇ ਸ਼ਾਂਤਮਈ ਸੁਧਾਰਕ ਸਿੱਖਾਂ ਦੇ ਜਥੇ ਨੂੰ ਮਹੰਤ ਨਰਾਇਣ ਦਾਸ ਦੇ ਬੰਦਿਆਂ ਨੇ ਸ਼ਹੀਦ ਕੀਤਾ।", "Saka Nankana Sahib: a peaceful jatha of reformist Sikhs was massacred at Gurdwara Janam Asthan by Mahant Narain Das's men."],
+    [3, 13, 1940, "ਸ਼ਹੀਦ ਊਧਮ ਸਿੰਘ ਨੇ ਲੰਡਨ ਦੇ ਕੈਕਸਟਨ ਹਾਲ ਵਿੱਚ ਮਾਈਕਲ ਓਡਵਾਇਰ (ਜਲ੍ਹਿਆਂਵਾਲੇ ਬਾਗ਼ ਸਮੇਂ ਪੰਜਾਬ ਦਾ ਲੈਫ਼ਟੀਨੈਂਟ ਗਵਰਨਰ) ਨੂੰ ਗੋਲੀ ਮਾਰੀ।", "Shaheed Udham Singh shot Michael O'Dwyer — Lieutenant Governor of Punjab at the time of Jallianwala Bagh — at Caxton Hall, London."],
+    [3, 14, 1823, "ਨੌਸ਼ਹਿਰੇ ਦੀ ਜੰਗ ਵਿੱਚ ਅਕਾਲੀ ਫੂਲਾ ਸਿੰਘ ਜੀ ਸ਼ਹੀਦ ਹੋਏ।", "Akali Phula Singh fell in the Battle of Nowshera."],
+    [3, 23, 1931, "ਸ਼ਹੀਦ ਭਗਤ ਸਿੰਘ, ਰਾਜਗੁਰੂ ਅਤੇ ਸੁਖਦੇਵ ਨੂੰ ਲਾਹੌਰ ਜੇਲ੍ਹ ਵਿੱਚ ਫਾਂਸੀ ਦਿੱਤੀ ਗਈ।", "Bhagat Singh, Rajguru and Sukhdev were hanged in Lahore jail."],
+    [3, 29, 1849, "ਦੂਜੀ ਐਂਗਲੋ-ਸਿੱਖ ਜੰਗ ਤੋਂ ਬਾਅਦ ਅੰਗਰੇਜ਼ਾਂ ਨੇ ਪੰਜਾਬ ਨੂੰ ਆਪਣੇ ਰਾਜ ਵਿੱਚ ਮਿਲਾ ਲਿਆ; ਮਹਾਰਾਜਾ ਦਲੀਪ ਸਿੰਘ ਨੂੰ ਗੱਦੀ ਤੋਂ ਲਾਹ ਦਿੱਤਾ ਗਿਆ।", "After the Second Anglo-Sikh War the British annexed Punjab and the young Maharaja Duleep Singh was deposed."],
+    [4, 12, 1801, "ਵੈਸਾਖੀ ਵਾਲੇ ਦਿਨ ਰਣਜੀਤ ਸਿੰਘ ਨੂੰ ਲਾਹੌਰ ਵਿਖੇ ਪੰਜਾਬ ਦਾ ਮਹਾਰਾਜਾ ਐਲਾਨਿਆ ਗਿਆ।", "On Vaisakhi, Ranjit Singh was proclaimed Maharaja of Punjab at Lahore."],
+    [4, 13, 1919, "ਜਲ੍ਹਿਆਂਵਾਲਾ ਬਾਗ਼ ਦਾ ਸਾਕਾ: ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਵਿੱਚ ਵੈਸਾਖੀ ਵਾਲੇ ਦਿਨ ਜਨਰਲ ਡਾਇਰ ਦੇ ਹੁਕਮ 'ਤੇ ਨਿਹੱਥੇ ਲੋਕਾਂ 'ਤੇ ਗੋਲੀਆਂ ਚਲਾਈਆਂ ਗਈਆਂ।", "Jallianwala Bagh massacre: on Vaisakhi in Amritsar, troops under General Dyer fired on an unarmed crowd."],
+    [4, 30, 1837, "ਜਮਰੌਦ ਦੀ ਜੰਗ ਵਿੱਚ ਸਿੱਖ ਫ਼ੌਜ ਦੇ ਜਰਨੈਲ ਸ. ਹਰੀ ਸਿੰਘ ਨਲੂਆ ਸ਼ਹੀਦ ਹੋਏ।", "General Hari Singh Nalwa of the Sikh army fell at the Battle of Jamrud."],
+    [4, 30, 1962, "ਪੰਜਾਬੀ ਯੂਨੀਵਰਸਿਟੀ, ਪਟਿਆਲਾ ਦੀ ਸਥਾਪਨਾ — ਭਾਸ਼ਾ ਦੇ ਨਾਮ 'ਤੇ ਬਣੀ ਦੁਨੀਆ ਦੀਆਂ ਪਹਿਲੀਆਂ ਯੂਨੀਵਰਸਿਟੀਆਂ ਵਿੱਚੋਂ ਇੱਕ।", "Punjabi University, Patiala was established — one of the first universities in the world named after a language."],
+    [5, 23, 1914, "ਕਾਮਾਗਾਟਾਮਾਰੂ ਜਹਾਜ਼ ਪੰਜਾਬੀ ਮੁਸਾਫ਼ਰਾਂ ਨੂੰ ਲੈ ਕੇ ਵੈਨਕੂਵਰ (ਕੈਨੇਡਾ) ਪਹੁੰਚਿਆ, ਜਿੱਥੇ ਬਹੁਤੇ ਮੁਸਾਫ਼ਰਾਂ ਨੂੰ ਉਤਰਨ ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ।", "The Komagata Maru, carrying mostly Punjabi passengers, reached Vancouver, where most were not allowed to land."],
+    [5, 24, 1896, "ਗ਼ਦਰ ਲਹਿਰ ਦੇ ਸ਼ਹੀਦ ਕਰਤਾਰ ਸਿੰਘ ਸਰਾਭਾ ਦਾ ਜਨਮ (ਸਰਾਭਾ, ਲੁਧਿਆਣਾ)।", "Kartar Singh Sarabha, martyr of the Ghadar movement, was born at Sarabha, Ludhiana."],
+    [6, 6, 1984, "ਸਾਕਾ ਨੀਲਾ ਤਾਰਾ: ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਸਮੂਹ ਵਿੱਚ ਭਾਰਤੀ ਫ਼ੌਜ ਦੀ ਕਾਰਵਾਈ ਦੌਰਾਨ ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਨੂੰ ਭਾਰੀ ਨੁਕਸਾਨ ਪਹੁੰਚਿਆ; ਸਿੱਖ ਇਸ ਨੂੰ ਘੱਲੂਘਾਰਾ ਦਿਵਸ ਵਜੋਂ ਯਾਦ ਕਰਦੇ ਹਨ।", "Operation Blue Star: during the Indian Army operation in the Sri Harmandir Sahib complex, Sri Akal Takht Sahib was heavily damaged. Sikhs remember it as Ghallughara Diwas."],
+    [6, 18, 2021, "'ਉੱਡਣਾ ਸਿੱਖ' ਮਿਲਖਾ ਸਿੰਘ ਦਾ ਦੇਹਾਂਤ।", "Milkha Singh, 'The Flying Sikh', passed away."],
+    [6, 27, 1839, "ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਦਾ ਲਾਹੌਰ ਵਿਖੇ ਦੇਹਾਂਤ।", "Sher-e-Punjab Maharaja Ranjit Singh died in Lahore."],
+    [7, 7, 1799, "ਰਣਜੀਤ ਸਿੰਘ ਨੇ ਲਾਹੌਰ 'ਤੇ ਕਬਜ਼ਾ ਕੀਤਾ।", "Ranjit Singh took control of Lahore."],
+    [7, 31, 1940, "ਸ਼ਹੀਦ ਊਧਮ ਸਿੰਘ ਨੂੰ ਲੰਡਨ ਦੀ ਪੈਂਟਨਵਿਲ ਜੇਲ੍ਹ ਵਿੱਚ ਫਾਂਸੀ ਦਿੱਤੀ ਗਈ।", "Shaheed Udham Singh was hanged at Pentonville Prison, London."],
+    [8, 15, 1947, "ਭਾਰਤ ਦੀ ਆਜ਼ਾਦੀ ਅਤੇ ਪੰਜਾਬ ਦੀ ਵੰਡ — ਲੱਖਾਂ ਲੋਕ ਉੱਜੜੇ ਅਤੇ ਬਹੁਤ ਜਾਨਾਂ ਗਈਆਂ।", "Independence of India and the Partition of Punjab — millions were uprooted and many lives were lost."],
+    [8, 31, 1919, "ਪੰਜਾਬੀ ਕਵਿੱਤਰੀ ਅੰਮ੍ਰਿਤਾ ਪ੍ਰੀਤਮ ਦਾ ਜਨਮ (ਗੁੱਜਰਾਂਵਾਲਾ)।", "Punjabi poet Amrita Pritam was born in Gujranwala."],
+    [9, 4, 1838, "ਸਿੱਖ ਰਾਜ ਦੇ ਆਖ਼ਰੀ ਮਹਾਰਾਜਾ ਦਲੀਪ ਸਿੰਘ ਦਾ ਲਾਹੌਰ ਵਿਖੇ ਜਨਮ।", "Maharaja Duleep Singh, the last ruler of the Sikh Empire, was born in Lahore."],
+    [9, 12, 1897, "ਸਾਰਾਗੜ੍ਹੀ ਦੀ ਜੰਗ: 36ਵੀਂ ਸਿੱਖ ਰੈਜੀਮੈਂਟ ਦੇ 21 ਜਵਾਨਾਂ ਨੇ ਹੌਲਦਾਰ ਈਸ਼ਰ ਸਿੰਘ ਦੀ ਅਗਵਾਈ ਵਿੱਚ ਆਖ਼ਰੀ ਸਾਹ ਤੱਕ ਮੁਕਾਬਲਾ ਕੀਤਾ।", "Battle of Saragarhi: 21 soldiers of the 36th Sikhs, led by Havildar Ishar Singh, fought to the last man."],
+    [9, 28, 1907, "ਸ਼ਹੀਦ ਭਗਤ ਸਿੰਘ ਦਾ ਜਨਮ (ਬੰਗਾ, ਲਾਇਲਪੁਰ)।", "Shaheed Bhagat Singh was born at Banga, Lyallpur."],
+    [9, 29, 1914, "ਬਜਬਜ ਘਾਟ (ਕਲਕੱਤਾ) ਵਿਖੇ ਕਾਮਾਗਾਟਾਮਾਰੂ ਦੇ ਵਾਪਸ ਪਰਤੇ ਮੁਸਾਫ਼ਰਾਂ 'ਤੇ ਗੋਲੀ ਚਲਾਈ ਗਈ।", "At Budge Budge near Calcutta, police fired on the returning passengers of the Komagata Maru."],
+    [10, 22, 1893, "ਮਹਾਰਾਜਾ ਦਲੀਪ ਸਿੰਘ ਦਾ ਪੈਰਿਸ ਵਿੱਚ ਦੇਹਾਂਤ।", "Maharaja Duleep Singh died in Paris."],
+    [10, 30, 1922, "ਸਾਕਾ ਪੰਜਾ ਸਾਹਿਬ: ਹਸਨ ਅਬਦਾਲ ਸਟੇਸ਼ਨ 'ਤੇ ਕੈਦੀ ਸਿੰਘਾਂ ਦੀ ਗੱਡੀ ਰੋਕਣ ਲਈ ਪਟੜੀ 'ਤੇ ਬੈਠੇ ਭਾਈ ਕਰਮ ਸਿੰਘ ਅਤੇ ਭਾਈ ਪ੍ਰਤਾਪ ਸਿੰਘ ਸ਼ਹੀਦ ਹੋਏ।", "Saka Panja Sahib: Bhai Karam Singh and Bhai Partap Singh were killed at Hasan Abdal station while sitting on the track to stop a train carrying Sikh prisoners."],
+    [11, 1, 1966, "ਪੰਜਾਬੀ ਸੂਬਾ: ਭਾਸ਼ਾ ਦੇ ਆਧਾਰ 'ਤੇ ਅਜੋਕੇ ਪੰਜਾਬ ਰਾਜ ਦਾ ਗਠਨ (ਹਰਿਆਣਾ ਵੱਖਰਾ ਰਾਜ ਬਣਿਆ)।", "Punjabi Suba: the present state of Punjab was formed on a linguistic basis, and Haryana became a separate state."],
+    [11, 1, 1984, "ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਇੰਦਰਾ ਗਾਂਧੀ ਦੇ ਕਤਲ ਤੋਂ ਬਾਅਦ ਦਿੱਲੀ ਅਤੇ ਹੋਰ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਸਿੱਖ-ਵਿਰੋਧੀ ਹਿੰਸਾ (1–3 ਨਵੰਬਰ) ਵਿੱਚ ਹਜ਼ਾਰਾਂ ਸਿੱਖ ਮਾਰੇ ਗਏ।", "After the assassination of Prime Minister Indira Gandhi, anti-Sikh violence in Delhi and other cities (1–3 November) killed thousands of Sikhs."],
+    [11, 9, 2019, "ਕਰਤਾਰਪੁਰ ਲਾਂਘਾ ਖੁੱਲ੍ਹਿਆ — ਡੇਰਾ ਬਾਬਾ ਨਾਨਕ ਤੋਂ ਗੁਰਦੁਆਰਾ ਦਰਬਾਰ ਸਾਹਿਬ ਕਰਤਾਰਪੁਰ (ਪਾਕਿਸਤਾਨ) ਤੱਕ।", "The Kartarpur Corridor opened, linking Dera Baba Nanak to Gurdwara Darbar Sahib Kartarpur in Pakistan."],
+    [11, 13, 1780, "ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਦਾ ਜਨਮ (ਗੁੱਜਰਾਂਵਾਲਾ)।", "Maharaja Ranjit Singh was born in Gujranwala."],
+    [11, 15, 1920, "ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਦੇ ਸਾਹਮਣੇ ਹੋਏ ਇਕੱਠ ਵਿੱਚ ਸ਼੍ਰੋਮਣੀ ਗੁਰਦੁਆਰਾ ਪ੍ਰਬੰਧਕ ਕਮੇਟੀ (SGPC) ਦਾ ਗਠਨ।", "The Shiromani Gurdwara Parbandhak Committee (SGPC) was formed at an assembly in front of Sri Akal Takht Sahib."],
+    [11, 16, 1915, "ਗ਼ਦਰੀ ਸ਼ਹੀਦ ਕਰਤਾਰ ਸਿੰਘ ਸਰਾਭਾ ਨੂੰ 19 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਲਾਹੌਰ ਵਿਖੇ ਫਾਂਸੀ ਦਿੱਤੀ ਗਈ।", "Ghadar martyr Kartar Singh Sarabha was hanged in Lahore at the age of 19."],
+    [11, 17, 1928, "ਲਾਹੌਰ ਵਿੱਚ ਲਾਠੀਚਾਰਜ ਦੀਆਂ ਸੱਟਾਂ ਤੋਂ ਬਾਅਦ 'ਪੰਜਾਬ ਕੇਸਰੀ' ਲਾਲਾ ਲਾਜਪਤ ਰਾਏ ਦਾ ਦੇਹਾਂਤ।", "Lala Lajpat Rai, 'Punjab Kesari', died after the injuries of a police lathi-charge in Lahore."],
+    [11, 24, 1969, "ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ 500ਵੇਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਦੀ ਯਾਦ ਵਿੱਚ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਵਿਖੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਯੂਨੀਵਰਸਿਟੀ ਦੀ ਸਥਾਪਨਾ।", "Guru Nanak Dev University was established in Amritsar to mark the 500th birth anniversary of Guru Nanak Dev Ji."],
+    [12, 5, 1872, "ਆਧੁਨਿਕ ਪੰਜਾਬੀ ਸਾਹਿਤ ਦੇ ਪਿਤਾਮਾ ਭਾਈ ਵੀਰ ਸਿੰਘ ਜੀ ਦਾ ਜਨਮ (ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ)।", "Bhai Vir Singh, father of modern Punjabi literature, was born in Amritsar."],
+    [12, 14, 1920, "ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰਦੁਆਰਾ ਸੁਧਾਰ ਲਹਿਰ ਦੇ ਜਥਿਆਂ ਲਈ ਅਕਾਲੀ ਦਲ ਦੀ ਸਥਾਪਨਾ।", "The Akali Dal was founded at Sri Akal Takht Sahib to coordinate the jathas of the Gurdwara reform movement."],
+    [12, 26, 1899, "ਸ਼ਹੀਦ ਊਧਮ ਸਿੰਘ ਦਾ ਜਨਮ (ਸੁਨਾਮ)।", "Shaheed Udham Singh was born in Sunam."]
+  ];
+  const HUKAMNAMA_URL = "https://hs.sgpc.net/";
+
   const LANG_KEY = "punjabi_calendar_lang_v1";
   const GLOW_THEME_KEY = "punjabi_calendar_glow_theme_v1";
   const GLOW_FX_KEY = "punjabi_calendar_glow_fx_v1";
@@ -2710,7 +3606,7 @@
   const savedLang = safeGet(LANG_KEY);
   const savedGlowTheme = safeGet(GLOW_THEME_KEY);
   const state = {
-    lang: savedLang === "en" ? "en" : "pa",
+    lang: LANG_LIST.includes(savedLang) ? savedLang : "pa",
     glowTheme: GLOW_THEMES.some(x => x.id === savedGlowTheme) ? savedGlowTheme : "neon",
     glowOn: safeGet(GLOW_FX_KEY) !== "off",
     animOn: safeGet(ANIM_FX_KEY) !== "off",
@@ -2727,13 +3623,15 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const t = (pa, en) => (state.lang === "pa" ? pa : en);
+  // Punjabi / English text; Hindi and Shahmukhi are made from the Punjabi text
+  const t = (pa, en) => (state.lang === "en" ? en : ((state.lang !== "en") ? pa : convScript(pa, state.lang)));
 
   function applyTheme() {
     document.documentElement.setAttribute("data-glow-theme", state.glowTheme);
     document.documentElement.setAttribute("data-glow", state.glowOn ? "on" : "off");
     document.documentElement.setAttribute("data-anim", state.animOn ? "on" : "off");
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = LANG_HTML[state.lang] || "pa";
+    document.documentElement.setAttribute("data-lang", state.lang);
     const th = GLOW_THEMES.find(x => x.id === state.glowTheme) || GLOW_THEMES[0];
     $("meta-theme-color").setAttribute("content", th.bgSolid);
     try {
@@ -2770,7 +3668,7 @@
 
   // === Renders ===
   function renderHeader() {
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = LANG_HTML[state.lang] || "pa";
     $("lbl-install-txt").textContent = t("📲 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਫ਼ੋਨ 'ਤੇ ਇੰਸਟਾਲ ਕਰੋ", "📲 Install Punjabi Calendar on your phone");
     $("btn-install-pwa").textContent = t("ਇੰਸਟਾਲ ਕਰੋ", "Install");
     $("ui-app-title").textContent = t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar");
@@ -2788,6 +3686,10 @@
     $("lbl-tab-notes").textContent = t("ਨੋਟਸ ਤੇ ਰੀਮਾਈਂਡਰ", "Notes & Reminders");
     $("lbl-tab-themes").textContent = t("ਥੀਮ ਤੇ ਗਲੋ", "Themes & Glow");
     $("lbl-tab-about").textContent = t("ਐਪ ਬਾਰੇ ਤੇ ਅੱਪਡੇਟ", "About & Updates");
+    $("lbl-tab-settings").textContent = t("ਸੈਟਿੰਗਾਂ (ਭਾਸ਼ਾ, ਰੀਮਾਈਂਡਰ, ਬੈਕਅੱਪ)", "Settings (Language, Reminders, Backup)");
+    $("lbl-drawer-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ (SGPC)", "Today's Hukamnama (SGPC)");
+    $("lbl-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib");
+    $("btn-lang").setAttribute("aria-label", t("ਭਾਸ਼ਾ ਚੁਣੋ", "Choose language"));
     $("btn-mode-greg").textContent = t("ਅੰਗਰੇਜ਼ੀ ਮਹੀਨਾ", "Gregorian Month");
     $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
     $("jump-go").textContent = t("ਜਾਓ", "Go");
@@ -2797,12 +3699,11 @@
       `Punjabi Calendar v${APP_VERSION} · Developed by japnoordev`
     );
 
-    $("btn-lang-pa").classList.toggle("active", state.lang === "pa");
-    $("btn-lang-en").classList.toggle("active", state.lang === "en");
+    renderLangMenu();
     $("btn-mode-greg").classList.toggle("active", state.mode === "greg");
     $("btn-mode-desi").classList.toggle("active", state.mode === "desi");
 
-    ["cal", "conv", "fest", "notes", "themes", "about"].forEach(k => {
+    ["cal", "conv", "fest", "notes", "themes", "settings", "about"].forEach(k => {
       $(`tab-${k}`).classList.toggle("active", state.tab === k);
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
     });
@@ -2810,13 +3711,13 @@
     const todayWd = WEEKDAYS[new Date(todayY, todayM, todayD).getDay()];
     const dm = DESI_MONTHS[todayNS.nsMonthIdx];
     const gm = GREG_MONTHS[todayM];
-    $("ui-today-desi").textContent = state.lang === "pa"
+    $("ui-today-desi").textContent = (state.lang !== "en")
       ? `${todayNS.nsDay} ${dm.pa} ${todayNS.nsYear} ਨਾਨਕਸ਼ਾਹੀ`
       : `${todayNS.nsDay} ${dm.en} ${todayNS.nsYear} NS`;
-    $("ui-today-greg").textContent = state.lang === "pa"
+    $("ui-today-greg").textContent = (state.lang !== "en")
       ? `${todayWd.pa}, ${todayD} ${gm.pa} ${todayY}`
       : `${todayWd.en}, ${todayD} ${gm.en} ${todayY}`;
-    $("drawer-today-sub").textContent = state.lang === "pa"
+    $("drawer-today-sub").textContent = (state.lang !== "en")
       ? `${todayNS.nsDay} ${dm.pa} · ${todayWd.pa}`
       : `${todayNS.nsDay} ${dm.en} · ${todayWd.en}`;
 
@@ -2828,8 +3729,8 @@
         : nextUp.offset === 1
           ? t("ਕੱਲ੍ਹ", "Tomorrow")
           : t(`${nextUp.offset} ਦਿਨ ਬਾਕੀ`, `In ${nextUp.offset} days`);
-      const evName = state.lang === "pa" ? nextUp.ev.pa : nextUp.ev.en;
-      const evDate = state.lang === "pa"
+      const evName = (state.lang !== "en") ? nextUp.ev.pa : nextUp.ev.en;
+      const evDate = (state.lang !== "en")
         ? `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortPa}`
         : `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortEn}`;
       cdEl.innerHTML = `
@@ -2842,14 +3743,14 @@
 
     // Daily Quote
     const q = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
-    $("ui-quote").innerHTML = state.lang === "pa"
+    $("ui-quote").innerHTML = (state.lang !== "en")
       ? `<div>✦ ${q.pa}</div><div class="quote-en">${q.en}</div>`
       : `<div>✦ ${q.en}</div><div class="quote-en">${q.pa}</div>`;
   }
 
   function renderWeekdays() {
     $("ui-weekdays").innerHTML = WEEKDAYS.map((w, i) =>
-      `<div class="weekday${i === 0 ? " sun" : ""}">${state.lang === "pa" ? w.shortPa : w.shortEn}</div>`
+      `<div class="weekday${i === 0 ? " sun" : ""}">${(state.lang !== "en") ? w.shortPa : w.shortEn}</div>`
     ).join("");
   }
 
@@ -2871,12 +3772,12 @@
     const sel = $("jump-month"), inp = $("jump-year");
     if (state.mode === "greg") {
       sel.innerHTML = GREG_MONTHS.map((m, idx) =>
-        `<option value="${idx}"${idx === state.viewGregM ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`
+        `<option value="${idx}"${idx === state.viewGregM ? " selected" : ""}>${(state.lang !== "en") ? m.pa : m.en}</option>`
       ).join("");
       inp.min = 1900; inp.max = 2100; inp.value = state.viewGregY;
     } else {
       sel.innerHTML = DESI_MONTHS.map((m, idx) =>
-        `<option value="${idx}"${idx === state.viewDesiM ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`
+        `<option value="${idx}"${idx === state.viewDesiM ? " selected" : ""}>${(state.lang !== "en") ? m.pa : m.en}</option>`
       ).join("");
       inp.min = 432; inp.max = 632; inp.value = state.viewDesiY;
     }
@@ -2920,22 +3821,22 @@
     const first = days[0], last = days[days.length - 1];
     const midNS = days[Math.floor(days.length / 2)].ns;
     const seasonInfo = DESI_MONTHS[state.mode === "desi" ? state.viewDesiM : midNS.nsMonthIdx];
-    $("ui-season-badge").textContent = state.lang === "pa" ? seasonInfo.ruttPa : seasonInfo.ruttEn;
+    $("ui-season-badge").textContent = (state.lang !== "en") ? seasonInfo.ruttPa : seasonInfo.ruttEn;
 
     if (state.mode === "greg") {
       const gm = GREG_MONTHS[state.viewGregM];
-      $("ui-month-primary").textContent = `${state.lang === "pa" ? gm.pa : gm.en} ${state.viewGregY}`;
+      $("ui-month-primary").textContent = `${(state.lang !== "en") ? gm.pa : gm.en} ${state.viewGregY}`;
       const dm1 = DESI_MONTHS[first.ns.nsMonthIdx], dm2 = DESI_MONTHS[last.ns.nsMonthIdx];
-      const n1 = state.lang === "pa" ? dm1.pa : dm1.en;
-      const n2 = state.lang === "pa" ? dm2.pa : dm2.en;
+      const n1 = (state.lang !== "en") ? dm1.pa : dm1.en;
+      const n2 = (state.lang !== "en") ? dm2.pa : dm2.en;
       const yrTxt = first.ns.nsYear === last.ns.nsYear ? `${first.ns.nsYear}` : `${first.ns.nsYear}/${last.ns.nsYear}`;
       $("ui-month-secondary").textContent = `${n1} – ${n2} ${yrTxt} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}`;
     } else {
       const dm = DESI_MONTHS[state.viewDesiM];
-      $("ui-month-primary").textContent = `${state.lang === "pa" ? dm.pa : dm.en} ${state.viewDesiY} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}`;
+      $("ui-month-primary").textContent = `${(state.lang !== "en") ? dm.pa : dm.en} ${state.viewDesiY} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}`;
       const gm1 = GREG_MONTHS[first.m], gm2 = GREG_MONTHS[last.m];
-      const g1 = state.lang === "pa" ? gm1.pa : gm1.shortEn;
-      const g2 = state.lang === "pa" ? gm2.pa : gm2.shortEn;
+      const g1 = (state.lang !== "en") ? gm1.pa : gm1.shortEn;
+      const g2 = (state.lang !== "en") ? gm2.pa : gm2.shortEn;
       const yTxt = first.y === last.y ? `${first.y}` : `${first.y}/${last.y}`;
       $("ui-month-secondary").textContent = `${first.d} ${g1} – ${last.d} ${g2} ${yTxt}`;
     }
@@ -2971,11 +3872,11 @@
       let subTxt, subCls = "d-sub";
       if (state.mode === "greg") {
         const dm = DESI_MONTHS[item.ns.nsMonthIdx];
-        subTxt = `${item.ns.nsDay} ${state.lang === "pa" ? dm.pa : dm.shortEn}`;
+        subTxt = `${item.ns.nsDay} ${(state.lang !== "en") ? dm.pa : dm.shortEn}`;
         if (item.ns.nsDay === 1) subCls += " sangrand-txt";
       } else {
         const gm = GREG_MONTHS[item.m];
-        subTxt = `${item.d} ${state.lang === "pa" ? gm.shortPa : gm.shortEn}`;
+        subTxt = `${item.d} ${(state.lang !== "en") ? gm.shortPa : gm.shortEn}`;
       }
 
       const markers = [];
@@ -3027,18 +3928,18 @@
     const events = getEventsForDate(y, m, d);
     const dayNotes = notesMap[key] || [];
 
-    const desiTitle = state.lang === "pa" ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}` : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
-    const gregTitle = state.lang === "pa" ? `${wd.pa}, ${d} ${gm.pa} ${y}` : `${wd.en}, ${d} ${gm.en} ${y}`;
+    const desiTitle = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}` : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
+    const gregTitle = (state.lang !== "en") ? `${wd.pa}, ${d} ${gm.pa} ${y}` : `${wd.en}, ${d} ${gm.en} ${y}`;
 
     const eventsHtml = events.length
       ? `<div class="detail-events">${events.map((ev, idx) => `
           <div class="event-pill clickable type-${ev.type}" data-ev-idx="${idx}" role="button" tabindex="0">
             <div class="event-icon">${ev.icon}</div>
             <div class="event-pill-main">
-              <div class="event-title">${state.lang === "pa" ? ev.pa : ev.en}</div>
-              <div class="event-desc">${state.lang === "pa" ? ev.paDesc : ev.enDesc}</div>
+              <div class="event-title">${(state.lang !== "en") ? ev.pa : ev.en}</div>
+              <div class="event-desc">${(state.lang !== "en") ? ev.paDesc : ev.enDesc}</div>
             </div>
-            <span class="event-pill-hint">📆 ${t("ਤਾਰੀਖ਼ਾਂ", "Dates")} ›</span>
+            <span class="event-pill-hint">${eventHistory(ev) ? `📜 ${t("ਇਤਿਹਾਸ", "History")}` : `📆 ${t("ਤਾਰੀਖ਼ਾਂ", "Dates")}`} ›</span>
           </div>
         `).join("")}</div>`
       : (!dayNotes.length
@@ -3053,7 +3954,7 @@
           <div class="event-pill" style="border-left-color:var(--note);background:rgba(96,165,250,0.14);">
             <div class="event-icon">🔔</div>
             <div class="event-pill-main">
-              <div class="event-title">${escapeHtml(n.text)}</div>
+              <div class="event-title" data-noconv>${escapeHtml(n.text)}</div>
               <div class="event-desc">${t("ਮੇਰਾ ਰੀਮਾਈਂਡਰ / ਨੋਟ", "My Reminder / Note")}</div>
             </div>
             <button class="note-del" data-del-key="${key}" data-del-id="${n.id}">${t("ਹਟਾਓ", "Delete")}</button>
@@ -3069,11 +3970,12 @@
         </div>
         <div class="detail-badges">
           <span class="pill-gold">${t(`ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}`, `Nanakshahi ${ns.nsYear}`)}</span>
-          <span class="pill-moon">${moon.icon} ${state.lang === "pa" ? moon.pa : moon.en}</span>
+          <span class="pill-moon">${moon.icon} ${(state.lang !== "en") ? moon.pa : moon.en}</span>
         </div>
       </div>
       ${eventsHtml}
       ${remindersHtml}
+      ${onThisDayHtml(y, m, d)}
       <div class="detail-share-bar">
         <button class="btn-share-main" id="detail-share-card-btn">🖼️ ${t("ਸ਼ੇਅਰ ਕਾਰਡ / WhatsApp ਪੋਸਟਰ", "Share Card / WhatsApp Poster")}</button>
         <button class="btn-share-sub" id="detail-copy-txt-btn">📋 ${t("ਕਾਪੀ", "Copy")}</button>
@@ -3117,9 +4019,9 @@
       const dm = DESI_MONTHS[item.ns.nsMonthIdx], gm = GREG_MONTHS[item.m];
       const boxNum = state.mode === "greg" ? item.d : item.ns.nsDay;
       const boxMon = state.mode === "greg"
-        ? (state.lang === "pa" ? gm.shortPa : gm.shortEn)
-        : (state.lang === "pa" ? dm.pa : dm.shortEn);
-      const subDate = state.lang === "pa"
+        ? ((state.lang !== "en") ? gm.shortPa : gm.shortEn)
+        : ((state.lang !== "en") ? dm.pa : dm.shortEn);
+      const subDate = (state.lang !== "en")
         ? `${item.ns.nsDay} ${dm.pa} · ${item.d} ${gm.pa} (${WEEKDAYS[item.wd].shortPa})`
         : `${item.ns.nsDay} ${dm.en} · ${item.d} ${gm.shortEn} (${WEEKDAYS[item.wd].shortEn})`;
       return `
@@ -3129,7 +4031,7 @@
             <div class="event-date-mon">${boxMon}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">${ev.icon} ${state.lang === "pa" ? ev.pa : ev.en}</div>
+            <div class="event-row-title">${ev.icon} ${(state.lang !== "en") ? ev.pa : ev.en}</div>
             <div class="event-row-sub">${subDate}</div>
           </div>
           <span class="tag ${ev.type}">${tagNames[ev.type]}</span>
@@ -3170,10 +4072,10 @@
     $("lbl-d-mon").textContent = t("ਦੇਸੀ ਮਹੀਨਾ", "Desi Month");
     $("lbl-d-yr").textContent = t("ਨਾਨਕਸ਼ਾਹੀ ਸਾਲ", "Nanakshahi Yr");
 
-    $("conv-g-mon").innerHTML = GREG_MONTHS.map((m, i) => `<option value="${i}"${i === state.convG.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`).join("");
+    $("conv-g-mon").innerHTML = GREG_MONTHS.map((m, i) => `<option value="${i}"${i === state.convG.m ? " selected" : ""}>${(state.lang !== "en") ? m.pa : m.en}</option>`).join("");
     $("conv-g-day").value = state.convG.d; $("conv-g-yr").value = state.convG.y;
 
-    $("conv-d-mon").innerHTML = DESI_MONTHS.map((m, i) => `<option value="${i}"${i === state.convD.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`).join("");
+    $("conv-d-mon").innerHTML = DESI_MONTHS.map((m, i) => `<option value="${i}"${i === state.convD.m ? " selected" : ""}>${(state.lang !== "en") ? m.pa : m.en}</option>`).join("");
     const maxDD = nanakshahiMonthLength(state.convD.y, state.convD.m);
     $("conv-d-day").max = maxDD;
     if (state.convD.d > maxDD) state.convD.d = maxDD;
@@ -3189,8 +4091,8 @@
     const dm1 = DESI_MONTHS[ns1.nsMonthIdx], wd1 = WEEKDAYS[dt1.getDay()], ev1 = getEventsForDate(gy, gm, gd);
 
     $("conv-g2d-out").innerHTML = `
-      <div class="conv-res-big">${ns1.nsDay} ${state.lang === "pa" ? dm1.pa : dm1.en} ${ns1.nsYear} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}</div>
-      <div class="conv-res-sub">${state.lang === "pa" ? wd1.pa : wd1.en}${ev1.length ? " · " + ev1.map(e => `${e.icon} ${state.lang === "pa" ? e.pa : e.en}`).join(", ") : ""}</div>
+      <div class="conv-res-big">${ns1.nsDay} ${(state.lang !== "en") ? dm1.pa : dm1.en} ${ns1.nsYear} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}</div>
+      <div class="conv-res-sub">${(state.lang !== "en") ? wd1.pa : wd1.en}${ev1.length ? " · " + ev1.map(e => `${e.icon} ${(state.lang !== "en") ? e.pa : e.en}`).join(", ") : ""}</div>
       <div class="conv-actions"><button class="btn-navy" id="btn-open-g2d">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-g2d").addEventListener("click", () => jumpToDate(gy, gm, gd));
@@ -3203,8 +4105,8 @@
     const gm2 = GREG_MONTHS[m2], wd2 = WEEKDAYS[dt2.getDay()], ev2 = getEventsForDate(y2, m2, d2);
 
     $("conv-d2g-out").innerHTML = `
-      <div class="conv-res-big">${d2} ${state.lang === "pa" ? gm2.pa : gm2.en} ${y2}</div>
-      <div class="conv-res-sub">${state.lang === "pa" ? wd2.pa : wd2.en}${ev2.length ? " · " + ev2.map(e => `${e.icon} ${state.lang === "pa" ? e.pa : e.en}`).join(", ") : ""}</div>
+      <div class="conv-res-big">${d2} ${(state.lang !== "en") ? gm2.pa : gm2.en} ${y2}</div>
+      <div class="conv-res-sub">${(state.lang !== "en") ? wd2.pa : wd2.en}${ev2.length ? " · " + ev2.map(e => `${e.icon} ${(state.lang !== "en") ? e.pa : e.en}`).join(", ") : ""}</div>
       <div class="conv-actions"><button class="btn-navy" id="btn-open-d2g">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-d2g").addEventListener("click", () => jumpToDate(y2, m2, d2));
@@ -3233,15 +4135,15 @@
       const { y, m, d } = parseDateKey(item.key);
       const ns = gregorianToNanakshahi(y, m, d);
       const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[m];
-      const sub = state.lang === "pa" ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} · ${d} ${gm.pa} ${y}` : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${d} ${gm.shortEn} ${y}`;
+      const sub = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} · ${d} ${gm.pa} ${y}` : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${d} ${gm.shortEn} ${y}`;
       return `
         <div class="event-row" data-jump-key="${item.key}">
           <div class="event-date-box">
             <div class="event-date-num">${d}</div>
-            <div class="event-date-mon">${state.lang === "pa" ? gm.shortPa : gm.shortEn}</div>
+            <div class="event-date-mon">${(state.lang !== "en") ? gm.shortPa : gm.shortEn}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">📝 ${escapeHtml(item.text)}</div>
+            <div class="event-row-title">📝 <span data-noconv>${escapeHtml(item.text)}</span></div>
             <div class="event-row-sub">${sub}</div>
           </div>
           <button class="note-del" data-del-key="${item.key}" data-del-id="${item.id}">${t("ਹਟਾਓ", "Del")}</button>
@@ -3267,6 +4169,7 @@
   }
 
   function renderYearFestivals() {
+    $("btn-jantri").textContent = t(`📄 ${state.festYear} ਦੀ ਜੰਤਰੀ — PDF / ਪ੍ਰਿੰਟ`, `📄 ${state.festYear} Jantri — PDF / Print`);
     $("lbl-year-fest").textContent = t("🎉 ਪੰਜਾਬੀ ਤਿਉਹਾਰ ਅਤੇ ਗੁਰਪੁਰਬ", "🎉 Punjabi Festivals & Gurpurabs");
     $("fest-yr-label").textContent = state.festYear;
 
@@ -3279,7 +4182,7 @@
     ];
     const chipsEl = $("fest-filter-chips");
     chipsEl.innerHTML = filters.map(f =>
-      `<button class="chip${state.festFilter === f.id ? " active" : ""}" data-f="${f.id}">${state.lang === "pa" ? f.pa : f.en}</button>`
+      `<button class="chip${state.festFilter === f.id ? " active" : ""}" data-f="${f.id}">${(state.lang !== "en") ? f.pa : f.en}</button>`
     ).join("");
     chipsEl.querySelectorAll(".chip").forEach(btn => {
       btn.addEventListener("click", () => { state.festFilter = btn.dataset.f; renderYearFestivals(); });
@@ -3311,17 +4214,17 @@
     const listEl = $("ui-year-fest-list");
     listEl.innerHTML = rows.map((r, idx) => {
       const dm = DESI_MONTHS[r.ns.nsMonthIdx], gm = GREG_MONTHS[r.m];
-      const sub = state.lang === "pa"
+      const sub = (state.lang !== "en")
         ? `${r.ns.nsDay} ${dm.pa} ${r.ns.nsYear} · ${r.d} ${gm.pa} (${WEEKDAYS[r.wd].shortPa})`
         : `${r.ns.nsDay} ${dm.en} ${r.ns.nsYear} NS · ${r.d} ${gm.shortEn} (${WEEKDAYS[r.wd].shortEn})`;
       return `
         <div class="event-row" data-y="${r.y}" data-m="${r.m}" data-d="${r.d}" data-fidx="${idx}">
           <div class="event-date-box">
             <div class="event-date-num">${r.d}</div>
-            <div class="event-date-mon">${state.lang === "pa" ? gm.shortPa : gm.shortEn}</div>
+            <div class="event-date-mon">${(state.lang !== "en") ? gm.shortPa : gm.shortEn}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">${r.ev.icon} ${state.lang === "pa" ? r.ev.pa : r.ev.en}</div>
+            <div class="event-row-title">${r.ev.icon} ${(state.lang !== "en") ? r.ev.pa : r.ev.en}</div>
             <div class="event-row-sub">${sub}</div>
           </div>
           <span class="tag ${r.ev.type}">${tagNames[r.ev.type]}</span>
@@ -3344,8 +4247,8 @@
     });
   }
 
-  const APP_VERSION = "1.4.1";
-  const APP_BUILD = "11";
+  const APP_VERSION = "1.5.0";
+  const APP_BUILD = "12";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -3355,6 +4258,25 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.5.0",
+      build: "12",
+      date: "Dec 2026",
+      titlePa: "ਵੱਡਾ ਅੱਪਡੇਟ: ਰੀਮਾਈਂਡਰ, ਵਿਜੇਟ, ਇਤਿਹਾਸ ਤੇ 4 ਭਾਸ਼ਾਵਾਂ",
+      titleEn: "Big Update: Reminders, Widget, History & 4 Languages",
+      changes: [
+        { ico: "🔔", pa: "ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ, ਸੰਗਰਾਂਦ ਤੇ ਆਪਣੇ ਨੋਟਸ ਦੇ ਰੀਮਾਈਂਡਰ (ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਵੀ) — ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।", en: "Reminders for Gurpurabs, festivals, Sangrand and your own notes (also a day before) — no internet needed." },
+        { ico: "📱", pa: "ਹੋਮ ਸਕ੍ਰੀਨ ਵਿਜੇਟ: ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਤੇ ਅਗਲਾ ਗੁਰਪੁਰਬ।", en: "Home screen widget: today's Desi date and the next Gurpurab." },
+        { ico: "🌍", pa: "ਵਿਦੇਸ਼ ਵਿੱਚ ਰਹਿਣ ਵਾਲਿਆਂ ਲਈ ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ ਤੇ ਮੱਸਿਆ ਦਾ ਸਮਾਂ ਆਪਣੇ ਦੇਸ਼ ਦੇ ਸਮੇਂ ਵਿੱਚ ਵੀ।", en: "Living abroad? Sangrand, Puranmashi and Massya times are also shown in your own local time." },
+        { ico: "📜", pa: "ਹਰ ਗੁਰਪੁਰਬ ਦਾ ਛੋਟਾ ਇਤਿਹਾਸ ਅਤੇ 'ਇਤਿਹਾਸ ਵਿੱਚ ਇਸ ਦਿਨ'।", en: "A short history of every Gurpurab, plus 'On this day in history'." },
+        { ico: "🙏", pa: "ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ (SGPC) ਇੱਕ ਟੈਪ ਨਾਲ।", en: "Today's Hukamnama Sahib (SGPC) in one tap." },
+        { ico: "📄", pa: "ਪੂਰੇ ਸਾਲ ਦੀ ਜੰਤਰੀ PDF ਵਿੱਚ ਸੇਵ ਜਾਂ ਪ੍ਰਿੰਟ ਕਰੋ।", en: "Save or print the whole year's Jantri as a PDF." },
+        { ico: "📆", pa: "ਸਾਰੇ ਦਿਹਾੜੇ Google Calendar / iPhone ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜੋ।", en: "Add all occasions to Google Calendar / iPhone Calendar." },
+        { ico: "💾", pa: "ਨੋਟਸ ਤੇ ਸੈਟਿੰਗਾਂ ਦਾ ਬੈਕਅੱਪ ਤੇ ਰੀਸਟੋਰ।", en: "Backup and restore your notes and settings." },
+        { ico: "⚡", pa: "ਲਾਈਵ ਅੱਪਡੇਟ: ਨਵੇਂ ਬਦਲਾਅ ਬਿਨਾਂ ਨਵਾਂ APK ਡਾਊਨਲੋਡ ਕੀਤੇ।", en: "Live Update: new changes arrive without downloading a new APK." },
+        { ico: "🔤", pa: "ਹਿੰਦੀ ਤੇ ਸ਼ਾਹਮੁਖੀ ਭਾਸ਼ਾ, ਅਤੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਵੱਡਾ-ਛੋਟਾ ਕਰਨ ਦੀ ਸਹੂਲਤ।", en: "Hindi and Shahmukhi languages, and adjustable text size." }
+      ]
+    },
     {
       version: "1.4.1",
       build: "11",
@@ -3471,7 +4393,10 @@
       { ico: "🎉", pa: "ਗੁਰਪੁਰਬ ਤੇ ਪੰਜਾਬੀ ਤਿਉਹਾਰ", en: "Gurpurabs & Festivals" },
       { ico: "🔄", pa: "ਤਾਰੀਖ ਬਦਲੋ (Converter)", en: "Date Converter" },
       { ico: "🖼️", pa: "WhatsApp ਸ਼ੇਅਰ ਕਾਰਡ / ਪੋਸਟਰ", en: "WhatsApp Share Cards & Posters" },
-      { ico: "📝", pa: "ਆਫ਼ਲਾਈਨ ਨੋਟਸ ਤੇ ਡਾਰਕ ਮੋਡ", en: "Offline Notes & Dark Mode" }
+      { ico: "📝", pa: "ਆਫ਼ਲਾਈਨ ਨੋਟਸ ਤੇ ਡਾਰਕ ਮੋਡ", en: "Offline Notes & Dark Mode" },
+      { ico: "🔔", pa: "ਰੀਮਾਈਂਡਰ ਤੇ ਹੋਮ ਵਿਜੇਟ", en: "Reminders & Home Widget" },
+      { ico: "📜", pa: "ਗੁਰਪੁਰਬਾਂ ਦਾ ਇਤਿਹਾਸ", en: "Gurpurab History" },
+      { ico: "🔤", pa: "ਪੰਜਾਬੀ · English · हिन्दी · شاہمکھی", en: "Punjabi · English · हिन्दी · شاہمکھی" }
     ];
 
     $("ui-about-content").innerHTML = `
@@ -3501,7 +4426,7 @@
           "Punjabi Calendar is a fast, lightweight, 100% offline app bringing together Nanakshahi Desi months (Chet through Phagan) and Gregorian dates. It includes Sangrand, astronomically calculated Puranmashi & Massya in IST, major Gurpurabs, traditional Punjabi festivals, a two-way date converter, and personal notes."
         )}</p>
         <div class="feat-grid">
-          ${feats.map(f => `<div class="feat-item"><span>${f.ico}</span><span>${state.lang === "pa" ? f.pa : f.en}</span></div>`).join("")}
+          ${feats.map(f => `<div class="feat-item"><span>${f.ico}</span><span>${(state.lang !== "en") ? f.pa : f.en}</span></div>`).join("")}
         </div>
       </div>
 
@@ -3564,7 +4489,7 @@
         <div class="theme-orb" style="background:${th.orb};box-shadow:${th.orbGlow};"></div>
         <div class="theme-pick-info">
           <div class="theme-pick-name">${th.name}</div>
-          <div class="theme-pick-desc">${state.lang === "pa" ? th.paDesc : th.enDesc}</div>
+          <div class="theme-pick-desc">${(state.lang !== "en") ? th.paDesc : th.enDesc}</div>
         </div>
         <div class="theme-check">${state.glowTheme === th.id ? t("ਚੁਣਿਆ ✓", "Active ✓") : ""}</div>
       </div>
@@ -3591,6 +4516,7 @@
     renderAllNotes();
     renderYearFestivals();
     renderThemes();
+    renderSettings();
     renderAbout();
   }
 
@@ -3616,8 +4542,6 @@
     if (outcome === "accepted") showToast(t("ਐਪ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ...", "Installing app..."));
   });
 
-  $("btn-lang-pa").addEventListener("click", () => { state.lang = "pa"; safeSet(LANG_KEY, "pa"); applyTheme(); renderAll(); });
-  $("btn-lang-en").addEventListener("click", () => { state.lang = "en"; safeSet(LANG_KEY, "en"); applyTheme(); renderAll(); });
 
   $("btn-menu-open").addEventListener("click", openDrawer);
   $("drawer-close").addEventListener("click", closeDrawer);
@@ -3662,6 +4586,7 @@
     else if (tabId === "notes") renderAllNotes();
     else if (tabId === "themes") renderThemes();
     else if (tabId === "about") renderAbout();
+    else if (tabId === "settings") renderSettings();
   }
 
   const switchTab = (tabId, afterFn) => {
@@ -3684,8 +4609,10 @@
   $("tab-notes").addEventListener("click", () => switchTab("notes", renderAllNotes));
   $("tab-themes").addEventListener("click", () => switchTab("themes", renderThemes));
   $("tab-about").addEventListener("click", () => switchTab("about", renderAbout));
+  $("tab-settings").addEventListener("click", () => switchTab("settings", renderSettings));
 
   window.__handleAndroidBack = () => {
+    if ($("lang-menu").classList.contains("open")) { closeLangMenu(); return true; }
     if ($("update-modal").classList.contains("open")) { closeUpdateModal(); return true; }
     if ($("whatsnew-modal").classList.contains("open")) { closeWhatsNewModal(); return true; }
     if (shareState.open) { closeShareModal(); return true; }
@@ -3950,20 +4877,22 @@
       `ੴ ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}`,
       `📅 ${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ (${ns.nsDay} ${dm.en} ${ns.nsYear} NS)`,
       `🗓️ ${wd.pa}, ${d} ${gm.pa} ${y} · ${wd.en}, ${d} ${gm.en} ${y}`,
-      `${dm.ruttPa} · ${moon.icon} ${state.lang === "pa" ? moon.pa : moon.en}`
+      `${dm.ruttPa} · ${moon.icon} ${(state.lang !== "en") ? moon.pa : moon.en}`
     ];
     if (events.length) {
       lines.push("");
       events.forEach(ev => {
-        lines.push(`${ev.icon} ${state.lang === "pa" ? ev.pa : ev.en}`);
+        lines.push(`${ev.icon} ${(state.lang !== "en") ? ev.pa : ev.en}`);
       });
     }
+    const conv = (x) => convScript(x, state.lang);
+    const out = isScriptLang() ? lines.map(conv) : lines;
     const wish = shareState.open && shareState.wish.trim() ? shareState.wish.trim() : getDefaultWish(events);
     if (wish) {
-      lines.push("", wish);
+      out.push("", wish);
     }
-    lines.push("", `✦ ${state.lang === "pa" ? q.pa : q.en}`, `— ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")} (japnoordev)`);
-    return lines.join("\n");
+    out.push("", `✦ ${(state.lang !== "en") ? convScript(q.pa, state.lang, true) : q.en}`, `— ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")} (japnoordev)`);
+    return out.join("\n");
   }
 
   function drawRoundRect(ctx, x, y, w, h, r) {
@@ -4038,6 +4967,8 @@
     shareCanvas.width = W;
     shareCanvas.height = H;
     const ctx = shareCanvas.getContext("2d");
+    prepareCanvasScript(ctx);
+    ctx.__convMode = "normal";
     const pal = SHARE_THEMES[shareState.theme] || SHARE_THEMES.royal;
     const FONT = "'Noto Sans Gurmukhi', 'Lohit Gurmukhi', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
@@ -4175,11 +5106,11 @@
     let evBoxH = 0;
     if (prioEv) {
       ctx.font = `800 ${isStory ? 42 : 33}px ${FONT}`;
-      const mainEvTxt = `${prioEv.icon} ${state.lang === "pa" ? prioEv.pa : prioEv.en}`;
+      const mainEvTxt = `${prioEv.icon} ${(state.lang !== "en") ? prioEv.pa : prioEv.en}`;
       evMainLines = wrapCanvasLines(ctx, mainEvTxt, maxTextW - 60, 2);
       if (shareState.bilingual) {
         ctx.font = `600 ${isStory ? 27 : 22}px ${FONT}`;
-        const secEvTxt = state.lang === "pa" ? prioEv.en : prioEv.pa;
+        const secEvTxt = (state.lang !== "en") ? prioEv.en : prioEv.pa;
         evSubLines = wrapCanvasLines(ctx, secEvTxt, maxTextW - 60, 2);
       }
       const lineH1 = isStory ? 52 : 41;
@@ -4188,15 +5119,15 @@
     }
 
     // Hero Desi Date metrics
-    const desiPrimary = state.lang === "pa" ? `${ns.nsDay} ${dm.pa}` : `${ns.nsDay} ${dm.en}`;
+    const desiPrimary = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa}` : `${ns.nsDay} ${dm.en}`;
     const desiFontSize = isStory ? 114 : 88;
     const nsPillH = isStory ? 56 : 46;
     const dividerGap = isStory ? 54 : 36;
-    const gregLine1 = state.lang === "pa"
+    const gregLine1 = (state.lang !== "en")
       ? `${wd.pa}, ${d} ${gm.pa} ${y}`
       : `${wd.en}, ${d} ${gm.en} ${y}`;
     const gregLine2 = shareState.bilingual
-      ? (state.lang === "pa" ? `${wd.en}, ${d} ${gm.en} ${y}` : `${wd.pa}, ${d} ${gm.pa} ${y}`)
+      ? ((state.lang !== "en") ? `${wd.en}, ${d} ${gm.en} ${y}` : `${wd.pa}, ${d} ${gm.pa} ${y}`)
       : "";
     const metaPillH = isStory ? 52 : 42;
 
@@ -4210,15 +5141,19 @@
     if (showQuoteBox) {
       if (wishText) {
         ctx.font = `800 ${isStory ? 34 : 26}px ${FONT}`;
+        ctx.__convMode = "raw";
         wishLines = wrapCanvasLines(ctx, wishText, maxTextW - 72, 2);
+        ctx.__convMode = "normal";
       }
       if (shareState.showQuote) {
         ctx.font = `700 ${isStory ? 31 : 24}px ${FONT}`;
-        qLines1 = wrapCanvasLines(ctx, `✦ ${state.lang === "pa" ? quote.pa : quote.en}`, maxTextW - 72, 2);
+        ctx.__convMode = "pure";
+        qLines1 = wrapCanvasLines(ctx, `✦ ${(state.lang !== "en") ? quote.pa : quote.en}`, maxTextW - 72, 2);
         if (shareState.bilingual) {
           ctx.font = `600 ${isStory ? 24 : 19}px ${FONT}`;
-          qLines2 = wrapCanvasLines(ctx, state.lang === "pa" ? quote.en : quote.pa, maxTextW - 72, 2);
+          qLines2 = wrapCanvasLines(ctx, (state.lang !== "en") ? quote.en : quote.pa, maxTextW - 72, 2);
         }
+        ctx.__convMode = "normal";
       }
       const wLH = isStory ? 44 : 34;
       const qLH1 = isStory ? 42 : 32;
@@ -4282,7 +5217,7 @@
         });
       }
       if (extraEvs.length) {
-        const extraTxt = extraEvs.map(e => `${e.icon} ${state.lang === "pa" ? e.pa : e.en}`).join("  ·  ");
+        const extraTxt = extraEvs.map(e => `${e.icon} ${(state.lang !== "en") ? e.pa : e.en}`).join("  ·  ");
         ctx.fillStyle = pal.accent;
         ctx.font = `700 ${isStory ? 24 : 19}px ${FONT}`;
         const clipped = wrapCanvasLines(ctx, extraTxt, boxW - 48, 1)[0];
@@ -4355,8 +5290,8 @@
 
     // Draw Season & Moon Phase Pill
     cy += gapSM;
-    const seasonTxt = state.lang === "pa" ? dm.ruttPa : dm.ruttEn;
-    const moonTxt = `${moon.icon} ${state.lang === "pa" ? moon.pa : moon.en}`;
+    const seasonTxt = (state.lang !== "en") ? dm.ruttPa : dm.ruttEn;
+    const moonTxt = `${moon.icon} ${(state.lang !== "en") ? moon.pa : moon.en}`;
     const metaTxt = `${seasonTxt}   ·   ${moonTxt}`;
     ctx.font = `700 ${isStory ? 25 : 21}px ${FONT}`;
     const metaW = Math.min(maxTextW, ctx.measureText(metaTxt).width + 56);
@@ -4395,15 +5330,18 @@
       if (wishLines.length) {
         ctx.fillStyle = pal.accent;
         ctx.font = `800 ${isStory ? 34 : 26}px ${FONT}`;
+        ctx.__convMode = "raw";
         wishLines.forEach(ln => {
           ctx.fillText(ln, W / 2, qy + wLH / 2);
           qy += wLH;
         });
+        ctx.__convMode = "normal";
       }
       if (wishLines.length && qLines1.length) qy += 14;
       if (qLines1.length) {
         ctx.fillStyle = pal.quoteText;
         ctx.font = `700 ${isStory ? 31 : 24}px ${FONT}`;
+        ctx.__convMode = "pure";
         qLines1.forEach(ln => {
           ctx.fillText(ln, W / 2, qy + qLH1 / 2);
           qy += qLH1;
@@ -4418,6 +5356,7 @@
           qy += qLH2;
         });
       }
+      ctx.__convMode = "normal";
     }
 
     ctx.restore();
@@ -4637,10 +5576,10 @@
     const isMonthly = ev.id === "sangrand" || ev.id === "puranmashi" || ev.id === "massya";
     const heroTitle = ev.id === "sangrand"
       ? t("ਸੰਗਰਾਂਦ (ਸਾਰੇ 12 ਦੇਸੀ ਮਹੀਨੇ)", "Sangrand (All 12 Desi Months)")
-      : (state.lang === "pa" ? ev.pa : ev.en);
+      : ((state.lang !== "en") ? ev.pa : ev.en);
     const heroDesc = ev.id === "sangrand"
       ? t("ਹਰ ਦੇਸੀ ਮਹੀਨੇ ਦਾ ਪਹਿਲਾ ਦਿਨ (SGPC / ਪੰਜਾਬੀ ਜੰਤਰੀ)", "First day of every Desi month (SGPC / Punjabi Bikrami)")
-      : (state.lang === "pa" ? ev.paDesc : ev.enDesc);
+      : ((state.lang !== "en") ? ev.paDesc : ev.enDesc);
 
     $("ed-modal-title").textContent = t(`📆 ${yr} ਦੀਆਂ ਸਾਰੀਆਂ ਤਾਰੀਖ਼ਾਂ`, `📆 All Dates in ${yr}`);
 
@@ -4649,20 +5588,20 @@
       const dm = DESI_MONTHS[r.ns.nsMonthIdx], gm = GREG_MONTHS[r.m];
       const wd = WEEKDAYS[r.wd];
       const mainTitle = ev.id === "sangrand"
-        ? (state.lang === "pa" ? `${r.ev.pa}` : `${r.ev.en}`)
-        : (state.lang === "pa" ? `${wd.pa}, ${r.d} ${gm.pa} ${r.y}` : `${wd.en}, ${r.d} ${gm.en} ${r.y}`);
+        ? ((state.lang !== "en") ? `${r.ev.pa}` : `${r.ev.en}`)
+        : ((state.lang !== "en") ? `${wd.pa}, ${r.d} ${gm.pa} ${r.y}` : `${wd.en}, ${r.d} ${gm.en} ${r.y}`);
       const subTxt = ev.id === "sangrand"
-        ? (state.lang === "pa"
-            ? `${wd.pa}, ${r.d} ${gm.pa} ${r.y} · ${r.ev.paDesc.split("· ").pop()}`
-            : `${wd.en}, ${r.d} ${gm.en} ${r.y} · ${r.ev.enDesc.split("· ").pop()}`)
-        : (state.lang === "pa"
+        ? ((state.lang !== "en")
+            ? `${wd.pa}, ${r.d} ${gm.pa} ${r.y} · ${r.ev.paDesc.slice(Math.max(0, r.ev.paDesc.indexOf("ਸੰਕ੍ਰਾਂਤੀ")))}`
+            : `${wd.en}, ${r.d} ${gm.en} ${r.y} · ${r.ev.enDesc.slice(Math.max(0, r.ev.enDesc.indexOf("Sankranti")))}`)
+        : ((state.lang !== "en")
             ? `${r.ns.nsDay} ${dm.pa} ${r.ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ${ev.id === "puranmashi" || ev.id === "massya" ? " · " + r.ev.paDesc : ""}`
             : `${r.ns.nsDay} ${dm.en} ${r.ns.nsYear} NS${ev.id === "puranmashi" || ev.id === "massya" ? " · " + r.ev.enDesc : ""}`);
       return `
         <div class="event-row" data-ed-y="${r.y}" data-ed-m="${r.m}" data-ed-d="${r.d}">
           <div class="event-date-box">
             <div class="event-date-num">${showYearBadge ? r.y : r.d}</div>
-            <div class="event-date-mon">${showYearBadge ? (r.d + " " + (state.lang === "pa" ? gm.shortPa : gm.shortEn)) : (state.lang === "pa" ? gm.shortPa : gm.shortEn)}</div>
+            <div class="event-date-mon">${showYearBadge ? (r.d + " " + ((state.lang !== "en") ? gm.shortPa : gm.shortEn)) : ((state.lang !== "en") ? gm.shortPa : gm.shortEn)}</div>
           </div>
           <div class="event-row-body">
             <div class="event-row-title">${r.ev.icon} ${mainTitle}</div>
@@ -4707,11 +5646,16 @@
           <div class="ed-hero-desc">${heroDesc}</div>
         </div>
       </div>
+      ${eventHistory(ev) ? `<div class="ed-history">
+        <div class="ed-history-head">📜 ${t("ਇਤਿਹਾਸ", "History")}</div>
+        <p>${t(eventHistory(ev).pa, eventHistory(ev).en)}</p>
+        <div class="ed-history-src">${t("ਸੰਖੇਪ ਇਤਿਹਾਸਕ ਜਾਣਕਾਰੀ · ਸਾਲ ਈਸਵੀ (ਈ.) ਵਿੱਚ", "Short historical note · years are CE")}</div>
+      </div>` : ""}
       <div class="ed-bar">
         <span class="ed-subhead">${t(`${yr} ਵਿੱਚ ਕੁੱਲ: ${inYear.length} ${inYear.length === 1 ? "ਤਾਰੀਖ਼" : "ਤਾਰੀਖ਼ਾਂ"}`, `In ${yr}: ${inYear.length} ${inYear.length === 1 ? "date" : "dates"}`)}</span>
         <div class="year-stepper">
           <button class="mini-btn" id="ed-yr-prev">‹</button>
-          <span style="font-size:13.5px;font-weight:800;min-width:42px;text-align:center;">${yr}</span>
+          <span style="font-size: calc(13.5px * var(--fs, 1));font-weight:800;min-width:42px;text-align:center;">${yr}</span>
           <button class="mini-btn" id="ed-yr-next">›</button>
         </div>
       </div>
@@ -4719,7 +5663,7 @@
         ${yearListHtml}
         ${multiYearHtml}
       </div>
-      <div style="margin-top:9px;text-align:center;font-size:11px;color:var(--muted);">
+      <div style="margin-top:9px;text-align:center;font-size: calc(11px * var(--fs, 1));color:var(--muted);">
         ${t("ਕਿਸੇ ਵੀ ਤਾਰੀਖ਼ 'ਤੇ ਟੈਪ ਕਰਕੇ ਸਿੱਧੇ ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Tap any date to jump directly to it on the calendar")}
       </div>
     `;
@@ -4771,8 +5715,8 @@
           <div class="wn-hist-head">${t("ਪਿਛਲੇ ਅੱਪਡੇਟ (Previous Updates)", "Previous Updates")}</div>
           ${RELEASE_NOTES.slice(1).map(rel => `
             <div class="wn-hist-row">
-              <div class="wn-hist-ver">v${rel.version} · ${state.lang === "pa" ? rel.titlePa : rel.titleEn}</div>
-              <div>${rel.changes.map(c => `${c.ico} ${state.lang === "pa" ? c.pa : c.en}`).join("<br/>")}</div>
+              <div class="wn-hist-ver">v${rel.version} · ${(state.lang !== "en") ? rel.titlePa : rel.titleEn}</div>
+              <div>${rel.changes.map(c => `${c.ico} ${(state.lang !== "en") ? c.pa : c.en}`).join("<br/>")}</div>
             </div>
           `).join("")}
         </div>`
@@ -4783,7 +5727,7 @@
         <div class="wn-badge-ico">🎉</div>
         <div>
           <span class="wn-ver-pill">v${latest.version} · Build ${latest.build}</span>
-          <div class="wn-title">${state.lang === "pa" ? latest.titlePa : latest.titleEn}</div>
+          <div class="wn-title">${(state.lang !== "en") ? latest.titlePa : latest.titleEn}</div>
           <div class="wn-sub">${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ · ਨਵਾਂ ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ", "Punjabi Calendar · Updated & Ready")}</div>
         </div>
       </div>
@@ -4791,7 +5735,7 @@
         ${latest.changes.map(c => `
           <div class="wn-item">
             <span class="wn-item-ico">${c.ico}</span>
-            <span class="wn-item-txt">${state.lang === "pa" ? c.pa : c.en}</span>
+            <span class="wn-item-txt">${(state.lang !== "en") ? c.pa : c.en}</span>
           </div>
         `).join("")}
       </div>
@@ -4899,8 +5843,8 @@
   function openUpdateAvailableModal(info) {
     const isApk = isRunningAndroidApk();
     const newVer = String(info.version || "").replace(/^v/i, "");
-    const titleStr = state.lang === "pa" ? (info.titlePa || `ਨਵਾਂ ਵਰਜ਼ਨ v${newVer}`) : (info.titleEn || `New Version v${newVer}`);
-    const notes = state.lang === "pa"
+    const titleStr = (state.lang !== "en") ? (info.titlePa || `ਨਵਾਂ ਵਰਜ਼ਨ v${newVer}`) : (info.titleEn || `New Version v${newVer}`);
+    const notes = (state.lang !== "en")
       ? (Array.isArray(info.notesPa) && info.notesPa.length ? info.notesPa : ["ਨਵੇਂ ਫ਼ੀਚਰਸ ਅਤੇ ਸੁਧਾਰ ਸ਼ਾਮਲ ਹਨ।"])
       : (Array.isArray(info.notesEn) && info.notesEn.length ? info.notesEn : ["New features, fixes, and improvements included."]);
     const apkUrl = sanitizeTrustedUpdateUrl(info.apkUrl);
@@ -4910,7 +5854,7 @@
       <div class="wn-hero">
         <div class="wn-badge-ico">🚀</div>
         <div>
-          <span class="wn-ver-pill">v${APP_VERSION}  →  v${escapeHtml(newVer)}</span>
+          <span class="wn-ver-pill">v${escapeHtml(isApk ? String(nativeCall("getNativeVersion") || APP_VERSION) : APP_VERSION)}  →  v${escapeHtml(newVer)}</span>
           <div class="wn-title">${escapeHtml(titleStr)}</div>
           <div class="wn-sub">${t("ਨਵਾਂ ਵਰਜ਼ਨ ਤਿਆਰ ਹੈ — ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ", "A newer version is ready to install")}</div>
         </div>
@@ -4994,7 +5938,17 @@
       if (manual) showToast(t("ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ", "Check internet connection to check updates"));
       return;
     }
-    const isNewer = compareSemver(info.version, APP_VERSION) > 0 || (Number(info.build) > Number(APP_BUILD));
+    let isNewer;
+    if (isRunningAndroidApk()) {
+      // The page can be newer than the APK (Live Update), so compare with the installed APK itself
+      const nb = Number(nativeCall("getNativeBuild")) || Number(APP_BUILD);
+      const nv = String(nativeCall("getNativeVersion") || APP_VERSION);
+      isNewer = Number(info.build) > nb || (!Number(info.build) && compareSemver(info.version, nv) > 0);
+    } else {
+      const wv = info.webVersion || info.version;
+      const wb = Number(info.webBuild || info.build) || 0;
+      isNewer = compareSemver(wv, APP_VERSION) > 0 || wb > Number(APP_BUILD);
+    }
     if (isNewer) {
       openUpdateAvailableModal(info);
     } else if (manual) {
@@ -5043,12 +5997,652 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeDrawer();
+      closeLangMenu();
       if (shareState.open) closeShareModal();
       if (eventDatesState.open) closeEventDatesModal();
       if ($("whatsnew-modal").classList.contains("open")) closeWhatsNewModal();
       if ($("update-modal").classList.contains("open")) closeUpdateModal();
     }
   });
+
+  // =====================================================================================
+  // v1.5 features: Settings, text size, reminders + home widget data (Android), backup,
+  // Google Calendar feed, yearly Jantri, Gurpurab history, Hukamnama, Live Update, languages
+  // =====================================================================================
+  const TEXT_SIZE_KEY = "punjabi_calendar_text_size_v1";
+  const REMINDERS_KEY = "punjabi_calendar_reminders_v1";
+  const TEXT_SIZES = [0.9, 1, 1.1, 1.2, 1.35];
+  const ICS_BASE_URL = APP_WEB_URL + "calendar/";
+
+  function nativeHas(fn) {
+    try { return Boolean(window.AndroidApp && typeof window.AndroidApp[fn] === "function"); } catch { return false; }
+  }
+  function nativeCall(fn, ...args) {
+    if (!nativeHas(fn)) return undefined;
+    try { return window.AndroidApp[fn](...args); } catch { return undefined; }
+  }
+  function openExternal(url) {
+    if (nativeHas("openUrl")) { nativeCall("openUrl", url); return; }
+    const w = window.open(url, "_blank", "noopener");
+    if (!w) window.location.href = url;
+  }
+  const isScriptLang = () => state.lang === "hi" || state.lang === "ur";
+  const L = (str) => (isScriptLang() ? convScript(str, state.lang) : str);
+
+  // ---------- Text size ----------
+  function readTextSize() {
+    const v = Number(safeGet(TEXT_SIZE_KEY));
+    return TEXT_SIZES.includes(v) ? v : 1;
+  }
+  let textSize = readTextSize();
+  function applyTextSize() {
+    const root = document.documentElement.style;
+    root.setProperty("--fs", String(textSize));
+    root.setProperty("--fs-grid", String(Math.min(textSize, 1.12)));
+    // Big text: drop the small type tag in lists so the names get the room
+    if (textSize >= 1.2) document.documentElement.setAttribute("data-fs-big", "1");
+    else document.documentElement.removeAttribute("data-fs-big");
+  }
+  function setTextSize(v) {
+    if (!TEXT_SIZES.includes(v)) return;
+    textSize = v;
+    safeSet(TEXT_SIZE_KEY, String(v));
+    applyTextSize();
+    renderSettings();
+  }
+
+  // ---------- Reminder settings ----------
+  const REMINDER_TYPES = ["gurpurab", "festival", "sangrand", "puranmashi", "massya", "notes"];
+  function readReminderSettings() {
+    const def = { on: false, hour: 7, min: 0, dayBefore: true, types: {} };
+    REMINDER_TYPES.forEach(k => { def.types[k] = true; });
+    try {
+      const raw = JSON.parse(safeGet(REMINDERS_KEY) || "null");
+      if (!raw || typeof raw !== "object") return def;
+      const out = {
+        on: raw.on === true,
+        hour: Number.isInteger(raw.hour) && raw.hour >= 0 && raw.hour <= 23 ? raw.hour : def.hour,
+        min: raw.min === 30 ? 30 : 0,
+        dayBefore: raw.dayBefore !== false,
+        types: {}
+      };
+      REMINDER_TYPES.forEach(k => { out.types[k] = !(raw.types && raw.types[k] === false); });
+      return out;
+    } catch { return def; }
+  }
+  let reminderSettings = readReminderSettings();
+  function saveReminderSettings() {
+    safeSet(REMINDERS_KEY, JSON.stringify(reminderSettings));
+    scheduleNativeSync();
+  }
+
+  // ---------- Data for the Android reminders + home-screen widget ----------
+  function pickPrioEvent(evs) {
+    return evs.find(e => e.type === "gurpurab") || evs.find(e => e.type === "festival")
+      || evs.find(e => e.type === "sangrand") || evs[0];
+  }
+  function buildNativePayload() {
+    const N = 400;
+    const days = {};
+    const list = [];
+    for (let i = 0; i < N; i++) {
+      const dt = new Date(todayY, todayM, todayD + i);
+      list.push({ y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), wd: dt.getDay() });
+    }
+    const evs = list.map(it => getEventsForDate(it.y, it.m, it.d));
+    const nextOf = new Array(N);
+    let nextIdx = -1;
+    for (let i = N - 1; i >= 0; i--) { nextOf[i] = nextIdx; if (evs[i].length) nextIdx = i; }
+    const rs = reminderSettings;
+    const typeOn = (e) => rs.types[e.type] !== false;
+    const evName = (e) => `${e.icon} ${t(e.pa, e.en)}`;
+    for (let i = 0; i < N; i++) {
+      const it = list[i];
+      const key = dateKey(it.y, it.m, it.d);
+      const ns = gregorianToNanakshahi(it.y, it.m, it.d);
+      const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[it.m], wd = WEEKDAYS[it.wd];
+      const entry = {
+        d: t(`${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ`, `${ns.nsDay} ${dm.en} ${ns.nsYear} NS`),
+        g: t(`${wd.pa}, ${it.d} ${gm.pa} ${it.y}`, `${wd.en}, ${it.d} ${gm.en} ${it.y}`),
+        e: ""
+      };
+      if (evs[i].length) {
+        entry.e = evName(pickPrioEvent(evs[i])) + (evs[i].length > 1 ? ` +${evs[i].length - 1}` : "");
+      } else if (nextOf[i] >= 0) {
+        const j = nextOf[i], n = j - i;
+        entry.e = `${evName(pickPrioEvent(evs[j]))} · ${n === 1 ? t("ਕੱਲ੍ਹ", "Tomorrow") : t(`${n} ਦਿਨ ਬਾਕੀ`, `in ${n} days`)}`;
+      }
+      if (rs.on) {
+        const todayEv = evs[i].filter(typeOn);
+        const tmrEv = rs.dayBefore && i + 1 < N ? evs[i + 1].filter(typeOn) : [];
+        const notes = rs.types.notes !== false ? (notesMap[key] || []) : [];
+        if (todayEv.length || tmrEv.length || notes.length) {
+          let title;
+          const body = [];
+          if (todayEv.length) {
+            const p = pickPrioEvent(todayEv);
+            title = `${p.icon} ${t("ਅੱਜ", "Today")}: ${t(p.pa, p.en)}`;
+            todayEv.filter(e => e !== p).forEach(e => body.push(evName(e)));
+            notes.forEach(n => body.push(`📝 ${n.text}`));
+          } else if (notes.length) {
+            title = `📝 ${notes[0].text}`;
+            notes.slice(1).forEach(n => body.push(`📝 ${n.text}`));
+          }
+          if (tmrEv.length) {
+            const tmrTxt = `${t("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrEv.map(e => evName(e)).join(" · ")}`;
+            if (!title) title = `🔔 ${tmrTxt}`; else body.push(`🔔 ${tmrTxt}`);
+          }
+          body.push(entry.d);
+          entry.nt = title.slice(0, 120);
+          entry.nb = body.join("\n").slice(0, 600);
+        }
+      }
+      days[key] = entry;
+    }
+    return {
+      v: 1,
+      lang: state.lang,
+      rem: { on: rs.on, hour: rs.hour, min: rs.min },
+      labels: {
+        appName: t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
+        openApp: t("ਤਾਰੀਖ਼ ਦੇਖਣ ਲਈ ਐਪ ਖੋਲ੍ਹੋ", "Open the app to load dates"),
+        channel: t("ਗੁਰਪੁਰਬ ਤੇ ਤਿਉਹਾਰ ਰੀਮਾਈਂਡਰ", "Gurpurab & festival reminders")
+      },
+      days
+    };
+  }
+  let nativeSyncTimer = null;
+  function onNotesChanged() { scheduleNativeSync(); }
+  function scheduleNativeSync() {
+    if (!nativeHas("syncNativeData")) return;
+    clearTimeout(nativeSyncTimer);
+    nativeSyncTimer = setTimeout(() => {
+      try { nativeCall("syncNativeData", JSON.stringify(buildNativePayload())); } catch {}
+    }, 450);
+  }
+  window.__onNotifPermission = (granted) => {
+    if (!granted) {
+      showToast(t("ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ", "Notification permission was not given"));
+    }
+    renderSettings();
+  };
+
+  // ---------- Backup & restore (notes + settings) ----------
+  function buildBackupObject() {
+    return {
+      app: "punjabi-calendar",
+      kind: "backup",
+      v: 1,
+      created: new Date().toISOString(),
+      appVersion: APP_VERSION,
+      notes: notesMap,
+      settings: {
+        lang: state.lang,
+        glowTheme: state.glowTheme,
+        glowOn: state.glowOn,
+        animOn: state.animOn,
+        textSize,
+        reminders: reminderSettings
+      }
+    };
+  }
+  function backupFileName() { return `punjabi-calendar-backup-${dateKey(todayY, todayM, todayD)}.json`; }
+  function saveBackupFile() {
+    const json = JSON.stringify(buildBackupObject(), null, 1);
+    if (nativeHas("saveTextFile")) {
+      nativeCall("saveTextFile", backupFileName(), json);
+      return;
+    }
+    try {
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = backupFileName();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(t("ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ", "Backup file downloaded"));
+    } catch {
+      copyText(json, t("ਬੈਕਅੱਪ ਕਾਪੀ ਹੋ ਗਿਆ", "Backup copied"));
+    }
+  }
+  window.__onNativeTextSaveResult = (ok, where) => {
+    showToast(ok
+      ? t(`ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ: ${where || "Download"}`, `Backup saved: ${where || "Downloads"}`)
+      : t("ਬੈਕਅੱਪ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ — 'ਕਾਪੀ' ਵਰਤੋ", "Could not save the backup — use Copy instead"));
+  };
+  const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function applyBackupText(text) {
+    let data;
+    try { data = JSON.parse(String(text || "").trim()); } catch { data = null; }
+    if (!data || data.app !== "punjabi-calendar" || typeof data.notes !== "object" || data.notes === null) {
+      showToast(t("ਇਹ ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਦੀ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ", "This is not a Punjabi Calendar backup"));
+      return false;
+    }
+    let added = 0;
+    for (const [key, list] of Object.entries(data.notes)) {
+      if (!DATE_KEY_RE.test(key) || !Array.isArray(list)) continue;
+      for (const n of list) {
+        const txt = n && typeof n.text === "string" ? n.text.trim().slice(0, 500) : "";
+        if (!txt) continue;
+        const existing = notesMap[key] || [];
+        if (existing.some(x => x.text === txt)) continue;
+        if (!notesMap[key]) notesMap[key] = [];
+        notesMap[key].push({ id: Date.now() + Math.random(), text: txt });
+        added++;
+      }
+    }
+    saveNotes(notesMap);
+    const st = data.settings && typeof data.settings === "object" ? data.settings : null;
+    if (st) {
+      if (LANG_LIST.includes(st.lang)) { state.lang = st.lang; safeSet(LANG_KEY, st.lang); }
+      if (GLOW_THEMES.some(x => x.id === st.glowTheme)) state.glowTheme = st.glowTheme;
+      if (typeof st.glowOn === "boolean") state.glowOn = st.glowOn;
+      if (typeof st.animOn === "boolean") state.animOn = st.animOn;
+      if (TEXT_SIZES.includes(st.textSize)) { textSize = st.textSize; safeSet(TEXT_SIZE_KEY, String(textSize)); applyTextSize(); }
+      if (st.reminders && typeof st.reminders === "object") {
+        safeSet(REMINDERS_KEY, JSON.stringify(st.reminders));
+        reminderSettings = readReminderSettings();
+        // Reminders need this phone's own permission, so they come back switched off
+        reminderSettings.on = false;
+        safeSet(REMINDERS_KEY, JSON.stringify(reminderSettings));
+      }
+      applyTheme();
+    }
+    renderAll();
+    scheduleNativeSync();
+    showToast(t(`ਬੈਕਅੱਪ ਵਾਪਸ ਲੱਗ ਗਿਆ · ${added} ਨਵੇਂ ਨੋਟ`, `Backup restored · ${added} new notes`));
+    return true;
+  }
+  function pickBackupFile() {
+    if (nativeHas("pickTextFile")) { nativeCall("pickTextFile"); return; }
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = ".json,application/json,text/plain";
+    inp.addEventListener("change", () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      if (f.size > 2 * 1024 * 1024) { showToast(t("ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ", "File is too large")); return; }
+      const rd = new FileReader();
+      rd.onload = () => applyBackupText(rd.result);
+      rd.onerror = () => showToast(t("ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ", "Could not read the file"));
+      rd.readAsText(f);
+    });
+    inp.click();
+  }
+  window.__onNativeFilePicked = (text, err) => {
+    if (text) applyBackupText(text);
+    else if (err && err !== "cancelled") showToast(t("ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ", "Could not read the file"));
+  };
+
+  // ---------- Google Calendar / phone calendar feed ----------
+  let icsFull = false;
+  function icsFileUrl(lang, full) {
+    return `${ICS_BASE_URL}punjabi-calendar-${lang === "en" ? "en" : "pa"}${full ? "-full" : ""}.ics`;
+  }
+  function googleSubscribeUrl(url) {
+    return "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(url.replace(/^https:/, "webcal:"));
+  }
+
+  // ---------- Yearly Jantri (print / save as PDF) ----------
+  function buildJantriHtml(year) {
+    const isEn = state.lang === "en";
+    const nsA = gregorianToNanakshahi(year, 0, 1).nsYear;
+    const nsB = gregorianToNanakshahi(year, 11, 31).nsYear;
+    let html = `<div class="pj-head"><div class="pj-title">ੴ ${t(`ਪੰਜਾਬੀ ਜੰਤਰੀ ${year}`, `Punjabi Jantri ${year}`)}</div>
+      <div class="pj-sub">${t(`ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ${nsA}–${nsB} · ਸੰਗਰਾਂਦ, ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ, ਪੂਰਨਮਾਸ਼ੀ ਤੇ ਮੱਸਿਆ`, `Nanakshahi ${nsA}–${nsB} · Sangrand, Gurpurabs, festivals, Puranmashi & Massya`)}</div></div>`;
+    for (let m = 0; m < 12; m++) {
+      const gm = GREG_MONTHS[m];
+      const rows = [];
+      const dim = new Date(year, m + 1, 0).getDate();
+      for (let d = 1; d <= dim; d++) {
+        const evs = getEventsForDate(year, m, d);
+        if (!evs.length) continue;
+        const ns = gregorianToNanakshahi(year, m, d);
+        const dm = DESI_MONTHS[ns.nsMonthIdx];
+        const wd = WEEKDAYS[new Date(year, m, d).getDay()];
+        const evHtml = evs.map(e => {
+          const time = e.timeStr ? ` <span class="pj-time">(${e.timeStr})</span>` : "";
+          const cls = e.type === "gurpurab" ? " class=\"pj-gp\"" : "";
+          return `<div${cls}>${e.icon} ${escapeHtml(t(e.pa, e.en))}${time}</div>`;
+        }).join("");
+        rows.push(`<tr><td class="pj-date">${d} ${isEn ? gm.shortEn : gm.shortPa} · ${isEn ? wd.shortEn : wd.shortPa}</td><td class="pj-desi">${ns.nsDay} ${isEn ? dm.en : dm.pa}</td><td>${evHtml}</td></tr>`);
+      }
+      if (!rows.length) continue;
+      html += `<h2>${isEn ? gm.en : gm.pa} ${year}</h2><table><thead><tr><th>${t("ਤਾਰੀਖ਼", "Date")}</th><th>${t("ਦੇਸੀ ਤਾਰੀਖ਼", "Desi date")}</th><th>${t("ਦਿਹਾੜਾ", "Occasion")}</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+    }
+    html += `<div class="pj-foot">${t("ਸਮਾਂ ਭਾਰਤੀ ਸਮੇਂ (IST) ਅਨੁਸਾਰ · ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Times are Indian Standard Time (IST) · Punjabi Calendar")} · ${APP_WEB_URL}</div>`;
+    return html;
+  }
+  function printJantri(year) {
+    $("print-jantri").innerHTML = buildJantriHtml(year);
+    document.documentElement.classList.add("printing-jantri");
+    const done = () => document.documentElement.classList.remove("printing-jantri");
+    if (nativeHas("printPage")) {
+      window.__onPrintDone = done;
+      showToast(t("ਪ੍ਰਿੰਟ ਸਕ੍ਰੀਨ 'ਤੇ 'Save as PDF' ਚੁਣੋ", "Choose 'Save as PDF' on the print screen"));
+      setTimeout(() => nativeCall("printPage", `Punjabi-Jantri-${year}`), 80);
+      setTimeout(done, 120000);
+      return;
+    }
+    window.addEventListener("afterprint", done, { once: true });
+    setTimeout(() => { try { window.print(); } catch { done(); } }, 80);
+  }
+
+  // ---------- Live Update (Android app: newest app content without a new APK) ----------
+  function liveUpdateInfo() {
+    const raw = nativeCall("getLiveUpdateInfo");
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch { return null; }
+  }
+  window.__onLiveUpdateStatus = (status, version) => {
+    const v = version ? ` v${String(version).replace(/^v/i, "")}` : "";
+    if (status === "ready") {
+      showLiveBanner(version);
+    } else if (status === "none") {
+      showToast(t("ਐਪ ਪਹਿਲਾਂ ਹੀ ਨਵੀਨਤਮ ਹੈ ✅", "App content is already up to date ✅"));
+    } else if (status === "needs_apk") {
+      showToast(t(`ਨਵੇਂ ਵਰਜ਼ਨ${v} ਲਈ ਪੂਰਾ ਐਪ ਅੱਪਡੇਟ ਚਾਹੀਦਾ ਹੈ`, `The new version${v} needs a full app update`));
+    } else if (status === "disabled") {
+      showToast(t("ਲਾਈਵ ਅੱਪਡੇਟ ਬੰਦ ਹੈ", "Live Update is turned off"));
+    } else if (status === "failed") {
+      showToast(t("ਲਾਈਵ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰੋ", "Live Update failed — check the internet"));
+    }
+    if (state.tab === "settings") renderSettings();
+  };
+  function showLiveBanner(version) {
+    const v = version ? ` v${String(version).replace(/^v/i, "")}` : "";
+    $("live-banner-txt").textContent = t(`✨ ਨਵਾਂ ਵਰਜ਼ਨ${v} ਤਿਆਰ ਹੈ`, `✨ New version${v} is ready`);
+    $("live-banner-apply").textContent = t("ਹੁਣੇ ਲਗਾਓ", "Apply now");
+    $("live-banner").classList.add("show");
+  }
+  $("live-banner-apply").addEventListener("click", () => {
+    $("live-banner").classList.remove("show");
+    if (!nativeCall("applyLiveUpdate")) showToast(t("ਅਗਲੀ ਵਾਰ ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ ਲੱਗ ਜਾਵੇਗਾ", "It will be applied the next time the app opens"));
+  });
+  $("live-banner-close").addEventListener("click", () => $("live-banner").classList.remove("show"));
+
+  // ---------- Languages ----------
+  function setLang(lang) {
+    if (!LANG_LIST.includes(lang)) return;
+    state.lang = lang;
+    safeSet(LANG_KEY, lang);
+    closeLangMenu();
+    applyTheme();
+    renderAll();
+    scheduleNativeSync();
+  }
+  function closeLangMenu() {
+    $("lang-menu").classList.remove("open");
+    $("btn-lang").setAttribute("aria-expanded", "false");
+  }
+  function renderLangMenu() {
+    const cur = $("lbl-lang-cur");
+    cur.textContent = LANG_SHORT[state.lang];
+    cur.setAttribute("lang", LANG_HTML[state.lang]);
+    LANG_LIST.forEach(k => $(`btn-lang-${k}`).classList.toggle("active", state.lang === k));
+  }
+  $("btn-lang").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = !$("lang-menu").classList.contains("open");
+    $("lang-menu").classList.toggle("open", open);
+    $("btn-lang").setAttribute("aria-expanded", String(open));
+  });
+  LANG_LIST.forEach(k => $(`btn-lang-${k}`).addEventListener("click", (e) => { e.stopPropagation(); setLang(k); }));
+  document.addEventListener("click", (e) => {
+    if ($("lang-menu").classList.contains("open") && !e.target.closest(".lang-wrap")) closeLangMenu();
+  });
+
+  // Hindi / Shahmukhi: everything the app writes on screen is converted as it appears
+  const NOCONV_SEL = "[data-noconv], script, style, textarea, input";
+  function convertTextNode(n) {
+    const v = n.nodeValue;
+    if (!v || !GURMUKHI_RE.test(v)) return;
+    const p = n.parentElement;
+    if (!p || p.closest(NOCONV_SEL)) return;
+    const nv = convScript(v, state.lang, Boolean(p.closest("[data-gurbani]")));
+    if (nv !== v) n.nodeValue = nv; // only write real changes, so the observer never loops
+  }
+  function convertAttrs(el) {
+    for (const a of ["title", "aria-label", "placeholder"]) {
+      const v = el.getAttribute && el.getAttribute(a);
+      if (v && GURMUKHI_RE.test(v) && !el.closest("[data-noconv]")) {
+        const nv = convScript(v, state.lang);
+        if (nv !== v) el.setAttribute(a, nv);
+      }
+    }
+  }
+  function convertTree(root) {
+    if (!isScriptLang() || !root) return;
+    if (root.nodeType === 3) { convertTextNode(root); return; }
+    if (root.nodeType !== 1 || root.closest(NOCONV_SEL)) return;
+    convertAttrs(root);
+    root.querySelectorAll("[title],[aria-label],[placeholder]").forEach(convertAttrs);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(convertTextNode);
+  }
+  const scriptObserver = new MutationObserver((muts) => {
+    if (!isScriptLang()) return;
+    for (const m of muts) {
+      if (m.type === "childList") m.addedNodes.forEach(convertTree);
+      else if (m.type === "characterData") convertTextNode(m.target);
+      else if (m.type === "attributes") convertAttrs(m.target);
+    }
+  });
+  scriptObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "placeholder"] });
+
+  // Share poster canvas: draw Hindi / Shahmukhi too (the custom wish is drawn exactly as typed)
+  function prepareCanvasScript(ctx) {
+    if (ctx.__scriptPatched) return;
+    ctx.__scriptPatched = true;
+    ctx.__convMode = "normal";
+    const conv = (s) => {
+      if (!isScriptLang() || ctx.__convMode === "raw" || typeof s !== "string") return s;
+      return convScript(s, state.lang, ctx.__convMode === "pure");
+    };
+    const fill = ctx.fillText.bind(ctx);
+    const measure = ctx.measureText.bind(ctx);
+    ctx.fillText = (s, x, y, mw) => {
+      const out = conv(s);
+      try { ctx.direction = /[؀-ۿ]/.test(out) ? "rtl" : "ltr"; } catch {}
+      return mw === undefined ? fill(out, x, y) : fill(out, x, y, mw);
+    };
+    ctx.measureText = (s) => measure(conv(s));
+  }
+
+  // ---------- History UI ----------
+  function eventHistory(ev) { return ev && EVENT_HISTORY[ev.id] ? EVENT_HISTORY[ev.id] : null; }
+  function onThisDayHtml(y, m, d) {
+    const items = ON_THIS_DAY.filter(x => x[0] === m + 1 && x[1] === d && x[2] <= y);
+    if (!items.length) return "";
+    const gm = GREG_MONTHS[m];
+    return `<div class="otd-box">
+      <div class="otd-head">🕰️ ${t(`ਇਤਿਹਾਸ ਵਿੱਚ ਇਸ ਦਿਨ · ${d} ${gm.pa}`, `On this day in history · ${d} ${gm.en}`)}</div>
+      ${items.map(x => {
+        const ago = y - x[2];
+        const agoTxt = ago > 0 ? ` <span class="otd-ago">(${t(`${ago} ਸਾਲ ਪਹਿਲਾਂ`, `${ago} years ago`)})</span>` : "";
+        return `<div class="otd-item"><span class="otd-year">${x[2]}</span><span>${t(x[3], x[4])}${agoTxt}</span></div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  // ---------- Settings page ----------
+  function renderSettings() {
+    const el = $("ui-settings-content");
+    if (!el) return;
+    const isApk = isRunningAndroidApk();
+    const rs = reminderSettings;
+    const hasNotif = nativeHas("syncNativeData");
+    const notifOk = hasNotif ? nativeCall("areNotificationsEnabled") !== false : false;
+    const sizeIdx = TEXT_SIZES.indexOf(textSize);
+    const typeLabels = {
+      gurpurab: t("ਗੁਰਪੁਰਬ", "Gurpurabs"), festival: t("ਤਿਉਹਾਰ", "Festivals"), sangrand: t("ਸੰਗਰਾਂਦ", "Sangrand"),
+      puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Puranmashi"), massya: t("ਮੱਸਿਆ", "Massya"), notes: t("ਮੇਰੇ ਨੋਟਸ", "My notes")
+    };
+    const timeOpts = [];
+    for (let h = 4; h <= 22; h++) for (const mi of [0, 30]) {
+      const lbl = `${h % 12 || 12}:${mi ? "30" : "00"} ${h >= 12 ? "PM" : "AM"}`;
+      timeOpts.push(`<option value="${h}:${mi}"${rs.hour === h && rs.min === mi ? " selected" : ""}>${lbl}</option>`);
+    }
+    const live = isApk ? liveUpdateInfo() : null;
+    const switchHtml = (id, on, label) => `
+      <div class="toggle-card" id="${id}" role="switch" aria-checked="${on}" tabindex="0">
+        <span>${label}</span><div class="glow-switch${on ? " on" : ""}"></div>
+      </div>`;
+    const calUrl = icsFileUrl(state.lang === "en" ? "en" : "pa", icsFull);
+
+    el.innerHTML = `
+      <div class="card">
+        <h3 class="section-title">${t("🌐 ਭਾਸ਼ਾ / Language", "🌐 Language")}</h3>
+        <div class="set-grid">
+          ${LANG_LIST.map(k => `<button class="set-choice${state.lang === k ? " active" : ""}" data-set-lang="${k}" data-noconv lang="${LANG_HTML[k]}">${LANG_NAMES[k]}</button>`).join("")}
+        </div>
+        <div class="set-hint">${t("ਹਿੰਦੀ ਤੇ ਸ਼ਾਹਮੁਖੀ ਵਿੱਚ ਪੰਜਾਬੀ ਲਿਖਤ ਆਪਣੇ-ਆਪ ਬਦਲੀ ਜਾਂਦੀ ਹੈ; ਗੁਰਬਾਣੀ ਦੀਆਂ ਤੁਕਾਂ ਸਿਰਫ਼ ਲਿਪੀ ਵਿੱਚ ਬਦਲਦੀਆਂ ਹਨ।", "Hindi and Shahmukhi are converted automatically from the Punjabi text; Gurbani lines only change script.")}</div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">${t("🔠 ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ", "🔠 Text Size")}</h3>
+        <div class="ts-row">
+          <button class="mini-btn ts-btn" id="btn-ts-minus" aria-label="${t("ਛੋਟੇ ਅੱਖਰ", "Smaller text")}">A−</button>
+          <div class="ts-steps">${TEXT_SIZES.map((v, i) => `<button class="ts-step${i <= sizeIdx ? " on" : ""}" data-ts="${v}" aria-label="${Math.round(v * 100)}%"></button>`).join("")}</div>
+          <button class="mini-btn ts-btn" id="btn-ts-plus" aria-label="${t("ਵੱਡੇ ਅੱਖਰ", "Bigger text")}">A+</button>
+        </div>
+        <div class="ts-preview">${t("ਨਮੂਨਾ: ਅੱਜ ਦੀ ਤਾਰੀਖ਼ ਤੇ ਗੁਰਪੁਰਬ", "Preview: today's date and Gurpurabs")} · ${Math.round(textSize * 100)}%</div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">${t("🔔 ਗੁਰਪੁਰਬ ਤੇ ਤਿਉਹਾਰ ਰੀਮਾਈਂਡਰ", "🔔 Gurpurab & Festival Reminders")}</h3>
+        ${hasNotif ? `
+          ${switchHtml("sw-rem-on", rs.on, t("ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਚਾਲੂ", "Notifications on"))}
+          <div class="set-row"><label for="sel-rem-time">${t("ਸਮਾਂ (ਹਰ ਰੋਜ਼)", "Time (every day)")}</label>
+            <select class="set-select" id="sel-rem-time">${timeOpts.join("")}</select></div>
+          ${switchHtml("sw-rem-before", rs.dayBefore, t("ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਵੀ ਯਾਦ ਕਰਵਾਓ", "Also remind one day before"))}
+          <div class="chip-row" style="margin-top:10px;">
+            ${REMINDER_TYPES.map(k => `<button class="chip${rs.types[k] !== false ? " active" : ""}" data-rem-type="${k}">${typeLabels[k]}</button>`).join("")}
+          </div>
+          ${rs.on && !notifOk ? `<div class="set-hint warn">${t("ਫ਼ੋਨ ਨੇ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਬੰਦ ਕੀਤੇ ਹੋਏ ਹਨ।", "Notifications are blocked on this phone.")}</div>
+            <div class="set-actions"><button class="btn-navy" id="btn-notif-settings">⚙️ ${t("ਫ਼ੋਨ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ", "Open phone settings")}</button></div>` : ""}
+          <div class="set-actions"><button class="btn-navy" id="btn-notif-test">🧪 ${t("ਟੈਸਟ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ", "Test notification")}</button></div>
+          <div class="set-hint">${t("ਰੀਮਾਈਂਡਰ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਉਂਦੇ ਹਨ। ਕੁਝ ਫ਼ੋਨ ਬੈਟਰੀ ਬਚਾਉਣ ਲਈ ਕੁਝ ਮਿੰਟ ਦੇਰੀ ਕਰ ਸਕਦੇ ਹਨ।", "Reminders work without internet. Some phones may delay them by a few minutes to save battery.")}</div>
+        ` : `<div class="set-hint">${t("ਰੀਮਾਈਂਡਰ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ Android ਐਪ ਵਿੱਚ ਮਿਲਦੇ ਹਨ। ਵੈੱਬ 'ਤੇ ਹੇਠਾਂ ਵਾਲਾ Google Calendar ਵਰਤੋ — ਉਹ ਵੀ ਯਾਦ ਕਰਵਾਉਂਦਾ ਹੈ।", "Reminder notifications are part of the Android app. On the web, use the Google Calendar option below — it can remind you too.")}</div>`}
+      </div>
+
+      ${isApk ? `<div class="card">
+        <h3 class="section-title">${t("📱 ਹੋਮ ਸਕ੍ਰੀਨ ਵਿਜੇਟ", "📱 Home Screen Widget")}</h3>
+        <div class="set-hint" style="margin-top:0;">${t("ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਤੇ ਅਗਲਾ ਗੁਰਪੁਰਬ ਦੇਖੋ। ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਖ਼ਾਲੀ ਥਾਂ ਦਬਾ ਕੇ ਰੱਖੋ → Widgets → ਪੰਜਾਬੀ ਕੈਲੰਡਰ।", "See today's Desi date and the next Gurpurab on your home screen. Long-press an empty spot → Widgets → Punjabi Calendar.")}</div>
+        ${nativeHas("requestPinWidget") ? `<div class="set-actions"><button class="btn-primary" id="btn-pin-widget">➕ ${t("ਵਿਜੇਟ ਜੋੜੋ", "Add widget")}</button></div>` : ""}
+      </div>` : ""}
+
+      <div class="card">
+        <h3 class="section-title">${t("📆 Google Calendar / ਫ਼ੋਨ ਕੈਲੰਡਰ", "📆 Google Calendar / Phone Calendar")}</h3>
+        <div class="set-hint" style="margin-top:0;">${t("ਸਾਰੇ ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ ਤੇ ਸੰਗਰਾਂਦਾਂ ਆਪਣੇ ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜੋ — ਬਿਨਾਂ ਲੌਗਇਨ, ਹਰ ਸਾਲ ਆਪਣੇ-ਆਪ ਅੱਪਡੇਟ।", "Add all Gurpurabs, festivals and Sangrands to your own calendar — no login, updates itself every year.")}</div>
+        ${switchHtml("sw-ics-full", icsFull, t("ਪੂਰਨਮਾਸ਼ੀ ਤੇ ਮੱਸਿਆ ਵੀ ਸ਼ਾਮਲ ਕਰੋ", "Include Puranmashi & Massya"))}
+        <div class="set-actions">
+          <button class="btn-primary" id="btn-gcal">➕ ${t("Google Calendar ਵਿੱਚ ਜੋੜੋ", "Add to Google Calendar")}</button>
+          <button class="btn-navy" id="btn-ics-download">⬇️ ${t(".ics ਫ਼ਾਈਲ (iPhone / Outlook)", ".ics file (iPhone / Outlook)")}</button>
+          <button class="btn-navy" id="btn-ics-copy">📋 ${t("ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy link")}</button>
+        </div>
+        <div class="set-url" data-noconv>${calUrl}</div>
+        <div class="set-hint">${t("ਜੇ ਫ਼ੋਨ 'ਤੇ Google Calendar ਨਾ ਖੁੱਲ੍ਹੇ: ਕੰਪਿਊਟਰ 'ਤੇ Google Calendar → Other calendars → + → From URL ਵਿੱਚ ਇਹ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।", "If it doesn't open on the phone: on a computer open Google Calendar → Other calendars → + → From URL and paste this link.")}</div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">${t("💾 ਬੈਕਅੱਪ ਤੇ ਰੀਸਟੋਰ", "💾 Backup & Restore")}</h3>
+        <div class="set-hint" style="margin-top:0;">${t("ਆਪਣੇ ਨੋਟਸ ਤੇ ਸੈਟਿੰਗਾਂ ਇੱਕ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰੋ, ਤਾਂ ਜੋ ਨਵੇਂ ਫ਼ੋਨ ਵਿੱਚ ਵਾਪਸ ਲਗਾ ਸਕੋ।", "Save your notes and settings to a file, so you can put them back on a new phone.")}</div>
+        <div class="set-actions">
+          <button class="btn-primary" id="btn-backup-save">⬇️ ${t("ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਸੇਵ ਕਰੋ", "Save backup file")}</button>
+          <button class="btn-navy" id="btn-backup-copy">📋 ${t("ਬੈਕਅੱਪ ਕਾਪੀ ਕਰੋ", "Copy backup")}</button>
+          <button class="btn-navy" id="btn-backup-pick">📂 ${t("ਫ਼ਾਈਲ ਤੋਂ ਰੀਸਟੋਰ", "Restore from file")}</button>
+        </div>
+        <textarea class="set-textarea" id="backup-paste" placeholder="${t("ਜਾਂ ਬੈਕਅੱਪ ਵਾਲੀ ਲਿਖਤ ਇੱਥੇ ਪੇਸਟ ਕਰੋ…", "Or paste the backup text here…")}"></textarea>
+        <div class="set-actions"><button class="btn-navy" id="btn-backup-paste">♻️ ${t("ਪੇਸਟ ਕੀਤੀ ਲਿਖਤ ਤੋਂ ਰੀਸਟੋਰ", "Restore from pasted text")}</button></div>
+      </div>
+
+      ${live ? `<div class="card">
+        <h3 class="section-title">${t("⚡ ਲਾਈਵ ਅੱਪਡੇਟ", "⚡ Live Update")}</h3>
+        <div class="set-hint" style="margin-top:0;">${t("ਨਵੇਂ ਬਦਲਾਅ ਬਿਨਾਂ ਨਵਾਂ APK ਡਾਊਨਲੋਡ ਕੀਤੇ ਆਪਣੇ-ਆਪ ਆ ਜਾਂਦੇ ਹਨ (ਸਿਰਫ਼ ਇਸ ਐਪ ਦੀ ਆਪਣੀ GitHub ਸਾਈਟ ਤੋਂ)।", "New changes arrive automatically without downloading a new APK (only from this app's own GitHub site).")}</div>
+        ${switchHtml("sw-live", live.enabled !== false, t("ਲਾਈਵ ਅੱਪਡੇਟ ਚਾਲੂ", "Live Update on"))}
+        <div class="info-table" style="margin-top:10px;">
+          <div class="info-row"><span class="info-k">${t("ਚੱਲ ਰਿਹਾ ਵਰਜ਼ਨ", "Running version")}</span><span class="info-v">v${APP_VERSION} (${APP_BUILD}) · ${live.running === "live" ? t("ਲਾਈਵ", "live") : t("ਐਪ ਵਿੱਚ", "built-in")}</span></div>
+          <div class="info-row"><span class="info-k">${t("ਐਪ (APK)", "App (APK)")}</span><span class="info-v">v${escapeHtml(String(live.nativeVersion || ""))} (${Number(live.nativeBuild) || 0})</span></div>
+        </div>
+        <div class="set-actions"><button class="btn-navy" id="btn-live-check">🔄 ${t("ਹੁਣੇ ਚੈੱਕ ਕਰੋ", "Check now")}</button></div>
+      </div>` : ""}
+    `;
+
+    el.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+    $("btn-ts-minus").addEventListener("click", () => setTextSize(TEXT_SIZES[Math.max(0, sizeIdx - 1)]));
+    $("btn-ts-plus").addEventListener("click", () => setTextSize(TEXT_SIZES[Math.min(TEXT_SIZES.length - 1, sizeIdx + 1)]));
+    el.querySelectorAll("[data-ts]").forEach(b => b.addEventListener("click", () => setTextSize(Number(b.dataset.ts))));
+    const onSwitch = (id, fn) => {
+      const sw = $(id);
+      if (!sw) return;
+      sw.addEventListener("click", fn);
+      sw.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+    };
+    if (hasNotif) {
+      onSwitch("sw-rem-on", () => {
+        reminderSettings.on = !reminderSettings.on;
+        saveReminderSettings();
+        if (reminderSettings.on) nativeCall("requestNotificationPermission");
+        renderSettings();
+      });
+      onSwitch("sw-rem-before", () => { reminderSettings.dayBefore = !reminderSettings.dayBefore; saveReminderSettings(); renderSettings(); });
+      $("sel-rem-time").addEventListener("change", () => {
+        const [h, mi] = $("sel-rem-time").value.split(":").map(Number);
+        reminderSettings.hour = h; reminderSettings.min = mi;
+        saveReminderSettings();
+        showToast(t("ਰੀਮਾਈਂਡਰ ਦਾ ਸਮਾਂ ਬਦਲ ਗਿਆ", "Reminder time changed"));
+      });
+      el.querySelectorAll("[data-rem-type]").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.remType;
+        reminderSettings.types[k] = reminderSettings.types[k] === false;
+        saveReminderSettings();
+        renderSettings();
+      }));
+      const ns = $("btn-notif-settings");
+      if (ns) ns.addEventListener("click", () => nativeCall("openNotificationSettings"));
+      $("btn-notif-test").addEventListener("click", () => {
+        const p = buildNativePayload().days[dateKey(todayY, todayM, todayD)];
+        const title = (p && p.nt) || t("🔔 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਟੈਸਟ", "🔔 Punjabi Calendar test");
+        const body = (p && (p.nb || p.d)) || "";
+        nativeCall("requestNotificationPermission");
+        nativeCall("showTestNotification", title, body);
+      });
+    }
+    const pin = $("btn-pin-widget");
+    if (pin) pin.addEventListener("click", () => {
+      scheduleNativeSync();
+      if (!nativeCall("requestPinWidget")) showToast(t("ਹੋਮ ਸਕ੍ਰੀਨ ਦਬਾ ਕੇ ਰੱਖੋ → Widgets ਤੋਂ ਜੋੜੋ", "Long-press the home screen → Widgets to add it"));
+    });
+    onSwitch("sw-ics-full", () => { icsFull = !icsFull; renderSettings(); });
+    $("btn-gcal").addEventListener("click", () => openExternal(googleSubscribeUrl(calUrl)));
+    $("btn-ics-download").addEventListener("click", () => openExternal(calUrl));
+    $("btn-ics-copy").addEventListener("click", () => copyText(calUrl, t("ਕੈਲੰਡਰ ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ", "Calendar link copied")));
+    $("btn-backup-save").addEventListener("click", saveBackupFile);
+    $("btn-backup-copy").addEventListener("click", () => copyText(JSON.stringify(buildBackupObject()), t("ਬੈਕਅੱਪ ਕਾਪੀ ਹੋ ਗਿਆ — ਕਿਤੇ ਸੰਭਾਲ ਕੇ ਰੱਖੋ", "Backup copied — keep it somewhere safe")));
+    $("btn-backup-pick").addEventListener("click", pickBackupFile);
+    $("btn-backup-paste").addEventListener("click", () => {
+      const v = $("backup-paste").value;
+      if (!v.trim()) { showToast(t("ਪਹਿਲਾਂ ਬੈਕਅੱਪ ਲਿਖਤ ਪੇਸਟ ਕਰੋ", "Paste the backup text first")); return; }
+      if (applyBackupText(v)) $("backup-paste").value = "";
+    });
+    if (live) {
+      onSwitch("sw-live", () => { nativeCall("setLiveUpdateEnabled", !(live.enabled !== false)); renderSettings(); });
+      $("btn-live-check").addEventListener("click", () => {
+        showToast(t("ਚੈੱਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...", "Checking..."));
+        nativeCall("checkLiveUpdateNow");
+      });
+    }
+  }
+
+  $("btn-hukamnama").addEventListener("click", () => openExternal(HUKAMNAMA_URL));
+  $("drawer-hukam").addEventListener("click", () => { closeDrawer(); openExternal(HUKAMNAMA_URL); });
+  $("btn-jantri").addEventListener("click", () => printJantri(state.festYear));
 
   // === Keep "today" correct when the app stays open (or in the background) past midnight ===
   function refreshTodayIfChanged() {
@@ -5069,6 +6663,7 @@
     if (state.festYear === oldY) state.festYear = y;
     if (!shareState.open) { shareState.y = y; shareState.m = m; shareState.d = d; }
     renderAll();
+    scheduleNativeSync();
     return true;
   }
   window.__onAppResume = refreshTodayIfChanged;
@@ -5079,10 +6674,14 @@
 
   // Read before applyTheme() saves anything, so a brand-new install can be told apart from an update
   const isFirstRun = [STORAGE_KEY, THEME_KEY, LANG_KEY, GLOW_THEME_KEY, LAST_SEEN_VER_KEY].every(k => safeGet(k) === null);
+  applyTextSize();
   applyTheme();
   renderAll();
   checkAppUpdateModal(isFirstRun);
   setTimeout(() => checkForAppUpdate(false), 1200);
+  scheduleNativeSync();
+  // Tells the Android app this page started fine (a broken Live Update would be rolled back)
+  nativeCall("webReady", APP_BUILD);
 })();
 </script>
 </body>

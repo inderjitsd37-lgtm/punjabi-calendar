@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Punjabi Calendar</string>
+    <string name="widget_desc">ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਤੇ ਅਗਲਾ ਗੁਰਪੁਰਬ · Today\'s Desi date and the next Gurpurab</string>
 </resources>

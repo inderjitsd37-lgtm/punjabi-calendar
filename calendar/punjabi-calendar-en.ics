@@ -1,0 +1,5170 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//japnoordev//Punjabi Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Punjabi Calendar (Nanakshahi)
+X-WR-CALDESC:Gurpurabs\, Punjabi festivals and Sangrand — Punjabi Calenda
+ r by japnoordev
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:20250106-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250106
+DTEND;VALUE=DATE:20250107
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 23 Poh 556 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250113
+DTEND;VALUE=DATE:20250114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n30 P
+ oh 556 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250114
+DTEND;VALUE=DATE:20250115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 556) · Sankranti: 8:4
+ 6 AM IST\n1 Magh 556 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250114
+DTEND;VALUE=DATE:20250115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 556 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250201
+DTEND;VALUE=DATE:20250202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 556 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250202-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250202
+DTEND;VALUE=DATE:20250203
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n2
+ 0 Magh 556 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250212-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250212
+DTEND;VALUE=DATE:20250213
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 556) · Sankranti: 9
+ :45 PM IST\n1 Phagan 556 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250226-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250226
+DTEND;VALUE=DATE:20250227
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n15 Phagan 556 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250313-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250313
+DTEND;VALUE=DATE:20250314
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n30 Phagan 556
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250314
+DTEND;VALUE=DATE:20250315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 557) · Sankranti: 6:3
+ 6 PM IST\n1 Chet 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250314
+DTEND;VALUE=DATE:20250315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250314-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250314
+DTEND;VALUE=DATE:20250315
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n1 Chet 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250314-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250314
+DTEND;VALUE=DATE:20250315
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n1 Chet 5
+ 57 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250413-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250413
+DTEND;VALUE=DATE:20250414
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 557) · Sankranti: 
+ 3:05 AM IST (pre-dawn\, 14 Apr)\n1 Vaisakh 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250413-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250413
+DTEND;VALUE=DATE:20250414
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250417-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250417
+DTEND;VALUE=DATE:20250418
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250418-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250418
+DTEND;VALUE=DATE:20250419
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n6
+  Vaisakh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250420-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250420
+DTEND;VALUE=DATE:20250421
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n8 Va
+ isakh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250511-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250511
+DTEND;VALUE=DATE:20250512
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n29 Va
+ isakh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250514-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250514
+DTEND;VALUE=DATE:20250515
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 557) · Sankranti: 11:
+ 55 PM IST\n1 Jeth 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250530-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250530
+DTEND;VALUE=DATE:20250531
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n17 Jeth 
+ 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250615
+DTEND;VALUE=DATE:20250616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 557) · Sankranti: 6:2
+ 9 AM IST\n1 Harh 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250617-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250617
+DTEND;VALUE=DATE:20250618
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n3 Harh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250716
+DTEND;VALUE=DATE:20250717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 557) · Sankranti: 5:
+ 21 PM IST\n1 Sawan 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250718-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250718
+DTEND;VALUE=DATE:20250719
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n3 Sawan 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250727-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250727
+DTEND;VALUE=DATE:20250728
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n12 Sawan 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250809-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250809
+DTEND;VALUE=DATE:20250810
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n25 
+ Sawan 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250815-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250815
+DTEND;VALUE=DATE:20250816
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n31 Sawan 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250816-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250816
+DTEND;VALUE=DATE:20250817
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 557) · Sankranti: 1
+ :45 AM IST (pre-dawn\, 17 Aug)\n1 Bhadon 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250824-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250824
+DTEND;VALUE=DATE:20250825
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n9 Bhadon 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20250916-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20250916
+DTEND;VALUE=DATE:20250917
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 557) · Sankranti: 1:4
+ 1 AM IST (pre-dawn\, 17 Sep)\n1 Assu 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251002-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251002
+DTEND;VALUE=DATE:20251003
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n17 Assu 557
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251008-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251008
+DTEND;VALUE=DATE:20251009
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n23 Ass
+ u 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251010-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251010
+DTEND;VALUE=DATE:20251011
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n25 Assu 55
+ 7 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251017
+DTEND;VALUE=DATE:20251018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 557) · Sankranti: 1:
+ 39 PM IST\n1 Katak 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251020-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251020
+DTEND;VALUE=DATE:20251021
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n4 Katak 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251023-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251023
+DTEND;VALUE=DATE:20251024
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n7 Kata
+ k 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251105-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251105
+DTEND;VALUE=DATE:20251106
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n20 Katak 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251116
+DTEND;VALUE=DATE:20251117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 557) · Sankranti: 1
+ :29 PM IST\n1 Maghar 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251125-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251125
+DTEND;VALUE=DATE:20251126
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n10 Ma
+ ghar 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251215-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251215
+DTEND;VALUE=DATE:20251216
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 557) · Sankranti: 4:08
+  AM IST (pre-dawn\, 16 Dec)\n1 Poh 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251222-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251222
+DTEND;VALUE=DATE:20251223
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251227-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251227
+DTEND;VALUE=DATE:20251228
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20251227-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20251227
+DTEND;VALUE=DATE:20251228
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 13 Poh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260113
+DTEND;VALUE=DATE:20260114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n30 P
+ oh 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260114
+DTEND;VALUE=DATE:20260115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 557) · Sankranti: 2:5
+ 3 PM IST\n1 Magh 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260114
+DTEND;VALUE=DATE:20260115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260123-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260123
+DTEND;VALUE=DATE:20260124
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n1
+ 0 Magh 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260212-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260212
+DTEND;VALUE=DATE:20260213
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 557) · Sankranti: 3
+ :52 AM IST (pre-dawn\, 13 Feb)\n1 Phagan 557 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260215-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260215
+DTEND;VALUE=DATE:20260216
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n4 Phagan 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260303-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n20 Phagan 557
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260304-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260304
+DTEND;VALUE=DATE:20260305
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n21 Phagan 557 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260304-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260304
+DTEND;VALUE=DATE:20260305
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n21 Phaga
+ n 557 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 558) · Sankranti: 12:
+ 43 AM IST (pre-dawn\, 15 Mar)\n1 Chet 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260407-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260407
+DTEND;VALUE=DATE:20260408
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n2
+ 5 Chet 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260409-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260410
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n27 C
+ het 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260414-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260414
+DTEND;VALUE=DATE:20260415
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 558) · Sankranti: 
+ 9:12 AM IST\n1 Vaisakh 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260414-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260414
+DTEND;VALUE=DATE:20260415
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260418-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260430-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260430
+DTEND;VALUE=DATE:20260501
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n17 Va
+ isakh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260515-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260516
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 558) · Sankranti: 6:0
+ 2 AM IST\n1 Jeth 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 558) · Sankranti: 12:
+ 36 PM IST\n1 Harh 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260618-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260619
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n4 Harh 5
+ 58 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260706-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260706
+DTEND;VALUE=DATE:20260707
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n22 Harh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260716
+DTEND;VALUE=DATE:20260717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 558) · Sankranti: 11
+ :27 PM IST\n1 Sawan 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260806-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260806
+DTEND;VALUE=DATE:20260807
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n22 Sawan 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260815-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n31 Sawan 558 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260817-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260817
+DTEND;VALUE=DATE:20260818
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 558) · Sankranti: 7
+ :51 AM IST\n1 Bhadon 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260828-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n12 
+ Bhadon 558 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260904-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n19 Bhadon 558 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260912-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n27 Bhadon 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260917-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260917
+DTEND;VALUE=DATE:20260918
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 558) · Sankranti: 7:4
+ 8 AM IST\n1 Assu 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 558) · Sankranti: 7:
+ 46 PM IST\n1 Katak 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261020-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n4 Katak 558
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261027-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261028
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n11 Kat
+ ak 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261029-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n13 Katak 5
+ 58 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261108-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261109
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n23 Katak 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261111-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n26 Kat
+ ak 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 558) · Sankranti: 7
+ :36 PM IST\n1 Maghar 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261124-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n9 Maghar 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261214-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n29 Ma
+ ghar 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261216-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 558) · Sankranti: 10:1
+ 6 AM IST\n1 Poh 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261223-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n29 P
+ oh 558 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 558) · Sankranti: 9:0
+ 0 PM IST\n1 Magh 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 2 Magh 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 558 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n2
+ 9 Magh 558 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 558) · Sankranti: 9
+ :59 AM IST\n1 Phagan 558 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270306-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n22 Phagan 558 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270315-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 559) · Sankranti: 6:5
+ 1 AM IST\n1 Chet 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270315-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270321-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n7 Chet 559 Na
+ nakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270322-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n8 Chet 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270322-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n8 Chet 5
+ 59 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270414-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 559) · Sankranti: 
+ 3:19 PM IST\n1 Vaisakh 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270414-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270418-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270425-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n1
+ 2 Vaisakh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270428-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n15 V
+ aisakh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270515-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 559) · Sankranti: 12:
+ 09 PM IST\n1 Jeth 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270519-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n5 Jet
+ h 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270608-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n25 Jeth 
+ 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 559) · Sankranti: 6:4
+ 3 PM IST\n1 Harh 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270625-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n11 Harh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270717-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 559) · Sankranti: 5:
+ 34 AM IST\n1 Sawan 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270727-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n11 Sawan 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270804-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270804
+DTEND;VALUE=DATE:20270805
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n19 Sawan 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270817-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 559) · Sankranti: 1
+ :58 PM IST\n1 Bhadon 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270817-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n1 B
+ hadon 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270824-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n8 Bhadon 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270901-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n16 Bhadon 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270917-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 559) · Sankranti: 1:5
+ 5 PM IST\n1 Assu 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271009-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n23 Assu 559
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 559) · Sankranti: 1:
+ 54 AM IST (pre-dawn\, 18 Oct)\n1 Katak 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271017-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n1 Kata
+ k 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271018-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n2 Katak 55
+ 9 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271029-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n13 Katak 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271031-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n15 Kat
+ ak 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271114-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n29 Katak 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 559) · Sankranti: 1
+ :43 AM IST (pre-dawn\, 17 Nov)\n1 Maghar 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271203-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n18 Ma
+ ghar 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271216-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 559) · Sankranti: 4:23
+  PM IST\n1 Poh 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271223-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20271228-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280104-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 20 Poh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280113
+DTEND;VALUE=DATE:20280114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n29 P
+ oh 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 559) · Sankranti: 3:0
+ 8 AM IST (pre-dawn\, 15 Jan)\n1 Magh 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280131-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n1
+ 8 Magh 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280201
+DTEND;VALUE=DATE:20280202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280213-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280213
+DTEND;VALUE=DATE:20280214
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 559) · Sankranti: 4
+ :07 PM IST\n1 Phagan 559 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280223-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280223
+DTEND;VALUE=DATE:20280224
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n11 Phagan 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280310-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280310
+DTEND;VALUE=DATE:20280311
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n27 Phagan 559
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280311-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280311
+DTEND;VALUE=DATE:20280312
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n28 Phagan 559 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280311-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280311
+DTEND;VALUE=DATE:20280312
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n28 Phaga
+ n 559 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 560) · Sankranti: 12:
+ 59 PM IST\n1 Chet 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280413-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280413
+DTEND;VALUE=DATE:20280414
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 560) · Sankranti: 
+ 9:27 PM IST\n1 Vaisakh 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280413-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280413
+DTEND;VALUE=DATE:20280414
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280414-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n2
+  Vaisakh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280416-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280416
+DTEND;VALUE=DATE:20280417
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n4 Va
+ isakh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280417-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280507-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280507
+DTEND;VALUE=DATE:20280508
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n25 Va
+ isakh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280514-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280514
+DTEND;VALUE=DATE:20280515
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 560) · Sankranti: 6:1
+ 7 PM IST\n1 Jeth 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280528-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280528
+DTEND;VALUE=DATE:20280529
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n15 Jeth 
+ 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280613-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280613
+DTEND;VALUE=DATE:20280614
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n31 Jeth 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280614-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280614
+DTEND;VALUE=DATE:20280615
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 560) · Sankranti: 12:
+ 51 AM IST (pre-dawn\, 15 Jun)\n1 Harh 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280715-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280715
+DTEND;VALUE=DATE:20280716
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n32 Harh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280716
+DTEND;VALUE=DATE:20280717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 560) · Sankranti: 11
+ :42 AM IST\n1 Sawan 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280724-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280724
+DTEND;VALUE=DATE:20280725
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n9 Sawan 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280805-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280805
+DTEND;VALUE=DATE:20280806
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n21 
+ Sawan 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280813-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280813
+DTEND;VALUE=DATE:20280814
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n29 Sawan 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280816-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280816
+DTEND;VALUE=DATE:20280817
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 560) · Sankranti: 8
+ :06 PM IST\n1 Bhadon 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280821-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280821
+DTEND;VALUE=DATE:20280822
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n6 Bhadon 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280916-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280916
+DTEND;VALUE=DATE:20280917
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 560) · Sankranti: 8:0
+ 3 PM IST\n1 Assu 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20280927-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20280927
+DTEND;VALUE=DATE:20280928
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n12 Assu 560
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281005-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281005
+DTEND;VALUE=DATE:20281006
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n20 Ass
+ u 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281007-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281007
+DTEND;VALUE=DATE:20281008
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n22 Assu 56
+ 0 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281017
+DTEND;VALUE=DATE:20281018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 560) · Sankranti: 8:
+ 02 AM IST\n1 Katak 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281017-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281017
+DTEND;VALUE=DATE:20281018
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n1 Katak 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281019-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281019
+DTEND;VALUE=DATE:20281020
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n3 Kata
+ k 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281102-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281102
+DTEND;VALUE=DATE:20281103
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n17 Katak 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281116
+DTEND;VALUE=DATE:20281117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 560) · Sankranti: 7
+ :51 AM IST\n1 Maghar 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281121-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281121
+DTEND;VALUE=DATE:20281122
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n6 Mag
+ har 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281215-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281215
+DTEND;VALUE=DATE:20281216
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 560) · Sankranti: 10:3
+ 2 PM IST\n1 Poh 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281222-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281222
+DTEND;VALUE=DATE:20281223
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281223-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281223
+DTEND;VALUE=DATE:20281224
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 9 Poh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20281227-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20281227
+DTEND;VALUE=DATE:20281228
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290113
+DTEND;VALUE=DATE:20290114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n30 P
+ oh 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290114
+DTEND;VALUE=DATE:20290115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 560) · Sankranti: 9:1
+ 6 AM IST\n1 Magh 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290114
+DTEND;VALUE=DATE:20290115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290119-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290119
+DTEND;VALUE=DATE:20290120
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n6
+  Magh 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290201
+DTEND;VALUE=DATE:20290202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290211-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290211
+DTEND;VALUE=DATE:20290212
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n29 Magh 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290212-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290212
+DTEND;VALUE=DATE:20290213
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 560) · Sankranti: 1
+ 0:15 PM IST\n1 Phagan 560 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290228-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290228
+DTEND;VALUE=DATE:20290301
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n17 Phagan 560
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290301-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290301
+DTEND;VALUE=DATE:20290302
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n18 Phagan 560 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290301-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290301
+DTEND;VALUE=DATE:20290302
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n18 Phaga
+ n 560 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290314
+DTEND;VALUE=DATE:20290315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 561) · Sankranti: 7:0
+ 7 PM IST\n1 Chet 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290314
+DTEND;VALUE=DATE:20290315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290413-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290413
+DTEND;VALUE=DATE:20290414
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 561) · Sankranti: 
+ 3:35 AM IST (pre-dawn\, 14 Apr)\n1 Vaisakh 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290413-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290413
+DTEND;VALUE=DATE:20290414
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290417-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290417
+DTEND;VALUE=DATE:20290418
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290502-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290502
+DTEND;VALUE=DATE:20290503
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n2
+ 0 Vaisakh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290504-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290504
+DTEND;VALUE=DATE:20290505
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n22 V
+ aisakh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290514-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290514
+DTEND;VALUE=DATE:20290515
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 561) · Sankranti: 12:
+ 25 AM IST (pre-dawn\, 15 May)\n1 Jeth 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290526-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290526
+DTEND;VALUE=DATE:20290527
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n13 Je
+ th 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290615
+DTEND;VALUE=DATE:20290616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 561) · Sankranti: 6:5
+ 9 AM IST\n1 Harh 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290616-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290616
+DTEND;VALUE=DATE:20290617
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n2 Harh 5
+ 61 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290702-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290702
+DTEND;VALUE=DATE:20290703
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n18 Harh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290716
+DTEND;VALUE=DATE:20290717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 561) · Sankranti: 5:
+ 51 PM IST\n1 Sawan 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290802-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290802
+DTEND;VALUE=DATE:20290803
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n18 Sawan 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290812-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290812
+DTEND;VALUE=DATE:20290813
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n28 Sawan 561 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290816-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290816
+DTEND;VALUE=DATE:20290817
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 561) · Sankranti: 2
+ :15 AM IST (pre-dawn\, 17 Aug)\n1 Bhadon 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290824-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290824
+DTEND;VALUE=DATE:20290825
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n9 B
+ hadon 561 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290831-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290831
+DTEND;VALUE=DATE:20290901
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n16 Bhadon 561 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290909-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290909
+DTEND;VALUE=DATE:20290910
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n25 Bhadon 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20290916-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20290916
+DTEND;VALUE=DATE:20290917
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 561) · Sankranti: 2:1
+ 2 AM IST (pre-dawn\, 17 Sep)\n1 Assu 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291016-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291016
+DTEND;VALUE=DATE:20291017
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n31 Assu 561
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291017
+DTEND;VALUE=DATE:20291018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 561) · Sankranti: 2:
+ 11 PM IST\n1 Katak 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291024-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291024
+DTEND;VALUE=DATE:20291025
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n8 Kata
+ k 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291026-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291026
+DTEND;VALUE=DATE:20291027
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n10 Katak 5
+ 61 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291105-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291105
+DTEND;VALUE=DATE:20291106
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n20 Katak 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291107-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291107
+DTEND;VALUE=DATE:20291108
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n22 Kat
+ ak 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291116
+DTEND;VALUE=DATE:20291117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 561) · Sankranti: 2
+ :00 PM IST\n1 Maghar 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291120-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291120
+DTEND;VALUE=DATE:20291121
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n5 Maghar 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291210-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291210
+DTEND;VALUE=DATE:20291211
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n25 Ma
+ ghar 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291215-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291215
+DTEND;VALUE=DATE:20291216
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 561) · Sankranti: 4:41
+  AM IST (pre-dawn\, 16 Dec)\n1 Poh 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291222-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291222
+DTEND;VALUE=DATE:20291223
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20291227-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20291227
+DTEND;VALUE=DATE:20291228
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300110-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300110
+DTEND;VALUE=DATE:20300111
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 27 Poh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300113
+DTEND;VALUE=DATE:20300114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n30 P
+ oh 561 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300114
+DTEND;VALUE=DATE:20300115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 561) · Sankranti: 3:2
+ 6 PM IST\n1 Magh 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300114
+DTEND;VALUE=DATE:20300115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300201
+DTEND;VALUE=DATE:20300202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 561 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300207-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300207
+DTEND;VALUE=DATE:20300208
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n2
+ 5 Magh 561 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300212-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300212
+DTEND;VALUE=DATE:20300213
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 561) · Sankranti: 4
+ :25 AM IST (pre-dawn\, 13 Feb)\n1 Phagan 561 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300302-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300302
+DTEND;VALUE=DATE:20300303
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n19 Phagan 561 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300314
+DTEND;VALUE=DATE:20300315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 562) · Sankranti: 1:1
+ 6 AM IST (pre-dawn\, 15 Mar)\n1 Chet 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300314
+DTEND;VALUE=DATE:20300315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300319-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300319
+DTEND;VALUE=DATE:20300320
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n6 Chet 562 Na
+ nakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300320-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300320
+DTEND;VALUE=DATE:20300321
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n7 Chet 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300320-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300320
+DTEND;VALUE=DATE:20300321
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n7 Chet 5
+ 62 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300414-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300414
+DTEND;VALUE=DATE:20300415
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 562) · Sankranti: 
+ 9:44 AM IST\n1 Vaisakh 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300414-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300414
+DTEND;VALUE=DATE:20300415
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300418-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300418
+DTEND;VALUE=DATE:20300419
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300422-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300422
+DTEND;VALUE=DATE:20300423
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n9
+  Vaisakh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300424-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300424
+DTEND;VALUE=DATE:20300425
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n11 V
+ aisakh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300515-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300515
+DTEND;VALUE=DATE:20300516
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 562) · Sankranti: 6:3
+ 4 AM IST\n1 Jeth 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300516-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300516
+DTEND;VALUE=DATE:20300517
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n2 Jet
+ h 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300605-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300605
+DTEND;VALUE=DATE:20300606
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n22 Jeth 
+ 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300615
+DTEND;VALUE=DATE:20300616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 562) · Sankranti: 1:0
+ 8 PM IST\n1 Harh 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300621-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300621
+DTEND;VALUE=DATE:20300622
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n7 Harh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300716
+DTEND;VALUE=DATE:20300717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 562) · Sankranti: 12
+ :00 AM IST (pre-dawn\, 17 Jul)\n1 Sawan 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300722-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300722
+DTEND;VALUE=DATE:20300723
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n7 Sawan 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300802-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300802
+DTEND;VALUE=DATE:20300803
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n18 Sawan 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300813-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300813
+DTEND;VALUE=DATE:20300814
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n29 
+ Sawan 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300817-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300817
+DTEND;VALUE=DATE:20300818
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 562) · Sankranti: 8
+ :24 AM IST\n1 Bhadon 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300820-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300820
+DTEND;VALUE=DATE:20300821
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n4 Bhadon 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300829-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300829
+DTEND;VALUE=DATE:20300830
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n13 Bhadon 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20300917-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20300917
+DTEND;VALUE=DATE:20300918
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 562) · Sankranti: 8:2
+ 1 AM IST\n1 Assu 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301006-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301006
+DTEND;VALUE=DATE:20301007
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n20 Assu 562
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301013-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301013
+DTEND;VALUE=DATE:20301014
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n27 Ass
+ u 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301015-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301015
+DTEND;VALUE=DATE:20301016
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n29 Assu 56
+ 2 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301017
+DTEND;VALUE=DATE:20301018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 562) · Sankranti: 8:
+ 20 PM IST\n1 Katak 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301026-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301026
+DTEND;VALUE=DATE:20301027
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n10 Katak 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301028-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301028
+DTEND;VALUE=DATE:20301029
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n12 Kat
+ ak 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301109-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301109
+DTEND;VALUE=DATE:20301110
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n24 Katak 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301116
+DTEND;VALUE=DATE:20301117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 562) · Sankranti: 8
+ :10 PM IST\n1 Maghar 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301129-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301129
+DTEND;VALUE=DATE:20301130
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n14 Ma
+ ghar 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301216-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301216
+DTEND;VALUE=DATE:20301217
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 562) · Sankranti: 10:5
+ 1 AM IST\n1 Poh 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301223-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301223
+DTEND;VALUE=DATE:20301224
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301228-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301228
+DTEND;VALUE=DATE:20301229
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20301230-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20301230
+DTEND;VALUE=DATE:20301231
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 15 Poh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310113
+DTEND;VALUE=DATE:20310114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n29 P
+ oh 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310114
+DTEND;VALUE=DATE:20310115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 562) · Sankranti: 9:3
+ 5 PM IST\n1 Magh 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310114
+DTEND;VALUE=DATE:20310115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310127-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310127
+DTEND;VALUE=DATE:20310128
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n1
+ 4 Magh 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310201
+DTEND;VALUE=DATE:20310202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310213-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310213
+DTEND;VALUE=DATE:20310214
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 562) · Sankranti: 1
+ 0:35 AM IST\n1 Phagan 562 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310220-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310220
+DTEND;VALUE=DATE:20310221
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n8 Phagan 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310308-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310308
+DTEND;VALUE=DATE:20310309
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n24 Phagan 562
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310309-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310309
+DTEND;VALUE=DATE:20310310
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n25 Phagan 562 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310309-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310309
+DTEND;VALUE=DATE:20310310
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n25 Phaga
+ n 562 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310315-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310315
+DTEND;VALUE=DATE:20310316
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 563) · Sankranti: 7:2
+ 6 AM IST\n1 Chet 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310315-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310315
+DTEND;VALUE=DATE:20310316
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310412-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310412
+DTEND;VALUE=DATE:20310413
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n2
+ 9 Chet 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310414-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310414
+DTEND;VALUE=DATE:20310415
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 563) · Sankranti: 
+ 3:54 PM IST\n1 Vaisakh 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310414-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310414
+DTEND;VALUE=DATE:20310415
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310414-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310414
+DTEND;VALUE=DATE:20310415
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n1 Va
+ isakh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310418-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310418
+DTEND;VALUE=DATE:20310419
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310506-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310506
+DTEND;VALUE=DATE:20310507
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n23 Va
+ isakh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310515-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310515
+DTEND;VALUE=DATE:20310516
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 563) · Sankranti: 12:
+ 44 PM IST\n1 Jeth 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310525-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310525
+DTEND;VALUE=DATE:20310526
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n11 Jeth 
+ 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310610-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310610
+DTEND;VALUE=DATE:20310611
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n27 Jeth 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310615
+DTEND;VALUE=DATE:20310616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 563) · Sankranti: 7:1
+ 8 PM IST\n1 Harh 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310711-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310711
+DTEND;VALUE=DATE:20310712
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n27 Harh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310717-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310717
+DTEND;VALUE=DATE:20310718
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 563) · Sankranti: 6:
+ 10 AM IST\n1 Sawan 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310722-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310722
+DTEND;VALUE=DATE:20310723
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n6 Sawan 563 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310803-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310803
+DTEND;VALUE=DATE:20310804
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n18 
+ Sawan 563 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310809-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310809
+DTEND;VALUE=DATE:20310810
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n24 Sawan 563 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310817-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310817
+DTEND;VALUE=DATE:20310818
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 563) · Sankranti: 2
+ :34 PM IST\n1 Bhadon 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310917-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310917
+DTEND;VALUE=DATE:20310918
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 563) · Sankranti: 2:3
+ 1 PM IST\n1 Assu 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20310917-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20310917
+DTEND;VALUE=DATE:20310918
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n1 Assu 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311017
+DTEND;VALUE=DATE:20311018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 563) · Sankranti: 2:
+ 30 AM IST (pre-dawn\, 18 Oct)\n1 Katak 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311025-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311025
+DTEND;VALUE=DATE:20311026
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n9 Katak 563
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311101-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311101
+DTEND;VALUE=DATE:20311102
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n16 Kat
+ ak 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311102-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311102
+DTEND;VALUE=DATE:20311103
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n17 Katak 5
+ 63 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311114-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311114
+DTEND;VALUE=DATE:20311115
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n29 Katak 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311116
+DTEND;VALUE=DATE:20311117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 563) · Sankranti: 2
+ :21 AM IST (pre-dawn\, 17 Nov)\n1 Maghar 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311116-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311116
+DTEND;VALUE=DATE:20311117
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n1 Magh
+ ar 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311128-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311128
+DTEND;VALUE=DATE:20311129
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n13 Maghar 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311216-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311216
+DTEND;VALUE=DATE:20311217
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 563) · Sankranti: 5:01
+  PM IST\n1 Poh 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311218-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311218
+DTEND;VALUE=DATE:20311219
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n3 Poh
+  563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311223-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311223
+DTEND;VALUE=DATE:20311224
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20311228-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20311228
+DTEND;VALUE=DATE:20311229
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320113
+DTEND;VALUE=DATE:20320114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n29 P
+ oh 563 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320114
+DTEND;VALUE=DATE:20320115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 563) · Sankranti: 3:4
+ 6 AM IST (pre-dawn\, 15 Jan)\n1 Magh 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320114
+DTEND;VALUE=DATE:20320115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320118-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320118
+DTEND;VALUE=DATE:20320119
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 5 Magh 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320201
+DTEND;VALUE=DATE:20320202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 563 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320213-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320213
+DTEND;VALUE=DATE:20320214
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 563) · Sankranti: 4
+ :45 PM IST\n1 Phagan 563 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320215-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320215
+DTEND;VALUE=DATE:20320216
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n3
+  Phagan 563 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320310-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320310
+DTEND;VALUE=DATE:20320311
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n27 Phagan 563 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320314
+DTEND;VALUE=DATE:20320315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 564) · Sankranti: 1:3
+ 7 PM IST\n1 Chet 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320314
+DTEND;VALUE=DATE:20320315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320326-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320326
+DTEND;VALUE=DATE:20320327
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n13 Chet 564 N
+ anakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320327-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320327
+DTEND;VALUE=DATE:20320328
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n14 Chet 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320327-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320327
+DTEND;VALUE=DATE:20320328
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n14 Chet 
+ 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320413-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320413
+DTEND;VALUE=DATE:20320414
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 564) · Sankranti: 
+ 10:05 PM IST\n1 Vaisakh 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320413-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320413
+DTEND;VALUE=DATE:20320414
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320417-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320417
+DTEND;VALUE=DATE:20320418
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320430-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320430
+DTEND;VALUE=DATE:20320501
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n1
+ 8 Vaisakh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320502-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320502
+DTEND;VALUE=DATE:20320503
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n20 V
+ aisakh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320514-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320514
+DTEND;VALUE=DATE:20320515
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 564) · Sankranti: 6:5
+ 5 PM IST\n1 Jeth 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320524-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320524
+DTEND;VALUE=DATE:20320525
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n11 Je
+ th 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320612-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320612
+DTEND;VALUE=DATE:20320613
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n30 Jeth 
+ 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320614-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320614
+DTEND;VALUE=DATE:20320615
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 564) · Sankranti: 1:2
+ 9 AM IST (pre-dawn\, 15 Jun)\n1 Harh 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320628-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320628
+DTEND;VALUE=DATE:20320629
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n15 Harh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320716
+DTEND;VALUE=DATE:20320717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 564) · Sankranti: 12
+ :21 PM IST\n1 Sawan 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320729-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320729
+DTEND;VALUE=DATE:20320730
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n14 Sawan 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320809-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320809
+DTEND;VALUE=DATE:20320810
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n25 Sawan 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320816-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320816
+DTEND;VALUE=DATE:20320817
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 564) · Sankranti: 8
+ :45 PM IST\n1 Bhadon 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320821-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320821
+DTEND;VALUE=DATE:20320822
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n6 B
+ hadon 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320827-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320827
+DTEND;VALUE=DATE:20320828
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n12 Bhadon 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320905-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320905
+DTEND;VALUE=DATE:20320906
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n21 Bhadon 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20320916-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20320916
+DTEND;VALUE=DATE:20320917
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 564) · Sankranti: 8:4
+ 2 PM IST\n1 Assu 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321014-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321014
+DTEND;VALUE=DATE:20321015
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n29 Assu 564
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321017
+DTEND;VALUE=DATE:20321018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 564) · Sankranti: 8:
+ 41 AM IST\n1 Katak 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321020-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321020
+DTEND;VALUE=DATE:20321021
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n4 Kata
+ k 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321022-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321022
+DTEND;VALUE=DATE:20321023
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n6 Katak 56
+ 4 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321102-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321102
+DTEND;VALUE=DATE:20321103
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n17 Katak 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321105-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321105
+DTEND;VALUE=DATE:20321106
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n20 Kat
+ ak 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321116
+DTEND;VALUE=DATE:20321117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 564) · Sankranti: 8
+ :32 AM IST\n1 Maghar 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321117-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321117
+DTEND;VALUE=DATE:20321118
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n2 Maghar 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321207-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321207
+DTEND;VALUE=DATE:20321208
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n22 Ma
+ ghar 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321215-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321215
+DTEND;VALUE=DATE:20321216
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 564) · Sankranti: 11:1
+ 2 PM IST\n1 Poh 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321222-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321222
+DTEND;VALUE=DATE:20321223
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20321227-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20321227
+DTEND;VALUE=DATE:20321228
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330107-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330107
+DTEND;VALUE=DATE:20330108
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 24 Poh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330113
+DTEND;VALUE=DATE:20330114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n30 P
+ oh 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330114
+DTEND;VALUE=DATE:20330115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 564) · Sankranti: 9:5
+ 7 AM IST\n1 Magh 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330114
+DTEND;VALUE=DATE:20330115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330201
+DTEND;VALUE=DATE:20330202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 564 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330204-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330204
+DTEND;VALUE=DATE:20330205
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n2
+ 2 Magh 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330212-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330212
+DTEND;VALUE=DATE:20330213
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 564) · Sankranti: 1
+ 0:57 PM IST\n1 Phagan 564 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330227-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330227
+DTEND;VALUE=DATE:20330228
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n16 Phagan 564 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330314
+DTEND;VALUE=DATE:20330315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 565) · Sankranti: 7:4
+ 8 PM IST\n1 Chet 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330314
+DTEND;VALUE=DATE:20330315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330315-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330315
+DTEND;VALUE=DATE:20330316
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n2 Chet 565 Na
+ nakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330316-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330316
+DTEND;VALUE=DATE:20330317
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n3 Chet 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330316-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330316
+DTEND;VALUE=DATE:20330317
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n3 Chet 5
+ 65 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330413-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330413
+DTEND;VALUE=DATE:20330414
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 565) · Sankranti: 
+ 4:16 AM IST (pre-dawn\, 14 Apr)\n1 Vaisakh 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330413-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330413
+DTEND;VALUE=DATE:20330414
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330417-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330417
+DTEND;VALUE=DATE:20330418
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330420-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330420
+DTEND;VALUE=DATE:20330421
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n8
+  Vaisakh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330421-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330421
+DTEND;VALUE=DATE:20330422
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n9 Va
+ isakh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330513-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330513
+DTEND;VALUE=DATE:20330514
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n31 Va
+ isakh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330514-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330514
+DTEND;VALUE=DATE:20330515
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 565) · Sankranti: 1:0
+ 6 AM IST (pre-dawn\, 15 May)\n1 Jeth 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330601-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330601
+DTEND;VALUE=DATE:20330602
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n19 Jeth 
+ 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330615
+DTEND;VALUE=DATE:20330616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 565) · Sankranti: 7:4
+ 0 AM IST\n1 Harh 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330618-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330618
+DTEND;VALUE=DATE:20330619
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n4 Harh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330716
+DTEND;VALUE=DATE:20330717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 565) · Sankranti: 6:
+ 32 PM IST\n1 Sawan 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330719-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330719
+DTEND;VALUE=DATE:20330720
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n4 Sawan 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330729-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330729
+DTEND;VALUE=DATE:20330730
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n14 Sawan 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330810-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330810
+DTEND;VALUE=DATE:20330811
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n26 
+ Sawan 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330816-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330816
+DTEND;VALUE=DATE:20330817
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 565) · Sankranti: 2
+ :56 AM IST (pre-dawn\, 17 Aug)\n1 Bhadon 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330817-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330817
+DTEND;VALUE=DATE:20330818
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n2 Bhadon 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330825-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330825
+DTEND;VALUE=DATE:20330826
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n10 Bhadon 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20330916-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20330916
+DTEND;VALUE=DATE:20330917
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 565) · Sankranti: 2:5
+ 3 AM IST (pre-dawn\, 17 Sep)\n1 Assu 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331003-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331003
+DTEND;VALUE=DATE:20331004
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n18 Assu 565
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331010-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331010
+DTEND;VALUE=DATE:20331011
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n25 Ass
+ u 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331011-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331011
+DTEND;VALUE=DATE:20331012
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n26 Assu 56
+ 5 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331017
+DTEND;VALUE=DATE:20331018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 565) · Sankranti: 2:
+ 53 PM IST\n1 Katak 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331022-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331022
+DTEND;VALUE=DATE:20331023
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n6 Katak 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331025-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331025
+DTEND;VALUE=DATE:20331026
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n9 Kata
+ k 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331106-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331106
+DTEND;VALUE=DATE:20331107
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n21 Katak 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331116
+DTEND;VALUE=DATE:20331117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 565) · Sankranti: 2
+ :43 PM IST\n1 Maghar 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331127-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331127
+DTEND;VALUE=DATE:20331128
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n12 Ma
+ ghar 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331215-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331215
+DTEND;VALUE=DATE:20331216
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 565) · Sankranti: 5:24
+  AM IST (pre-dawn\, 16 Dec)\n1 Poh 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331222-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331222
+DTEND;VALUE=DATE:20331223
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331227-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331227
+DTEND;VALUE=DATE:20331228
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20331228-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20331228
+DTEND;VALUE=DATE:20331229
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 14 Poh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340113
+DTEND;VALUE=DATE:20340114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n30 P
+ oh 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340114
+DTEND;VALUE=DATE:20340115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 565) · Sankranti: 4:0
+ 9 PM IST\n1 Magh 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340114
+DTEND;VALUE=DATE:20340115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340124-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340124
+DTEND;VALUE=DATE:20340125
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n1
+ 1 Magh 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340201
+DTEND;VALUE=DATE:20340202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340212-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340212
+DTEND;VALUE=DATE:20340213
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 565) · Sankranti: 5
+ :08 AM IST (pre-dawn\, 13 Feb)\n1 Phagan 565 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340217-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340217
+DTEND;VALUE=DATE:20340218
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n6 Phagan 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340304-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340304
+DTEND;VALUE=DATE:20340305
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n21 Phagan 565
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340305-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340305
+DTEND;VALUE=DATE:20340306
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n22 Phagan 565 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340305-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340305
+DTEND;VALUE=DATE:20340306
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n22 Phaga
+ n 565 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340314-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340314
+DTEND;VALUE=DATE:20340315
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 566) · Sankranti: 2:0
+ 0 AM IST (pre-dawn\, 15 Mar)\n1 Chet 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340314-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340314
+DTEND;VALUE=DATE:20340315
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340409-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340409
+DTEND;VALUE=DATE:20340410
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n2
+ 7 Chet 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340411-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340411
+DTEND;VALUE=DATE:20340412
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n29 C
+ het 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340414-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340414
+DTEND;VALUE=DATE:20340415
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 566) · Sankranti: 
+ 10:28 AM IST\n1 Vaisakh 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340414-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340414
+DTEND;VALUE=DATE:20340415
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340418-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340418
+DTEND;VALUE=DATE:20340419
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340502-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340502
+DTEND;VALUE=DATE:20340503
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n19 Va
+ isakh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340515-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340515
+DTEND;VALUE=DATE:20340516
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 566) · Sankranti: 7:1
+ 8 AM IST\n1 Jeth 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340521-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340521
+DTEND;VALUE=DATE:20340522
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n7 Jeth 5
+ 66 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340608-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340608
+DTEND;VALUE=DATE:20340609
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n25 Jeth 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340615
+DTEND;VALUE=DATE:20340616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 566) · Sankranti: 1:5
+ 2 PM IST\n1 Harh 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340716-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340716
+DTEND;VALUE=DATE:20340717
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 566) · Sankranti: 12
+ :43 AM IST (pre-dawn\, 17 Jul)\n1 Sawan 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340807-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340807
+DTEND;VALUE=DATE:20340808
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n23 Sawan 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340817-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340817
+DTEND;VALUE=DATE:20340818
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 566) · Sankranti: 9
+ :07 AM IST\n1 Bhadon 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340817-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340817
+DTEND;VALUE=DATE:20340818
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n1 Bhadon 566 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340829-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340829
+DTEND;VALUE=DATE:20340830
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n13 
+ Bhadon 566 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340905-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340905
+DTEND;VALUE=DATE:20340906
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n20 Bhadon 566 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340913-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340913
+DTEND;VALUE=DATE:20340914
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n28 Bhadon 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20340917-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20340917
+DTEND;VALUE=DATE:20340918
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 566) · Sankranti: 9:0
+ 5 AM IST\n1 Assu 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341017
+DTEND;VALUE=DATE:20341018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 566) · Sankranti: 9:
+ 04 PM IST\n1 Katak 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341022-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341022
+DTEND;VALUE=DATE:20341023
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n6 Katak 566
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341029-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341029
+DTEND;VALUE=DATE:20341030
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n13 Kat
+ ak 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341030-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341030
+DTEND;VALUE=DATE:20341031
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n14 Katak 5
+ 66 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341110-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341110
+DTEND;VALUE=DATE:20341111
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n25 Katak 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341113-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341113
+DTEND;VALUE=DATE:20341114
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n28 Kat
+ ak 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341116
+DTEND;VALUE=DATE:20341117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 566) · Sankranti: 8
+ :54 PM IST\n1 Maghar 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341125-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341125
+DTEND;VALUE=DATE:20341126
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n10 Maghar 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341216-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341216
+DTEND;VALUE=DATE:20341217
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 566) · Sankranti: 11:3
+ 5 AM IST\n1 Poh 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341216-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341216
+DTEND;VALUE=DATE:20341217
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n1 Poh
+  566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341223-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341223
+DTEND;VALUE=DATE:20341224
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20341228-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20341228
+DTEND;VALUE=DATE:20341229
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350113-lohri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350113
+DTEND;VALUE=DATE:20350114
+SUMMARY:🔥 Lohri
+DESCRIPTION:Last day of Poh · Iconic Punjabi winter bonfire festival\n29 P
+ oh 566 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350114-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350114
+DTEND;VALUE=DATE:20350115
+SUMMARY:🌅 Sangrand · Magh
+DESCRIPTION:First day of Desi month Magh (Nanakshahi 566) · Sankranti: 10:
+ 20 PM IST\n1 Magh 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350114-maghi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350114
+DTEND;VALUE=DATE:20350115
+SUMMARY:⭐ Maghi (Chali Mukte)
+DESCRIPTION:Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)\n1 
+ Magh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350116-gp_gobindsingh@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350116
+DTEND;VALUE=DATE:20350117
+SUMMARY:⭐ Parkash Sri Guru Gobind Singh Ji
+DESCRIPTION:Birth anniversary of the 10th Guru\, Sri Guru Gobind Singh Ji\n
+ 3 Magh 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350201-gp_harrai@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350201
+DTEND;VALUE=DATE:20350202
+SUMMARY:⭐ Parkash Sri Guru Har Rai Ji
+DESCRIPTION:Birth anniversary of the 7th Guru\, Sri Guru Har Rai Ji\n19 Mag
+ h 566 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350212-basant_panchami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350212
+DTEND;VALUE=DATE:20350213
+SUMMARY:🌼 Basant Panchami
+DESCRIPTION:Punjabi festival of spring\, yellow attire\, and kite flying\n3
+ 0 Magh 566 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350213-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350213
+DTEND;VALUE=DATE:20350214
+SUMMARY:🌅 Sangrand · Phagan
+DESCRIPTION:First day of Desi month Phagan (Nanakshahi 566) · Sankranti: 1
+ 1:20 AM IST\n1 Phagan 566 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350308-maha_shivratri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350308
+DTEND;VALUE=DATE:20350309
+SUMMARY:🔱 Maha Shivratri
+DESCRIPTION:Sacred festival of Maha Shivratri\n24 Phagan 566 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350315-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350315
+DTEND;VALUE=DATE:20350316
+SUMMARY:🌅 Sangrand · Chet
+DESCRIPTION:First day of Desi month Chet (Nanakshahi 567) · Sankranti: 8:1
+ 1 AM IST\n1 Chet 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350315-nanakshahi_new_year@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350315
+DTEND;VALUE=DATE:20350316
+SUMMARY:⭐ Nanakshahi New Year (1 Chet)
+DESCRIPTION:First day of the Nanakshahi New Year\n1 Chet 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350323-holika_dahan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350323
+DTEND;VALUE=DATE:20350324
+SUMMARY:🔥 Holika Dahan
+DESCRIPTION:Bonfire evening on Phagan Puranmashi before Holi\n9 Chet 567 Na
+ nakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350324-holi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350324
+DTEND;VALUE=DATE:20350325
+SUMMARY:🎨 Holi
+DESCRIPTION:Festival of colours and joy\n10 Chet 567 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350324-hola_mohalla@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350324
+DTEND;VALUE=DATE:20350325
+SUMMARY:⚔️ Hola Mohalla
+DESCRIPTION:Sikh festival of martial spirit at Sri Anandpur Sahib\n10 Chet 
+ 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350414-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350414
+DTEND;VALUE=DATE:20350415
+SUMMARY:🌅 Sangrand · Vaisakh
+DESCRIPTION:First day of Desi month Vaisakh (Nanakshahi 567) · Sankranti: 
+ 4:39 PM IST\n1 Vaisakh 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350414-vaisakhi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350414
+DTEND;VALUE=DATE:20350415
+SUMMARY:🌾 Vaisakhi · Khalsa Sajna Divas
+DESCRIPTION:Creation of the Khalsa (1699) & Punjabi harvest festival\n1 Vai
+ sakh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350418-gp_angad@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350418
+DTEND;VALUE=DATE:20350419
+SUMMARY:⭐ Parkash Sri Guru Angad Dev Ji
+DESCRIPTION:Birth anniversary of the 2nd Guru\, Sri Guru Angad Dev Ji\n5 Va
+ isakh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350427-gp_teghbahadur_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350427
+DTEND;VALUE=DATE:20350428
+SUMMARY:⭐ Parkash Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Birth anniversary of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n1
+ 4 Vaisakh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350430-gp_arjan_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350430
+DTEND;VALUE=DATE:20350501
+SUMMARY:⭐ Parkash Sri Guru Arjan Dev Ji
+DESCRIPTION:Birth anniversary of the 5th Guru\, Sri Guru Arjan Dev Ji\n17 V
+ aisakh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350515-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350515
+DTEND;VALUE=DATE:20350516
+SUMMARY:🌅 Sangrand · Jeth
+DESCRIPTION:First day of Desi month Jeth (Nanakshahi 567) · Sankranti: 1:2
+ 9 PM IST\n1 Jeth 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350521-gp_amardas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350521
+DTEND;VALUE=DATE:20350522
+SUMMARY:⭐ Parkash Sri Guru Amar Das Ji
+DESCRIPTION:Birth anniversary of the 3rd Guru\, Sri Guru Amar Das Ji\n7 Jet
+ h 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350609-gp_arjan_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350609
+DTEND;VALUE=DATE:20350610
+SUMMARY:⭐ Shaheedi Sri Guru Arjan Dev Ji
+DESCRIPTION:Martyrdom day of the 5th Guru\, Sri Guru Arjan Dev Ji\n26 Jeth 
+ 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350615-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350615
+DTEND;VALUE=DATE:20350616
+SUMMARY:🌅 Sangrand · Harh
+DESCRIPTION:First day of Desi month Harh (Nanakshahi 567) · Sankranti: 8:0
+ 3 PM IST\n1 Harh 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350627-gp_hargobind@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350627
+DTEND;VALUE=DATE:20350628
+SUMMARY:⭐ Parkash Sri Guru Hargobind Sahib Ji
+DESCRIPTION:Birth anniversary of the 6th Guru\, Sri Guru Hargobind Sahib Ji
+ \n13 Harh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350717-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350717
+DTEND;VALUE=DATE:20350718
+SUMMARY:🌅 Sangrand · Sawan
+DESCRIPTION:First day of Desi month Sawan (Nanakshahi 567) · Sankranti: 6:
+ 54 AM IST\n1 Sawan 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350728-gp_harkrishan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350728
+DTEND;VALUE=DATE:20350729
+SUMMARY:⭐ Parkash Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:Birth anniversary of the 8th Guru\, Sri Guru Harkrishan Sahib J
+ i\n12 Sawan 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350806-teeyan@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350806
+DTEND;VALUE=DATE:20350807
+SUMMARY:🌿 Teeyan (Hariyali Teej)
+DESCRIPTION:Punjabi monsoon festival of swings\, Giddha\, and family gather
+ ings\n21 Sawan 567 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350817-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350817
+DTEND;VALUE=DATE:20350818
+SUMMARY:🌅 Sangrand · Bhadon
+DESCRIPTION:First day of Desi month Bhadon (Nanakshahi 567) · Sankranti: 3
+ :19 PM IST\n1 Bhadon 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350818-rakhri@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350818
+DTEND;VALUE=DATE:20350819
+SUMMARY:🧵 Rakhri (Raksha Bandhan)
+DESCRIPTION:Festival celebrating the bond between sisters and brothers\n2 B
+ hadon 567 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350826-janmashtami@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350826
+DTEND;VALUE=DATE:20350827
+SUMMARY:🦚 Janmashtami
+DESCRIPTION:Celebration of Krishna Janmashtami\n10 Bhadon 567 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350902-sggs_first_parkash@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350902
+DTEND;VALUE=DATE:20350903
+SUMMARY:⭐ First Parkash Sri Guru Granth Sahib Ji
+DESCRIPTION:First installation of Adi Granth at Sri Harmandir Sahib (1604)\
+ n17 Bhadon 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20350917-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20350917
+DTEND;VALUE=DATE:20350918
+SUMMARY:🌅 Sangrand · Assu
+DESCRIPTION:First day of Desi month Assu (Nanakshahi 567) · Sankranti: 3:1
+ 6 PM IST\n1 Assu 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351011-dussehra@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351011
+DTEND;VALUE=DATE:20351012
+SUMMARY:🏹 Dussehra (Vijayadashami)
+DESCRIPTION:Festival celebrating the victory of good over evil\n25 Assu 567
+  Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351017-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351017
+DTEND;VALUE=DATE:20351018
+SUMMARY:🌅 Sangrand · Katak
+DESCRIPTION:First day of Desi month Katak (Nanakshahi 567) · Sankranti: 3:
+ 15 AM IST (pre-dawn\, 18 Oct)\n1 Katak 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351018-gp_ramdas@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351018
+DTEND;VALUE=DATE:20351019
+SUMMARY:⭐ Parkash Sri Guru Ram Das Ji
+DESCRIPTION:Birth anniversary of the 4th Guru & founder of Amritsar\n2 Kata
+ k 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351020-karwa_chauth@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351020
+DTEND;VALUE=DATE:20351021
+SUMMARY:🌙 Karwa Chauth
+DESCRIPTION:Traditional Punjabi & North Indian fasting festival\n4 Katak 56
+ 7 Nanakshahi
+CATEGORIES:festival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351030-diwali@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351030
+DTEND;VALUE=DATE:20351031
+SUMMARY:🪔 Bandi Chhor Divas · Diwali
+DESCRIPTION:Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Light
+ s\n14 Katak 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351102-sggs_gurgaddi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351102
+DTEND;VALUE=DATE:20351103
+SUMMARY:⭐ Gurgaddi Divas Sri Guru Granth Sahib Ji
+DESCRIPTION:Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji\n17 Kat
+ ak 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351115-gp_nanak@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351115
+DTEND;VALUE=DATE:20351116
+SUMMARY:⭐ Parkash Sri Guru Nanak Dev Ji (Gurpurab)
+DESCRIPTION:Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji\
+ n30 Katak 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351116-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351116
+DTEND;VALUE=DATE:20351117
+SUMMARY:🌅 Sangrand · Maghar
+DESCRIPTION:First day of Desi month Maghar (Nanakshahi 567) · Sankranti: 3
+ :06 AM IST (pre-dawn\, 17 Nov)\n1 Maghar 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351205-gp_teghbahadur_shaheedi@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351205
+DTEND;VALUE=DATE:20351206
+SUMMARY:⭐ Shaheedi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:Martyrdom day of the 9th Guru\, Sri Guru Tegh Bahadur Ji\n20 Ma
+ ghar 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351216-sangrand@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351216
+DTEND;VALUE=DATE:20351217
+SUMMARY:🌅 Sangrand · Poh
+DESCRIPTION:First day of Desi month Poh (Nanakshahi 567) · Sankranti: 5:47
+  PM IST\n1 Poh 567 Nanakshahi
+CATEGORIES:sangrand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351223-shaheedi_vadde_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351223
+DTEND;VALUE=DATE:20351224
+SUMMARY:⭐ Shaheedi Vadde Sahibzade (Chamkaur Sahib)
+DESCRIPTION:Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)\
+ n8 Poh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20351228-shaheedi_chhote_sahibzade@punjabi-calendar.japnoordev
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20351228
+DTEND;VALUE=DATE:20351229
+SUMMARY:⭐ Shaheedi Chhote Sahibzade & Mata Gujri Ji
+DESCRIPTION:Martyrdom of Baba Zorawar Singh Ji\, Baba Fateh Singh Ji & Mata
+  Gujri Ji (13 Poh)\n13 Poh 567 Nanakshahi
+CATEGORIES:gurpurab
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

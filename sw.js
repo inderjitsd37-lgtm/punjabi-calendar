@@ -1,4 +1,4 @@
-const CACHE_NAME = "punjabi-calendar-v13-glossy";
+const CACHE_NAME = "punjabi-calendar-v14-features";
 const ASSETS = [
   "./",
   "./index.html",
@@ -39,8 +39,12 @@ self.addEventListener("fetch", (event) => {
   // app launch (the cache grew forever) — always go to the network for it instead.
   if (url.pathname.endsWith("/version.json")) return;
 
-  // All page navigations are served from the single cached index.html (works offline even with ?query).
-  const isPage = req.mode === "navigate";
+  // Calendar feeds (.ics) are downloads for other apps: always fresh from the network, never cached.
+  if (url.pathname.endsWith(".ics")) return;
+
+  // Page navigations are served from the single cached index.html (works offline even with ?query).
+  // Only the app page itself: other files opened directly must not be answered with the app page.
+  const isPage = req.mode === "navigate" && (url.pathname.endsWith("/") || url.pathname.endsWith(".html"));
   const cacheKey = isPage ? new URL("./index.html", self.registration.scope).href : req.url;
 
   // Stale-while-revalidate: answer from cache instantly, refresh the cache in the background.
