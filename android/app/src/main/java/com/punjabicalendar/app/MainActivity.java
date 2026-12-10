@@ -2,10 +2,17 @@ package com.punjabicalendar.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.Window;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
@@ -15,9 +22,14 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.json.JSONObject;
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Locale;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -48,6 +60,68 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---- Share-card image helpers (the WebView has no Web Share API and ignores blob downloads) ----
+
+    private static String safeFileName(String name) {
+        String clean = name == null ? "" : name.replaceAll("[^A-Za-z0-9._-]", "_");
+        if (clean.isEmpty() || clean.startsWith(".")) clean = "punjabi-calendar" + clean;
+        if (!clean.toLowerCase(Locale.ROOT).endsWith(".png")) clean += ".png";
+        return clean;
+    }
+
+    private File writeSharedPng(byte[] bytes, String fileName) throws IOException {
+        File dir = new File(getCacheDir(), ShareProvider.DIR_NAME);
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Cannot create share folder");
+        File[] old = dir.listFiles();
+        if (old != null) {
+            for (File f : old) {
+                //noinspection ResultOfMethodCallIgnored
+                f.delete(); // keep only the newest poster in the cache
+            }
+        }
+        File file = new File(dir, safeFileName(fileName));
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            out.write(bytes);
+        }
+        return file;
+    }
+
+    private void openShareSheet(Uri uri, String caption) {
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("image/png");
+        send.putExtra(Intent.EXTRA_STREAM, uri);
+        if (caption != null && !caption.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, caption);
+        send.setClipData(ClipData.newRawUri(null, uri));
+        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        Intent chooser = Intent.createChooser(send, "Share");
+        chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            startActivity(chooser);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void saveToGallery(byte[] bytes, String fileName) throws IOException {
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
+        values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+        values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/PunjabiCalendar");
+        values.put(MediaStore.Images.Media.IS_PENDING, 1);
+        ContentResolver resolver = getContentResolver();
+        Uri item = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (item == null) throw new IOException("Gallery insert failed");
+        try (OutputStream out = resolver.openOutputStream(item)) {
+            if (out == null) throw new IOException("No output stream");
+            out.write(bytes);
+        } catch (IOException e) {
+            resolver.delete(item, null, null);
+            throw e;
+        }
+        values.clear();
+        values.put(MediaStore.Images.Media.IS_PENDING, 0);
+        resolver.update(item, values, null, null);
+    }
+
     public class AndroidBridge {
         @JavascriptInterface
         public boolean isAndroidApk() {
@@ -64,6 +138,41 @@ public class MainActivity extends Activity {
                 } catch (Exception ignored) {
                 }
             });
+        }
+
+        @JavascriptInterface
+        public boolean sharePng(String base64Png, String fileName, String text) {
+            try {
+                byte[] bytes = Base64.decode(base64Png, Base64.DEFAULT);
+                File file = writeSharedPng(bytes, fileName);
+                final Uri uri = ShareProvider.uriFor(MainActivity.this, file.getName());
+                final String caption = text;
+                runOnUiThread(() -> openShareSheet(uri, caption));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Returns "saved" (Gallery, Android 10+), "shared" (share sheet fallback) or "error". */
+        @JavascriptInterface
+        public String savePng(String base64Png, String fileName) {
+            try {
+                byte[] bytes = Base64.decode(base64Png, Base64.DEFAULT);
+                String name = safeFileName(fileName);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    saveToGallery(bytes, name);
+                    return "saved";
+                }
+                // Android 9 and older need a storage permission to write into the Gallery,
+                // so offer the share sheet instead (Files, Drive, Gallery apps can save it).
+                File file = writeSharedPng(bytes, name);
+                final Uri uri = ShareProvider.uriFor(MainActivity.this, file.getName());
+                runOnUiThread(() -> openShareSheet(uri, null));
+                return "shared";
+            } catch (Exception e) {
+                return "error";
+            }
         }
 
         @JavascriptInterface
@@ -142,10 +251,21 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (webView == null) {
             super.onBackPressed();
+            return;
         }
+        // Let the page close an open popup / return to the Calendar tab first;
+        // only leave the app when there is nothing left to close.
+        webView.evaluateJavascript(
+            "(function(){try{return !!(window.__onAndroidBack && window.__onAndroidBack());}catch(e){return false;}})()",
+            value -> {
+                if ("true".equals(value)) return;
+                if (webView != null && webView.canGoBack()) {
+                    webView.goBack();
+                } else {
+                    super.onBackPressed();
+                }
+            });
     }
 }

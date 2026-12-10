@@ -1960,6 +1960,7 @@
   // === Storage ===
   const STORAGE_KEY = "punjabi_calendar_notes_v1";
   const THEME_KEY = "punjabi_calendar_theme_v1";
+  const LANG_KEY = "punjabi_calendar_lang_v1";
   let memoryNotes = {};
 
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch { return null; } }
@@ -2095,14 +2096,18 @@
     const jd = (lo + hi) / 2;
     const ist = jdeToISTParts(jd);
     const sun = amritsarSun(ist.y, ist.m, ist.d);
-    const obsDayNum = Math.floor(Date.UTC(ist.y, ist.m, ist.d - (jd < sun.srJD ? 1 : 0)) / 86400000);
+    const beforeSunrise = jd < sun.srJD;
+    const obsDayNum = Math.floor(Date.UTC(ist.y, ist.m, ist.d - (beforeSunrise ? 1 : 0)) / 86400000);
     const dt = new Date(obsDayNum * 86400000);
     return {
       dayNum: obsDayNum,
       y: dt.getUTCFullYear(),
       m: dt.getUTCMonth(),
       d: dt.getUTCDate(),
-      timeStr: ist.timeStr
+      timeStr: ist.timeStr,
+      // Sankranti fell after midnight but before sunrise, i.e. on the *next* calendar date.
+      // Shown next to the time so "3:05 AM" isn't misread as the early hours of the Sangrand day itself.
+      preDawn: beforeSunrise ? { d: ist.d, m: ist.m } : null
     };
   }
 
@@ -2292,15 +2297,17 @@
     const events = [];
     if (ns.nsDay === 1) {
       const dm = DESI_MONTHS[ns.nsMonthIdx];
-      const sangTime = getSamvatInfo(ns.nsYear).starts[ns.nsMonthIdx].timeStr;
+      const st = getSamvatInfo(ns.nsYear).starts[ns.nsMonthIdx];
+      const sangTimePa = st.timeStr + (st.preDawn ? ` (${st.preDawn.d} ${GREG_MONTHS[st.preDawn.m].shortPa} ਤੜਕੇ)` : "");
+      const sangTimeEn = st.timeStr + (st.preDawn ? ` (pre-dawn, ${st.preDawn.d} ${GREG_MONTHS[st.preDawn.m].shortEn})` : "");
       events.push({
         id: "sangrand",
         type: "sangrand",
         icon: "🌅",
         pa: `ਸੰਗਰਾਂਦ · ${dm.pa}`,
         en: `Sangrand · ${dm.en}`,
-        paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ · ਸੰਕ੍ਰਾਂਤੀ: ${sangTime}`,
-        enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear}) · Sankranti: ${sangTime}`
+        paDesc: `ਦੇਸੀ ਮਹੀਨਾ ${dm.pa} (ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}) ਦਾ ਪਹਿਲਾ ਦਿਨ · ਸੰਕ੍ਰਾਂਤੀ: ${sangTimePa}`,
+        enDesc: `First day of Desi month ${dm.en} (Nanakshahi ${ns.nsYear}) · Sankranti: ${sangTimeEn}`
       });
     }
     // Lohri is always the last day of Poh (the evening before Magh Sangrand / Maghi)
@@ -2339,14 +2346,20 @@
   }
 
   // === State ===
-  const now = new Date();
-  const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
-  const todayNS = gregorianToNanakshahi(todayY, todayM, todayD);
-  const dayOfYear = Math.floor((now - new Date(todayY, 0, 0)) / 86400000);
-  const nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
+  // "Today" values are `let` so they can be refreshed when the app is left open past midnight
+  // (see checkDayRollover below); previously they were frozen at the moment the app was opened.
+  let now, todayY, todayM, todayD, todayNS, dayOfYear, nextUp;
+  function computeToday() {
+    now = new Date();
+    todayY = now.getFullYear(); todayM = now.getMonth(); todayD = now.getDate();
+    todayNS = gregorianToNanakshahi(todayY, todayM, todayD);
+    dayOfYear = Math.floor((now - new Date(todayY, 0, 0)) / 86400000);
+    nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
+  }
+  computeToday();
 
   const state = {
-    lang: "pa",
+    lang: safeGet(LANG_KEY) === "en" ? "en" : "pa",
     theme: safeGet(THEME_KEY) || "light",
     tab: "cal",
     mode: "greg",
@@ -2409,9 +2422,10 @@
     $("jump-go").textContent = t("ਜਾਓ", "Go");
     $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
-      "ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v1.3.3) · ਡਿਵੈਲਪਰ: japnoordev",
-      "Punjabi Calendar v1.3.3 · Developed by japnoordev"
+      `ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v${APP_VERSION}) · ਡਿਵੈਲਪਰ: ${DEV_NAME}`,
+      `Punjabi Calendar v${APP_VERSION} · Developed by ${DEV_NAME}`
     );
+    document.documentElement.lang = state.lang;
 
     $("btn-lang-pa").classList.toggle("active", state.lang === "pa");
     $("btn-lang-en").classList.toggle("active", state.lang === "en");
@@ -2796,7 +2810,7 @@
     $("conv-g-day").value = state.convG.d; $("conv-g-yr").value = state.convG.y;
 
     $("conv-d-mon").innerHTML = DESI_MONTHS.map((m, i) => `<option value="${i}"${i === state.convD.m ? " selected" : ""}>${state.lang === "pa" ? m.pa : m.en}</option>`).join("");
-    const maxDD = nanakshahiMonthLength(state.convD.y, state.convD.m);
+    const maxDD = nanakshahiMonthLength(Math.max(432, Math.min(632, Number(state.convD.y) || todayNS.nsYear)), state.convD.m);
     $("conv-d-day").max = maxDD;
     if (state.convD.d > maxDD) state.convD.d = maxDD;
     $("conv-d-day").value = state.convD.d; $("conv-d-yr").value = state.convD.y;
@@ -2966,8 +2980,8 @@
     });
   }
 
-  const APP_VERSION = "1.3.3";
-  const APP_BUILD = "7";
+  const APP_VERSION = "1.3.4";
+  const APP_BUILD = "8";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -2977,6 +2991,20 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.3.4",
+      build: "8",
+      date: "Dec 2026",
+      titlePa: "ਬੱਗ ਫਿਕਸ: ਸ਼ੇਅਰ ਕਾਰਡ, Back ਬਟਨ ਤੇ ਹੋਰ",
+      titleEn: "Bug Fixes: Share Cards, Back Button & More",
+      changes: [
+        { ico: "🖼️", pa: "APK ਵਿੱਚ ਸ਼ੇਅਰ ਕਾਰਡ ਹੁਣ ਸਿੱਧਾ WhatsApp / ਸ਼ੇਅਰ ਮੀਨੂ ਖੋਲ੍ਹਦਾ ਹੈ ਅਤੇ 'PNG ਸੇਵ ਕਰੋ' ਪੋਸਟਰ ਨੂੰ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।", en: "In the Android app, Share Card now opens the share menu (WhatsApp etc.) and 'Save PNG' saves the poster to your Gallery." },
+        { ico: "⬅️", pa: "ਫ਼ੋਨ ਦਾ Back ਬਟਨ ਹੁਣ ਪਹਿਲਾਂ ਖੁੱਲ੍ਹਿਆ ਪੌਪਅੱਪ ਜਾਂ ਟੈਬ ਬੰਦ ਕਰਦਾ ਹੈ — ਐਪ ਇਕਦਮ ਬੰਦ ਨਹੀਂ ਹੁੰਦਾ।", en: "The phone's Back button now closes the open popup or tab first instead of exiting the app." },
+        { ico: "📅", pa: "ਐਪ ਖੁੱਲ੍ਹਾ ਰਹਿਣ 'ਤੇ ਅੱਧੀ ਰਾਤ ਤੋਂ ਬਾਅਦ 'ਅੱਜ' ਦੀ ਤਾਰੀਖ਼ ਆਪਣੇ-ਆਪ ਬਦਲ ਜਾਂਦੀ ਹੈ।", en: "'Today' now updates automatically after midnight if the app was left open." },
+        { ico: "🌐", pa: "ਤੁਹਾਡੀ ਚੁਣੀ ਭਾਸ਼ਾ (ਪੰਜਾਬੀ / English) ਹੁਣ ਯਾਦ ਰਹਿੰਦੀ ਹੈ।", en: "Your language choice (Punjabi / English) is now remembered." },
+        { ico: "🛠️", pa: "ਹੋਰ ਸੁਧਾਰ: ਸਵਾਈਪ ਬਨਾਮ ਸਕ੍ਰੋਲ, ਖ਼ਾਲੀ ਸਾਲ ਬਾਕਸ, ਸੰਗਰਾਂਦ ਸਮੇਂ ਨਾਲ ਤਾਰੀਖ਼, ਅਤੇ ਆਫ਼ਲਾਈਨ ਕੈਸ਼।", en: "Smaller fixes: swipe vs scroll, empty year box, date shown with pre-dawn Sankranti times, and offline cache." }
+      ]
+    },
     {
       version: "1.3.3",
       build: "7",
@@ -3167,14 +3195,18 @@
     renderJumpControls(); renderCalendar();
   }
 
-  let touchX = null;
+  let touchX = null, touchY = null;
   const swipeEl = $("cal-swipe-area");
-  swipeEl.addEventListener("touchstart", e => { if (e.touches.length === 1) touchX = e.touches[0].clientX; }, { passive: true });
+  swipeEl.addEventListener("touchstart", e => {
+    if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
+  }, { passive: true });
   swipeEl.addEventListener("touchend", e => {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 55) { if (dx < 0) goNextMonth(); else goPrevMonth(); }
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = touchY = null;
+    // Only a mostly-horizontal swipe changes the month; a diagonal page scroll no longer flips it by accident.
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) goNextMonth(); else goPrevMonth(); }
   }, { passive: true });
 
   // === Event Listeners ===
@@ -3192,8 +3224,9 @@
     applyTheme();
   });
 
-  $("btn-lang-pa").addEventListener("click", () => { state.lang = "pa"; renderAll(); });
-  $("btn-lang-en").addEventListener("click", () => { state.lang = "en"; renderAll(); });
+  function setLang(lang) { state.lang = lang; safeSet(LANG_KEY, lang); renderAll(); }
+  $("btn-lang-pa").addEventListener("click", () => setLang("pa"));
+  $("btn-lang-en").addEventListener("click", () => setLang("en"));
 
   $("ui-countdown").addEventListener("click", () => { if (nextUp) jumpToDate(nextUp.y, nextUp.m, nextUp.d); });
   $("btn-today").addEventListener("click", () => jumpToDate(todayY, todayM, todayD));
@@ -3260,8 +3293,9 @@
   $("btn-next").addEventListener("click", goNextMonth);
   $("btn-jump-toggle").addEventListener("click", () => { state.jumpOpen = !state.jumpOpen; renderJumpControls(); });
   $("jump-go").addEventListener("click", () => {
-    const m = Number($("jump-month").value), y = Number($("jump-year").value);
-    if (!Number.isFinite(y)) return;
+    const rawYear = $("jump-year").value.trim();
+    const m = Number($("jump-month").value), y = Number(rawYear);
+    if (!rawYear || !Number.isFinite(y)) return; // empty box used to jump to year 1900
     if (state.mode === "greg") { state.viewGregY = Math.max(1900, Math.min(2100, y)); state.viewGregM = m; }
     else { state.viewDesiY = Math.max(432, Math.min(632, y)); state.viewDesiM = m; }
     state.jumpOpen = false; renderJumpControls(); renderCalendar();
@@ -3281,7 +3315,7 @@
     state.convD.d = Number($("conv-d-day").value) || 1;
     state.convD.m = Number($("conv-d-mon").value) || 0;
     state.convD.y = Number($("conv-d-yr").value) || todayNS.nsYear;
-    $("conv-d-day").max = nanakshahiMonthLength(state.convD.y, state.convD.m);
+    $("conv-d-day").max = nanakshahiMonthLength(Math.max(432, Math.min(632, state.convD.y)), state.convD.m);
     updateConverterOutputs();
   };
   $("conv-d-day").addEventListener("input", onDesiConvChange);
@@ -4032,9 +4066,32 @@
     });
   }
 
+  // Android APK: the WebView has no Web Share API and silently ignores <a download> blob links,
+  // so "Share" and "Save PNG" did nothing there (while still showing a "saved" toast).
+  // When the native bridge is present we hand the PNG to Java instead.
+  function nativeBridgeHas(fn) {
+    try { return Boolean(window.AndroidApp && typeof window.AndroidApp[fn] === "function"); } catch { return false; }
+  }
+  function posterBase64() {
+    const url = shareCanvas.toDataURL("image/png");
+    return url.slice(url.indexOf(",") + 1);
+  }
+
   function downloadPosterPng(silent) {
     renderSharePosterCanvas();
     const fname = `punjabi-calendar-${dateKey(shareState.y, shareState.m, shareState.d)}.png`;
+    if (nativeBridgeHas("savePng")) {
+      let result = "error";
+      try { result = String(window.AndroidApp.savePng(posterBase64(), fname)); } catch {}
+      if (result === "saved") {
+        showToast(t("ਪੋਸਟਰ ਗੈਲਰੀ (Pictures/PunjabiCalendar) ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ! 🖼️", "Poster saved to Gallery (Pictures/PunjabiCalendar)! 🖼️"));
+      } else if (result === "shared") {
+        showToast(t("ਸੇਵ ਕਰਨ ਲਈ ਸ਼ੇਅਰ ਮੀਨੂ ਵਿੱਚੋਂ ਥਾਂ ਚੁਣੋ", "Pick where to save it from the share menu"));
+      } else {
+        showToast(t("ਪੋਸਟਰ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ", "Could not save the poster"));
+      }
+      return;
+    }
     canvasToPngBlob(shareCanvas).then((blob) => {
       const url = blob ? URL.createObjectURL(blob) : shareCanvas.toDataURL("image/png");
       const a = document.createElement("a");
@@ -4052,6 +4109,12 @@
     renderSharePosterCanvas();
     const fname = `punjabi-calendar-${dateKey(shareState.y, shareState.m, shareState.d)}.png`;
     const shareTxt = buildShareText(shareState.y, shareState.m, shareState.d);
+    if (nativeBridgeHas("sharePng")) {
+      let ok = false;
+      try { ok = Boolean(window.AndroidApp.sharePng(posterBase64(), fname, shareTxt)); } catch {}
+      if (!ok) showToast(t("ਸ਼ੇਅਰ ਮੀਨੂ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ", "Could not open the share menu"));
+      return;
+    }
     try {
       const blob = await canvasToPngBlob(shareCanvas);
       if (blob && typeof File !== "undefined" && navigator.share) {
@@ -4307,11 +4370,13 @@
     $("whatsnew-modal").classList.remove("open");
   }
 
-  function checkAppUpdateModal() {
+  function checkAppUpdateModal(isFirstRun) {
     const lastSeen = safeGet(LAST_SEEN_VER_KEY);
-    if (lastSeen !== APP_VERSION) {
-      setTimeout(() => openWhatsNewModal(false), 380);
-    }
+    if (lastSeen === APP_VERSION) return;
+    // A brand-new install has nothing "new" to compare against, so don't greet it with
+    // "What's New in This Update"; just remember the version for next time.
+    if (isFirstRun) { safeSet(LAST_SEEN_VER_KEY, APP_VERSION); return; }
+    setTimeout(() => openWhatsNewModal(false), 380);
   }
 
   // === In-App Auto Update Checker (Android APK + PWA) ===
@@ -4476,9 +4541,51 @@
     }
   });
 
+  // === Android hardware Back button (called from MainActivity.onBackPressed) ===
+  // Closes the top-most sheet / panel first, then returns to the Calendar tab, and only
+  // then lets Android leave the app. Previously Back always closed the whole app.
+  window.__onAndroidBack = () => {
+    const closers = [
+      ["update-modal", closeUpdateModal],
+      ["whatsnew-modal", closeWhatsNewModal],
+      ["event-dates-modal", closeEventDatesModal],
+      ["share-modal", closeShareModal]
+    ];
+    for (const [id, close] of closers) {
+      if ($(id).classList.contains("open")) { close(); return true; }
+    }
+    if (state.jumpOpen) { state.jumpOpen = false; renderJumpControls(); return true; }
+    if (state.tab !== "cal") { $("tab-cal").click(); return true; }
+    return false;
+  };
+
+  // === Keep "today" correct when the app stays open past midnight ===
+  // Installed apps (APK / PWA) are often resumed from the background days later.
+  function checkDayRollover() {
+    const n = new Date();
+    if (n.getFullYear() === todayY && n.getMonth() === todayM && n.getDate() === todayD) return;
+    const prevY = todayY, prevM = todayM, prevD = todayD, prevNS = todayNS;
+    const wasOnToday = state.selectedY === prevY && state.selectedM === prevM && state.selectedD === prevD;
+    const gregViewOnToday = state.viewGregY === prevY && state.viewGregM === prevM;
+    const desiViewOnToday = state.viewDesiY === prevNS.nsYear && state.viewDesiM === prevNS.nsMonthIdx;
+    computeToday();
+    if (wasOnToday) {
+      state.selectedY = todayY; state.selectedM = todayM; state.selectedD = todayD;
+      if (gregViewOnToday) { state.viewGregY = todayY; state.viewGregM = todayM; }
+      if (desiViewOnToday) { state.viewDesiY = todayNS.nsYear; state.viewDesiM = todayNS.nsMonthIdx; }
+    }
+    if (state.festYear === prevY) state.festYear = todayY;
+    renderAll();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDayRollover(); });
+  window.addEventListener("focus", checkDayRollover);
+  setInterval(checkDayRollover, 60 * 1000);
+
+  // Must be read before applyTheme() writes the theme key for the first time.
+  const isFirstRun = safeGet(THEME_KEY) === null && safeGet(STORAGE_KEY) === null && safeGet(LAST_SEEN_VER_KEY) === null;
   applyTheme();
   renderAll();
-  checkAppUpdateModal();
+  checkAppUpdateModal(isFirstRun);
   setTimeout(() => checkForAppUpdate(false), 1200);
 })();
 </script>

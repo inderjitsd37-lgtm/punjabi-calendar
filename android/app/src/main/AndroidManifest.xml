@@ -21,6 +21,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Serves share-card PNGs from the app cache to WhatsApp / other apps (read-only, per-share grant). -->
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
     </application>
 
 </manifest>
