@@ -2454,6 +2454,14 @@
 
   function dateKey(y, m, d) { return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`; }
   function parseDateKey(key) { const [y, m, d] = key.split("-").map(Number); return { y, m: m - 1, d }; }
+  // A real date in the app's range: "2026-02-30" or "2026-13-01" from an edited backup is rejected
+  function isValidDateKey(key) {
+    if (typeof key !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+    const { y, m, d } = parseDateKey(key);
+    if (y < 1900 || y > 2100) return false;
+    const dt = new Date(Date.UTC(y, m, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m && dt.getUTCDate() === d;
+  }
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
@@ -6063,7 +6071,8 @@
       if (!raw || typeof raw !== "object") return def;
       const out = {
         on: raw.on === true,
-        hour: Number.isInteger(raw.hour) && raw.hour >= 0 && raw.hour <= 23 ? raw.hour : def.hour,
+        // Same range as the time picker (4:00 AM – 10:30 PM), so the picker always shows the real time
+        hour: Number.isInteger(raw.hour) && raw.hour >= 4 && raw.hour <= 22 ? raw.hour : def.hour,
         min: raw.min === 30 ? 30 : 0,
         dayBefore: raw.dayBefore !== false,
         types: {}
@@ -6218,7 +6227,6 @@
       ? t(`ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ: ${where || "Download"}`, `Backup saved: ${where || "Downloads"}`)
       : t("ਬੈਕਅੱਪ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ — 'ਕਾਪੀ' ਵਰਤੋ", "Could not save the backup — use Copy instead"));
   };
-  const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
   function applyBackupText(text) {
     let data;
     try { data = JSON.parse(String(text || "").trim()); } catch { data = null; }
@@ -6228,7 +6236,7 @@
     }
     let added = 0;
     for (const [key, list] of Object.entries(data.notes)) {
-      if (!DATE_KEY_RE.test(key) || !Array.isArray(list)) continue;
+      if (!isValidDateKey(key) || !Array.isArray(list)) continue;
       for (const n of list) {
         const txt = n && typeof n.text === "string" ? n.text.trim().slice(0, 500) : "";
         if (!txt) continue;
@@ -6612,11 +6620,18 @@
       const ns = $("btn-notif-settings");
       if (ns) ns.addEventListener("click", () => nativeCall("openNotificationSettings"));
       $("btn-notif-test").addEventListener("click", () => {
+        if (nativeCall("areNotificationsEnabled") === false) {
+          // Android 13+: the permission question comes first; the test works on the next tap
+          nativeCall("requestNotificationPermission");
+          showToast(t("ਪਹਿਲਾਂ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਦੁਬਾਰਾ 'ਟੈਸਟ' ਦਬਾਓ", "Allow notifications first, then tap Test again"));
+          return;
+        }
         const p = buildNativePayload().days[dateKey(todayY, todayM, todayD)];
         const title = (p && p.nt) || L(t("🔔 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਟੈਸਟ", "🔔 Punjabi Calendar test"));
         const body = (p && (p.nb || p.d)) || "";
-        nativeCall("requestNotificationPermission");
-        nativeCall("showTestNotification", title, body);
+        if (nativeCall("showTestNotification", title, body) === false) {
+          showToast(t("ਟੈਸਟ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਨਹੀਂ ਦਿਖਾਈ ਜਾ ਸਕੀ — ਫ਼ੋਨ ਦੀਆਂ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਸੈਟਿੰਗਾਂ ਦੇਖੋ", "Could not show the test notification — check the phone's notification settings"));
+        }
       });
     }
     const pin = $("btn-pin-widget");
