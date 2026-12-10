@@ -1,5 +1,6 @@
 package com.punjabicalendar.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -7,7 +8,9 @@ import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -37,6 +40,75 @@ public class MainActivity extends Activity {
     private static final int MAX_HTTP_CHARS = 65536;
     private static final int MAX_IMAGE_BYTES = 10 * 1024 * 1024;
     private static final byte[] PNG_MAGIC = new byte[]{(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
+    private static final int REQ_WRITE_STORAGE = 4201;
+
+    // Poster waiting for the storage permission answer (Android 6-9 only)
+    private byte[] pendingSaveBytes;
+    private String pendingSaveName;
+
+    private byte[] decodeValidPng(String base64Png) {
+        if (base64Png == null || base64Png.length() > (MAX_IMAGE_BYTES * 4 / 3) + 256) {
+            throw new IllegalArgumentException("Image too large");
+        }
+        String pure = base64Png.contains(",")
+                ? base64Png.substring(base64Png.indexOf(",") + 1)
+                : base64Png;
+        byte[] bytes = Base64.decode(pure, Base64.DEFAULT);
+        if (!isValidPngBytes(bytes)) {
+            throw new IllegalArgumentException("Invalid PNG data");
+        }
+        return bytes;
+    }
+
+    private void notifySaveResult(final boolean ok, final String reason) {
+        runOnUiThread(() -> {
+            if (webView != null) {
+                webView.evaluateJavascript("window.__onNativeSaveResult && window.__onNativeSaveResult("
+                        + ok + ", " + JSONObject.quote(reason == null ? "" : reason) + ");", null);
+            }
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean writePngToGallery(byte[] bytes, String safeName) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.Images.Media.DISPLAY_NAME, safeName);
+                cv.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/PunjabiCalendar");
+                ContentResolver cr = getContentResolver();
+                Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                if (uri == null) return false;
+                try (OutputStream os = cr.openOutputStream(uri)) {
+                    if (os == null) throw new java.io.IOException("No output stream");
+                    os.write(bytes);
+                    os.flush();
+                    return true;
+                } catch (Exception e) {
+                    try {
+                        cr.delete(uri, null, null);
+                    } catch (Exception ignored) {
+                    }
+                    return false;
+                }
+            } else {
+                File picDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "PunjabiCalendar");
+                if (!picDir.exists() && !picDir.mkdirs()) return false;
+                File f = new File(picDir, safeName);
+                try (FileOutputStream fos = new FileOutputStream(f)) {
+                    fos.write(bytes);
+                    fos.flush();
+                }
+                // Make the poster show up in the Gallery right away on older Android
+                MediaScannerConnection.scanFile(getApplicationContext(),
+                        new String[]{f.getAbsolutePath()}, new String[]{"image/png"}, null);
+                return true;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
     private boolean isTrustedHttpsUrl(String rawUrl) {
         if (rawUrl == null || !rawUrl.startsWith("https://")) return false;
@@ -176,16 +248,7 @@ public class MainActivity extends Activity {
         public void shareImageToWhatsApp(final String base64Png, final String fileName, final String caption) {
             new Thread(() -> {
                 try {
-                    if (base64Png == null || base64Png.length() > (MAX_IMAGE_BYTES * 4 / 3) + 256) {
-                        throw new IllegalArgumentException("Image too large");
-                    }
-                    String pure = base64Png.contains(",")
-                            ? base64Png.substring(base64Png.indexOf(",") + 1)
-                            : base64Png;
-                    byte[] bytes = Base64.decode(pure, Base64.DEFAULT);
-                    if (!isValidPngBytes(bytes)) {
-                        throw new IllegalArgumentException("Invalid PNG data");
-                    }
+                    byte[] bytes = decodeValidPng(base64Png);
                     File dir = new File(getCacheDir(), "shared_cards");
                     if (!dir.exists()) dir.mkdirs();
                     cleanupOldSharedCards(dir);
@@ -245,54 +308,34 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void saveImagePng(final String base64Png, final String fileName) {
             new Thread(() -> {
-                boolean ok = false;
+                final byte[] bytes;
+                final String safeName;
                 try {
-                    if (base64Png == null || base64Png.length() > (MAX_IMAGE_BYTES * 4 / 3) + 256) {
-                        throw new IllegalArgumentException("Image too large");
-                    }
-                    String pure = base64Png.contains(",")
-                            ? base64Png.substring(base64Png.indexOf(",") + 1)
-                            : base64Png;
-                    byte[] bytes = Base64.decode(pure, Base64.DEFAULT);
-                    if (!isValidPngBytes(bytes)) {
-                        throw new IllegalArgumentException("Invalid PNG data");
-                    }
-                    String safeName = sanitizeFileName(fileName);
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        ContentValues cv = new ContentValues();
-                        cv.put(MediaStore.Images.Media.DISPLAY_NAME, safeName);
-                        cv.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
-                        cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/PunjabiCalendar");
-                        ContentResolver cr = getContentResolver();
-                        Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
-                        if (uri != null) {
-                            try (OutputStream os = cr.openOutputStream(uri)) {
-                                if (os != null) {
-                                    os.write(bytes);
-                                    os.flush();
-                                    ok = true;
-                                }
-                            }
-                        }
-                    } else {
-                        File picDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "PunjabiCalendar");
-                        if (!picDir.exists()) picDir.mkdirs();
-                        File f = new File(picDir, safeName);
-                        try (FileOutputStream fos = new FileOutputStream(f)) {
-                            fos.write(bytes);
-                            fos.flush();
-                            ok = true;
-                        }
-                    }
-                } catch (Exception ignored) {
+                    bytes = decodeValidPng(base64Png);
+                    safeName = sanitizeFileName(fileName);
+                } catch (Exception e) {
+                    notifySaveResult(false, "invalid");
+                    return;
                 }
-                final boolean saved = ok;
-                runOnUiThread(() -> {
-                    if (webView != null) {
-                        webView.evaluateJavascript("window.__onNativeSaveResult && window.__onNativeSaveResult(" + saved + ");", null);
+
+                // Android 6-9 need the storage permission at runtime before writing to Pictures/
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+                        && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                        && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    synchronized (MainActivity.this) {
+                        pendingSaveBytes = bytes;
+                        pendingSaveName = safeName;
                     }
-                });
+                    runOnUiThread(() -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_WRITE_STORAGE);
+                        }
+                    });
+                    return;
+                }
+
+                notifySaveResult(writePngToGallery(bytes, safeName), null);
             }).start();
         }
 
@@ -377,6 +420,37 @@ public class MainActivity extends Activity {
 
         webView.loadUrl("file:///android_asset/www/index.html");
         setContentView(webView);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Let the calendar move "today" forward if the app was left open past midnight
+        if (webView != null) {
+            webView.evaluateJavascript("window.__onAppResume && window.__onAppResume();", null);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_WRITE_STORAGE) return;
+        final byte[] bytes;
+        final String name;
+        synchronized (this) {
+            bytes = pendingSaveBytes;
+            name = pendingSaveName;
+            pendingSaveBytes = null;
+            pendingSaveName = null;
+        }
+        if (bytes == null || name == null) return;
+        boolean granted = grantResults != null && grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+        if (!granted) {
+            notifySaveResult(false, "permission");
+            return;
+        }
+        new Thread(() -> notifySaveResult(writePngToGallery(bytes, name), null)).start();
     }
 
     @Override

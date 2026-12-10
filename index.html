@@ -2678,11 +2678,12 @@
     }
   ];
 
+  // "Today" is refreshed by refreshTodayIfChanged() when the app is reopened after midnight
   const now = new Date();
-  const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
-  const todayNS = gregorianToNanakshahi(todayY, todayM, todayD);
-  const dayOfYear = Math.floor((now - new Date(todayY, 0, 0)) / 86400000);
-  const nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
+  let todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+  let todayNS = gregorianToNanakshahi(todayY, todayM, todayD);
+  let dayOfYear = Math.floor((now - new Date(todayY, 0, 0)) / 86400000);
+  let nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
 
   const savedLang = safeGet(LANG_KEY);
   const savedGlowTheme = safeGet(GLOW_THEME_KEY);
@@ -2784,7 +2785,7 @@
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
     });
 
-    const todayWd = WEEKDAYS[now.getDay()];
+    const todayWd = WEEKDAYS[new Date(todayY, todayM, todayD).getDay()];
     const dm = DESI_MONTHS[todayNS.nsMonthIdx];
     const gm = GREG_MONTHS[todayM];
     $("ui-today-desi").textContent = state.lang === "pa"
@@ -3342,7 +3343,9 @@
         { ico: "✨", pa: "ਬਿਲਕੁਲ ਨਵਾਂ Glossy Glass & Glow ਡਿਜ਼ਾਈਨ — 7 ਸ਼ਾਨਦਾਰ ਥੀਮਾਂ ਨਾਲ: Neon Night, Royal Gold, Aurora, Kesari Punjab, Rose Quartz, Ocean Sapphire ਅਤੇ Crystal Light।", en: "Brand-new Glossy Glass & Glow UI with 7 themes: Neon Night, Royal Gold, Aurora, Kesari Punjab, Rose Quartz, Ocean Sapphire & Crystal Light." },
         { ico: "☰", pa: "ਹੇਠਲੇ ਟੈਬਸ ਹੁਣ ਸਾਈਡ ਮੀਨੂ ਵਿੱਚ, ਸਟੈਪ-ਬਾਈ-ਸਟੈਪ Back ਨੈਵੀਗੇਸ਼ਨ ਅਤੇ ਸਿੱਧਾ WhatsApp ਪੋਸਟਰ ਸ਼ੇਅਰ।", en: "Slide-out Side Menu Drawer, step-by-step Back navigation, button-only month navigation & direct WhatsApp poster share." },
         { ico: "🌐", pa: "ਡਿਫ਼ਾਲਟ ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਦੇ ਨਾਲ English ਫ਼ੌਂਟਸ ਬਿਲਕੁਲ ਸਾਫ਼ ਤੇ ਸਪਸ਼ਟ ਕੀਤੇ ਅਤੇ ਹੋਮ ਸਕ੍ਰੀਨ ਨੂੰ ਹੋਰ ਸਾਫ਼-ਸੁਥਰਾ ਬਣਾਇਆ।", en: "Punjabi (Gurmukhi) default with crisp English typography and a cleaner home screen (Notes moved to the Side Menu)." },
-        { ico: "🎨", pa: "ਨਵਾਂ Themes & Glow ਟੈਬ — Glow Effect ਅਤੇ Animations ਨੂੰ ਆਪਣੀ ਪਸੰਦ ਅਨੁਸਾਰ On/Off ਕਰੋ।", en: "Dedicated Themes & Glow picker with live Glow Effect and Animation toggles." }
+        { ico: "🎨", pa: "ਨਵਾਂ Themes & Glow ਟੈਬ — Glow Effect ਅਤੇ Animations ਨੂੰ ਆਪਣੀ ਪਸੰਦ ਅਨੁਸਾਰ On/Off ਕਰੋ।", en: "Dedicated Themes & Glow picker with live Glow Effect and Animation toggles." },
+        { ico: "🔔", pa: "ਕੈਲੰਡਰ ਵਿੱਚ ਕਿਸੇ ਵੀ ਤਾਰੀਖ਼ 'ਤੇ ਟੈਪ ਕਰੋ — ਉਸ ਦਿਨ ਦੇ ਸੇਵ ਕੀਤੇ ਨੋਟਸ ਤੇ ਰੀਮਾਈਂਡਰ ਵੀ ਉੱਥੇ ਹੀ ਦਿਖਣਗੇ।", en: "Tap any date to see your saved notes & reminders for that day right inside the calendar." },
+        { ico: "🛡️", pa: "ਹੋਰ ਸੁਰੱਖਿਅਤ ਐਪ (ਸਿਰਫ਼ HTTPS ਤੇ ਭਰੋਸੇਯੋਗ ਅੱਪਡੇਟ ਲਿੰਕ) ਅਤੇ ਪੁਰਾਣੇ Android ਫ਼ੋਨਾਂ 'ਤੇ ਵੀ ਪੋਸਟਰ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਹੁੰਦਾ ਹੈ।", en: "Safer app (HTTPS-only, trusted update links), and poster saving to Gallery now works on older Android phones too." }
       ]
     },
     {
@@ -3691,8 +3694,12 @@
   $("btn-next").addEventListener("click", goNextMonth);
   $("btn-jump-toggle").addEventListener("click", () => { state.jumpOpen = !state.jumpOpen; renderJumpControls(); });
   $("jump-go").addEventListener("click", () => {
-    const m = Number($("jump-month").value), y = Number($("jump-year").value);
-    if (!Number.isFinite(y)) return;
+    const rawYear = String($("jump-year").value || "").trim();
+    const m = Number($("jump-month").value), y = Number(rawYear);
+    if (!rawYear || !Number.isFinite(y)) {
+      showToast(t("ਸਾਲ ਭਰੋ", "Enter a year"));
+      return;
+    }
     if (state.mode === "greg") { state.viewGregY = Math.max(1900, Math.min(2100, y)); state.viewGregM = m; }
     else { state.viewDesiY = Math.max(432, Math.min(632, y)); state.viewDesiM = m; }
     state.jumpOpen = false; renderJumpControls(); renderCalendar();
@@ -4470,8 +4477,9 @@
     if (ok) showToast(t("WhatsApp 'ਤੇ ਸ਼ੇਅਰ ਖੁੱਲ੍ਹ ਗਿਆ! 📤", "Opened WhatsApp Share! 📤"));
     else showToast(t("ਸ਼ੇਅਰ ਨਹੀਂ ਹੋ ਸਕਿਆ — PNG ਸੇਵ ਕਰਕੇ ਭੇਜੋ", "Could not open share — try Save PNG"));
   };
-  window.__onNativeSaveResult = (ok) => {
+  window.__onNativeSaveResult = (ok, reason) => {
     if (ok) showToast(t("ਪੋਸਟਰ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ! 🖼️", "Poster saved to Gallery! 🖼️"));
+    else if (reason === "permission") showToast(t("ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਕਰਨ ਲਈ Storage ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ", "Allow storage permission to save to Gallery"));
     else showToast(t("ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ", "Could not save poster"));
   };
 
@@ -4939,11 +4947,39 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeDrawer();
+      if (shareState.open) closeShareModal();
       if (eventDatesState.open) closeEventDatesModal();
       if ($("whatsnew-modal").classList.contains("open")) closeWhatsNewModal();
       if ($("update-modal").classList.contains("open")) closeUpdateModal();
     }
   });
+
+  // === Keep "today" correct when the app stays open (or in the background) past midnight ===
+  function refreshTodayIfChanged() {
+    const n = new Date();
+    const y = n.getFullYear(), m = n.getMonth(), d = n.getDate();
+    if (y === todayY && m === todayM && d === todayD) return false;
+    const wasOnToday = state.selectedY === todayY && state.selectedM === todayM && state.selectedD === todayD;
+    const wasOnTodayGreg = state.viewGregY === todayY && state.viewGregM === todayM;
+    const wasOnTodayDesi = state.viewDesiY === todayNS.nsYear && state.viewDesiM === todayNS.nsMonthIdx;
+    const oldY = todayY;
+    todayY = y; todayM = m; todayD = d;
+    todayNS = gregorianToNanakshahi(y, m, d);
+    dayOfYear = Math.floor((n - new Date(y, 0, 0)) / 86400000);
+    nextUp = findNextUpcomingEvent(y, m, d);
+    if (wasOnToday) { state.selectedY = y; state.selectedM = m; state.selectedD = d; }
+    if (wasOnTodayGreg) { state.viewGregY = y; state.viewGregM = m; }
+    if (wasOnTodayDesi) { state.viewDesiY = todayNS.nsYear; state.viewDesiM = todayNS.nsMonthIdx; }
+    if (state.festYear === oldY) state.festYear = y;
+    if (!shareState.open) { shareState.y = y; shareState.m = m; shareState.d = d; }
+    renderAll();
+    return true;
+  }
+  window.__onAppResume = refreshTodayIfChanged;
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshTodayIfChanged(); });
+  window.addEventListener("focus", refreshTodayIfChanged);
+  window.addEventListener("pageshow", refreshTodayIfChanged);
+  setInterval(() => { if (document.visibilityState !== "hidden") refreshTodayIfChanged(); }, 60000);
 
   applyTheme();
   renderAll();
