@@ -872,7 +872,7 @@
   /* Calendar Grid */
   .weekdays {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     text-align: center;
     margin-bottom: 6px;
   }
@@ -886,12 +886,14 @@
 
   .days-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    /* minmax(0,1fr): long sub-labels shrink with "…" instead of pushing the 7th column off-screen on small phones */
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 5px;
     position: relative;
   }
 
   .day-cell {
+    min-width: 0;
     border: 1px solid transparent;
     background: var(--cell-bg);
     border-radius: 15px;
@@ -3339,8 +3341,8 @@
     });
   }
 
-  const APP_VERSION = "1.4.0";
-  const APP_BUILD = "10";
+  const APP_VERSION = "1.4.1";
+  const APP_BUILD = "11";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -3350,6 +3352,18 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.4.1",
+      build: "11",
+      date: "Dec 2026",
+      titlePa: "ਛੋਟੇ ਸੁਧਾਰ",
+      titleEn: "Small Fixes",
+      changes: [
+        { ico: "📱", pa: "ਛੋਟੀ ਸਕ੍ਰੀਨ ਵਾਲੇ ਫ਼ੋਨਾਂ 'ਤੇ ਕੈਲੰਡਰ ਦਾ ਆਖ਼ਰੀ (ਸ਼ਨੀਵਾਰ) ਕਾਲਮ ਹੁਣ ਕੱਟਿਆ ਨਹੀਂ ਜਾਂਦਾ।", en: "On small-screen phones the calendar's last (Saturday) column is no longer cut off." },
+        { ico: "🌙", pa: "ਫ਼ੋਨ ਦਾ Dark Mode ਬਦਲਣ 'ਤੇ ਐਪ ਹੁਣ ਦੁਬਾਰਾ ਲੋਡ ਨਹੀਂ ਹੁੰਦਾ — ਖੁੱਲ੍ਹਿਆ ਪੰਨਾ ਉਵੇਂ ਹੀ ਰਹਿੰਦਾ ਹੈ।", en: "Switching the phone's Dark Mode no longer reloads the app — you stay where you were." },
+        { ico: "✨", pa: "ਨਵਾਂ ਐਪ ਇੰਸਟਾਲ ਕਰਨ 'ਤੇ 'ਨਵਾਂ ਕੀ ਹੈ' ਵਾਲਾ ਪੌਪਅੱਪ ਹੁਣ ਨਹੀਂ ਆਉਂਦਾ।", en: "A fresh install no longer shows the 'What's New' popup." }
+      ]
+    },
     {
       version: "1.4.0",
       build: "10",
@@ -4789,11 +4803,12 @@
     $("whatsnew-modal").classList.remove("open");
   }
 
-  function checkAppUpdateModal() {
+  function checkAppUpdateModal(isFirstRun) {
     const lastSeen = safeGet(LAST_SEEN_VER_KEY);
-    if (lastSeen !== APP_VERSION) {
-      setTimeout(() => openWhatsNewModal(false), 380);
-    }
+    if (lastSeen === APP_VERSION) return;
+    // A fresh install has nothing "new" to compare with: just remember the version silently
+    if (isFirstRun) { safeSet(LAST_SEEN_VER_KEY, APP_VERSION); return; }
+    setTimeout(() => openWhatsNewModal(false), 380);
   }
 
   // === In-App Auto Update Checker (Android APK + PWA) ===
@@ -5058,9 +5073,11 @@
   window.addEventListener("pageshow", refreshTodayIfChanged);
   setInterval(() => { if (document.visibilityState !== "hidden") refreshTodayIfChanged(); }, 60000);
 
+  // Read before applyTheme() saves anything, so a brand-new install can be told apart from an update
+  const isFirstRun = [STORAGE_KEY, THEME_KEY, LANG_KEY, GLOW_THEME_KEY, LAST_SEEN_VER_KEY].every(k => safeGet(k) === null);
   applyTheme();
   renderAll();
-  checkAppUpdateModal();
+  checkAppUpdateModal(isFirstRun);
   setTimeout(() => checkForAppUpdate(false), 1200);
 })();
 </script>
