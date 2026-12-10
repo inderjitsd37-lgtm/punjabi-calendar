@@ -34,11 +34,13 @@ import android.view.Window;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.json.JSONObject;
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -191,6 +193,36 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /** Files the page may load: its own folder inside the APK, plus in-memory data/blob images. */
+    private static boolean isLocalPageResource(Uri uri) {
+        if (uri == null || uri.getScheme() == null) return false;
+        String scheme = uri.getScheme().toLowerCase(Locale.ROOT);
+        if (scheme.equals("data") || scheme.equals("blob") || scheme.equals("about")) return true;
+        if (!scheme.equals("file")) return false;
+        String path = uri.getPath();
+        return path != null && path.startsWith("/android_asset/www/") && !path.contains("..");
+    }
+
+    private static WebResourceResponse blockedResponse() {
+        return new WebResourceResponse("text/plain", "UTF-8", 403, "Blocked",
+                new java.util.HashMap<>(), new ByteArrayInputStream(new byte[0]));
+    }
+
+    /** Page links: the app's own files stay in the WebView, allowed sites open outside, the rest is dropped. */
+    private boolean handleNavigation(Uri uri) {
+        String urlStr = uri != null ? uri.toString() : "";
+        if (urlStr.startsWith("file:///android_asset/www/") && !urlStr.contains("..")) {
+            return false;
+        }
+        if (isAllowedExternalUrl(urlStr)) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, uri));
+            } catch (Exception ignored) {
+            }
+        }
+        return true;
     }
 
     private boolean isValidPngBytes(byte[] bytes) {
@@ -1038,7 +1070,9 @@ public class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(true);
+        // The app's own page lives in file:///android_asset/, which stays readable with this off;
+        // the rest of the phone's file system does not need to be reachable from the page.
+        settings.setAllowFileAccess(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setAllowContentAccess(false);
@@ -1048,24 +1082,31 @@ public class MainActivity extends Activity {
         settings.setDefaultTextEncodingName("UTF-8");
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
+        // The page never needs the internet itself: update checks, Live Update and downloads all go
+        // through Java. Blocking it means a bad page (e.g. a tampered Live Update) cannot quietly send
+        // the user's notes anywhere.
+        settings.setBlockNetworkLoads(true);
 
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidApp");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                String urlStr = uri != null ? uri.toString() : "";
-                if (urlStr.startsWith("file:///android_asset/www/")) {
-                    return false;
-                }
-                if (isAllowedExternalUrl(urlStr)) {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                    } catch (Exception ignored) {
-                    }
-                }
-                return true;
+                return handleNavigation(request.getUrl());
+            }
+
+            /** Android 5–6 only call this older version, so links are checked there too. */
+            @SuppressWarnings("deprecation")
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleNavigation(url == null ? null : Uri.parse(url));
+            }
+
+            /** Second wall behind setBlockNetworkLoads: only the app's own files may load. */
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                if (isLocalPageResource(request.getUrl())) return null;
+                return blockedResponse();
             }
         });
 

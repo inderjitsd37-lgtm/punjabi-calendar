@@ -2184,7 +2184,7 @@
       </h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
         <input class="input-field" id="quick-note-date" type="date" style="flex:0 0 auto;" />
-        <input class="input-field" id="quick-note-text" type="text" placeholder="Write a reminder or note..." style="flex:1;min-width:150px;" />
+        <input class="input-field" id="quick-note-text" type="text" maxlength="500" placeholder="Write a reminder or note..." style="flex:1;min-width:150px;" />
         <button class="btn-primary" id="quick-note-add">Save</button>
       </div>
       <div class="event-list" id="ui-all-notes-list"></div>
@@ -2409,10 +2409,22 @@
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch { return null; } }
   function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch {} }
 
+  // Saved notes are read defensively: one damaged entry is skipped instead of breaking the app
   function loadNotes() {
     const raw = safeGet(STORAGE_KEY);
     if (!raw) return memoryNotes;
-    try { return JSON.parse(raw); } catch { return memoryNotes; }
+    let data;
+    try { data = JSON.parse(raw); } catch { return memoryNotes; }
+    if (!data || typeof data !== "object" || Array.isArray(data)) return memoryNotes;
+    const clean = {};
+    for (const [key, list] of Object.entries(data)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Array.isArray(list)) continue;
+      const notes = list
+        .filter(n => n && typeof n.text === "string" && n.text.trim())
+        .map(n => ({ id: Number.isFinite(Number(n.id)) ? Number(n.id) : Date.now() + Math.random(), text: n.text }));
+      if (notes.length) clean[key] = notes;
+    }
+    return clean;
   }
   function saveNotes(obj) {
     memoryNotes = obj;
@@ -2421,8 +2433,9 @@
   }
 
   let notesMap = loadNotes();
+  const NOTE_MAX_CHARS = 500; // same limit as a restored backup
   function addNote(key, text) {
-    const clean = text.trim();
+    const clean = String(text || "").trim().slice(0, NOTE_MAX_CHARS);
     if (!clean) return false;
     if (!notesMap[key]) notesMap[key] = [];
     notesMap[key].push({ id: Date.now() + Math.random(), text: clean });
@@ -2454,6 +2467,14 @@
 
   function dateKey(y, m, d) { return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`; }
   function parseDateKey(key) { const [y, m, d] = key.split("-").map(Number); return { y, m: m - 1, d }; }
+  // A real date in the app's range: "2026-02-30" or "2026-13-01" from an edited backup is rejected
+  function isValidDateKey(key) {
+    if (typeof key !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+    const { y, m, d } = parseDateKey(key);
+    if (y < 1900 || y > 2100) return false;
+    const dt = new Date(Date.UTC(y, m, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m && dt.getUTCDate() === d;
+  }
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
@@ -3623,8 +3644,10 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  // Punjabi / English text; Hindi and Shahmukhi are made from the Punjabi text
-  const t = (pa, en) => (state.lang === "en" ? en : ((state.lang !== "en") ? pa : convScript(pa, state.lang)));
+  // Punjabi / English text. For Hindi and Shahmukhi this returns the Punjabi text: on screen it is
+  // converted by the script observer below; text that never reaches the screen (widget, notifications)
+  // must go through L() instead.
+  const t = (pa, en) => (state.lang === "en" ? en : pa);
 
   function applyTheme() {
     document.documentElement.setAttribute("data-glow-theme", state.glowTheme);
@@ -4248,7 +4271,7 @@
   }
 
   const APP_VERSION = "1.5.0";
-  const APP_BUILD = "12";
+  const APP_BUILD = "13";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -6061,7 +6084,8 @@
       if (!raw || typeof raw !== "object") return def;
       const out = {
         on: raw.on === true,
-        hour: Number.isInteger(raw.hour) && raw.hour >= 0 && raw.hour <= 23 ? raw.hour : def.hour,
+        // Same range as the time picker (4:00 AM – 10:30 PM), so the picker always shows the real time
+        hour: Number.isInteger(raw.hour) && raw.hour >= 4 && raw.hour <= 22 ? raw.hour : def.hour,
         min: raw.min === 30 ? 30 : 0,
         dayBefore: raw.dayBefore !== false,
         types: {}
@@ -6095,41 +6119,49 @@
     for (let i = N - 1; i >= 0; i--) { nextOf[i] = nextIdx; if (evs[i].length) nextIdx = i; }
     const rs = reminderSettings;
     const typeOn = (e) => rs.types[e.type] !== false;
-    const evName = (e) => `${e.icon} ${t(e.pa, e.en)}`;
+    // The widget and notifications never pass through the on-screen script converter, so Hindi and
+    // Shahmukhi are converted here. The user's own note text is kept exactly as typed.
+    const T = (pa, en) => L(t(pa, en));
+    const evName = (e) => `${e.icon} ${T(e.pa, e.en)}`;
     for (let i = 0; i < N; i++) {
       const it = list[i];
       const key = dateKey(it.y, it.m, it.d);
       const ns = gregorianToNanakshahi(it.y, it.m, it.d);
       const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[it.m], wd = WEEKDAYS[it.wd];
       const entry = {
-        d: t(`${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ`, `${ns.nsDay} ${dm.en} ${ns.nsYear} NS`),
-        g: t(`${wd.pa}, ${it.d} ${gm.pa} ${it.y}`, `${wd.en}, ${it.d} ${gm.en} ${it.y}`),
+        d: T(`${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ`, `${ns.nsDay} ${dm.en} ${ns.nsYear} NS`),
+        g: T(`${wd.pa}, ${it.d} ${gm.pa} ${it.y}`, `${wd.en}, ${it.d} ${gm.en} ${it.y}`),
         e: ""
       };
       if (evs[i].length) {
         entry.e = evName(pickPrioEvent(evs[i])) + (evs[i].length > 1 ? ` +${evs[i].length - 1}` : "");
       } else if (nextOf[i] >= 0) {
         const j = nextOf[i], n = j - i;
-        entry.e = `${evName(pickPrioEvent(evs[j]))} · ${n === 1 ? t("ਕੱਲ੍ਹ", "Tomorrow") : t(`${n} ਦਿਨ ਬਾਕੀ`, `in ${n} days`)}`;
+        entry.e = `${evName(pickPrioEvent(evs[j]))} · ${n === 1 ? T("ਕੱਲ੍ਹ", "Tomorrow") : T(`${n} ਦਿਨ ਬਾਕੀ`, `in ${n} days`)}`;
       }
       if (rs.on) {
         const todayEv = evs[i].filter(typeOn);
         const tmrEv = rs.dayBefore && i + 1 < N ? evs[i + 1].filter(typeOn) : [];
-        const notes = rs.types.notes !== false ? (notesMap[key] || []) : [];
-        if (todayEv.length || tmrEv.length || notes.length) {
+        const notesOn = rs.types.notes !== false;
+        const notes = notesOn ? (notesMap[key] || []) : [];
+        // "Also remind one day before" now covers the user's own notes too
+        const nx = list[i + 1];
+        const tmrNotes = notesOn && rs.dayBefore && nx ? (notesMap[dateKey(nx.y, nx.m, nx.d)] || []) : [];
+        if (todayEv.length || tmrEv.length || notes.length || tmrNotes.length) {
           let title;
           const body = [];
           if (todayEv.length) {
             const p = pickPrioEvent(todayEv);
-            title = `${p.icon} ${t("ਅੱਜ", "Today")}: ${t(p.pa, p.en)}`;
+            title = `${p.icon} ${T("ਅੱਜ", "Today")}: ${T(p.pa, p.en)}`;
             todayEv.filter(e => e !== p).forEach(e => body.push(evName(e)));
             notes.forEach(n => body.push(`📝 ${n.text}`));
           } else if (notes.length) {
             title = `📝 ${notes[0].text}`;
             notes.slice(1).forEach(n => body.push(`📝 ${n.text}`));
           }
-          if (tmrEv.length) {
-            const tmrTxt = `${t("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrEv.map(e => evName(e)).join(" · ")}`;
+          if (tmrEv.length || tmrNotes.length) {
+            const tmrParts = tmrEv.map(e => evName(e)).concat(tmrNotes.map(n => `📝 ${n.text}`));
+            const tmrTxt = `${T("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrParts.join(" · ")}`;
             if (!title) title = `🔔 ${tmrTxt}`; else body.push(`🔔 ${tmrTxt}`);
           }
           body.push(entry.d);
@@ -6144,9 +6176,9 @@
       lang: state.lang,
       rem: { on: rs.on, hour: rs.hour, min: rs.min },
       labels: {
-        appName: t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
-        openApp: t("ਤਾਰੀਖ਼ ਦੇਖਣ ਲਈ ਐਪ ਖੋਲ੍ਹੋ", "Open the app to load dates"),
-        channel: t("ਗੁਰਪੁਰਬ ਤੇ ਤਿਉਹਾਰ ਰੀਮਾਈਂਡਰ", "Gurpurab & festival reminders")
+        appName: T("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
+        openApp: T("ਤਾਰੀਖ਼ ਦੇਖਣ ਲਈ ਐਪ ਖੋਲ੍ਹੋ", "Open the app to load dates"),
+        channel: T("ਗੁਰਪੁਰਬ ਤੇ ਤਿਉਹਾਰ ਰੀਮਾਈਂਡਰ", "Gurpurab & festival reminders")
       },
       days
     };
@@ -6213,7 +6245,6 @@
       ? t(`ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ: ${where || "Download"}`, `Backup saved: ${where || "Downloads"}`)
       : t("ਬੈਕਅੱਪ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ — 'ਕਾਪੀ' ਵਰਤੋ", "Could not save the backup — use Copy instead"));
   };
-  const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
   function applyBackupText(text) {
     let data;
     try { data = JSON.parse(String(text || "").trim()); } catch { data = null; }
@@ -6223,7 +6254,7 @@
     }
     let added = 0;
     for (const [key, list] of Object.entries(data.notes)) {
-      if (!DATE_KEY_RE.test(key) || !Array.isArray(list)) continue;
+      if (!isValidDateKey(key) || !Array.isArray(list)) continue;
       for (const n of list) {
         const txt = n && typeof n.text === "string" ? n.text.trim().slice(0, 500) : "";
         if (!txt) continue;
@@ -6607,11 +6638,18 @@
       const ns = $("btn-notif-settings");
       if (ns) ns.addEventListener("click", () => nativeCall("openNotificationSettings"));
       $("btn-notif-test").addEventListener("click", () => {
+        if (nativeCall("areNotificationsEnabled") === false) {
+          // Android 13+: the permission question comes first; the test works on the next tap
+          nativeCall("requestNotificationPermission");
+          showToast(t("ਪਹਿਲਾਂ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਦੁਬਾਰਾ 'ਟੈਸਟ' ਦਬਾਓ", "Allow notifications first, then tap Test again"));
+          return;
+        }
         const p = buildNativePayload().days[dateKey(todayY, todayM, todayD)];
-        const title = (p && p.nt) || t("🔔 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਟੈਸਟ", "🔔 Punjabi Calendar test");
+        const title = (p && p.nt) || L(t("🔔 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਟੈਸਟ", "🔔 Punjabi Calendar test"));
         const body = (p && (p.nb || p.d)) || "";
-        nativeCall("requestNotificationPermission");
-        nativeCall("showTestNotification", title, body);
+        if (nativeCall("showTestNotification", title, body) === false) {
+          showToast(t("ਟੈਸਟ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਨਹੀਂ ਦਿਖਾਈ ਜਾ ਸਕੀ — ਫ਼ੋਨ ਦੀਆਂ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਸੈਟਿੰਗਾਂ ਦੇਖੋ", "Could not show the test notification — check the phone's notification settings"));
+        }
       });
     }
     const pin = $("btn-pin-widget");

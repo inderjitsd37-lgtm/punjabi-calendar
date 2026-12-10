@@ -20,7 +20,8 @@ const y1 = Number(process.argv[4]) || nowYear + 9;
 const stamp = `${nowYear}0101T000000Z`;
 
 function esc(t) {
-  return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  // "\\;" — a bare "\;" in a JS string is just ";", so semicolons were never escaped
+  return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 }
 // RFC 5545: lines longer than 75 octets are folded (never inside a UTF-8 character)
 function fold(line) {

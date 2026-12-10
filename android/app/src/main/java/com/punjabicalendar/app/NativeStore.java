@@ -172,8 +172,11 @@ final class NativeStore {
         }
     }
 
-    /** The daily reminder: at most once per day. */
-    static void showTodayReminder(Context ctx) {
+    /**
+     * The daily reminder: at most once per day. Two alarms (window + Doze backup) can fire together
+     * on separate threads, so the check-and-mark is locked to avoid a double reminder.
+     */
+    static synchronized void showTodayReminder(Context ctx) {
         SharedPreferences p = prefs(ctx);
         if (!p.getBoolean("rem_on", false)) return;
         String today = todayKey();
