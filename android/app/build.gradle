@@ -10,7 +10,7 @@ android {
         applicationId "com.punjabicalendar.app"
         minSdk 21
         targetSdk 34
-        versionCode 8
+        versionCode 10
         versionName "1.4.0"
     }
 

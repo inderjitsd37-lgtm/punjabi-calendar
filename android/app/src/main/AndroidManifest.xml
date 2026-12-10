@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- In-app update: lets the app open Android's installer for the downloaded update APK -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Only needed to save posters to Pictures/ on Android 9 (API 28) and older -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -34,6 +36,12 @@
         <provider
             android:name=".ShareImageProvider"
             android:authorities="${applicationId}.shareprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <provider
+            android:name=".UpdateApkProvider"
+            android:authorities="${applicationId}.updateprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
 

@@ -1,21 +1,19 @@
 {
-  "version": "1.4.0",
+  "version": "1.3.4",
   "build": 8,
   "date": "2026-12-10",
-  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.4.0/PunjabiCalendar.apk",
-  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.4.0",
-  "titlePa": "ਗਲੌਸੀ ਗਲੋ UI, ਸਾਈਡ ਮੀਨੂ ਅਤੇ ਨਵੇਂ ਥੀਮ",
-  "titleEn": "Glossy Glow UI, Side Menu & Clean English Mode",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.3.4/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.3.4",
+  "titlePa": "ਬੱਗ ਫਿਕਸ: ਸ਼ੇਅਰ ਕਾਰਡ, Back ਬਟਨ ਤੇ ਹੋਰ",
+  "titleEn": "Bug Fixes: Share Cards, Back Button & More",
   "notesPa": [
-    "ਬਿਲਕੁਲ ਨਵਾਂ Glossy Glass & Glow ਡਿਜ਼ਾਈਨ — 7 ਸ਼ਾਨਦਾਰ ਥੀਮਾਂ ਨਾਲ: Neon Night, Royal Gold, Aurora, Kesari Punjab, Rose Quartz, Ocean Sapphire ਅਤੇ Crystal Light।",
-    "ਸਾਈਡ ਮੀਨੂ (Hamburger Drawer), ਸਟੈਪ-ਬਾਈ-ਸਟੈਪ Back ਨੈਵੀਗੇਸ਼ਨ ਅਤੇ ਸਿੱਧਾ WhatsApp ਪੋਸਟਰ ਸ਼ੇਅਰ।",
-    "ਡਿਫ਼ਾਲਟ ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ) ਦੇ ਨਾਲ ਸਾਫ਼ English ਫ਼ੌਂਟਸ ਅਤੇ ਨੋਟਸ/ਰੀਮਾਈਂਡਰ ਸਾਈਡ ਮੀਨੂ ਵਿੱਚ।",
-    "ਕੈਲੰਡਰ ਵਿੱਚ ਤਾਰੀਖ਼ 'ਤੇ ਟੈਪ ਕਰਕੇ ਉਸ ਦਿਨ ਦੇ ਨੋਟਸ/ਰੀਮਾਈਂਡਰ ਦੇਖੋ, ਹੋਰ ਸੁਰੱਖਿਅਤ ਐਪ ਅਤੇ ਪੁਰਾਣੇ Android ਫ਼ੋਨਾਂ 'ਤੇ ਵੀ ਪੋਸਟਰ ਗੈਲਰੀ ਸੇਵ।"
+    "APK ਵਿੱਚ ਸ਼ੇਅਰ ਕਾਰਡ ਹੁਣ ਸਿੱਧਾ WhatsApp / ਸ਼ੇਅਰ ਮੀਨੂ ਖੋਲ੍ਹਦਾ ਹੈ ਅਤੇ 'PNG ਸੇਵ ਕਰੋ' ਪੋਸਟਰ ਨੂੰ ਗੈਲਰੀ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।",
+    "ਫ਼ੋਨ ਦਾ Back ਬਟਨ ਹੁਣ ਪਹਿਲਾਂ ਖੁੱਲ੍ਹਿਆ ਪੌਪਅੱਪ ਜਾਂ ਟੈਬ ਬੰਦ ਕਰਦਾ ਹੈ — ਐਪ ਇਕਦਮ ਬੰਦ ਨਹੀਂ ਹੁੰਦਾ।",
+    "ਅੱਧੀ ਰਾਤ ਤੋਂ ਬਾਅਦ 'ਅੱਜ' ਦੀ ਤਾਰੀਖ਼ ਆਪਣੇ-ਆਪ ਬਦਲਦੀ ਹੈ, ਅਤੇ ਚੁਣੀ ਭਾਸ਼ਾ ਯਾਦ ਰਹਿੰਦੀ ਹੈ।"
   ],
   "notesEn": [
-    "Brand-new Glossy Glass & Glow UI with 7 themes: Neon Night, Royal Gold, Aurora, Kesari Punjab, Rose Quartz, Ocean Sapphire & Crystal Light.",
-    "Side Menu Drawer, step-by-step Back navigation, button-only month navigation & direct WhatsApp poster sharing.",
-    "Punjabi (Gurmukhi) default with crisp English typography and a cleaner Calendar home screen.",
-    "See your notes & reminders when you tap a date, a safer app, and poster saving to Gallery on older Android phones too."
+    "In the Android app, Share Card now opens the share menu (WhatsApp etc.) and 'Save PNG' saves the poster to your Gallery.",
+    "The phone's Back button now closes the open popup or tab first instead of exiting the app.",
+    "'Today' updates automatically after midnight, and your language choice is remembered."
   ]
 }

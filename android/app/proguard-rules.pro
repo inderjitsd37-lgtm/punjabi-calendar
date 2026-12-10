@@ -9,3 +9,4 @@
 # Keep Android entry points declared in AndroidManifest.xml
 -keep public class com.punjabicalendar.app.MainActivity
 -keep public class com.punjabicalendar.app.ShareImageProvider
+-keep public class com.punjabicalendar.app.UpdateApkProvider
