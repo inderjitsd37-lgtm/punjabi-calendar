@@ -2184,7 +2184,7 @@
       </h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
         <input class="input-field" id="quick-note-date" type="date" style="flex:0 0 auto;" />
-        <input class="input-field" id="quick-note-text" type="text" placeholder="Write a reminder or note..." style="flex:1;min-width:150px;" />
+        <input class="input-field" id="quick-note-text" type="text" maxlength="500" placeholder="Write a reminder or note..." style="flex:1;min-width:150px;" />
         <button class="btn-primary" id="quick-note-add">Save</button>
       </div>
       <div class="event-list" id="ui-all-notes-list"></div>
@@ -2409,10 +2409,22 @@
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch { return null; } }
   function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch {} }
 
+  // Saved notes are read defensively: one damaged entry is skipped instead of breaking the app
   function loadNotes() {
     const raw = safeGet(STORAGE_KEY);
     if (!raw) return memoryNotes;
-    try { return JSON.parse(raw); } catch { return memoryNotes; }
+    let data;
+    try { data = JSON.parse(raw); } catch { return memoryNotes; }
+    if (!data || typeof data !== "object" || Array.isArray(data)) return memoryNotes;
+    const clean = {};
+    for (const [key, list] of Object.entries(data)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Array.isArray(list)) continue;
+      const notes = list
+        .filter(n => n && typeof n.text === "string" && n.text.trim())
+        .map(n => ({ id: Number.isFinite(Number(n.id)) ? Number(n.id) : Date.now() + Math.random(), text: n.text }));
+      if (notes.length) clean[key] = notes;
+    }
+    return clean;
   }
   function saveNotes(obj) {
     memoryNotes = obj;
@@ -2421,8 +2433,9 @@
   }
 
   let notesMap = loadNotes();
+  const NOTE_MAX_CHARS = 500; // same limit as a restored backup
   function addNote(key, text) {
-    const clean = text.trim();
+    const clean = String(text || "").trim().slice(0, NOTE_MAX_CHARS);
     if (!clean) return false;
     if (!notesMap[key]) notesMap[key] = [];
     notesMap[key].push({ id: Date.now() + Math.random(), text: clean });
@@ -6129,8 +6142,12 @@
       if (rs.on) {
         const todayEv = evs[i].filter(typeOn);
         const tmrEv = rs.dayBefore && i + 1 < N ? evs[i + 1].filter(typeOn) : [];
-        const notes = rs.types.notes !== false ? (notesMap[key] || []) : [];
-        if (todayEv.length || tmrEv.length || notes.length) {
+        const notesOn = rs.types.notes !== false;
+        const notes = notesOn ? (notesMap[key] || []) : [];
+        // "Also remind one day before" now covers the user's own notes too
+        const nx = list[i + 1];
+        const tmrNotes = notesOn && rs.dayBefore && nx ? (notesMap[dateKey(nx.y, nx.m, nx.d)] || []) : [];
+        if (todayEv.length || tmrEv.length || notes.length || tmrNotes.length) {
           let title;
           const body = [];
           if (todayEv.length) {
@@ -6142,8 +6159,9 @@
             title = `📝 ${notes[0].text}`;
             notes.slice(1).forEach(n => body.push(`📝 ${n.text}`));
           }
-          if (tmrEv.length) {
-            const tmrTxt = `${T("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrEv.map(e => evName(e)).join(" · ")}`;
+          if (tmrEv.length || tmrNotes.length) {
+            const tmrParts = tmrEv.map(e => evName(e)).concat(tmrNotes.map(n => `📝 ${n.text}`));
+            const tmrTxt = `${T("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrParts.join(" · ")}`;
             if (!title) title = `🔔 ${tmrTxt}`; else body.push(`🔔 ${tmrTxt}`);
           }
           body.push(entry.d);
