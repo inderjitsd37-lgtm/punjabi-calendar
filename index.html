@@ -3623,8 +3623,10 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  // Punjabi / English text; Hindi and Shahmukhi are made from the Punjabi text
-  const t = (pa, en) => (state.lang === "en" ? en : ((state.lang !== "en") ? pa : convScript(pa, state.lang)));
+  // Punjabi / English text. For Hindi and Shahmukhi this returns the Punjabi text: on screen it is
+  // converted by the script observer below; text that never reaches the screen (widget, notifications)
+  // must go through L() instead.
+  const t = (pa, en) => (state.lang === "en" ? en : pa);
 
   function applyTheme() {
     document.documentElement.setAttribute("data-glow-theme", state.glowTheme);
@@ -6095,22 +6097,25 @@
     for (let i = N - 1; i >= 0; i--) { nextOf[i] = nextIdx; if (evs[i].length) nextIdx = i; }
     const rs = reminderSettings;
     const typeOn = (e) => rs.types[e.type] !== false;
-    const evName = (e) => `${e.icon} ${t(e.pa, e.en)}`;
+    // The widget and notifications never pass through the on-screen script converter, so Hindi and
+    // Shahmukhi are converted here. The user's own note text is kept exactly as typed.
+    const T = (pa, en) => L(t(pa, en));
+    const evName = (e) => `${e.icon} ${T(e.pa, e.en)}`;
     for (let i = 0; i < N; i++) {
       const it = list[i];
       const key = dateKey(it.y, it.m, it.d);
       const ns = gregorianToNanakshahi(it.y, it.m, it.d);
       const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[it.m], wd = WEEKDAYS[it.wd];
       const entry = {
-        d: t(`${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ`, `${ns.nsDay} ${dm.en} ${ns.nsYear} NS`),
-        g: t(`${wd.pa}, ${it.d} ${gm.pa} ${it.y}`, `${wd.en}, ${it.d} ${gm.en} ${it.y}`),
+        d: T(`${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ`, `${ns.nsDay} ${dm.en} ${ns.nsYear} NS`),
+        g: T(`${wd.pa}, ${it.d} ${gm.pa} ${it.y}`, `${wd.en}, ${it.d} ${gm.en} ${it.y}`),
         e: ""
       };
       if (evs[i].length) {
         entry.e = evName(pickPrioEvent(evs[i])) + (evs[i].length > 1 ? ` +${evs[i].length - 1}` : "");
       } else if (nextOf[i] >= 0) {
         const j = nextOf[i], n = j - i;
-        entry.e = `${evName(pickPrioEvent(evs[j]))} · ${n === 1 ? t("ਕੱਲ੍ਹ", "Tomorrow") : t(`${n} ਦਿਨ ਬਾਕੀ`, `in ${n} days`)}`;
+        entry.e = `${evName(pickPrioEvent(evs[j]))} · ${n === 1 ? T("ਕੱਲ੍ਹ", "Tomorrow") : T(`${n} ਦਿਨ ਬਾਕੀ`, `in ${n} days`)}`;
       }
       if (rs.on) {
         const todayEv = evs[i].filter(typeOn);
@@ -6121,7 +6126,7 @@
           const body = [];
           if (todayEv.length) {
             const p = pickPrioEvent(todayEv);
-            title = `${p.icon} ${t("ਅੱਜ", "Today")}: ${t(p.pa, p.en)}`;
+            title = `${p.icon} ${T("ਅੱਜ", "Today")}: ${T(p.pa, p.en)}`;
             todayEv.filter(e => e !== p).forEach(e => body.push(evName(e)));
             notes.forEach(n => body.push(`📝 ${n.text}`));
           } else if (notes.length) {
@@ -6129,7 +6134,7 @@
             notes.slice(1).forEach(n => body.push(`📝 ${n.text}`));
           }
           if (tmrEv.length) {
-            const tmrTxt = `${t("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrEv.map(e => evName(e)).join(" · ")}`;
+            const tmrTxt = `${T("ਕੱਲ੍ਹ", "Tomorrow")}: ${tmrEv.map(e => evName(e)).join(" · ")}`;
             if (!title) title = `🔔 ${tmrTxt}`; else body.push(`🔔 ${tmrTxt}`);
           }
           body.push(entry.d);
@@ -6144,9 +6149,9 @@
       lang: state.lang,
       rem: { on: rs.on, hour: rs.hour, min: rs.min },
       labels: {
-        appName: t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
-        openApp: t("ਤਾਰੀਖ਼ ਦੇਖਣ ਲਈ ਐਪ ਖੋਲ੍ਹੋ", "Open the app to load dates"),
-        channel: t("ਗੁਰਪੁਰਬ ਤੇ ਤਿਉਹਾਰ ਰੀਮਾਈਂਡਰ", "Gurpurab & festival reminders")
+        appName: T("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
+        openApp: T("ਤਾਰੀਖ਼ ਦੇਖਣ ਲਈ ਐਪ ਖੋਲ੍ਹੋ", "Open the app to load dates"),
+        channel: T("ਗੁਰਪੁਰਬ ਤੇ ਤਿਉਹਾਰ ਰੀਮਾਈਂਡਰ", "Gurpurab & festival reminders")
       },
       days
     };
@@ -6608,7 +6613,7 @@
       if (ns) ns.addEventListener("click", () => nativeCall("openNotificationSettings"));
       $("btn-notif-test").addEventListener("click", () => {
         const p = buildNativePayload().days[dateKey(todayY, todayM, todayD)];
-        const title = (p && p.nt) || t("🔔 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਟੈਸਟ", "🔔 Punjabi Calendar test");
+        const title = (p && p.nt) || L(t("🔔 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਟੈਸਟ", "🔔 Punjabi Calendar test"));
         const body = (p && (p.nb || p.d)) || "";
         nativeCall("requestNotificationPermission");
         nativeCall("showTestNotification", title, body);
