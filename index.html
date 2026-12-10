@@ -2701,7 +2701,10 @@
   const now = new Date();
   let todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
   let todayNS = gregorianToNanakshahi(todayY, todayM, todayD);
-  let dayOfYear = Math.floor((now - new Date(todayY, 0, 0)) / 86400000);
+  // Day number from the calendar date itself (UTC math): local-time maths was off by one during
+  // daylight-saving time (Canada, USA, UK, Europe…), so the header and share card showed different quotes.
+  function dayOfYearOf(y, m, d) { return Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 86400000); }
+  let dayOfYear = dayOfYearOf(todayY, todayM, todayD);
   let nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
 
   const savedLang = safeGet(LANG_KEY);
@@ -3361,7 +3364,8 @@
       changes: [
         { ico: "📱", pa: "ਛੋਟੀ ਸਕ੍ਰੀਨ ਵਾਲੇ ਫ਼ੋਨਾਂ 'ਤੇ ਕੈਲੰਡਰ ਦਾ ਆਖ਼ਰੀ (ਸ਼ਨੀਵਾਰ) ਕਾਲਮ ਹੁਣ ਕੱਟਿਆ ਨਹੀਂ ਜਾਂਦਾ।", en: "On small-screen phones the calendar's last (Saturday) column is no longer cut off." },
         { ico: "🌙", pa: "ਫ਼ੋਨ ਦਾ Dark Mode ਬਦਲਣ 'ਤੇ ਐਪ ਹੁਣ ਦੁਬਾਰਾ ਲੋਡ ਨਹੀਂ ਹੁੰਦਾ — ਖੁੱਲ੍ਹਿਆ ਪੰਨਾ ਉਵੇਂ ਹੀ ਰਹਿੰਦਾ ਹੈ।", en: "Switching the phone's Dark Mode no longer reloads the app — you stay where you were." },
-        { ico: "✨", pa: "ਨਵਾਂ ਐਪ ਇੰਸਟਾਲ ਕਰਨ 'ਤੇ 'ਨਵਾਂ ਕੀ ਹੈ' ਵਾਲਾ ਪੌਪਅੱਪ ਹੁਣ ਨਹੀਂ ਆਉਂਦਾ।", en: "A fresh install no longer shows the 'What's New' popup." }
+        { ico: "✨", pa: "ਨਵਾਂ ਐਪ ਇੰਸਟਾਲ ਕਰਨ 'ਤੇ 'ਨਵਾਂ ਕੀ ਹੈ' ਵਾਲਾ ਪੌਪਅੱਪ ਹੁਣ ਨਹੀਂ ਆਉਂਦਾ।", en: "A fresh install no longer shows the 'What's New' popup." },
+        { ico: "🌍", pa: "ਕੈਨੇਡਾ, ਅਮਰੀਕਾ, ਯੂਕੇ ਵਰਗੇ ਦੇਸ਼ਾਂ ਵਿੱਚ (ਗਰਮੀਆਂ ਦੇ ਸਮੇਂ) 'ਅੱਜ ਦਾ ਵਿਚਾਰ' ਹੁਣ ਸਕ੍ਰੀਨ ਅਤੇ ਸ਼ੇਅਰ ਕਾਰਡ 'ਤੇ ਇੱਕੋ ਜਿਹਾ ਆਉਂਦਾ ਹੈ।", en: "In daylight-saving countries (Canada, USA, UK…) the 'thought of the day' now matches on screen and on the share card." }
       ]
     },
     {
@@ -3940,7 +3944,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const doy = Math.floor((dt - new Date(y, 0, 0)) / 86400000);
+    const doy = dayOfYearOf(y, m, d);
     const q = DAILY_QUOTES[Math.abs(doy) % DAILY_QUOTES.length];
     const lines = [
       `ੴ ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}`,
@@ -4045,7 +4049,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const doy = Math.floor((dt - new Date(y, 0, 0)) / 86400000);
+    const doy = dayOfYearOf(y, m, d);
     const quote = DAILY_QUOTES[Math.abs(doy) % DAILY_QUOTES.length];
 
     // 1. Background gradient
@@ -5057,7 +5061,7 @@
     const oldY = todayY;
     todayY = y; todayM = m; todayD = d;
     todayNS = gregorianToNanakshahi(y, m, d);
-    dayOfYear = Math.floor((n - new Date(y, 0, 0)) / 86400000);
+    dayOfYear = dayOfYearOf(y, m, d);
     nextUp = findNextUpcomingEvent(y, m, d);
     if (wasOnToday) { state.selectedY = y; state.selectedM = m; state.selectedD = d; }
     if (wasOnTodayGreg) { state.viewGregY = y; state.viewGregM = m; }
