@@ -1921,6 +1921,7 @@
   .set-select option { color: #111; }
   .set-url { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: calc(11px * var(--fs, 1)); color: var(--text-2); word-break: break-all; }
   .jantri-btn { width: 100%; margin: 0 0 12px; }
+  .conv-err { padding: 12px 14px; border-radius: 14px; background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.45); color: #FECACA; font-weight: 700; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5; }
   html[data-fs-big] .event-row .tag { display: none; }
 
   /* ===== v1.5: live update banner ===== */
@@ -2407,7 +2408,10 @@
   let memoryNotes = {};
 
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch { return null; } }
-  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch {} }
+  // true only when the phone really stored it (storage can be full or blocked)
+  function safeSet(k, v) {
+    try { window.localStorage.setItem(k, v); return window.localStorage.getItem(k) === v; } catch { return false; }
+  }
 
   // Saved notes are read defensively: one damaged entry is skipped instead of breaking the app
   function loadNotes() {
@@ -2427,27 +2431,38 @@
     return clean;
   }
   function saveNotes(obj) {
-    memoryNotes = obj;
-    safeSet(STORAGE_KEY, JSON.stringify(obj));
-    if (typeof onNotesChanged === "function") onNotesChanged();
+    const ok = safeSet(STORAGE_KEY, JSON.stringify(obj));
+    if (ok) memoryNotes = obj;
+    if (ok && typeof onNotesChanged === "function") onNotesChanged();
+    return ok;
   }
 
   let notesMap = loadNotes();
   const NOTE_MAX_CHARS = 500; // same limit as a restored backup
+  // A change is kept only if it was really stored; otherwise it is undone and the user is told
+  const NOTE_SAVE_FAILED = "save_failed";
+  function commitNotes(before) {
+    if (saveNotes(notesMap)) return true;
+    notesMap = JSON.parse(before);
+    return false;
+  }
   function addNote(key, text) {
     const clean = String(text || "").trim().slice(0, NOTE_MAX_CHARS);
     if (!clean) return false;
+    const before = JSON.stringify(notesMap);
     if (!notesMap[key]) notesMap[key] = [];
     notesMap[key].push({ id: Date.now() + Math.random(), text: clean });
-    saveNotes(notesMap);
-    return true;
+    return commitNotes(before) ? true : NOTE_SAVE_FAILED;
   }
   function deleteNote(key, id) {
-    if (!notesMap[key]) return;
+    if (!notesMap[key]) return true;
+    const before = JSON.stringify(notesMap);
     notesMap[key] = notesMap[key].filter(n => String(n.id) !== String(id));
     if (notesMap[key].length === 0) delete notesMap[key];
-    saveNotes(notesMap);
+    return commitNotes(before);
   }
+
+  function noteSaveFailedMsg() { return t("⚠️ ਫ਼ੋਨ ਦੀ ਸਟੋਰੇਜ ਨੇ ਸੇਵ ਨਹੀਂ ਕਰਨ ਦਿੱਤਾ (ਭਰੀ ਹੋਈ ਜਾਂ ਬੰਦ) — ਕੁਝ ਜਗ੍ਹਾ ਖ਼ਾਲੀ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ", "⚠️ The phone storage did not allow saving (full or blocked) — free some space and try again"); }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -4017,8 +4032,9 @@
     });
     $("ui-detail-card").querySelectorAll("[data-del-id]").forEach(btn => {
       btn.addEventListener("click", () => {
-        deleteNote(btn.dataset.delKey, btn.dataset.delId);
-        showToast(t("ਰੀਮਾਈਂਡਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Reminder deleted"));
+        showToast(deleteNote(btn.dataset.delKey, btn.dataset.delId)
+          ? t("ਰੀਮਾਈਂਡਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Reminder deleted")
+          : noteSaveFailedMsg());
         renderCalendar(); renderDetail(); renderAllNotes();
       });
     });
@@ -4096,20 +4112,49 @@
     $("lbl-d-yr").textContent = t("ਨਾਨਕਸ਼ਾਹੀ ਸਾਲ", "Nanakshahi Yr");
 
     $("conv-g-mon").innerHTML = GREG_MONTHS.map((m, i) => `<option value="${i}"${i === state.convG.m ? " selected" : ""}>${(state.lang !== "en") ? m.pa : m.en}</option>`).join("");
-    $("conv-g-day").value = state.convG.d; $("conv-g-yr").value = state.convG.y;
+    $("conv-g-day").value = Number.isFinite(state.convG.d) ? state.convG.d : ""; $("conv-g-yr").value = Number.isFinite(state.convG.y) ? state.convG.y : "";
 
     $("conv-d-mon").innerHTML = DESI_MONTHS.map((m, i) => `<option value="${i}"${i === state.convD.m ? " selected" : ""}>${(state.lang !== "en") ? m.pa : m.en}</option>`).join("");
-    const maxDD = nanakshahiMonthLength(state.convD.y, state.convD.m);
-    $("conv-d-day").max = maxDD;
-    if (state.convD.d > maxDD) state.convD.d = maxDD;
-    $("conv-d-day").value = state.convD.d; $("conv-d-yr").value = state.convD.y;
+    $("conv-d-day").value = Number.isFinite(state.convD.d) ? state.convD.d : ""; $("conv-d-yr").value = Number.isFinite(state.convD.y) ? state.convD.y : "";
     updateConverterOutputs();
   }
 
+  // Converter checks: a date that does not exist (e.g. 31 February) or a year outside the supported range
+  // shows a clear message instead of quietly converting some other date.
+  const GREG_MIN_Y = 1900, GREG_MAX_Y = 2100, NS_MIN_Y = 432, NS_MAX_Y = 632;
+  function convGregProblem() {
+    const y = state.convG.y, m = Number(state.convG.m) || 0, d = state.convG.d;
+    if (!Number.isInteger(y) || y < GREG_MIN_Y || y > GREG_MAX_Y) return t(`ਸਾਲ ${GREG_MIN_Y} ਤੋਂ ${GREG_MAX_Y} ਦੇ ਵਿੱਚ ਭਰੋ`, `Enter a year from ${GREG_MIN_Y} to ${GREG_MAX_Y}`);
+    const dim = new Date(y, m + 1, 0).getDate();
+    if (!Number.isInteger(d) || d < 1 || d > dim) return t(`${GREG_MONTHS[m].pa} ${y} ਵਿੱਚ 1 ਤੋਂ ${dim} ਤੱਕ ਦਿਨ ਹਨ`, `${GREG_MONTHS[m].en} ${y} has days 1 to ${dim}`);
+    return null;
+  }
+  function convDesiProblem() {
+    const y = state.convD.y, m = Number(state.convD.m) || 0, d = state.convD.d;
+    if (!Number.isInteger(y) || y < NS_MIN_Y || y > NS_MAX_Y) return t(`ਨਾਨਕਸ਼ਾਹੀ ਸਾਲ ${NS_MIN_Y} ਤੋਂ ${NS_MAX_Y} ਦੇ ਵਿੱਚ ਭਰੋ`, `Enter a Nanakshahi year from ${NS_MIN_Y} to ${NS_MAX_Y}`);
+    const dim = nanakshahiMonthLength(y, m);
+    if (!Number.isInteger(d) || d < 1 || d > dim) return t(`${DESI_MONTHS[m].pa} ${y} ਵਿੱਚ 1 ਤੋਂ ${dim} ਤੱਕ ਦਿਨ ਹਨ`, `${DESI_MONTHS[m].en} ${y} has days 1 to ${dim}`);
+    return null;
+  }
+  const convErrHtml = (msg) => `<div class="conv-err" role="alert">⚠️ ${escapeHtml(msg)}</div>`;
+
   function updateConverterOutputs() {
-    const gy = Math.max(1900, Math.min(2100, Number(state.convG.y) || todayY));
+    const gProblem = convGregProblem();
+    const gYearOk = Number.isInteger(state.convG.y) && state.convG.y >= GREG_MIN_Y && state.convG.y <= GREG_MAX_Y;
+    $("conv-g-day").max = gYearOk ? new Date(state.convG.y, (Number(state.convG.m) || 0) + 1, 0).getDate() : 31;
+    const dYearOk = Number.isInteger(state.convD.y) && state.convD.y >= NS_MIN_Y && state.convD.y <= NS_MAX_Y;
+    $("conv-d-day").max = dYearOk ? nanakshahiMonthLength(state.convD.y, Number(state.convD.m) || 0) : 32;
+    if (gProblem) $("conv-g2d-out").innerHTML = convErrHtml(gProblem);
+    else renderGregToDesi();
+    const dProblem = convDesiProblem();
+    if (dProblem) $("conv-d2g-out").innerHTML = convErrHtml(dProblem);
+    else renderDesiToGreg();
+  }
+
+  function renderGregToDesi() {
+    const gy = state.convG.y;
     const gm = Number(state.convG.m) || 0;
-    const gd = Math.max(1, Math.min(new Date(gy, gm + 1, 0).getDate(), Number(state.convG.d) || 1));
+    const gd = state.convG.d;
     const dt1 = new Date(gy, gm, gd), ns1 = gregorianToNanakshahi(gy, gm, gd);
     const dm1 = DESI_MONTHS[ns1.nsMonthIdx], wd1 = WEEKDAYS[dt1.getDay()], ev1 = getEventsForDate(gy, gm, gd);
 
@@ -4119,10 +4164,12 @@
       <div class="conv-actions"><button class="btn-navy" id="btn-open-g2d">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-g2d").addEventListener("click", () => jumpToDate(gy, gm, gd));
+  }
 
-    const dy = Math.max(432, Math.min(632, Number(state.convD.y) || todayNS.nsYear));
+  function renderDesiToGreg() {
+    const dy = state.convD.y;
     const dmIdx = Number(state.convD.m) || 0;
-    const dd = Math.max(1, Math.min(nanakshahiMonthLength(dy, dmIdx), Number(state.convD.d) || 1));
+    const dd = state.convD.d;
     const dt2 = nanakshahiToGregorian(dy, dmIdx, dd);
     const y2 = dt2.getFullYear(), m2 = dt2.getMonth(), d2 = dt2.getDate();
     const gm2 = GREG_MONTHS[m2], wd2 = WEEKDAYS[dt2.getDay()], ev2 = getEventsForDate(y2, m2, d2);
@@ -4184,8 +4231,9 @@
     el.querySelectorAll(".note-del").forEach(btn => {
       btn.addEventListener("click", e => {
         e.stopPropagation();
-        deleteNote(btn.dataset.delKey, btn.dataset.delId);
-        showToast(t("ਨੋਟ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Note deleted"));
+        showToast(deleteNote(btn.dataset.delKey, btn.dataset.delId)
+          ? t("ਨੋਟ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Note deleted")
+          : noteSaveFailedMsg());
         renderCalendar(); renderDetail(); renderAllNotes();
       });
     });
@@ -4270,8 +4318,8 @@
     });
   }
 
-  const APP_VERSION = "1.5.0";
-  const APP_BUILD = "13";
+  const APP_VERSION = "1.5.1";
+  const APP_BUILD = "14";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4281,6 +4329,20 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.5.1",
+      build: "13",
+      date: "Dec 2026",
+      titlePa: "ਸੁਧਾਰ ਤੇ ਸੁਰੱਖਿਆ",
+      titleEn: "Fixes & Safety",
+      changes: [
+        { ico: "📝", pa: "ਜੇ ਫ਼ੋਨ ਦੀ ਸਟੋਰੇਜ ਭਰੀ ਹੋਵੇ ਤਾਂ ਹੁਣ 'ਨੋਟ ਸੇਵ ਹੋ ਗਿਆ' ਦੀ ਥਾਂ ਸਾਫ਼ ਚੇਤਾਵਨੀ ਆਉਂਦੀ ਹੈ, ਅਤੇ ਲਿਖਿਆ ਨੋਟ ਡੱਬੇ ਵਿੱਚ ਬਚਿਆ ਰਹਿੰਦਾ ਹੈ।", en: "If the phone storage is full you now get a clear warning instead of 'Note saved', and the typed note stays in the box." },
+        { ico: "🔁", pa: "ਤਾਰੀਖ਼ ਬਦਲਣ ਵਾਲੇ ਟੂਲ ਵਿੱਚ ਗ਼ਲਤ ਤਾਰੀਖ਼ (ਜਿਵੇਂ 31 ਫ਼ਰਵਰੀ) ਜਾਂ ਹੱਦ ਤੋਂ ਬਾਹਰ ਸਾਲ 'ਤੇ ਹੁਣ ਸੁਨੇਹਾ ਆਉਂਦਾ ਹੈ।", en: "The date converter now shows a message for dates that don't exist (like 31 February) or years outside the range." },
+        { ico: "🛡️", pa: "ਅੱਪਡੇਟ ਲਿੰਕ ਦੀ ਜਾਂਚ ਹੋਰ ਪੱਕੀ: ਸਿਰਫ਼ ਇਸ ਐਪ ਦੀਆਂ ਆਪਣੀਆਂ GitHub ਫ਼ਾਈਲਾਂ।", en: "Stricter update link check: only this app's own GitHub files." },
+        { ico: "🧹", pa: "ਐਪ ਹੁਣ ਸਿਰਫ਼ ਆਪਣਾ ਆਫ਼ਲਾਈਨ ਡਾਟਾ ਸਾਫ਼ ਕਰਦਾ ਹੈ।", en: "The app now clears only its own offline data." },
+        { ico: "🔔", pa: "ਜੇ ਰੀਮਾਈਂਡਰ ਨਾ ਦਿਖ ਸਕੇ ਤਾਂ ਉਸੇ ਦਿਨ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੁੰਦੀ ਹੈ।", en: "A reminder that could not be shown is tried again the same day." }
+      ]
+    },
     {
       version: "1.5.0",
       build: "12",
@@ -4691,30 +4753,58 @@
     state.jumpOpen = false; renderJumpControls(); renderCalendar();
   });
 
+  const readIntInput = (id) => {
+    const v = $(id).value.trim();
+    return /^\d+$/.test(v) ? Number(v) : NaN;
+  };
+  const clampInt = (v, lo, hi, fallback) => (Number.isInteger(v) ? Math.max(lo, Math.min(hi, v)) : fallback);
   const onGregConvChange = () => {
-    state.convG.d = Number($("conv-g-day").value) || 1;
+    state.convG.d = readIntInput("conv-g-day");
     state.convG.m = Number($("conv-g-mon").value) || 0;
-    state.convG.y = Number($("conv-g-yr").value) || todayY;
+    state.convG.y = readIntInput("conv-g-yr");
+    updateConverterOutputs();
+  };
+  const fixGregConvInputs = () => {
+    onGregConvChange();
+    state.convG.y = clampInt(state.convG.y, GREG_MIN_Y, GREG_MAX_Y, todayY);
+    state.convG.d = clampInt(state.convG.d, 1, new Date(state.convG.y, state.convG.m + 1, 0).getDate(), 1);
+    $("conv-g-yr").value = state.convG.y;
+    $("conv-g-day").value = state.convG.d;
     updateConverterOutputs();
   };
   $("conv-g-day").addEventListener("input", onGregConvChange);
-  $("conv-g-mon").addEventListener("change", onGregConvChange);
   $("conv-g-yr").addEventListener("input", onGregConvChange);
+  $("conv-g-day").addEventListener("change", fixGregConvInputs);
+  $("conv-g-yr").addEventListener("change", fixGregConvInputs);
+  $("conv-g-mon").addEventListener("change", onGregConvChange);
 
   const onDesiConvChange = () => {
-    state.convD.d = Number($("conv-d-day").value) || 1;
+    state.convD.d = readIntInput("conv-d-day");
     state.convD.m = Number($("conv-d-mon").value) || 0;
-    state.convD.y = Number($("conv-d-yr").value) || todayNS.nsYear;
-    $("conv-d-day").max = nanakshahiMonthLength(state.convD.y, state.convD.m);
+    state.convD.y = readIntInput("conv-d-yr");
+    updateConverterOutputs();
+  };
+  const fixDesiConvInputs = () => {
+    onDesiConvChange();
+    state.convD.y = clampInt(state.convD.y, NS_MIN_Y, NS_MAX_Y, todayNS.nsYear);
+    state.convD.d = clampInt(state.convD.d, 1, nanakshahiMonthLength(state.convD.y, state.convD.m), 1);
+    $("conv-d-yr").value = state.convD.y;
+    $("conv-d-day").value = state.convD.d;
     updateConverterOutputs();
   };
   $("conv-d-day").addEventListener("input", onDesiConvChange);
-  $("conv-d-mon").addEventListener("change", onDesiConvChange);
   $("conv-d-yr").addEventListener("input", onDesiConvChange);
+  $("conv-d-day").addEventListener("change", fixDesiConvInputs);
+  $("conv-d-yr").addEventListener("change", fixDesiConvInputs);
+  $("conv-d-mon").addEventListener("change", onDesiConvChange);
 
   const submitQuickNote = () => {
     const dtVal = $("quick-note-date").value || dateKey(todayY, todayM, todayD);
-    if (addNote(dtVal, $("quick-note-text").value)) {
+    const res = addNote(dtVal, $("quick-note-text").value);
+    if (res === NOTE_SAVE_FAILED) {
+      // The typed text stays in the box, so nothing is lost
+      showToast(noteSaveFailedMsg());
+    } else if (res) {
       $("quick-note-text").value = "";
       showToast(t("ਨੋਟ ਸੇਵ ਹੋ ਗਿਆ!", "Note saved!"));
       renderCalendar(); renderDetail(); renderAllNotes();
@@ -5851,16 +5941,24 @@
     }
   };
 
+  // Only this app's own GitHub release files (or its own site). The text is parsed first, so a link like
+  // ".../punjabi-calendar/../../other/..." is judged by where it really goes, and "." / ".." parts,
+  // encoded dots/slashes, back-slashes, user names and ports are refused outright.
+  function isOwnUpdateUrl(rawUrl) {
+    if (typeof rawUrl !== "string") return false;
+    const s = rawUrl.trim();
+    if (!s || /[\s\\]/.test(s) || /%2e|%2f|%5c/i.test(s)) return false;
+    let u;
+    try { u = new URL(s); } catch { return false; }
+    if (u.protocol !== "https:" || u.username || u.password || u.port) return false;
+    const rawPath = s.replace(/^https:\/\/[^/]+/i, "").split(/[?#]/)[0];
+    if (rawPath.split("/").some(seg => seg === "." || seg === "..")) return false;
+    if (u.hostname === "github.com") return u.pathname.startsWith("/inderjitsd37-lgtm/punjabi-calendar/releases/");
+    if (u.hostname === "inderjitsd37-lgtm.github.io") return u.pathname.startsWith("/punjabi-calendar/");
+    return false;
+  }
   function sanitizeTrustedUpdateUrl(rawUrl) {
-    if (typeof rawUrl !== "string") return APP_LATEST_APK_URL;
-    const trimmed = rawUrl.trim();
-    if (
-      trimmed.startsWith("https://github.com/inderjitsd37-lgtm/punjabi-calendar/") ||
-      trimmed.startsWith("https://inderjitsd37-lgtm.github.io/punjabi-calendar/")
-    ) {
-      return trimmed;
-    }
-    return APP_LATEST_APK_URL;
+    return isOwnUpdateUrl(rawUrl) ? new URL(rawUrl.trim()).href : APP_LATEST_APK_URL;
   }
 
   function openUpdateAvailableModal(info) {
@@ -5922,7 +6020,8 @@
       } else {
         showToast(t("ਐਪ ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ...", "Updating app..."));
         if ("caches" in window) {
-          caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).finally(() => location.reload());
+          // Only this app's caches: other apps on the same github.io site keep their offline data
+          caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("punjabi-calendar-")).map(k => caches.delete(k)))).finally(() => location.reload());
         } else {
           location.reload();
         }
@@ -6253,6 +6352,7 @@
       return false;
     }
     let added = 0;
+    const notesBefore = JSON.stringify(notesMap);
     for (const [key, list] of Object.entries(data.notes)) {
       if (!isValidDateKey(key) || !Array.isArray(list)) continue;
       for (const n of list) {
@@ -6265,7 +6365,11 @@
         added++;
       }
     }
-    saveNotes(notesMap);
+    if (!saveNotes(notesMap)) {
+      notesMap = JSON.parse(notesBefore);
+      showToast(noteSaveFailedMsg());
+      return false;
+    }
     const st = data.settings && typeof data.settings === "object" ? data.settings : null;
     if (st) {
       if (LANG_LIST.includes(st.lang)) { state.lang = st.lang; safeSet(LANG_KEY, st.lang); }
