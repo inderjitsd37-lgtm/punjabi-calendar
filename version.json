@@ -1,24 +1,24 @@
 {
-  "version": "1.5.1",
-  "build": 14,
-  "webVersion": "1.5.1",
-  "webBuild": 14,
-  "minNativeBuild": 12,
+  "version": "1.5.2",
+  "build": 15,
+  "webVersion": "1.5.2",
+  "webBuild": 15,
+  "minNativeBuild": 15,
   "date": "2026-12-11",
-  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.1/PunjabiCalendar.apk",
-  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.1",
-  "titlePa": "ਸੁਧਾਰ ਅਤੇ ਹੋਰ ਸੁਰੱਖਿਅਤ ਐਪ",
-  "titleEn": "Fixes & a Safer App",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.2/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.2",
+  "titlePa": "ਹੋਰ ਸੁਰੱਖਿਅਤ ਅੱਪਡੇਟ",
+  "titleEn": "Safer Updates",
   "notesPa": [
-    "ਅੱਪਡੇਟ ਲਿੰਕ ਹੋਰ ਸੁਰੱਖਿਅਤ — ਸਿਰਫ਼ ਸਾਡੀ ਆਪਣੀ ਰਿਲੀਜ਼ ਤੋਂ।",
-    "ਨੋਟ ਸੇਵ ਨਾ ਹੋਵੇ ਤਾਂ ਹੁਣ ਸਾਫ਼ ਸੁਨੇਹਾ ਆਉਂਦਾ ਹੈ, ਨੋਟ ਗੁੰਮ ਨਹੀਂ ਹੁੰਦਾ।",
-    "ਤਾਰੀਖ਼ ਬਦਲਣ ਵਾਲਾ ਟੂਲ ਗ਼ਲਤ ਤਾਰੀਖ਼ (ਜਿਵੇਂ 31 ਫ਼ਰਵਰੀ) 'ਤੇ ਸੁਨੇਹਾ ਦਿੰਦਾ ਹੈ।",
-    "ਰੀਮਾਈਂਡਰ ਨਾ ਦਿਸੇ ਤਾਂ ਉਸੇ ਦਿਨ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੁੰਦੀ ਹੈ।"
+    "ਲਾਈਵ ਅੱਪਡੇਟ ਹੁਣ ਡਿਜੀਟਲ ਦਸਤਖ਼ਤ ਨਾਲ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ।",
+    "ਐਪ ਸਿਰਫ਼ ਆਪਣੇ ਤੈਅ ਲਿੰਕ ਹੀ ਖੋਲ੍ਹਦਾ ਹੈ।",
+    "ਅੱਪਡੇਟ ਬਟਨ ਦੋ ਵਾਰ ਦੱਬਣ 'ਤੇ ਦੋ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੁੰਦੇ।",
+    "ਨਵੇਂ Android 'ਤੇ ਬੈਕ ਬਟਨ ਠੀਕ ਕੀਤਾ।"
   ],
   "notesEn": [
-    "Safer update links — only from our own releases.",
-    "If a note can't be saved you now get a clear message instead of losing it.",
-    "The date converter warns about dates that don't exist (like 31 February).",
-    "A reminder that couldn't be shown is retried the same day."
+    "Live Update is now checked with a digital signature.",
+    "The app opens only its own fixed links.",
+    "Tapping Update twice no longer starts two downloads.",
+    "Back button fixed on newer Android."
   ]
 }
