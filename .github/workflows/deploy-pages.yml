@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js version.json _site/
+          cp index.html index.html.sig manifest.webmanifest sw.js version.json _site/
           cp -r icons _site/
 
       - name: Calendar feeds (Google Calendar / iPhone / Outlook)

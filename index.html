@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://inderjitsd37-lgtm.github.io https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0B0720" id="meta-theme-color" />
-<meta name="min-native-build" content="12" />
+<meta name="min-native-build" content="15" />
 <meta name="description" content="Punjabi Calendar (Nanakshahi & Gregorian) — Glossy Glow UI with SGPC Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter, Notes & Share Cards." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -3995,7 +3995,7 @@
               <div class="event-title" data-noconv>${escapeHtml(n.text)}</div>
               <div class="event-desc">${t("ਮੇਰਾ ਰੀਮਾਈਂਡਰ / ਨੋਟ", "My Reminder / Note")}</div>
             </div>
-            <button class="note-del" data-del-key="${key}" data-del-id="${n.id}">${t("ਹਟਾਓ", "Delete")}</button>
+            <button class="note-del" data-del-key="${escapeHtml(String(key))}" data-del-id="${escapeHtml(String(n.id))}">${t("ਹਟਾਓ", "Delete")}</button>
           </div>
         `).join("")}</div>`
       : "";
@@ -4216,7 +4216,7 @@
             <div class="event-row-title">📝 <span data-noconv>${escapeHtml(item.text)}</span></div>
             <div class="event-row-sub">${sub}</div>
           </div>
-          <button class="note-del" data-del-key="${item.key}" data-del-id="${item.id}">${t("ਹਟਾਓ", "Del")}</button>
+          <button class="note-del" data-del-key="${escapeHtml(String(item.key))}" data-del-id="${escapeHtml(String(item.id))}">${t("ਹਟਾਓ", "Del")}</button>
         </div>
       `;
     }).join("");
@@ -4318,8 +4318,8 @@
     });
   }
 
-  const APP_VERSION = "1.5.1";
-  const APP_BUILD = "14";
+  const APP_VERSION = "1.5.2";
+  const APP_BUILD = "15";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4329,6 +4329,19 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.5.2",
+      build: "15",
+      date: "Dec 2026",
+      titlePa: "ਹੋਰ ਸੁਰੱਖਿਅਤ ਅੱਪਡੇਟ",
+      titleEn: "Safer Updates",
+      changes: [
+        { ico: "🔏", pa: "ਲਾਈਵ ਅੱਪਡੇਟ ਹੁਣ ਡਿਜੀਟਲ ਦਸਤਖ਼ਤ ਨਾਲ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ — ਸਿਰਫ਼ ਅਸਲੀ ਪੇਜ ਹੀ ਚੱਲਦਾ ਹੈ।", en: "Live Update is now checked with a digital signature — only the genuine page runs." },
+        { ico: "🔗", pa: "ਐਪ ਸਿਰਫ਼ ਆਪਣੇ ਤੈਅ ਲਿੰਕ (ਹੁਕਮਨਾਮਾ, Google Calendar) ਹੀ ਖੋਲ੍ਹਦਾ ਹੈ।", en: "The app opens only its own fixed links (Hukamnama, Google Calendar)." },
+        { ico: "⬇️", pa: "ਅੱਪਡੇਟ ਬਟਨ ਦੋ ਵਾਰ ਦੱਬਣ 'ਤੇ ਹੁਣ ਦੋ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੁੰਦੇ।", en: "Tapping Update twice no longer starts two downloads." },
+        { ico: "↩️", pa: "ਨਵੇਂ Android 'ਤੇ ਬੈਕ ਬਟਨ ਠੀਕ ਕੀਤਾ।", en: "Back button fixed on newer Android." }
+      ]
+    },
     {
       version: "1.5.1",
       build: "14",

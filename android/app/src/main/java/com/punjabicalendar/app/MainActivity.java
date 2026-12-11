@@ -52,6 +52,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -67,11 +68,15 @@ public class MainActivity extends Activity {
     // In-app update (APK is downloaded here instead of sending the user to Chrome)
     private static final String APK_URL_PREFIX = "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/";
     private static final long MAX_APK_BYTES = 50L * 1024L * 1024L;
-    private volatile boolean updateRunning = false;
+    private final AtomicBoolean updateRunning = new AtomicBoolean(false);
     private File pendingInstallApk;
 
     // Live Update: the newest index.html from this app's own GitHub Pages site, used without a new APK
     private static final String WEB_INDEX_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/index.html";
+    private static final String WEB_INDEX_SIG_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/index.html.sig";
+    /** Public half of the Live Update signing key (ECDSA P-256). The private half never leaves the maintainer's phone. */
+    private static final String LIVE_PUBLIC_KEY_B64 =
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8B/r51w1Yh7ytQobqOrwIMY4sdtKfO0pqN7J6AO9M+hsHjDyDi5JzI97gc1T++pG/nAvxrYzpmfBcBdLNdvy8A==";
     private static final String ASSET_INDEX_URL = "file:///android_asset/www/index.html";
     private static final int MAX_LIVE_HTML_CHARS = 4 * 1024 * 1024;
     private static final long LIVE_CHECK_EVERY_MS = 6L * 60L * 60L * 1000L;
@@ -201,17 +206,35 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Our own GitHub links plus the Hukamnama (SGPC) and Google Calendar pages opened from the app. */
+    private static final Pattern GCAL_CID_RE = Pattern.compile(
+            "webcal://inderjitsd37-lgtm\\.github\\.io/punjabi-calendar/calendar/punjabi-calendar-(en|pa)(-full)?\\.ics");
+
+    /**
+     * Our own GitHub links plus exactly the Hukamnama (SGPC) and Google Calendar links the app opens.
+     * Nothing else (no free query strings), so a bad page cannot smuggle the user's notes out in a link.
+     */
     private boolean isAllowedExternalUrl(String rawUrl) {
-        if (isTrustedHttpsUrl(rawUrl)) return true;
         if (rawUrl == null || !rawUrl.startsWith("https://") || hasTrickyPath(rawUrl)) return false;
         try {
             Uri uri = Uri.parse(rawUrl);
             String host = uri.getHost();
             if (!"https".equalsIgnoreCase(uri.getScheme()) || host == null) return false;
+            if (uri.getEncodedFragment() != null) return false;
             host = host.toLowerCase(Locale.ROOT);
-            return host.equals("hs.sgpc.net") || host.equals("sgpc.net") || host.equals("www.sgpc.net")
-                    || host.equals("calendar.google.com");
+            String path = uri.getPath() == null ? "" : uri.getPath();
+            String query = uri.getEncodedQuery();
+            if (isTrustedHttpsUrl(rawUrl)) return query == null;
+            if (host.equals("hs.sgpc.net") || host.equals("sgpc.net") || host.equals("www.sgpc.net")) {
+                return query == null && (path.isEmpty() || path.equals("/"));
+            }
+            if (host.equals("calendar.google.com")) {
+                if (!path.equals("/calendar/render")) return false;
+                java.util.Set<String> names = uri.getQueryParameterNames();
+                if (names.size() != 1 || !names.contains("cid")) return false;
+                java.util.List<String> cids = uri.getQueryParameters("cid");
+                return cids.size() == 1 && GCAL_CID_RE.matcher(cids.get(0)).matches();
+            }
+            return false;
         } catch (Exception e) {
             return false;
         }
@@ -521,6 +544,34 @@ public class MainActivity extends Activity {
         return minNative > 0 && minNative <= nativeBuild();
     }
 
+    /** True only when sigB64 is the maintainer's signature over exactly these page bytes. */
+    static boolean isSignedLivePage(String html, String sigB64) {
+        if (html == null || sigB64 == null) return false;
+        try {
+            byte[] keyBytes = Base64.decode(LIVE_PUBLIC_KEY_B64, Base64.DEFAULT);
+            java.security.PublicKey key = java.security.KeyFactory.getInstance("EC")
+                    .generatePublic(new java.security.spec.X509EncodedKeySpec(keyBytes));
+            java.security.Signature sig = java.security.Signature.getInstance("SHA256withECDSA");
+            sig.initVerify(key);
+            sig.update(html.getBytes(StandardCharsets.UTF_8));
+            return sig.verify(Base64.decode(sigB64.trim(), Base64.DEFAULT));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private File liveSigFile() {
+        return new File(new File(getFilesDir(), "live"), "index.html.sig");
+    }
+
+    private static String readSmallFile(File f) {
+        try (InputStream in = new java.io.FileInputStream(f)) {
+            return readAllUtf8(in, 4096);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** Loads the Live Update page when there is a good, newer one; otherwise the page inside the APK. */
     private void loadAppPage() {
         SharedPreferences p = livePrefs();
@@ -536,6 +587,8 @@ public class MainActivity extends Activity {
                 ed.putInt("live_bad_build", pending).remove("live_build").putInt("live_fail_count", 0);
                 //noinspection ResultOfMethodCallIgnored
                 live.delete();
+                //noinspection ResultOfMethodCallIgnored
+                liveSigFile().delete();
                 liveBuild = 0;
             }
             ed.apply();
@@ -544,7 +597,7 @@ public class MainActivity extends Activity {
         if (enabled && liveBuild > bundled && live.isFile()) {
             try (InputStream in = new java.io.FileInputStream(live)) {
                 String html = readAllUtf8(in, MAX_LIVE_HTML_CHARS);
-                if (isValidLivePage(html, liveBuild)) {
+                if (isValidLivePage(html, liveBuild) && isSignedLivePage(html, readSmallFile(liveSigFile()))) {
                     p.edit().putInt("live_pending_boot", liveBuild).apply();
                     runningLive = true;
                     runningWebBuild = liveBuild;
@@ -559,6 +612,8 @@ public class MainActivity extends Activity {
             // The APK itself is now as new as the downloaded page: drop the old download
             //noinspection ResultOfMethodCallIgnored
             live.delete();
+            //noinspection ResultOfMethodCallIgnored
+            liveSigFile().delete();
             p.edit().remove("live_build").remove("live_version").apply();
         }
         runningLive = false;
@@ -598,15 +653,24 @@ public class MainActivity extends Activity {
                         status = "needs_apk";
                     } else {
                         String html = httpGetLimited(WEB_INDEX_URL, MAX_LIVE_HTML_CHARS, "text/html");
-                        if (isValidLivePage(html, webBuild)) {
+                        String sigB64 = isValidLivePage(html, webBuild)
+                                ? httpGetLimited(WEB_INDEX_SIG_URL, 4096, "text/plain") : null;
+                        if (isSignedLivePage(html, sigB64)) {
                             File target = liveFile();
+                            File sigTarget = liveSigFile();
                             File dir = target.getParentFile();
                             if (dir != null && (dir.isDirectory() || dir.mkdirs())) {
                                 File tmp = new File(dir, "index.html.tmp");
+                                File sigTmp = new File(dir, "index.html.sig.tmp");
                                 try (FileOutputStream out = new FileOutputStream(tmp)) {
                                     out.write(html.getBytes(StandardCharsets.UTF_8));
                                 }
-                                if (tmp.renameTo(target)) {
+                                try (FileOutputStream out = new FileOutputStream(sigTmp)) {
+                                    out.write(sigB64.trim().getBytes(StandardCharsets.UTF_8));
+                                }
+                                // Drop the old build first so a half-finished swap can never pair a page with the wrong signature
+                                p.edit().remove("live_build").apply();
+                                if (sigTmp.renameTo(sigTarget) && tmp.renameTo(target)) {
                                     p.edit().putInt("live_build", webBuild).putString("live_version", version)
                                             .putInt("live_fail_count", 0).apply();
                                     status = "ready";
@@ -830,13 +894,12 @@ public class MainActivity extends Activity {
         public boolean downloadAndInstallUpdate(final String apkUrl) {
             if (apkUrl == null || !apkUrl.startsWith(APK_URL_PREFIX) || !apkUrl.endsWith(".apk")
                     || hasTrickyPath(apkUrl) || !isTrustedHttpsUrl(apkUrl)) return false;
-            if (updateRunning) return true;
             final File waiting = pendingInstallApk;
-            if (waiting != null && waiting.isFile()) { // already downloaded, waiting for the permission
+            if (waiting != null && waiting.isFile() && !updateRunning.get()) { // already downloaded, waiting for the permission
                 runOnUiThread(() -> launchInstaller(waiting));
                 return true;
             }
-            updateRunning = true;
+            if (!updateRunning.compareAndSet(false, true)) return true;
             new Thread(() -> {
                 try {
                     final File apk = downloadUpdateApk(apkUrl);
@@ -849,7 +912,7 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     jsUpdateStatus("download_failed");
                 } finally {
-                    updateRunning = false;
+                    updateRunning.set(false);
                 }
             }).start();
             return true;
@@ -1035,6 +1098,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void webReady(String build) {
             SharedPreferences p = livePrefs();
+            int reported;
+            try {
+                reported = Integer.parseInt(build == null ? "" : build.trim());
+            } catch (NumberFormatException e) {
+                reported = -1;
+            }
+            // Only the page that was actually started may clear the "did it start?" marker
+            if (reported != runningWebBuild) return;
             p.edit().remove("live_pending_boot").putInt("live_fail_count", 0).apply();
             long last = p.getLong("live_last_check", 0);
             if (System.currentTimeMillis() - last > LIVE_CHECK_EVERY_MS) checkLiveUpdate(false);
@@ -1146,6 +1217,10 @@ public class MainActivity extends Activity {
         });
 
         setContentView(webView);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
         loadAppPage();
     }
 
@@ -1232,16 +1307,22 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
+        handleBack();
+    }
+
+    /** The page closes its own dialogs first; when it has nothing to close, the app goes to the background. */
+    private void handleBack() {
         if (webView != null) {
             webView.evaluateJavascript("window.__handleAndroidBack ? window.__handleAndroidBack() : false", value -> {
                 if (!"true".equals(value)) {
-                    runOnUiThread(() -> MainActivity.super.onBackPressed());
+                    runOnUiThread(() -> finish());
                 }
             });
         } else {
-            super.onBackPressed();
+            finish();
         }
     }
 }
