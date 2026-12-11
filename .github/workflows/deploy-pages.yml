@@ -24,6 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check Live Update signature
+        # An unsigned / changed-after-signing index.html is never published (only the public key is used)
+        run: sh tools/verify-page.sh
+
       - name: Prepare site folder
         run: |
           mkdir -p _site

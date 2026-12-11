@@ -20,6 +20,7 @@ An offline-first **Nanakshahi & Gregorian Punjabi Calendar** available both as a
 - **4 languages**: ਪੰਜਾਬੀ, English, हिन्दी, شاہمکھی — and adjustable text size.
 
 ## Releasing (maintainer notes)
+- **Live Update signing:** after every change to `index.html`, run `tools/sign-page.sh` (on the maintainer's phone, where the private key lives) and commit `index.html.sig`. `tools/verify-page.sh` checks the signature with the public key inside the app; GitHub runs it on every pull request ("Check Live Update signature") and before every Pages deploy, so an unsigned page is never published. Never commit or share the private key.
 - `APP_VERSION` / `APP_BUILD` in `index.html` = the web page version; `versionCode` / `versionName` in `android/app/build.gradle` = the APK.
 - `version.json` → `version` / `build` / `apkUrl` describe the **APK** (old app versions read these); `webVersion` / `webBuild` describe the **page** for Live Update; `minNativeBuild` = the oldest APK `versionCode` the page works with. Only raise `build` after the release APK exists.
 - A page change that needs new Android code must raise `<meta name="min-native-build">` in `index.html` and `minNativeBuild` in `version.json`.
