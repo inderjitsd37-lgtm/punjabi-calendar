@@ -4318,8 +4318,8 @@
     });
   }
 
-  const APP_VERSION = "1.5.2";
-  const APP_BUILD = "15";
+  const APP_VERSION = "1.5.3";
+  const APP_BUILD = "16";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4329,6 +4329,16 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.5.3",
+      build: "16",
+      date: "Dec 2026",
+      titlePa: "ਹਿੰਦੀ ਤੇ ਸ਼ਾਹਮੁਖੀ ਸ਼ੇਅਰ ਕਾਰਡ ਠੀਕ",
+      titleEn: "Hindi & Shahmukhi Share Card Fixed",
+      changes: [
+        { ico: "🔤", pa: "ਹਿੰਦੀ ਤੇ ਸ਼ਾਹਮੁਖੀ ਵਿੱਚ ਸ਼ੇਅਰ ਕਾਰਡ ਦੀ ਵਧਾਈ, ਪੋਸਟਰ ਅਤੇ ਕਾਪੀ ਕੀਤਾ ਟੈਕਸਟ ਹੁਣ ਚੁਣੀ ਹੋਈ ਲਿਪੀ ਵਿੱਚ ਆਉਂਦੇ ਹਨ।", en: "In Hindi and Shahmukhi, the share card wish, poster and copied text now appear in the chosen script." }
+      ]
+    },
     {
       version: "1.5.2",
       build: "15",
@@ -4959,7 +4969,13 @@
     return /ਸ਼ਹੀਦੀ|Shaheedi|Chali Mukte|ਚਾਲੀ ਮੁਕਤੇ/i.test(`${ev.pa} ${ev.en}`);
   }
 
+  // The default wish goes into the wish box, the poster and the copied text — none of which pass
+  // through the on-screen script converter — so Hindi / Shahmukhi are converted here.
   function getDefaultWish(events) {
+    const w = defaultWishText(events);
+    return isScriptLang() ? convScript(w, state.lang) : w;
+  }
+  function defaultWishText(events) {
     if (!events.length) return "";
     const prio = events.find(e => e.type === "gurpurab") || events.find(e => e.type === "festival") || events[0];
     if (isSolemnEvent(prio)) {
@@ -5017,7 +5033,7 @@
     if (wish) {
       out.push("", wish);
     }
-    out.push("", `✦ ${(state.lang !== "en") ? convScript(q.pa, state.lang, true) : q.en}`, `— ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")} (japnoordev)`);
+    out.push("", `✦ ${(state.lang !== "en") ? convScript(q.pa, state.lang, true) : q.en}`, `— ${conv(t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"))} (japnoordev)`);
     return out.join("\n");
   }
 
@@ -5624,7 +5640,7 @@
         if (!navigator.canShare || navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"),
+            title: convScript(t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"), state.lang),
             text: shareTxt
           });
           showToast(t("ਸ਼ੇਅਰ ਕੀਤਾ ਗਿਆ! ✅", "Shared successfully! ✅"));
