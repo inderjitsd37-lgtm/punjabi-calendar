@@ -1,8 +1,8 @@
 {
   "version": "1.5.2",
   "build": 15,
-  "webVersion": "1.5.2",
-  "webBuild": 15,
+  "webVersion": "1.5.3",
+  "webBuild": 16,
   "minNativeBuild": 15,
   "date": "2026-12-11",
   "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.2/PunjabiCalendar.apk",
