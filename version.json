@@ -1,26 +1,24 @@
 {
-  "version": "1.5.0",
-  "build": 13,
-  "webVersion": "1.5.0",
-  "webBuild": 13,
+  "version": "1.5.1",
+  "build": 14,
+  "webVersion": "1.5.1",
+  "webBuild": 14,
   "minNativeBuild": 12,
   "date": "2026-12-11",
-  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.0/PunjabiCalendar.apk",
-  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.0",
-  "titlePa": "ਵੱਡਾ ਅੱਪਡੇਟ: ਰੀਮਾਈਂਡਰ, ਵਿਜੇਟ, ਇਤਿਹਾਸ ਤੇ 4 ਭਾਸ਼ਾਵਾਂ",
-  "titleEn": "Big Update: Reminders, Widget, History & 4 Languages",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.1/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.1",
+  "titlePa": "ਸੁਧਾਰ ਅਤੇ ਹੋਰ ਸੁਰੱਖਿਅਤ ਐਪ",
+  "titleEn": "Fixes & a Safer App",
   "notesPa": [
-    "ਗੁਰਪੁਰਬ, ਤਿਉਹਾਰ, ਸੰਗਰਾਂਦ ਤੇ ਆਪਣੇ ਨੋਟਸ ਦੇ ਰੀਮਾਈਂਡਰ (ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਵੀ) — ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।",
-    "ਹੋਮ ਸਕ੍ਰੀਨ ਵਿਜੇਟ: ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਤੇ ਅਗਲਾ ਗੁਰਪੁਰਬ।",
-    "ਹਰ ਗੁਰਪੁਰਬ ਦਾ ਛੋਟਾ ਇਤਿਹਾਸ, 'ਇਤਿਹਾਸ ਵਿੱਚ ਇਸ ਦਿਨ' ਅਤੇ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ (SGPC)।",
-    "ਪੂਰੇ ਸਾਲ ਦੀ ਜੰਤਰੀ PDF ਵਿੱਚ, Google Calendar ਵਿੱਚ ਸਾਰੇ ਦਿਹਾੜੇ, ਅਤੇ ਨੋਟਸ ਦਾ ਬੈਕਅੱਪ।",
-    "ਹਿੰਦੀ ਤੇ ਸ਼ਾਹਮੁਖੀ ਭਾਸ਼ਾ, ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ, ਅਤੇ ਲਾਈਵ ਅੱਪਡੇਟ।"
+    "ਅੱਪਡੇਟ ਲਿੰਕ ਹੋਰ ਸੁਰੱਖਿਅਤ — ਸਿਰਫ਼ ਸਾਡੀ ਆਪਣੀ ਰਿਲੀਜ਼ ਤੋਂ।",
+    "ਨੋਟ ਸੇਵ ਨਾ ਹੋਵੇ ਤਾਂ ਹੁਣ ਸਾਫ਼ ਸੁਨੇਹਾ ਆਉਂਦਾ ਹੈ, ਨੋਟ ਗੁੰਮ ਨਹੀਂ ਹੁੰਦਾ।",
+    "ਤਾਰੀਖ਼ ਬਦਲਣ ਵਾਲਾ ਟੂਲ ਗ਼ਲਤ ਤਾਰੀਖ਼ (ਜਿਵੇਂ 31 ਫ਼ਰਵਰੀ) 'ਤੇ ਸੁਨੇਹਾ ਦਿੰਦਾ ਹੈ।",
+    "ਰੀਮਾਈਂਡਰ ਨਾ ਦਿਸੇ ਤਾਂ ਉਸੇ ਦਿਨ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੁੰਦੀ ਹੈ।"
   ],
   "notesEn": [
-    "Reminders for Gurpurabs, festivals, Sangrand and your own notes (also a day before) — no internet needed.",
-    "Home screen widget: today's Desi date and the next Gurpurab.",
-    "A short history of every Gurpurab, 'On this day in history' and today's Hukamnama Sahib (SGPC).",
-    "The whole year's Jantri as a PDF, all occasions in Google Calendar, and backup of your notes.",
-    "Hindi and Shahmukhi languages, adjustable text size, and Live Update."
+    "Safer update links — only from our own releases.",
+    "If a note can't be saved you now get a clear message instead of losing it.",
+    "The date converter warns about dates that don't exist (like 31 February).",
+    "A reminder that couldn't be shown is retried the same day."
   ]
 }
