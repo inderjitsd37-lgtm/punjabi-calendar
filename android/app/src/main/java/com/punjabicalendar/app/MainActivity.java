@@ -157,8 +157,30 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * True when the link's path could lead somewhere other than it seems: "." / ".." parts, encoded
+     * dots, slashes or back-slashes, a user name or a port. Such links are refused, so the path that
+     * is checked is exactly the path that gets opened (e.g. ".../punjabi-calendar/../../other/x").
+     */
+    static boolean hasTrickyPath(String rawUrl) {
+        if (rawUrl == null) return true;
+        try {
+            java.net.URI u = new java.net.URI(rawUrl);
+            String path = u.getRawPath();
+            if (path == null || u.getRawUserInfo() != null || u.getPort() != -1) return true;
+            String lower = path.toLowerCase(Locale.ROOT);
+            if (lower.contains("%2e") || lower.contains("%2f") || lower.contains("%5c") || lower.contains("\\")) return true;
+            for (String seg : path.split("/", -1)) {
+                if (seg.equals(".") || seg.equals("..")) return true;
+            }
+            return false;
+        } catch (Exception e) {
+            return true; // not a well-formed link (back-slashes, spaces, …)
+        }
+    }
+
     private boolean isTrustedHttpsUrl(String rawUrl) {
-        if (rawUrl == null || !rawUrl.startsWith("https://")) return false;
+        if (rawUrl == null || !rawUrl.startsWith("https://") || hasTrickyPath(rawUrl)) return false;
         try {
             Uri uri = Uri.parse(rawUrl);
             if (!"https".equalsIgnoreCase(uri.getScheme())) return false;
@@ -182,7 +204,7 @@ public class MainActivity extends Activity {
     /** Our own GitHub links plus the Hukamnama (SGPC) and Google Calendar pages opened from the app. */
     private boolean isAllowedExternalUrl(String rawUrl) {
         if (isTrustedHttpsUrl(rawUrl)) return true;
-        if (rawUrl == null || !rawUrl.startsWith("https://")) return false;
+        if (rawUrl == null || !rawUrl.startsWith("https://") || hasTrickyPath(rawUrl)) return false;
         try {
             Uri uri = Uri.parse(rawUrl);
             String host = uri.getHost();
@@ -806,7 +828,8 @@ public class MainActivity extends Activity {
         /** Downloads the update APK inside the app, then opens Android's install/update screen. */
         @JavascriptInterface
         public boolean downloadAndInstallUpdate(final String apkUrl) {
-            if (apkUrl == null || !apkUrl.startsWith(APK_URL_PREFIX) || !apkUrl.endsWith(".apk")) return false;
+            if (apkUrl == null || !apkUrl.startsWith(APK_URL_PREFIX) || !apkUrl.endsWith(".apk")
+                    || hasTrickyPath(apkUrl) || !isTrustedHttpsUrl(apkUrl)) return false;
             if (updateRunning) return true;
             final File waiting = pendingInstallApk;
             if (waiting != null && waiting.isFile()) { // already downloaded, waiting for the permission

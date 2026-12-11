@@ -172,9 +172,17 @@ final class NativeStore {
         }
     }
 
+    static final int MAX_TRIES_PER_DAY = 3;
+
+    static int failsToday(SharedPreferences p) {
+        return todayKey().equals(p.getString("rem_fail_day", "")) ? p.getInt("rem_fail_count", 0) : 0;
+    }
+
     /**
      * The daily reminder: at most once per day. Two alarms (window + Doze backup) can fire together
      * on separate threads, so the check-and-mark is locked to avoid a double reminder.
+     * A reminder that could not be shown is tried again (up to 3 times that day, see scheduleAll);
+     * when notifications are switched off on the phone it waits until they are allowed again.
      */
     static synchronized void showTodayReminder(Context ctx) {
         SharedPreferences p = prefs(ctx);
@@ -182,11 +190,20 @@ final class NativeStore {
         String today = todayKey();
         if (today.equals(p.getString("rem_last", ""))) return;
         JSONObject e = dayEntry(ctx, today);
-        p.edit().putString("rem_last", today).apply();
-        if (e == null) return;
-        String title = e.optString("nt", "");
-        if (title.isEmpty()) return;
-        postNotification(ctx, NOTIF_DAILY, title, e.optString("nb", ""));
+        String title = e == null ? "" : e.optString("nt", "");
+        if (title.isEmpty()) { // nothing to remind today
+            p.edit().putString("rem_last", today).apply();
+            return;
+        }
+        if (!canNotify(ctx)) return; // retried when the user allows notifications (same day, within 3 hours)
+        if (postNotification(ctx, NOTIF_DAILY, title, e.optString("nb", ""))) {
+            p.edit().putString("rem_last", today).remove("rem_fail_day").remove("rem_fail_count").apply();
+        } else {
+            int fails = failsToday(p) + 1;
+            SharedPreferences.Editor ed = p.edit().putString("rem_fail_day", today).putInt("rem_fail_count", fails);
+            if (fails >= MAX_TRIES_PER_DAY) ed.putString("rem_last", today); // give up for today
+            ed.apply();
+        }
     }
 
     // ---------------- Alarms ----------------
@@ -229,8 +246,10 @@ final class NativeStore {
             long at = c.getTimeInMillis();
             boolean doneToday = todayKey().equals(p.getString("rem_last", ""));
             if (at <= now) {
-                // Phone was off / asleep at reminder time: still remind within 3 hours, else tomorrow
-                if (!doneToday && now - at < 3L * 60L * 60L * 1000L) {
+                // Missed (phone off / asleep) or failed: still remind within 3 hours, else tomorrow.
+                // Only when notifications are allowed, and at most 3 tries a day, so it never loops.
+                if (!doneToday && canNotify(ctx) && failsToday(p) < MAX_TRIES_PER_DAY
+                        && now - at < 3L * 60L * 60L * 1000L) {
                     at = now + 60L * 1000L;
                 } else {
                     c.add(Calendar.DAY_OF_YEAR, 1);
