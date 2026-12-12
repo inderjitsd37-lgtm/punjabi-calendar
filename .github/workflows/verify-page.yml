@@ -1,0 +1,23 @@
+name: Check Live Update signature
+
+# Fails (red ✗) when index.html was changed without re-signing it, so an unsigned page is noticed
+# before it is merged. Uses only the public key inside the app — no secrets, read-only.
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-signature:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check index.html.sig with the app's public key
+        run: sh tools/verify-page.sh
