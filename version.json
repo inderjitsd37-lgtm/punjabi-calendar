@@ -1,10 +1,10 @@
 {
   "version": "1.5.2",
   "build": 15,
-  "webVersion": "1.5.3",
-  "webBuild": 16,
+  "webVersion": "1.6.0",
+  "webBuild": 18,
   "minNativeBuild": 15,
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.2/PunjabiCalendar.apk",
   "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.2",
   "titlePa": "ਹੋਰ ਸੁਰੱਖਿਅਤ ਅੱਪਡੇਟ",

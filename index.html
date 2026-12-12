@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://inderjitsd37-lgtm.github.io https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#0B0720" id="meta-theme-color" />
+<meta name="theme-color" content="#111A31" id="meta-theme-color" />
 <meta name="min-native-build" content="15" />
 <meta name="description" content="Punjabi Calendar (Nanakshahi & Gregorian) — Glossy Glow UI with SGPC Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter, Notes & Share Cards." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,243 +15,216 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 <title>Punjabi Calendar · ਪੰਜਾਬੀ ਕੈਲੰਡਰ</title>
 <style>
-  /* === Glossy Glow Themes === */
+  /* === Themes (v1.6): calm surfaces, one accent colour each, no neon ===
+     Each theme sets the base tokens; the older names (--glass, --grad, --glow-…) are mapped onto them below,
+     so every older rule follows the theme too. Theme ids stay the same so saved choices keep working. */
   :root,
   [data-glow-theme="neon"] {
-    --bg-solid: #0B0720;
-    --bg-canvas: radial-gradient(circle at 15% 8%, #6D28D9 0%, transparent 46%),
-                 radial-gradient(circle at 90% 55%, #0891B2 0%, transparent 52%),
-                 #0B0720;
-    --glass: rgba(255, 255, 255, 0.09);
-    --glass-strong: rgba(255, 255, 255, 0.14);
-    --glass-soft: rgba(255, 255, 255, 0.06);
-    --glass-border: rgba(255, 255, 255, 0.20);
-    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 45%);
-    --sheet-bg: linear-gradient(180deg, rgba(35, 22, 76, 0.97), rgba(11, 7, 32, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(52, 30, 110, 0.96), rgba(12, 8, 36, 0.98));
-    --drawer-border: rgba(103, 232, 249, 0.50);
-    --drawer-glow: 0 0 44px rgba(34, 211, 238, 0.40);
+    /* Amrit Vela: midnight blue & gold */
+    --bg-solid: #0B1020;
+    --bg-top: #111A31;
+    --surface: #121A2D;
+    --surface-2: #182137;
+    --surface-3: #212B44;
+    --line: rgba(214, 222, 255, 0.08);
+    --line-strong: rgba(214, 222, 255, 0.15);
+    --text: #F2EEE4;
+    --text-2: #C4C8D3;
+    --muted: #8D94A8;
+    --accent: #D8B46A;
+    --accent-ink: #1A1305;
+    --accent-soft: rgba(216, 180, 106, 0.13);
+    --accent-line: rgba(216, 180, 106, 0.45);
+    --accent-glow: rgba(216, 180, 106, 0.42);
+    --sunday: #E99A92;
+    --moon-lit: #F1E6C8;
+    --moon-dark: rgba(255, 255, 255, 0.08);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.22);
+    --overlay: rgba(4, 6, 14, 0.66);
 
-    --text: #F5F3FF;
-    --text-2: #DDD6FE;
-    --muted: #A5B4FC;
-    --accent: #67E8F9;
-    --accent-2: #22D3EE;
-    --grad: linear-gradient(135deg, #22D3EE, #8B5CF6);
-    --grad-text: #0B0720;
-    --glow-shadow: 0 0 18px 3px rgba(34, 211, 238, 0.70), inset 0 2px 3px rgba(255, 255, 255, 0.58);
-    --glow-soft: 0 0 14px rgba(34, 211, 238, 0.45);
-    --title-glow: 0 0 22px rgba(34, 211, 238, 0.72);
-    --dot-glow: 0 0 8px 2px #67E8F9;
-    --trail: #67E8F9;
-    --input-bg: rgba(11, 7, 32, 0.55);
-    --cell-bg: rgba(255, 255, 255, 0.05);
-
-    --sangrand: #FB923C;
-    --sangrand-bg: rgba(251, 146, 60, 0.16);
-    --gurpurab: #F472B6;
-    --gurpurab-bg: rgba(244, 114, 182, 0.16);
-    --festival: #2DD4BF;
-    --festival-bg: rgba(45, 212, 191, 0.16);
-    --puranmashi: #FDE047;
-    --massya: #94A3B8;
-    --note: #60A5FA;
-    --radius: 26px;
+    --sangrand: #E9A45E;
+    --gurpurab: #E592AD;
+    --festival: #66C6B4;
+    --puranmashi: #E9D38C;
+    --massya: #8F9AB0;
+    --note: #88AAEA;
+    --sangrand-bg: rgba(233, 164, 94, 0.11);
+    --gurpurab-bg: rgba(229, 146, 173, 0.11);
+    --festival-bg: rgba(102, 198, 180, 0.11);
+    --puranmashi-bg: rgba(233, 211, 140, 0.10);
+    --massya-bg: rgba(143, 154, 176, 0.12);
+    --note-bg: rgba(136, 170, 234, 0.12);
+    --radius: 20px;
+    color-scheme: dark;
   }
 
   [data-glow-theme="gold"] {
-    --bg-solid: #2A0610;
-    --bg-canvas: radial-gradient(circle at 15% 8%, #9F1239 0%, transparent 46%),
-                 radial-gradient(circle at 90% 55%, #B45309 0%, transparent 52%),
-                 #2A0610;
-    --sheet-bg: linear-gradient(180deg, rgba(84, 18, 34, 0.97), rgba(42, 6, 16, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(102, 22, 38, 0.96), rgba(38, 6, 15, 0.98));
-    --drawer-border: rgba(252, 211, 77, 0.50);
-    --drawer-glow: 0 0 44px rgba(251, 191, 36, 0.36);
-
-    --text: #FFF7E0;
-    --text-2: #FDE68A;
-    --muted: #F5C97B;
-    --accent: #FCD34D;
-    --accent-2: #FBBF24;
-    --grad: linear-gradient(135deg, #FDE68A, #D97706);
-    --grad-text: #3B1D00;
-    --glow-shadow: 0 0 18px 3px rgba(251, 191, 36, 0.70), inset 0 2px 3px rgba(255, 255, 255, 0.58);
-    --glow-soft: 0 0 14px rgba(251, 191, 36, 0.45);
-    --title-glow: 0 0 22px rgba(251, 191, 36, 0.72);
-    --dot-glow: 0 0 8px 2px #FCD34D;
-    --trail: #FCD34D;
-    --input-bg: rgba(34, 6, 14, 0.55);
+    /* Shahi: deep maroon & gold */
+    --bg-solid: #150A0D;
+    --bg-top: #221015;
+    --surface: #211217;
+    --surface-2: #2A181E;
+    --surface-3: #352027;
+    --line: rgba(255, 226, 214, 0.08);
+    --line-strong: rgba(255, 226, 214, 0.15);
+    --text: #F7EEE4;
+    --text-2: #DAC7BC;
+    --muted: #A68F87;
+    --accent: #E3BA62;
+    --accent-ink: #241703;
+    --accent-soft: rgba(227, 186, 98, 0.14);
+    --accent-line: rgba(227, 186, 98, 0.45);
+    --accent-glow: rgba(227, 186, 98, 0.40);
+    --sunday: #F0A196;
   }
 
   [data-glow-theme="aurora"] {
-    --bg-solid: #04201C;
-    --bg-canvas: radial-gradient(circle at 15% 8%, #059669 0%, transparent 46%),
-                 radial-gradient(circle at 90% 55%, #2563EB 0%, transparent 52%),
-                 #04201C;
-    --sheet-bg: linear-gradient(180deg, rgba(8, 56, 50, 0.97), rgba(4, 28, 24, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(10, 68, 58, 0.96), rgba(4, 26, 23, 0.98));
-    --drawer-border: rgba(110, 231, 183, 0.50);
-    --drawer-glow: 0 0 44px rgba(52, 211, 153, 0.36);
-
-    --text: #ECFDF5;
-    --text-2: #A7F3D0;
-    --muted: #7DD3C0;
-    --accent: #6EE7B7;
-    --accent-2: #34D399;
-    --grad: linear-gradient(135deg, #34D399, #3B82F6);
-    --grad-text: #022C22;
-    --glow-shadow: 0 0 18px 3px rgba(52, 211, 153, 0.70), inset 0 2px 3px rgba(255, 255, 255, 0.58);
-    --glow-soft: 0 0 14px rgba(52, 211, 153, 0.45);
-    --title-glow: 0 0 22px rgba(52, 211, 153, 0.72);
-    --dot-glow: 0 0 8px 2px #6EE7B7;
-    --trail: #6EE7B7;
-    --input-bg: rgba(3, 24, 21, 0.55);
+    /* Hariyali: forest green & jade */
+    --bg-solid: #08130F;
+    --bg-top: #0E2019;
+    --surface: #0F1C17;
+    --surface-2: #15261F;
+    --surface-3: #1C3128;
+    --line: rgba(214, 255, 236, 0.08);
+    --line-strong: rgba(214, 255, 236, 0.15);
+    --text: #EEF3EE;
+    --text-2: #C3D2C9;
+    --muted: #8BA197;
+    --accent: #8FD0AD;
+    --accent-ink: #06170F;
+    --accent-soft: rgba(143, 208, 173, 0.13);
+    --accent-line: rgba(143, 208, 173, 0.45);
+    --accent-glow: rgba(143, 208, 173, 0.38);
+    --sunday: #EBA29B;
   }
 
   [data-glow-theme="kesari"] {
-    --bg-solid: #180C06;
-    --bg-canvas: radial-gradient(circle at 15% 8%, #C2410C 0%, transparent 46%),
-                 radial-gradient(circle at 90% 55%, #1D4ED8 0%, transparent 50%),
-                 #180C06;
-    --sheet-bg: linear-gradient(180deg, rgba(68, 28, 12, 0.97), rgba(24, 12, 6, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(84, 34, 12, 0.96), rgba(24, 12, 6, 0.98));
-    --drawer-border: rgba(251, 146, 60, 0.55);
-    --drawer-glow: 0 0 44px rgba(249, 115, 22, 0.38);
-
-    --text: #FFF7ED;
-    --text-2: #FED7AA;
-    --muted: #FDBA74;
-    --accent: #FDBA74;
-    --accent-2: #FB923C;
-    --grad: linear-gradient(135deg, #FACC15, #EA580C);
-    --grad-text: #270E02;
-    --glow-shadow: 0 0 18px 3px rgba(249, 115, 22, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.58);
-    --glow-soft: 0 0 14px rgba(249, 115, 22, 0.48);
-    --title-glow: 0 0 22px rgba(251, 146, 60, 0.72);
-    --dot-glow: 0 0 8px 2px #FDBA74;
-    --trail: #FB923C;
-    --input-bg: rgba(26, 12, 5, 0.58);
+    /* Kesari: warm charcoal & saffron */
+    --bg-solid: #120E0A;
+    --bg-top: #1D1610;
+    --surface: #1C1610;
+    --surface-2: #251D15;
+    --surface-3: #30261B;
+    --line: rgba(255, 236, 214, 0.08);
+    --line-strong: rgba(255, 236, 214, 0.15);
+    --text: #F7EFE4;
+    --text-2: #DACCBA;
+    --muted: #A69582;
+    --accent: #EE9B3D;
+    --accent-ink: #251102;
+    --accent-soft: rgba(238, 155, 61, 0.14);
+    --accent-line: rgba(238, 155, 61, 0.48);
+    --accent-glow: rgba(238, 155, 61, 0.40);
+    --sunday: #F2A292;
   }
 
   [data-glow-theme="rose"] {
-    --bg-solid: #1E061B;
-    --bg-canvas: radial-gradient(circle at 15% 8%, #BE185D 0%, transparent 46%),
-                 radial-gradient(circle at 90% 55%, #7E22CE 0%, transparent 52%),
-                 #1E061B;
-    --sheet-bg: linear-gradient(180deg, rgba(78, 18, 66, 0.97), rgba(30, 6, 27, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(94, 22, 78, 0.96), rgba(28, 6, 25, 0.98));
-    --drawer-border: rgba(244, 114, 182, 0.52);
-    --drawer-glow: 0 0 44px rgba(244, 114, 182, 0.38);
-
-    --text: #FDF2F8;
-    --text-2: #FBCFE8;
-    --muted: #F9A8D4;
-    --accent: #F472B6;
-    --accent-2: #EC4899;
-    --grad: linear-gradient(135deg, #F472B6, #A855F7);
-    --grad-text: #24041F;
-    --glow-shadow: 0 0 18px 3px rgba(244, 114, 182, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.58);
-    --glow-soft: 0 0 14px rgba(244, 114, 182, 0.48);
-    --title-glow: 0 0 22px rgba(244, 114, 182, 0.74);
-    --dot-glow: 0 0 8px 2px #F472B6;
-    --trail: #F472B6;
-    --input-bg: rgba(30, 6, 27, 0.58);
+    /* Phulkari: plum & dusty rose */
+    --bg-solid: #140C14;
+    --bg-top: #201321;
+    --surface: #1E131D;
+    --surface-2: #281A27;
+    --surface-3: #332232;
+    --line: rgba(255, 222, 240, 0.08);
+    --line-strong: rgba(255, 222, 240, 0.15);
+    --text: #F6EDF2;
+    --text-2: #DAC7D2;
+    --muted: #A88F9E;
+    --accent: #E7A6BC;
+    --accent-ink: #26101A;
+    --accent-soft: rgba(231, 166, 188, 0.14);
+    --accent-line: rgba(231, 166, 188, 0.46);
+    --accent-glow: rgba(231, 166, 188, 0.38);
+    --sunday: #F2A69C;
   }
 
   [data-glow-theme="sapphire"] {
-    --bg-solid: #051226;
-    --bg-canvas: radial-gradient(circle at 15% 8%, #1D4ED8 0%, transparent 46%),
-                 radial-gradient(circle at 90% 55%, #0284C7 0%, transparent 52%),
-                 #051226;
-    --sheet-bg: linear-gradient(180deg, rgba(14, 38, 76, 0.97), rgba(5, 18, 38, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(16, 46, 92, 0.96), rgba(5, 18, 38, 0.98));
-    --drawer-border: rgba(56, 189, 248, 0.52);
-    --drawer-glow: 0 0 44px rgba(56, 189, 248, 0.38);
-
-    --text: #F0F9FF;
-    --text-2: #BAE6FD;
-    --muted: #7DD3FC;
-    --accent: #38BDF8;
-    --accent-2: #0EA5E9;
-    --grad: linear-gradient(135deg, #38BDF8, #3B82F6);
-    --grad-text: #04152E;
-    --glow-shadow: 0 0 18px 3px rgba(56, 189, 248, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.58);
-    --glow-soft: 0 0 14px rgba(56, 189, 248, 0.48);
-    --title-glow: 0 0 22px rgba(56, 189, 248, 0.74);
-    --dot-glow: 0 0 8px 2px #38BDF8;
-    --trail: #38BDF8;
-    --input-bg: rgba(5, 18, 38, 0.58);
+    /* Neelam: deep sea blue & sky */
+    --bg-solid: #07101C;
+    --bg-top: #0D1B30;
+    --surface: #0E1828;
+    --surface-2: #142135;
+    --surface-3: #1B2B43;
+    --line: rgba(214, 232, 255, 0.08);
+    --line-strong: rgba(214, 232, 255, 0.15);
+    --text: #EEF3FA;
+    --text-2: #C2CEDD;
+    --muted: #8898AE;
+    --accent: #8ABAF0;
+    --accent-ink: #061427;
+    --accent-soft: rgba(138, 186, 240, 0.14);
+    --accent-line: rgba(138, 186, 240, 0.46);
+    --accent-glow: rgba(138, 186, 240, 0.38);
+    --sunday: #EDA29C;
   }
 
   [data-glow-theme="crystal"] {
-    --bg-solid: #F2EEFA;
-    --bg-canvas: radial-gradient(circle at 15% 8%, rgba(167, 139, 250, 0.36) 0%, transparent 48%),
-                 radial-gradient(circle at 90% 55%, rgba(56, 189, 248, 0.32) 0%, transparent 52%),
-                 #F2EEFA;
-    --glass: rgba(255, 255, 255, 0.74);
-    --glass-strong: rgba(255, 255, 255, 0.88);
-    --glass-soft: rgba(255, 255, 255, 0.58);
-    --glass-border: rgba(99, 102, 241, 0.22);
-    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 48%);
-    --sheet-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(242, 238, 250, 0.99));
-    --drawer-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(238, 233, 252, 0.99));
-    --drawer-border: rgba(99, 102, 241, 0.32);
-    --drawer-glow: 0 0 36px rgba(99, 102, 241, 0.22);
+    /* Savera: warm paper & ochre (light) */
+    --bg-solid: #F4F0E7;
+    --bg-top: #FBF8F2;
+    --surface: #FFFFFF;
+    --surface-2: #F6F2EA;
+    --surface-3: #ECE5D7;
+    --line: rgba(64, 48, 22, 0.10);
+    --line-strong: rgba(64, 48, 22, 0.18);
+    --text: #1F1B15;
+    --text-2: #4D463B;
+    --muted: #7A7164;
+    --accent: #8A5A12;
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(138, 90, 18, 0.09);
+    --accent-line: rgba(138, 90, 18, 0.38);
+    --accent-glow: rgba(138, 90, 18, 0.28);
+    --sunday: #B2453B;
+    --moon-lit: #D8BE7E;
+    --moon-dark: rgba(64, 48, 22, 0.10);
+    --shadow-1: 0 1px 2px rgba(60, 40, 10, 0.06), 0 8px 24px rgba(60, 40, 10, 0.07);
+    --overlay: rgba(30, 24, 14, 0.42);
 
-    --text: #1E1B4B;
-    --text-2: #4338CA;
-    --muted: #6366F1;
-    --accent: #4F46E5;
-    --accent-2: #0891B2;
-    --grad: linear-gradient(135deg, #4F46E5, #06B6D4);
-    --grad-text: #FFFFFF;
-    --glow-shadow: 0 6px 18px rgba(79, 70, 229, 0.36), inset 0 1px 2px rgba(255, 255, 255, 0.55);
-    --glow-soft: 0 4px 14px rgba(79, 70, 229, 0.24);
-    --title-glow: 0 2px 12px rgba(79, 70, 229, 0.16);
-    --dot-glow: 0 0 6px rgba(79, 70, 229, 0.45);
-    --trail: #4F46E5;
-    --input-bg: rgba(255, 255, 255, 0.92);
-    --cell-bg: rgba(255, 255, 255, 0.56);
-    --sangrand-bg: rgba(234, 88, 12, 0.12);
-    --gurpurab-bg: rgba(190, 24, 93, 0.11);
-    --festival-bg: rgba(13, 148, 136, 0.12);
+    --sangrand: #B5600F;
+    --gurpurab: #A3325A;
+    --festival: #1E7D6E;
+    --puranmashi: #9A7710;
+    --massya: #5B6577;
+    --note: #3B69C2;
+    --sangrand-bg: rgba(181, 96, 15, 0.09);
+    --gurpurab-bg: rgba(163, 50, 90, 0.08);
+    --festival-bg: rgba(30, 125, 110, 0.09);
+    --puranmashi-bg: rgba(154, 119, 16, 0.10);
+    --massya-bg: rgba(91, 101, 119, 0.10);
+    --note-bg: rgba(59, 105, 194, 0.09);
+    color-scheme: light;
   }
-  [data-glow-theme="crystal"] .input-field,
-  [data-glow-theme="crystal"] .select-field { color-scheme: light; }
-  [data-glow-theme="crystal"] .select-field option { background: #ffffff; color: #1E1B4B; }
-  [data-glow-theme="crystal"] .weekday.sun,
-  [data-glow-theme="crystal"] .day-cell.sunday .d-main { color: #BE123C; }
-  [data-glow-theme="crystal"] .day-cell.is-selected .d-main { color: #FFFFFF; }
-  [data-glow-theme="crystal"] .tag.sangrand { background: #FFEDD5; color: #C2410C; }
-  [data-glow-theme="crystal"] .tag.gurpurab { background: #FCE7F3; color: #9D174D; }
-  [data-glow-theme="crystal"] .tag.festival { background: #CCFBF1; color: #0F766E; }
-  [data-glow-theme="crystal"] .tag.puranmashi { background: #FEF3C7; color: #92400E; }
-  [data-glow-theme="crystal"] .tag.massya { background: #E2E8F0; color: #334155; }
-  [data-glow-theme="crystal"] .event-row,
-  [data-glow-theme="crystal"] .countdown-pill,
-  [data-glow-theme="crystal"] .quote-strip,
-  [data-glow-theme="crystal"] .feat-item,
-  [data-glow-theme="crystal"] .wn-item,
-  [data-glow-theme="crystal"] .wn-hero,
-  [data-glow-theme="crystal"] .ed-hero,
-  [data-glow-theme="crystal"] .share-opt-btn,
-  [data-glow-theme="crystal"] .share-act-sec,
-  [data-glow-theme="crystal"] .btn-navy,
-  [data-glow-theme="crystal"] .nav-arrow,
-  [data-glow-theme="crystal"] .menu-btn,
-  [data-glow-theme="crystal"] .today-share-btn,
-  [data-glow-theme="crystal"] .row-share-btn { background: rgba(255, 255, 255, 0.72); border-color: rgba(99, 102, 241, 0.22); }
-  [data-glow-theme="crystal"] .share-preview-box { background: rgba(99, 102, 241, 0.08); }
-  [data-glow-theme="crystal"] .theme-pick-card.active { border-color: #4F46E5; }
-  [data-glow-theme="crystal"] .note-del { background: rgba(225, 29, 72, 0.14); color: #BE123C; }
 
-  [data-glow="off"] {
-    --glow-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  /* Older token names, now built from the theme's base tokens (all on <html>, so they follow the theme) */
+  :root {
+    --bg-canvas: linear-gradient(180deg, var(--bg-top) 0, var(--bg-solid) 420px);
+    --glass: var(--surface);
+    --glass-strong: var(--surface-2);
+    --glass-soft: var(--surface-2);
+    --glass-border: var(--line);
+    --glass-sheen: none;
+    --sheet-bg: var(--surface);
+    --drawer-bg: var(--surface);
+    --drawer-border: var(--line);
+    --drawer-glow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --grad: var(--accent);
+    --grad-text: var(--accent-ink);
+    --glow-shadow: 0 6px 16px -6px var(--accent-glow);
     --glow-soft: none;
     --title-glow: none;
     --dot-glow: none;
-    --drawer-glow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    --trail: var(--accent);
+    --input-bg: var(--surface-2);
+    --cell-bg: transparent;
+    --serif: 'Noto Serif Gurmukhi', 'Noto Serif', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  }
+  html[data-lang="ur"] { --serif: 'Noto Naskh Arabic', 'Noto Serif', Georgia, serif; }
+
+  [data-glow="off"] {
+    --glow-shadow: none;
+    --shadow-1: none;
+    --drawer-glow: 0 0 0 1px var(--line);
   }
 
   * {
@@ -320,13 +293,13 @@
     margin-bottom: 12px;
   }
   .install-banner.show { display: flex; }
-  .install-banner-txt { font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; color: var(--text); }
+  .install-banner-txt { font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; color: var(--text); }
   .install-banner-btn {
     border: none;
     background: var(--grad);
     color: var(--grad-text);
     font-size: calc(12px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 7px 14px;
     border-radius: 14px;
     cursor: pointer;
@@ -340,13 +313,6 @@
     border-radius: 28px;
     padding: 16px 16px 15px;
     overflow: hidden;
-  }
-
-  .hero-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
   }
 
   .brand {
@@ -365,14 +331,14 @@
     display: grid;
     place-items: center;
     font-size: calc(24px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     box-shadow: var(--glow-shadow);
     flex-shrink: 0;
   }
 
   .brand-title {
     font-size: calc(19px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     letter-spacing: -0.1px;
     line-height: 1.2;
     color: var(--text);
@@ -384,13 +350,6 @@
     font-weight: 600;
     color: var(--accent);
     margin-top: 2px;
-  }
-
-  .hero-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
   }
 
   .lang-toggle {
@@ -406,7 +365,7 @@
     background: transparent;
     color: var(--text-2);
     font-size: calc(11.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     padding: 5px 9px;
     border-radius: 10px;
     cursor: pointer;
@@ -462,12 +421,12 @@
     text-transform: uppercase;
     letter-spacing: 0.9px;
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .today-desi {
     font-size: calc(24px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text);
     text-shadow: var(--title-glow);
     line-height: 1.22;
@@ -481,35 +440,12 @@
     font-weight: 500;
   }
 
-  .today-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-  }
-
-  .today-share-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 13px;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.10);
-    color: var(--text);
-    font-size: calc(15px * var(--fs, 1));
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transition: transform 0.14s ease;
-  }
-  .today-share-btn:active { transform: scale(0.92); }
-
   .today-btn {
     border: none;
     background: var(--grad);
     color: var(--grad-text);
     font-size: calc(12.5px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 9px 14px;
     border-radius: 13px;
     cursor: pointer;
@@ -519,41 +455,6 @@
     transition: transform 0.14s ease;
   }
   .today-btn:active { transform: scale(0.94); }
-
-  /* Countdown & Daily Quote */
-  .hero-pills {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .countdown-pill {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 15px;
-    padding: 8px 12px;
-    font-size: calc(12.5px * var(--fs, 1));
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-  .countdown-pill:active { background: rgba(255, 255, 255, 0.14); }
-
-  .countdown-badge {
-    background: var(--grad);
-    color: var(--grad-text);
-    font-size: calc(11px * var(--fs, 1));
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-    box-shadow: var(--glow-soft);
-  }
 
   .quote-strip {
     background: rgba(255, 255, 255, 0.06);
@@ -626,7 +527,7 @@
     background: var(--grad);
     color: var(--grad-text);
     font-size: calc(27px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     display: grid;
     place-items: center;
     box-shadow: var(--glow-shadow);
@@ -634,7 +535,7 @@
   }
   .drawer-brand {
     font-size: calc(17px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text);
     line-height: 1.2;
   }
@@ -653,7 +554,7 @@
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
     font-size: calc(15px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -691,7 +592,7 @@
   .drawer-item.active {
     background: var(--grad);
     color: var(--grad-text);
-    font-weight: 800;
+    font-weight: 650;
     box-shadow: var(--glow-shadow);
   }
 
@@ -740,7 +641,7 @@
     background: transparent;
     color: var(--text-2);
     font-size: calc(12.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     padding: 9px 10px;
     border-radius: 13px;
     cursor: pointer;
@@ -750,7 +651,7 @@
   .mode-btn.active {
     background: var(--grad);
     color: var(--grad-text);
-    font-weight: 800;
+    font-weight: 650;
     box-shadow: var(--glow-shadow);
   }
 
@@ -773,7 +674,7 @@
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
     font-size: calc(20px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -789,7 +690,7 @@
   }
   .month-primary {
     font-size: calc(22px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text);
     text-shadow: var(--title-glow);
     line-height: 1.2;
@@ -804,7 +705,7 @@
     display: inline-block;
     margin-top: 4px;
     font-size: calc(10.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-2);
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -853,7 +754,7 @@
     border-radius: 14px;
     padding: 9px 14px;
     font-size: calc(13px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     cursor: pointer;
     font-family: inherit;
     transition: transform 0.14s ease;
@@ -879,7 +780,7 @@
   }
   .weekday {
     font-size: calc(11.5px * var(--fs-grid, 1));
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     padding: 5px 0;
   }
@@ -940,7 +841,7 @@
 
   .d-main {
     font-size: calc(16px * var(--fs-grid, 1));
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.1;
   }
   .d-sub {
@@ -955,7 +856,7 @@
   }
   .d-sub.sangrand-txt {
     color: var(--accent);
-    font-weight: 800;
+    font-weight: 650;
   }
 
   .d-markers {
@@ -1017,7 +918,7 @@
   }
   .detail-desi {
     font-size: calc(20px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text);
     text-shadow: var(--title-glow);
     line-height: 1.25;
@@ -1039,7 +940,7 @@
     background: var(--grad);
     color: var(--grad-text);
     font-size: calc(11px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 4px 10px;
     border-radius: 999px;
     white-space: nowrap;
@@ -1084,11 +985,11 @@
   .event-pill.clickable:active { transform: scale(0.985); }
   .event-icon { font-size: calc(19px * var(--fs, 1)); line-height: 1.2; flex-shrink: 0; }
   .event-pill-main { flex: 1; min-width: 0; }
-  .event-title { font-size: calc(13.5px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .event-title { font-size: calc(13.5px * var(--fs, 1)); font-weight: 650; color: var(--text); }
   .event-desc { font-size: calc(11.5px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .event-pill-hint {
     font-size: calc(11px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid var(--glass-border);
@@ -1125,7 +1026,7 @@
     border-radius: 15px;
     padding: 10px 14px;
     font-size: calc(13px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     cursor: pointer;
     font-family: inherit;
     background: var(--grad);
@@ -1143,7 +1044,7 @@
     border-radius: 15px;
     padding: 10px 14px;
     font-size: calc(12.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     font-family: inherit;
     background: rgba(255, 255, 255, 0.09);
@@ -1159,7 +1060,7 @@
   }
   .day-notes-head {
     font-size: calc(13px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text);
     margin-bottom: 8px;
     display: flex;
@@ -1186,7 +1087,7 @@
     background: rgba(248, 113, 113, 0.22);
     color: #FCA5A5;
     font-size: calc(11px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 5px 10px;
     border-radius: 9px;
     cursor: pointer;
@@ -1197,7 +1098,7 @@
   /* Section Titles & Event Rows (Glossy Festival List style) */
   .section-title {
     font-size: calc(16px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--text);
     text-shadow: var(--title-glow);
     margin: 0 0 12px;
@@ -1237,16 +1138,16 @@
     flex-shrink: 0;
     box-shadow: var(--glow-shadow);
   }
-  .event-date-num { font-size: calc(18px * var(--fs, 1)); font-weight: 800; line-height: 1.05; }
-  .event-date-mon { font-size: calc(10px * var(--fs, 1)); font-weight: 700; opacity: 0.9; }
+  .event-date-num { font-size: calc(18px * var(--fs, 1)); font-weight: 650; line-height: 1.05; }
+  .event-date-mon { font-size: calc(10px * var(--fs, 1)); font-weight: 600; opacity: 0.9; }
 
   .event-row-body { flex: 1; min-width: 0; }
-  .event-row-title { font-size: calc(14px * var(--fs, 1)); font-weight: 700; color: var(--text); line-height: 1.28; }
+  .event-row-title { font-size: calc(14px * var(--fs, 1)); font-weight: 600; color: var(--text); line-height: 1.28; }
   .event-row-sub { font-size: calc(11.5px * var(--fs, 1)); color: var(--accent); margin-top: 2px; font-weight: 500; }
 
   .tag {
     font-size: calc(10px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 3px 8px;
     border-radius: 999px;
     flex-shrink: 0;
@@ -1283,7 +1184,7 @@
   .field-wrap label {
     display: block;
     font-size: calc(11px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     margin-bottom: 4px;
   }
@@ -1297,7 +1198,7 @@
     padding: 14px;
     margin-top: 8px;
   }
-  .conv-res-big { font-size: calc(20px * var(--fs, 1)); font-weight: 800; color: var(--text); text-shadow: var(--title-glow); }
+  .conv-res-big { font-size: calc(20px * var(--fs, 1)); font-weight: 650; color: var(--text); text-shadow: var(--title-glow); }
   .conv-res-sub { font-size: calc(12.5px * var(--fs, 1)); color: var(--accent); font-weight: 600; margin-top: 4px; }
   .conv-actions { margin-top: 11px; display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -1308,7 +1209,7 @@
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
     font-size: calc(12px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     padding: 7px 14px;
     border-radius: 999px;
     cursor: pointer;
@@ -1319,7 +1220,7 @@
     background: var(--grad);
     border-color: transparent;
     color: var(--grad-text);
-    font-weight: 800;
+    font-weight: 650;
     box-shadow: var(--glow-shadow);
   }
 
@@ -1332,7 +1233,7 @@
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
     font-size: calc(16px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -1366,12 +1267,12 @@
     border-radius: 18px;
     flex-shrink: 0;
   }
-  .theme-pick-name { font-size: calc(17px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .theme-pick-name { font-size: calc(17px * var(--fs, 1)); font-weight: 650; color: var(--text); }
   .theme-pick-desc { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .theme-check {
     margin-left: auto;
     font-size: calc(13px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     color: var(--accent);
   }
 
@@ -1385,7 +1286,7 @@
     background: var(--glass);
     border: 1px solid var(--glass-border);
     font-size: calc(15px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
     cursor: pointer;
   }
@@ -1439,16 +1340,16 @@
     display: grid;
     place-items: center;
     font-size: calc(34px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     box-shadow: var(--glow-shadow);
   }
-  .about-app-name { font-size: calc(22px * var(--fs, 1)); font-weight: 800; color: var(--text); text-shadow: var(--title-glow); }
+  .about-app-name { font-size: calc(22px * var(--fs, 1)); font-weight: 650; color: var(--text); text-shadow: var(--title-glow); }
   .about-tagline { font-size: calc(12.5px * var(--fs, 1)); color: var(--text-2); margin-top: 4px; }
   .version-badge {
     display: inline-block;
     margin-top: 10px;
     font-size: calc(11.5px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 4px 12px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.10);
@@ -1466,12 +1367,12 @@
     display: grid;
     place-items: center;
     font-size: calc(18px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     flex-shrink: 0;
     box-shadow: var(--glow-shadow);
   }
-  .dev-role { font-size: calc(11px * var(--fs, 1)); color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
-  .dev-name { font-size: calc(18px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .dev-role { font-size: calc(11px * var(--fs, 1)); color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .dev-name { font-size: calc(18px * var(--fs, 1)); font-weight: 650; color: var(--text); }
   .dev-note { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .about-desc { font-size: calc(13px * var(--fs, 1)); color: var(--text-2); margin: 0 0 12px; line-height: 1.5; }
   .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1499,7 +1400,7 @@
   }
   .info-row:last-child { border-bottom: none; padding-bottom: 0; }
   .info-k { color: var(--muted); font-weight: 600; }
-  .info-v { color: var(--text); font-weight: 700; text-align: right; }
+  .info-v { color: var(--text); font-weight: 600; text-align: right; }
   .about-actions { margin-top: 13px; display: flex; gap: 8px; flex-wrap: wrap; }
   .about-actions button { flex: 1 1 140px; }
   .about-copy { text-align: center; font-size: calc(11.5px * var(--fs, 1)); color: var(--muted); margin-top: 14px; }
@@ -1525,7 +1426,7 @@
     padding: 10px 18px;
     border-radius: 999px;
     font-size: calc(13px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1579,7 +1480,7 @@
     gap: 8px;
     margin-bottom: 12px;
   }
-  .share-sheet-title { font-size: calc(16px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+  .share-sheet-title { font-size: calc(16px * var(--fs, 1)); font-weight: 650; color: var(--text); }
   .share-close-btn {
     width: 34px;
     height: 34px;
@@ -1588,7 +1489,7 @@
     background: rgba(255, 255, 255, 0.09);
     color: var(--text);
     font-size: calc(15px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -1617,7 +1518,7 @@
   .share-ctrl-group { margin-bottom: 10px; }
   .share-ctrl-label {
     font-size: calc(11px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     margin-bottom: 5px;
     display: block;
@@ -1633,7 +1534,7 @@
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
     font-size: calc(11.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     padding: 8px 10px;
     border-radius: 12px;
     cursor: pointer;
@@ -1643,7 +1544,7 @@
     background: var(--grad);
     color: var(--grad-text);
     border-color: transparent;
-    font-weight: 800;
+    font-weight: 650;
     box-shadow: var(--glow-soft);
   }
   .swatch-dot {
@@ -1677,7 +1578,7 @@
     border-radius: 16px;
     padding: 12px 14px;
     font-size: calc(14px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     cursor: pointer;
     font-family: inherit;
     background: var(--grad);
@@ -1693,7 +1594,7 @@
     border-radius: 14px;
     padding: 10px 11px;
     font-size: calc(12.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     font-family: inherit;
     background: rgba(255, 255, 255, 0.09);
@@ -1727,7 +1628,7 @@
     flex-shrink: 0;
     box-shadow: var(--glow-soft);
   }
-  .ed-hero-title { font-size: calc(15.5px * var(--fs, 1)); font-weight: 800; color: var(--text); line-height: 1.25; }
+  .ed-hero-title { font-size: calc(15.5px * var(--fs, 1)); font-weight: 650; color: var(--text); line-height: 1.25; }
   .ed-hero-desc { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .ed-bar {
     display: flex;
@@ -1736,7 +1637,7 @@
     gap: 8px;
     margin: 4px 0 10px;
   }
-  .ed-subhead { font-size: calc(12.5px * var(--fs, 1)); font-weight: 800; color: var(--accent); }
+  .ed-subhead { font-size: calc(12.5px * var(--fs, 1)); font-weight: 650; color: var(--accent); }
   .ed-list {
     display: flex;
     flex-direction: column;
@@ -1777,14 +1678,14 @@
   .wn-ver-pill {
     display: inline-block;
     font-size: calc(10.5px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--grad);
     color: var(--grad-text);
     margin-bottom: 4px;
   }
-  .wn-title { font-size: calc(16px * var(--fs, 1)); font-weight: 800; line-height: 1.25; color: var(--text); }
+  .wn-title { font-size: calc(16px * var(--fs, 1)); font-weight: 650; line-height: 1.25; color: var(--text); }
   .wn-sub { font-size: calc(12px * var(--fs, 1)); color: var(--text-2); margin-top: 2px; }
   .wn-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .wn-item {
@@ -1803,7 +1704,7 @@
     padding-top: 10px;
     border-top: 1px dashed rgba(255, 255, 255, 0.18);
   }
-  .wn-hist-head { font-size: calc(12px * var(--fs, 1)); font-weight: 800; color: var(--accent); margin-bottom: 7px; }
+  .wn-hist-head { font-size: calc(12px * var(--fs, 1)); font-weight: 650; color: var(--accent); margin-bottom: 7px; }
   .wn-hist-row {
     padding: 9px 11px;
     border-radius: 12px;
@@ -1812,7 +1713,7 @@
     font-size: calc(12px * var(--fs, 1));
     color: var(--text-2);
   }
-  .wn-hist-ver { font-weight: 800; color: var(--text); margin-bottom: 3px; }
+  .wn-hist-ver { font-weight: 650; color: var(--text); margin-bottom: 3px; }
   .upd-status {
     margin-top: 10px;
     padding: 10px 12px;
@@ -1821,7 +1722,7 @@
     border: 1px solid var(--glass-border);
     color: var(--text);
     font-size: calc(13.5px * var(--fs, 1));
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
     line-height: 1.45;
   }
@@ -1831,7 +1732,7 @@
     border-radius: 16px;
     padding: 12px 14px;
     font-size: calc(14px * var(--fs, 1));
-    font-weight: 800;
+    font-weight: 650;
     cursor: pointer;
     font-family: inherit;
     background: var(--grad);
@@ -1840,12 +1741,11 @@
   }
 
   /* ===== v1.5: language menu ===== */
-  /* The menu opens over the "today" block below, so the top row must paint above its siblings */
-  .hero > .hero-top { z-index: 6; }
+  /* The menu opens over the today card below, so the top bar paints above it */
   .lang-wrap { position: relative; }
   .lang-trigger {
     display: inline-flex; align-items: center; gap: 5px;
-    color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer;
+    color: var(--text); font-family: inherit; font-weight: 600; cursor: pointer;
     font-size: calc(11.5px * var(--fs, 1)); padding: 7px 9px; max-width: 112px;
   }
   .lang-trigger #lbl-lang-cur { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1859,21 +1759,94 @@
   .lang-menu.open { display: flex; }
   .lang-opt {
     border: none; background: transparent; color: var(--text); text-align: start; cursor: pointer;
-    font-family: inherit; font-weight: 700; font-size: calc(14px * var(--fs, 1)); padding: 10px 12px; border-radius: 10px;
+    font-family: inherit; font-weight: 600; font-size: calc(14px * var(--fs, 1)); padding: 10px 12px; border-radius: 10px;
   }
   .lang-opt:hover { background: rgba(255, 255, 255, 0.08); }
   .lang-opt.active { background: var(--grad); color: var(--grad-text); }
   #btn-lang-ur, #lbl-lang-cur[lang="pa-Arab"] { font-family: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif; }
 
-  /* ===== v1.5: Hukamnama link ===== */
-  .hukam-pill {
-    display: flex; align-items: center; gap: 6px; width: 100%; cursor: pointer;
-    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px; padding: 8px 12px; color: var(--text); font-family: inherit;
-    font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; text-align: start;
+  /* ===== v1.6: home screen — top bar, today card with coming days, quick actions ===== */
+  .top-bar { position: relative; z-index: 30; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .top-bar .menu-btn { flex-shrink: 0; }
+  .top-bar .brand { flex: 1; gap: 10px; }
+  .top-bar .emblem { width: 40px; height: 40px; border-radius: 13px; font-size: calc(21px * var(--fs, 1)); }
+  .top-bar .brand-title { font-size: calc(17.5px * var(--fs, 1)); }
+  .brand-txt { min-width: 0; }
+  .top-bar .lang-wrap { flex-shrink: 0; }
+
+  .today-card { border-radius: 26px; padding: 17px 16px 14px; overflow: hidden; }
+  .today-card .today-block { margin-top: 0; padding-top: 0; border-top: none; align-items: flex-start; }
+  .today-main { min-width: 0; }
+  .today-card .today-eyebrow { text-transform: none; letter-spacing: 0; font-size: calc(12.5px * var(--fs, 1)); }
+  .today-card .today-desi { font-size: calc(36px * var(--fs, 1)); line-height: 1.18; margin-top: 2px; }
+  .today-card .today-greg { font-size: calc(13.5px * var(--fs, 1)); margin-top: 4px; }
+  .moon-badge { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; max-width: 78px; text-align: center; }
+  .moon-ico {
+    width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center;
+    font-size: calc(28px * var(--fs, 1)); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border);
   }
-  .hukam-pill .hukam-src { margin-inline-start: auto; color: var(--accent); font-size: calc(11px * var(--fs, 1)); }
-  .hukam-pill:active { transform: scale(0.98); }
+  .moon-lbl { font-size: calc(10.5px * var(--fs, 1)); font-weight: 600; color: var(--text-2); line-height: 1.25; }
+
+  .upnext { margin-top: 12px; }
+  .upnext-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .upnext-title { font-size: calc(13px * var(--fs, 1)); font-weight: 650; color: var(--text-2); }
+  .upnext-all {
+    border: none; background: transparent; color: var(--accent); font-family: inherit; font-weight: 650;
+    font-size: calc(13px * var(--fs, 1)); min-height: 40px; padding: 0 2px 0 12px; cursor: pointer;
+  }
+  .upnext-strip {
+    display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px;
+    scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .upnext-strip::-webkit-scrollbar { display: none; }
+  .upnext-strip .no-event-txt { padding: 6px 0; }
+  .up-card {
+    flex: 0 0 168px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; text-align: start;
+    padding: 10px 11px 11px; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
+    color: var(--text); font-family: inherit; cursor: pointer; transition: transform 0.14s ease;
+  }
+  .up-card.first { flex-basis: 214px; }
+  .up-card:active { transform: scale(0.97); }
+  .up-card.type-gurpurab { background: var(--gurpurab-bg); }
+  .up-card.type-sangrand { background: var(--sangrand-bg); }
+  .up-card.type-festival { background: var(--festival-bg); }
+  .up-card.type-puranmashi { background: rgba(253, 224, 71, 0.10); }
+  .up-card.type-massya { background: rgba(148, 163, 184, 0.12); }
+  .up-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .up-date {
+    display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; padding-inline-start: 1px;
+    font-size: calc(11.5px * var(--fs, 1)); font-weight: 600; color: var(--text-2);
+  }
+  .up-date .dot { flex-shrink: 0; }
+  .up-badge {
+    flex-shrink: 0; white-space: nowrap; padding: 3px 8px; border-radius: 999px;
+    font-size: calc(11px * var(--fs, 1)); font-weight: 650; background: rgba(255, 255, 255, 0.12); color: var(--text);
+  }
+  .up-card.first .up-badge { background: var(--grad); color: var(--grad-text); box-shadow: var(--glow-soft); }
+  .up-title { font-size: calc(13.5px * var(--fs, 1)); font-weight: 650; line-height: 1.38; }
+
+  .quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+  .qa-btn {
+    min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 6px; border-radius: 19px; border: 1px solid var(--glass-border); background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    color: var(--text); font-family: inherit; font-weight: 650; font-size: calc(12.5px * var(--fs, 1)); line-height: 1.25;
+    text-align: center; cursor: pointer; transition: transform 0.14s ease;
+  }
+  .qa-btn:active { transform: scale(0.96); }
+  .qa-ico { color: var(--accent); display: grid; place-items: center; }
+  .quote-strip.home-only { margin-top: 12px; padding: 10px 13px; }
+  .app:not([data-tab="cal"]) .home-only { display: none; }
+
+  .cal-tools { display: flex; gap: 8px; align-items: stretch; margin-bottom: 12px; }
+  .cal-card .mode-bar {
+    flex: 1; min-width: 0; margin-bottom: 0; gap: 4px; padding: 4px; border-radius: 15px;
+    background: rgba(0, 0, 0, 0.22); backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .cal-card .mode-btn { padding: 8px 6px; border-radius: 11px; line-height: 1.25; }
+  .cal-tools .today-btn { flex-shrink: 0; min-width: 58px; }
+  @media (max-width: 360px) { html[data-fs-big] .top-bar .brand-sub { display: none; } }
 
   /* ===== v1.5: history ===== */
   .otd-box, .ed-history {
@@ -1881,10 +1854,10 @@
     background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
     border-left: 3px solid var(--accent);
   }
-  .otd-head, .ed-history-head { font-weight: 800; font-size: calc(13px * var(--fs, 1)); color: var(--accent); margin-bottom: 6px; }
+  .otd-head, .ed-history-head { font-weight: 650; font-size: calc(13px * var(--fs, 1)); color: var(--accent); margin-bottom: 6px; }
   .otd-item { display: flex; gap: 9px; align-items: baseline; font-size: calc(12.5px * var(--fs, 1)); line-height: 1.45; color: var(--text); padding: 4px 0; }
   .otd-item + .otd-item { border-top: 1px dashed rgba(255, 255, 255, 0.12); }
-  .otd-year { flex-shrink: 0; font-weight: 800; color: var(--accent); min-width: 38px; }
+  .otd-year { flex-shrink: 0; font-weight: 650; color: var(--accent); min-width: 38px; }
   .otd-ago { color: var(--muted); font-size: calc(11px * var(--fs, 1)); white-space: nowrap; }
   .ed-history p { margin: 0; font-size: calc(13px * var(--fs, 1)); line-height: 1.6; color: var(--text); }
   .ed-history-src { margin-top: 6px; font-size: calc(10.5px * var(--fs, 1)); color: var(--muted); }
@@ -1893,18 +1866,18 @@
   .set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .set-choice {
     border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.07); color: var(--text);
-    border-radius: 13px; padding: 11px 8px; font-family: inherit; font-weight: 800; cursor: pointer;
+    border-radius: 13px; padding: 11px 8px; font-family: inherit; font-weight: 650; cursor: pointer;
     font-size: calc(14px * var(--fs, 1));
   }
   .set-choice.active { background: var(--grad); color: var(--grad-text); border-color: rgba(255, 255, 255, 0.5); box-shadow: var(--glow-soft); }
   .set-hint { margin-top: 9px; font-size: calc(12px * var(--fs, 1)); color: var(--muted); line-height: 1.5; }
   .set-hint.warn { color: #FCA5A5; }
   .set-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; }
-  .set-row > label, .set-row > span { font-size: calc(13px * var(--fs, 1)); font-weight: 700; color: var(--text); }
+  .set-row > label, .set-row > span { font-size: calc(13px * var(--fs, 1)); font-weight: 600; color: var(--text); }
   .set-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
   .set-actions > button { flex: 1 1 140px; }
   .ts-row { display: flex; align-items: center; gap: 10px; }
-  .ts-btn { min-width: 52px; font-weight: 800; }
+  .ts-btn { min-width: 52px; font-weight: 650; }
   .ts-steps { flex: 1; display: flex; gap: 5px; }
   .ts-step { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); border: none; padding: 0; cursor: pointer; }
   .ts-step.on { background: var(--grad); box-shadow: var(--glow-soft); }
@@ -1916,12 +1889,12 @@
   }
   .set-select {
     border-radius: 11px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.25); color: var(--text);
-    padding: 8px 10px; font-family: inherit; font-size: calc(13px * var(--fs, 1)); font-weight: 700;
+    padding: 8px 10px; font-family: inherit; font-size: calc(13px * var(--fs, 1)); font-weight: 600;
   }
   .set-select option { color: #111; }
   .set-url { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: calc(11px * var(--fs, 1)); color: var(--text-2); word-break: break-all; }
   .jantri-btn { width: 100%; margin: 0 0 12px; }
-  .conv-err { padding: 12px 14px; border-radius: 14px; background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.45); color: #FECACA; font-weight: 700; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5; }
+  .conv-err { padding: 12px 14px; border-radius: 14px; background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.45); color: #FECACA; font-weight: 600; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5; }
   html[data-fs-big] .event-row .tag { display: none; }
 
   /* ===== v1.5: live update banner ===== */
@@ -1930,11 +1903,11 @@
     display: flex; align-items: center; gap: 8px; z-index: 190; max-width: 94vw;
     background: var(--sheet-bg); color: var(--text); border: 1px solid var(--drawer-border);
     box-shadow: var(--glow-soft), 0 12px 28px rgba(0, 0, 0, 0.45);
-    border-radius: 999px; padding: 7px 8px 7px 16px; font-weight: 700; font-size: calc(13px * var(--fs, 1));
+    border-radius: 999px; padding: 7px 8px 7px 16px; font-weight: 600; font-size: calc(13px * var(--fs, 1));
     transition: transform 0.25s ease, opacity 0.25s ease; pointer-events: none; opacity: 0; visibility: hidden;
   }
   .live-banner.show { transform: translateX(-50%) translateY(0); pointer-events: auto; opacity: 1; visibility: visible; }
-  .live-banner button { border: none; border-radius: 999px; padding: 7px 12px; font-family: inherit; font-weight: 800; cursor: pointer; }
+  .live-banner button { border: none; border-radius: 999px; padding: 7px 12px; font-family: inherit; font-weight: 650; cursor: pointer; }
   #live-banner-apply { background: var(--grad); color: var(--grad-text); }
   #live-banner-close { background: rgba(255, 255, 255, 0.1); color: var(--text); padding: 7px 10px; }
 
@@ -1943,7 +1916,7 @@
   html[data-lang="ur"] :is(p, h3, label, .event-title, .event-desc, .event-row-title, .event-row-sub, .no-event-txt,
     .ed-hero-title, .ed-hero-desc, .otd-item, .wn-item-txt, .about-desc, .set-hint, .quote-strip > div,
     .today-desi, .today-greg, .detail-desi, .detail-greg, .section-title > span, .theme-pick-desc, .info-k, .info-v,
-    .drawer-item > span, .brand-title, .brand-sub, .countdown-pill > span, .toast, .ed-subhead, .feat-item > span:last-child) { unicode-bidi: plaintext; }
+    .drawer-item > span, .brand-title, .brand-sub, .up-title, .up-date, .today-eyebrow, .upnext-title, .moon-lbl, .qa-btn > span, .toast, .ed-subhead, .feat-item > span:last-child) { unicode-bidi: plaintext; }
   html[data-lang="hi"] body { font-family: system-ui, -apple-system, Roboto, 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', sans-serif; }
 
   /* ===== v1.5: yearly Jantri print / PDF ===== */
@@ -1955,19 +1928,430 @@
     html.printing-jantri #print-jantri { display: block !important; }
     #print-jantri { font-family: 'Noto Sans Gurmukhi', 'Noto Sans Devanagari', 'Noto Naskh Arabic', system-ui, sans-serif; color: #111; font-size: 10.5pt; }
     #print-jantri .pj-head { text-align: center; border-bottom: 2px solid #b45309; padding-bottom: 6px; margin-bottom: 8px; }
-    #print-jantri .pj-title { font-size: 19pt; font-weight: 800; color: #7c2d12; }
+    #print-jantri .pj-title { font-size: 19pt; font-weight: 650; color: #7c2d12; }
     #print-jantri .pj-sub { font-size: 10pt; color: #444; margin-top: 2px; }
     #print-jantri h2 { font-size: 12.5pt; margin: 10px 0 4px; color: #7c2d12; break-after: avoid; page-break-after: avoid; }
     #print-jantri table { width: 100%; border-collapse: collapse; break-inside: auto; }
     #print-jantri tr { break-inside: avoid; page-break-inside: avoid; }
     #print-jantri th, #print-jantri td { border: 1px solid #d6d3d1; padding: 3px 6px; text-align: start; vertical-align: top; font-size: 9.5pt; }
     #print-jantri th { background: #fef3c7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    #print-jantri td.pj-date { white-space: nowrap; font-weight: 700; width: 18%; }
+    #print-jantri td.pj-date { white-space: nowrap; font-weight: 600; width: 18%; }
     #print-jantri td.pj-desi { white-space: nowrap; width: 17%; }
     #print-jantri .pj-time { color: #555; font-size: 8.5pt; }
-    #print-jantri .pj-gp { font-weight: 700; }
+    #print-jantri .pj-gp { font-weight: 600; }
     #print-jantri .pj-foot { margin-top: 10px; font-size: 8.5pt; color: #555; text-align: center; }
   }
+
+  /* ===== v1.6: calm, printed-jantri look — flat surfaces, hairlines, serif headings, one accent ===== */
+  html, body { background-attachment: scroll; background-repeat: no-repeat; background-color: var(--bg-solid); }
+  .app { padding: 10px 16px 24px; }
+  .gl, .card, .hero, .install-banner, .about-hero, .theme-pick-card, .toggle-card, .qa-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .gl::before, .card::before, .hero::before { display: none; }
+  .card { border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+  .tab-pane { margin-top: 14px; }
+
+  /* Top bar */
+  .top-bar { gap: 8px; margin: 2px 0 14px; }
+  .menu-btn {
+    width: 40px; height: 40px; margin-inline-start: -8px; border: 0; border-radius: 12px;
+    background: transparent; box-shadow: none; align-items: flex-start; padding-inline-start: 11px; gap: 4.5px;
+  }
+  .menu-btn span { width: 18px; height: 1.75px; background: var(--text); box-shadow: none; }
+  .menu-btn span:nth-child(2) { width: 12px; }
+  .menu-btn:active { background: var(--surface-2); transform: none; }
+  .emblem, .top-bar .emblem, .drawer-emblem, .about-logo, .dev-avatar {
+    background: transparent; color: var(--accent); border: 1px solid var(--accent-line);
+    border-radius: 50%; box-shadow: none; font-family: var(--serif); font-weight: 500;
+  }
+  .top-bar .emblem { width: 36px; height: 36px; font-size: calc(18px * var(--fs, 1)); }
+  .brand-title { font-family: var(--serif); font-weight: 600; letter-spacing: 0.005em; text-shadow: none; }
+  .top-bar .brand-title { font-size: calc(17px * var(--fs, 1)); }
+  .brand-sub { color: var(--muted); font-weight: 500; }
+  .lang-toggle { background: transparent; border: 1px solid var(--line-strong); }
+  .lang-trigger { border-radius: 999px; padding: 6px 10px 6px 8px; font-weight: 600; color: var(--text-2); gap: 6px; }
+  .lang-trigger svg { color: var(--muted); flex-shrink: 0; }
+  .lang-menu { background: var(--surface-3); border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+  .lang-opt { font-weight: 500; }
+  .lang-opt:hover { background: var(--surface-2); }
+
+  /* Today card */
+  .today-card { border-radius: 22px; padding: 18px 18px 14px; }
+  .today-card .today-eyebrow { color: var(--accent); font-weight: 600; font-size: calc(12.5px * var(--fs, 1)); letter-spacing: 0.01em; }
+  .today-card .today-desi {
+    font-family: var(--serif); font-weight: 600; font-size: calc(38px * var(--fs, 1));
+    letter-spacing: -0.01em; line-height: 1.12; margin-top: 4px; text-shadow: none;
+  }
+  .today-card .today-greg { color: var(--text-2); font-size: calc(13.5px * var(--fs, 1)); font-weight: 400; margin-top: 6px; }
+  .moon-badge { gap: 6px; padding-top: 2px; }
+  .moon-ico { width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; }
+  .moon-lbl { color: var(--muted); font-weight: 500; }
+  .moon-svg { display: block; }
+  .moon-svg .moon-dark { fill: var(--moon-dark); }
+  .moon-svg .moon-lit { fill: var(--moon-lit); }
+  .moon-svg .moon-rim { fill: none; stroke: var(--line-strong); stroke-width: 0.6; }
+
+  .upnext { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .upnext-title { font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; color: var(--muted); }
+  .upnext-all { color: var(--accent); font-weight: 600; font-size: calc(12.5px * var(--fs, 1)); }
+  .up-card,
+  .up-card.type-gurpurab, .up-card.type-sangrand, .up-card.type-festival, .up-card.type-puranmashi, .up-card.type-massya {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px 12px 14px; gap: 8px;
+  }
+  .up-card { box-shadow: inset 2px 0 0 var(--accent); }
+  .up-card.type-gurpurab { box-shadow: inset 2px 0 0 var(--gurpurab); }
+  .up-card.type-sangrand { box-shadow: inset 2px 0 0 var(--sangrand); }
+  .up-card.type-festival { box-shadow: inset 2px 0 0 var(--festival); }
+  .up-card.type-puranmashi { box-shadow: inset 2px 0 0 var(--puranmashi); }
+  .up-card.type-massya { box-shadow: inset 2px 0 0 var(--massya); }
+  .up-card .up-date .dot { display: none; }
+  .up-date { color: var(--muted); font-weight: 500; padding-inline-start: 0; }
+  .up-badge { background: transparent; border: 1px solid var(--line-strong); color: var(--text-2); font-weight: 600; }
+  .up-card.first .up-badge { background: var(--accent-soft); border-color: transparent; color: var(--accent); box-shadow: none; }
+  .up-title { font-weight: 600; font-size: calc(14px * var(--fs, 1)); line-height: 1.38; }
+
+  /* Quick actions */
+  .quick-actions { gap: 10px; margin-top: 14px; }
+  .qa-btn { min-height: 86px; border-radius: 18px; gap: 8px; font-weight: 600; font-size: calc(12.5px * var(--fs, 1)); color: var(--text); }
+  .qa-btn:active { transform: none; background: var(--surface-2); }
+  .qa-ico { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+  .qa-ico svg { width: 19px; height: 19px; stroke-width: 1.7; }
+
+  /* Daily line under the quick buttons: a quiet, centred line of text */
+  .quote-strip, .quote-strip.home-only {
+    margin: 20px 8px 6px; padding: 0; background: none; border: 0; border-radius: 0; text-align: center;
+  }
+  .quote-strip .q-line { font-family: var(--serif); font-size: calc(15.5px * var(--fs, 1)); line-height: 1.6; color: var(--text); }
+  .quote-strip .quote-en { color: var(--muted); font-size: calc(12px * var(--fs, 1)); margin-top: 4px; line-height: 1.5; }
+  .quote-strip::before {
+    content: ""; display: block; width: 28px; height: 1px; margin: 0 auto 12px; background: var(--accent-line);
+  }
+  .quote-strip.is-bm { margin: 14px 0 6px; }
+  .quote-strip.is-bm::before { display: none; }
+
+  /* Barah Maha lines on a Sangrand */
+  .bm-box {
+    position: relative; margin-top: 12px; padding: 16px 16px 14px; border-radius: 16px; text-align: center;
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .quote-strip .bm-box { margin-top: 0; background: var(--surface); box-shadow: var(--shadow-1); border-radius: 20px; padding: 18px 18px 16px; }
+  .bm-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: calc(12px * var(--fs, 1)); font-weight: 600;
+    color: var(--sangrand); letter-spacing: 0.01em; margin-bottom: 10px;
+  }
+  .bm-eyebrow::before, .bm-eyebrow::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: 0.5; }
+  .bm-line {
+    margin: 0; font-family: var(--serif); font-size: calc(17px * var(--fs, 1)); line-height: 1.7; color: var(--text); font-weight: 500;
+    text-wrap: balance;
+  }
+  .card .bm-line { font-size: calc(16px * var(--fs, 1)); }
+  .bm-en { margin-top: 10px; font-size: calc(12.5px * var(--fs, 1)); line-height: 1.55; color: var(--text-2); }
+  .bm-ref { margin-top: 10px; font-size: calc(11px * var(--fs, 1)); color: var(--muted); letter-spacing: 0.01em; }
+
+  /* Calendar card */
+  .cal-card { padding: 16px 12px 14px; }
+  .cal-nav { margin-bottom: 14px; }
+  .nav-arrow {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent;
+    color: var(--text-2); font-weight: 400; font-size: calc(20px * var(--fs, 1)); line-height: 1;
+  }
+  .nav-arrow:active { background: var(--surface-2); transform: none; }
+  .month-primary { font-family: var(--serif); font-weight: 600; font-size: calc(22px * var(--fs, 1)); text-shadow: none; letter-spacing: -0.005em; }
+  .month-secondary { color: var(--accent); font-weight: 500; font-size: calc(12.5px * var(--fs, 1)); margin-top: 3px; }
+  .season-badge { background: transparent; border: 0; padding: 0; margin-top: 2px; color: var(--muted); font-weight: 500; font-size: calc(11.5px * var(--fs, 1)); }
+  .mode-bar, .cal-card .mode-bar { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 3px; }
+  .mode-btn, .cal-card .mode-btn { color: var(--muted); font-weight: 600; border-radius: 9px; }
+  .mode-btn.active {
+    background: var(--surface-3); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  }
+  .today-btn, .cal-tools .today-btn {
+    background: transparent; color: var(--accent); border: 1px solid var(--accent-line); box-shadow: none;
+    border-radius: 12px; font-weight: 600;
+  }
+  .today-btn:active { transform: none; background: var(--accent-soft); }
+  .weekdays { margin-bottom: 4px; }
+  .weekday { color: var(--muted); font-weight: 600; font-size: calc(11px * var(--fs-grid, 1)); }
+  .weekday.sun { color: var(--sunday); }
+  .days-grid { gap: 3px; }
+  .day-cell {
+    background: transparent; border: 1px solid transparent; border-radius: 12px; min-height: 56px; padding: 7px 1px 5px;
+  }
+  .day-cell:active { transform: none; background: var(--surface-2); }
+  .d-main { font-family: var(--serif); font-weight: 500; font-size: calc(17px * var(--fs-grid, 1)); }
+  .d-sub { color: var(--muted); font-weight: 500; font-size: calc(9.5px * var(--fs-grid, 1)); }
+  .d-sub.sangrand-txt { color: var(--sangrand); font-weight: 700; }
+  .day-cell.sunday .d-main { color: var(--sunday); }
+  .day-cell.has-sangrand { background: var(--sangrand-bg); border-color: transparent; }
+  .day-cell.has-festival { background: var(--festival-bg); border-color: transparent; }
+  .day-cell.has-gurpurab { background: var(--gurpurab-bg); border-color: transparent; }
+  .day-cell.is-today { border-color: var(--accent-line); box-shadow: none; }
+  .day-cell.is-today .d-main { color: var(--accent); }
+  .day-cell.is-selected { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: var(--glow-shadow); }
+  .day-cell.is-selected .d-main, .day-cell.is-selected .d-sub, .day-cell.is-selected .d-sub.sangrand-txt { color: var(--accent-ink); }
+  .day-cell.is-selected .dot { background: var(--accent-ink); opacity: 0.55; }
+  .dot { width: 5px; height: 5px; box-shadow: none; }
+  .legend { border-top: 1px solid var(--line); color: var(--muted); font-weight: 500; gap: 8px 14px; margin-top: 14px; padding-top: 12px; }
+  .date-comet { display: none; }
+  .jump-panel { background: var(--surface-2); border: 1px solid var(--line); }
+
+  /* Selected date */
+  .detail-desi { font-family: var(--serif); font-weight: 600; font-size: calc(22px * var(--fs, 1)); text-shadow: none; }
+  .detail-greg { color: var(--text-2); font-weight: 400; margin-top: 4px; }
+  .pill-gold {
+    background: transparent; color: var(--accent); border: 1px solid var(--accent-line); box-shadow: none; font-weight: 600;
+  }
+  .pill-moon {
+    display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--text-2);
+    border: 1px solid var(--line-strong); font-weight: 500;
+  }
+  .detail-events { gap: 8px; margin-top: 14px; }
+  .event-pill,
+  .event-pill.type-sangrand, .event-pill.type-gurpurab, .event-pill.type-festival,
+  .event-pill.type-puranmashi, .event-pill.type-massya, .event-pill.type-note {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; gap: 12px;
+  }
+  .event-pill.clickable:active { transform: none; background: var(--surface-3); }
+  .event-icon { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; font-size: 0; }
+  .ev-ico {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: calc(17px * var(--fs, 1)); line-height: 1;
+  }
+  .ev-ico.ev-sangrand { background: var(--sangrand-bg); color: var(--sangrand); }
+  .ev-ico.ev-gurpurab { background: var(--gurpurab-bg); color: var(--gurpurab); font-family: var(--serif); font-weight: 500; }
+  .ev-ico.ev-festival { background: var(--festival-bg); color: var(--festival); }
+  .ev-ico.ev-puranmashi { background: var(--puranmashi-bg); }
+  .ev-ico.ev-massya { background: var(--massya-bg); }
+  .ev-ico.ev-note { background: var(--note-bg); color: var(--note); }
+  .event-title { font-weight: 600; font-size: calc(14px * var(--fs, 1)); line-height: 1.35; }
+  .event-desc { color: var(--muted); font-size: calc(12px * var(--fs, 1)); line-height: 1.5; margin-top: 3px; }
+  .event-pill-hint { background: transparent; border: 0; padding: 0 2px; color: var(--accent); font-weight: 600; }
+  .no-event-txt { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
+  .detail-share-bar { margin-top: 14px; }
+  .detail-share-bar .btn-share-main, .detail-share-bar .btn-share-sub { border-radius: 12px; font-weight: 600; gap: 8px; }
+  .detail-share-bar .btn-share-main { background: var(--accent); color: var(--accent-ink); box-shadow: var(--glow-shadow); }
+  .detail-share-bar .btn-share-sub { background: transparent; border: 1px solid var(--line-strong); color: var(--text); }
+  .note-del { background: transparent; border: 1px solid var(--line-strong); color: var(--sunday); font-weight: 600; }
+  .otd-box, .ed-history { background: var(--surface-2); border: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .otd-head, .ed-history-head { font-weight: 600; }
+  .otd-item + .otd-item { border-top-color: var(--line); }
+  .otd-year { font-weight: 600; font-family: var(--serif); }
+
+  /* Buttons, chips, inputs */
+  .btn-primary, .wn-ok-btn, .share-act-primary, #live-banner-apply, .install-banner-btn {
+    background: var(--accent); color: var(--accent-ink); box-shadow: var(--glow-shadow); font-weight: 600; border-radius: 12px;
+  }
+  .btn-navy, .share-act-sec, .mini-btn, .row-share-btn, .drawer-close, .share-close-btn, #live-banner-close {
+    background: transparent; border: 1px solid var(--line-strong); color: var(--text); font-weight: 600;
+  }
+  .btn-navy, .share-act-sec { border-radius: 12px; }
+  .drawer-close, .share-close-btn, .mini-btn, .row-share-btn { border-radius: 50%; font-weight: 400; color: var(--text-2); }
+  .row-share-btn svg, .share-close-btn svg { display: block; }
+  .chip { background: transparent; border-color: var(--line-strong); color: var(--text-2); font-weight: 600; }
+  .chip.active, .share-opt-btn.active, .set-choice.active, .lang-opt.active {
+    background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); box-shadow: none; font-weight: 600;
+  }
+  .share-opt-btn, .set-choice { background: transparent; border-color: var(--line-strong); font-weight: 600; }
+  .glow-switch { background: var(--surface-3); }
+  .glow-switch.on { background: var(--accent); box-shadow: none; }
+  .glow-switch.on::after { background: var(--accent-ink); }
+  .ts-step { background: var(--surface-3); }
+  .ts-step.on { background: var(--accent); box-shadow: none; }
+  .input-field, .select-field, .share-wish-input, .set-select, .set-textarea {
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--text); font-weight: 500; border-radius: 12px;
+  }
+  .input-field:focus, .select-field:focus, .share-wish-input:focus { border-color: var(--accent); box-shadow: none; }
+  .select-field option, .set-select option { background: var(--surface); color: var(--text); }
+  .input-field, .select-field { color-scheme: inherit; }
+  .set-url { background: var(--surface-2); }
+  .ts-preview { background: var(--surface-2); }
+
+  /* Headings & lists */
+  .section-title { font-family: var(--serif); font-weight: 600; font-size: calc(18px * var(--fs, 1)); text-shadow: none; }
+  .event-list { gap: 8px; }
+  .event-row { background: var(--surface-2); border: 1px solid var(--line); box-shadow: none; border-radius: 14px; padding: 11px 12px; }
+  .event-row:active { background: var(--surface-3); transform: none; }
+  .event-date-box {
+    background: transparent; color: var(--text); border: 1px solid var(--line-strong); box-shadow: none; border-radius: 12px; min-width: 50px; height: 50px;
+  }
+  .event-date-num { font-family: var(--serif); font-weight: 600; }
+  .event-date-mon { color: var(--muted); font-weight: 500; opacity: 1; }
+  .event-row-title { font-weight: 600; }
+  .event-row-sub { color: var(--muted); font-weight: 400; }
+  .tag { font-weight: 600; }
+  .tag.sangrand { background: var(--sangrand-bg); color: var(--sangrand); }
+  .tag.gurpurab { background: var(--gurpurab-bg); color: var(--gurpurab); }
+  .tag.festival { background: var(--festival-bg); color: var(--festival); }
+  .tag.puranmashi { background: var(--puranmashi-bg); color: var(--puranmashi); }
+  .tag.massya { background: var(--massya-bg); color: var(--massya); }
+  .conv-result { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; }
+  .conv-res-big { font-family: var(--serif); font-weight: 600; text-shadow: none; }
+  .conv-res-sub { color: var(--text-2); font-weight: 500; }
+  .field-wrap label { color: var(--muted); font-weight: 600; }
+  .info-row { border-bottom-color: var(--line); }
+  .info-v { font-weight: 600; }
+  .feat-item, .wn-item, .wn-hist-row, .ed-hero, .wn-hero, .upd-status { background: var(--surface-2); border: 1px solid var(--line); }
+  .feat-item > span:first-child, .wn-item-ico {
+    font-size: 0; width: 6px; height: 6px; min-width: 6px; border-radius: 50%; background: var(--accent); margin-top: 0; align-self: center;
+  }
+  .wn-item-ico { align-self: flex-start; margin-top: 0.62em; }
+  .wn-item-txt { font-size: calc(13px * var(--fs, 1)); }
+  .ed-hero-ico, .wn-badge-ico { background: transparent; box-shadow: none; width: auto; height: auto; }
+  .wn-badge-ico { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--accent-line); color: var(--accent); }
+  .wn-ver-pill, .version-badge { background: var(--accent-soft); color: var(--accent); border: 0; font-weight: 600; }
+  .wn-title, .ed-hero-title, .about-app-name, .dev-name { font-family: var(--serif); font-weight: 600; text-shadow: none; }
+  .ed-subhead, .wn-hist-head, .dev-role, .share-ctrl-label { color: var(--muted); font-weight: 600; }
+  .ed-section-gap, .wn-history-block, .day-notes-box { border-top: 1px solid var(--line); }
+  .theme-pick-card { border-radius: 16px; padding: 12px 14px; gap: 14px; }
+  .theme-pick-card.active { border: 1px solid var(--accent); box-shadow: none; }
+  .theme-orb { width: 44px; height: 44px; border-radius: 50%; }
+  .theme-pick-name { font-weight: 600; font-size: calc(15.5px * var(--fs, 1)); }
+  .theme-pick-desc { color: var(--muted); }
+  .theme-check { color: var(--accent); font-weight: 600; }
+  .toggle-card { border-radius: 16px; font-weight: 600; box-shadow: none; }
+
+  /* Drawer, sheets, toasts */
+  .drawer-backdrop, .share-modal { background: var(--overlay); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .side-drawer { background: var(--surface); border-right: 1px solid var(--line); border-radius: 0 24px 24px 0; box-shadow: var(--drawer-glow); }
+  .drawer-head { border-bottom-color: var(--line); }
+  .drawer-emblem { width: 48px; height: 48px; font-size: calc(24px * var(--fs, 1)); }
+  .drawer-brand { font-family: var(--serif); font-weight: 600; }
+  .drawer-sub { color: var(--muted); font-weight: 500; }
+  .drawer-item { height: 48px; border-radius: 12px; font-weight: 500; color: var(--text-2); }
+  .drawer-item svg { color: var(--muted); width: 20px; height: 20px; stroke-width: 1.7; }
+  .drawer-item:hover { background: var(--surface-2); }
+  .drawer-item.active { background: var(--accent-soft); color: var(--accent); box-shadow: none; font-weight: 600; }
+  .drawer-item.active svg { color: var(--accent); }
+  .drawer-footer { border-top-color: var(--line); }
+  .share-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35); }
+  .share-sheet-title { font-family: var(--serif); font-weight: 600; }
+  .share-preview-box { background: var(--surface-2); border: 1px solid var(--line); }
+  .toast, .live-banner { background: var(--surface-3); border: 1px solid var(--line-strong); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); font-weight: 600; }
+
+  /* Light theme (Savera): keep text on coloured days readable */
+  [data-glow-theme="crystal"] .day-cell.is-selected .d-main { color: var(--accent-ink); }
+  [data-glow-theme="crystal"] .mode-btn.active { background: var(--surface); box-shadow: 0 1px 2px rgba(60, 40, 10, 0.12); }
+  [data-glow-theme="crystal"] .lang-menu, [data-glow-theme="crystal"] .toast, [data-glow-theme="crystal"] .live-banner { background: var(--surface); }
+  [data-glow-theme="crystal"] .quote-strip .bm-box { background: var(--surface); }
+
+  html[data-lang="ur"] :is(.bm-line, .bm-en, .bm-ref, .bm-eyebrow, .q-line) { unicode-bidi: plaintext; }
+
+  /* ===== v1.6: glossy glass finish on top of the calm themes (toggle: Themes → Glossy look) ===== */
+  :root, [data-glow-theme="neon"] {
+    --glass-fill: rgba(18, 26, 45, 0.62); --glass-fill-2: rgba(24, 33, 55, 0.62);
+    --blob-1: rgba(216, 180, 106, 0.16); --blob-2: rgba(64, 104, 214, 0.30); --blob-3: rgba(120, 90, 200, 0.14);
+    --glass-edge: rgba(255, 255, 255, 0.14); --glass-hi: rgba(255, 255, 255, 0.20);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0) 70%);
+  }
+  [data-glow-theme="gold"] {
+    --glass-fill: rgba(33, 18, 23, 0.62); --glass-fill-2: rgba(42, 24, 30, 0.62);
+    --blob-1: rgba(227, 186, 98, 0.15); --blob-2: rgba(150, 28, 58, 0.38); --blob-3: rgba(190, 90, 40, 0.14);
+  }
+  [data-glow-theme="aurora"] {
+    --glass-fill: rgba(15, 28, 23, 0.62); --glass-fill-2: rgba(21, 38, 31, 0.62);
+    --blob-1: rgba(143, 208, 173, 0.15); --blob-2: rgba(26, 112, 124, 0.36); --blob-3: rgba(60, 120, 70, 0.18);
+  }
+  [data-glow-theme="kesari"] {
+    --glass-fill: rgba(28, 22, 16, 0.62); --glass-fill-2: rgba(37, 29, 21, 0.62);
+    --blob-1: rgba(238, 155, 61, 0.17); --blob-2: rgba(156, 58, 20, 0.34); --blob-3: rgba(40, 60, 140, 0.16);
+  }
+  [data-glow-theme="rose"] {
+    --glass-fill: rgba(30, 19, 29, 0.62); --glass-fill-2: rgba(40, 26, 39, 0.62);
+    --blob-1: rgba(231, 166, 188, 0.16); --blob-2: rgba(108, 48, 140, 0.36); --blob-3: rgba(170, 50, 90, 0.16);
+  }
+  [data-glow-theme="sapphire"] {
+    --glass-fill: rgba(14, 24, 40, 0.62); --glass-fill-2: rgba(20, 33, 53, 0.62);
+    --blob-1: rgba(138, 186, 240, 0.16); --blob-2: rgba(28, 78, 172, 0.38); --blob-3: rgba(20, 130, 150, 0.16);
+  }
+  [data-glow-theme="crystal"] {
+    --glass-fill: rgba(255, 255, 255, 0.60); --glass-fill-2: rgba(255, 255, 255, 0.55);
+    --blob-1: rgba(222, 176, 92, 0.26); --blob-2: rgba(140, 176, 232, 0.36); --blob-3: rgba(214, 150, 170, 0.20);
+    --glass-edge: rgba(255, 255, 255, 0.85); --glass-hi: rgba(255, 255, 255, 0.95);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0) 45%);
+  }
+
+  /* Soft colour light behind the glass, so the frosting has something to show */
+  html[data-glow="on"], html[data-glow="on"] body {
+    background-color: var(--bg-solid);
+    background-image:
+      radial-gradient(circle at 8% 4%, var(--blob-1) 0, transparent 38%),
+      radial-gradient(circle at 96% 34%, var(--blob-2) 0, transparent 46%),
+      radial-gradient(circle at 10% 86%, var(--blob-3) 0, transparent 44%),
+      linear-gradient(180deg, var(--bg-top) 0, var(--bg-solid) 60%);
+    background-attachment: fixed;
+  }
+
+  /* Frosted glass panels with a top sheen */
+  [data-glow="on"] :is(.card, .hero, .qa-btn, .about-hero, .theme-pick-card, .toggle-card, .install-banner),
+  [data-glow="on"] .quote-strip .bm-box {
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 12px 32px -8px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  [data-glow="on"] :is(.gl, .card, .hero)::before {
+    display: block; content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: var(--sheen); pointer-events: none; z-index: 0;
+  }
+  [data-glow="on"] :is(.qa-btn, .theme-pick-card, .toggle-card, .about-hero) { background-image: var(--sheen); }
+  [data-glow="on"] .quote-strip .bm-box { background-image: var(--sheen); }
+  [data-glow="on"] .theme-pick-card.active { border-color: var(--accent); }
+
+  /* Inner tiles: lighter glass, no extra blur */
+  [data-glow="on"] :is(.up-card, .event-pill, .event-row, .card .bm-box, .conv-result, .otd-box, .ed-history,
+    .feat-item, .wn-item, .wn-hist-row, .ed-hero, .wn-hero, .upd-status, .mode-bar, .cal-card .mode-bar, .jump-panel) {
+    background-color: var(--glass-fill-2);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 60%);
+    border-color: var(--glass-edge);
+  }
+  [data-glow="on"] .up-card { box-shadow: inset 2px 0 0 var(--accent), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-gurpurab { box-shadow: inset 2px 0 0 var(--gurpurab), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-sangrand { box-shadow: inset 2px 0 0 var(--sangrand), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-festival { box-shadow: inset 2px 0 0 var(--festival), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-puranmashi { box-shadow: inset 2px 0 0 var(--puranmashi), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-massya { box-shadow: inset 2px 0 0 var(--massya), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] :is(.event-pill, .event-row, .card .bm-box) { box-shadow: inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .mode-btn.active {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+  [data-glow="on"][data-glow-theme="crystal"] .mode-btn.active { background-color: #FFFFFF; }
+
+  /* Glossy accent: buttons, selected day, switches */
+  [data-glow="on"] :is(.btn-primary, .wn-ok-btn, .share-act-primary, #live-banner-apply, .install-banner-btn,
+    .detail-share-bar .btn-share-main, .day-cell.is-selected) {
+    background-color: var(--accent);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0.06) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 20px -8px var(--accent-glow);
+  }
+  [data-glow="on"] .glow-switch.on, [data-glow="on"] .ts-step.on {
+    background-color: var(--accent);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 60%);
+  }
+  [data-glow="on"] .qa-ico, [data-glow="on"] .ev-ico {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+  [data-glow="on"] .emblem, [data-glow="on"] .drawer-emblem, [data-glow="on"] .about-logo, [data-glow="on"] .dev-avatar {
+    background-image: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 70%);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
+  }
+
+  /* Drawer, sheets, menus: frosted too */
+  [data-glow="on"] :is(.side-drawer, .share-sheet, .lang-menu, .toast, .live-banner) {
+    background: var(--glass-fill);
+    background-image: var(--sheen);
+    border-color: var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  [data-glow="on"] .side-drawer, [data-glow="on"] .share-sheet { background-color: var(--glass-fill); }
+  [data-glow="on"] :is(.drawer-backdrop, .share-modal) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 </style>
 </head>
 <body>
@@ -2001,7 +2385,7 @@
     </button>
     <button class="drawer-item" id="tab-themes">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="8.5" cy="10" r="1"></circle><circle cx="12" cy="7.5" r="1"></circle><circle cx="15.5" cy="10" r="1"></circle></svg>
-      <span id="lbl-tab-themes">Themes & Glow</span>
+      <span id="lbl-tab-themes">Themes</span>
     </button>
     <button class="drawer-item" id="tab-settings">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
@@ -2022,67 +2406,70 @@
   </div>
 </aside>
 
-<div class="app">
+<div class="app" data-tab="cal">
   <!-- PWA Install Banner -->
   <div class="install-banner" id="install-banner">
-    <div class="install-banner-txt" id="lbl-install-txt">📲 Install Punjabi Calendar on your phone</div>
+    <div class="install-banner-txt" id="lbl-install-txt">Install Punjabi Calendar on your phone</div>
     <button class="install-banner-btn" id="btn-install-pwa">Install</button>
   </div>
 
-  <!-- Glossy Glow Hero Header -->
-  <div class="hero">
-    <div class="hero-top">
-      <div class="brand">
-        <div class="emblem">ੴ</div>
-        <div>
-          <div class="brand-title" id="ui-app-title">Punjabi Calendar</div>
-          <div class="brand-sub" id="ui-app-sub">Nanakshahi · Gregorian</div>
-        </div>
-      </div>
-      <div class="hero-controls">
-        <div class="lang-wrap">
-          <button class="lang-toggle lang-trigger" id="btn-lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-            <span aria-hidden="true">🌐</span><span id="lbl-lang-cur" data-noconv>ਪੰਜਾਬੀ</span><span class="lang-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="lang-menu" id="lang-menu" role="menu">
-            <button class="lang-opt" role="menuitem" id="btn-lang-pa" data-lang="pa" data-noconv>ਪੰਜਾਬੀ</button>
-            <button class="lang-opt" role="menuitem" id="btn-lang-en" data-lang="en">English</button>
-            <button class="lang-opt" role="menuitem" id="btn-lang-hi" data-lang="hi">हिन्दी</button>
-            <button class="lang-opt" role="menuitem" id="btn-lang-ur" data-lang="ur" data-noconv>شاہمکھی</button>
-          </div>
-        </div>
-        <button class="menu-btn" id="btn-menu-open" title="Menu" aria-label="Open Navigation Menu">
-          <span></span><span></span><span></span>
-        </button>
+  <!-- Top bar: side menu, app name, language -->
+  <header class="top-bar">
+    <button class="menu-btn" id="btn-menu-open" title="Menu" aria-label="Open Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <div class="emblem" aria-hidden="true">ੴ</div>
+      <div class="brand-txt">
+        <div class="brand-title" id="ui-app-title">Punjabi Calendar</div>
+        <div class="brand-sub" id="ui-app-sub">Nanakshahi · Gregorian</div>
       </div>
     </div>
+    <div class="lang-wrap">
+      <button class="lang-toggle lang-trigger" id="btn-lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lbl-lang-cur" data-noconv>ਪੰਜਾਬੀ</span><span class="lang-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" id="lang-menu" role="menu">
+        <button class="lang-opt" role="menuitem" id="btn-lang-pa" data-lang="pa" data-noconv>ਪੰਜਾਬੀ</button>
+        <button class="lang-opt" role="menuitem" id="btn-lang-en" data-lang="en">English</button>
+        <button class="lang-opt" role="menuitem" id="btn-lang-hi" data-lang="hi">हिन्दी</button>
+        <button class="lang-opt" role="menuitem" id="btn-lang-ur" data-lang="ur" data-noconv>شاہمکھی</button>
+      </div>
+    </div>
+  </header>
 
+  <!-- Home (calendar tab only): today, coming days, quick actions, daily line -->
+  <section class="hero today-card home-only">
     <div class="today-block">
-      <div>
+      <div class="today-main">
         <div class="today-eyebrow" id="ui-today-eyebrow">TODAY</div>
         <div class="today-desi" id="ui-today-desi">—</div>
         <div class="today-greg" id="ui-today-greg">—</div>
       </div>
-      <div class="today-actions">
-        <button class="today-share-btn" id="btn-share-today" title="Share Today's Card" aria-label="Share Today's Card">📤</button>
-        <button class="today-btn" id="btn-today">Today</button>
+      <div class="moon-badge">
+        <span class="moon-ico" id="ui-today-moon-ico" aria-hidden="true"></span>
+        <span class="moon-lbl" id="ui-today-moon-lbl"></span>
       </div>
     </div>
-
-    <div class="hero-pills">
-      <div class="countdown-pill" id="ui-countdown"></div>
-      <div class="quote-strip" id="ui-quote" data-gurbani></div>
-      <button class="hukam-pill" id="btn-hukamnama"><span aria-hidden="true">📜</span> <span id="lbl-hukam">Today's Hukamnama</span> <span class="hukam-src">SGPC ↗</span></button>
+    <div class="upnext">
+      <div class="upnext-head">
+        <span class="upnext-title" id="lbl-upnext">Coming days</span>
+        <button class="upnext-all" id="btn-upnext-all"><span id="lbl-upnext-all">All</span> <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="upnext-strip" id="ui-countdown"></div>
     </div>
+  </section>
+
+  <div class="quick-actions home-only">
+    <button class="qa-btn" id="btn-hukamnama"><span class="qa-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span><span id="lbl-hukam">Hukamnama</span></button>
+    <button class="qa-btn" id="btn-share-today"><span class="qa-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg></span><span id="lbl-share-today">Share Card</span></button>
+    <button class="qa-btn" id="btn-jantri-home"><span class="qa-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"></path></svg></span><span id="lbl-jantri-home">Jantri</span></button>
   </div>
+
+  <div class="quote-strip home-only" id="ui-quote" data-gurbani></div>
 
   <!-- TAB 1: CALENDAR -->
   <div class="tab-pane active" id="pane-cal">
-    <div class="mode-bar">
-      <button class="mode-btn active" id="btn-mode-greg">Gregorian Month</button>
-      <button class="mode-btn" id="btn-mode-desi">Desi Month (Nanakshahi)</button>
-    </div>
-
     <div class="card cal-card" id="cal-swipe-area">
       <div class="cal-nav">
         <button class="nav-arrow" id="btn-prev" aria-label="Previous Month">‹</button>
@@ -2092,6 +2479,14 @@
           <div class="season-badge" id="ui-season-badge">—</div>
         </div>
         <button class="nav-arrow" id="btn-next" aria-label="Next Month">›</button>
+      </div>
+
+      <div class="cal-tools">
+        <div class="mode-bar" role="group">
+          <button class="mode-btn active" id="btn-mode-greg">Gregorian Month</button>
+          <button class="mode-btn" id="btn-mode-desi">Desi Month</button>
+        </div>
+        <button class="today-btn" id="btn-today">Today</button>
       </div>
 
       <div class="jump-panel" id="jump-panel">
@@ -2107,15 +2502,6 @@
 
     <!-- Selected Date Detail + Quick Note -->
     <div class="card" id="ui-detail-card"></div>
-
-    <!-- This Month's Special Days -->
-    <div class="card">
-      <h3 class="section-title">
-        <span id="ui-list-heading">Special Days This Month</span>
-        <span id="ui-list-count" style="font-size: calc(12px * var(--fs, 1));color:var(--accent);font-weight:700;"></span>
-      </h3>
-      <div class="event-list" id="ui-event-list"></div>
-    </div>
   </div>
 
   <!-- TAB 2: DATE CONVERTER -->
@@ -2166,12 +2552,12 @@
         <span id="lbl-year-fest">Punjabi Festivals & Gurpurabs</span>
         <div class="year-stepper">
           <button class="mini-btn" id="fest-yr-prev">‹</button>
-          <span id="fest-yr-label" style="font-size: calc(14px * var(--fs, 1));font-weight:800;min-width:44px;text-align:center;"></span>
+          <span id="fest-yr-label" style="font-size: calc(14px * var(--fs, 1));font-weight:600;min-width:44px;text-align:center;"></span>
           <button class="mini-btn" id="fest-yr-next">›</button>
         </div>
       </div>
       <div class="chip-row" id="fest-filter-chips"></div>
-      <button class="btn-navy jantri-btn" id="btn-jantri">📄 Jantri PDF</button>
+      <button class="btn-navy jantri-btn" id="btn-jantri">Jantri PDF</button>
       <div class="event-list" id="ui-year-fest-list"></div>
     </div>
   </div>
@@ -2199,7 +2585,7 @@
       <div id="ui-theme-cards"></div>
       <div style="margin-top:14px;">
         <div class="toggle-card" id="btn-toggle-glow" role="switch" aria-checked="true" tabindex="0">
-          <span id="lbl-toggle-glow">Glow Effect</span>
+          <span id="lbl-toggle-glow">Glossy look</span>
           <div class="glow-switch on" id="sw-glow"></div>
         </div>
         <div class="toggle-card" id="btn-toggle-anim" role="switch" aria-checked="true" tabindex="0">
@@ -2227,7 +2613,7 @@
 <div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
   <div class="share-sheet">
     <div class="share-sheet-head">
-      <div class="share-sheet-title" id="share-modal-title">🖼️ Share Card · WhatsApp Poster</div>
+      <div class="share-sheet-title" id="share-modal-title">Share Card · WhatsApp Poster</div>
       <button class="share-close-btn" id="share-modal-close" aria-label="Close">✕</button>
     </div>
 
@@ -2238,8 +2624,8 @@
     <div class="share-ctrl-group">
       <span class="share-ctrl-label" id="lbl-share-format">Card Size</span>
       <div class="share-pill-row" id="share-format-row">
-        <button class="share-opt-btn active" data-fmt="square" id="btn-fmt-square">⬜ 1:1 Post</button>
-        <button class="share-opt-btn" data-fmt="story" id="btn-fmt-story">📱 9:16 Status</button>
+        <button class="share-opt-btn active" data-fmt="square" id="btn-fmt-square">1:1 Post</button>
+        <button class="share-opt-btn" data-fmt="story" id="btn-fmt-story">9:16 Status</button>
       </div>
     </div>
 
@@ -2256,8 +2642,8 @@
     <div class="share-ctrl-group">
       <span class="share-ctrl-label" id="lbl-share-options">Options</span>
       <div class="share-pill-row">
-        <button class="share-opt-btn active" id="btn-share-quote">✦ Daily Quote</button>
-        <button class="share-opt-btn active" id="btn-share-bilingual">🌐 Bilingual</button>
+        <button class="share-opt-btn active" id="btn-share-quote">Daily Quote</button>
+        <button class="share-opt-btn active" id="btn-share-bilingual">Bilingual</button>
       </div>
     </div>
 
@@ -2267,9 +2653,9 @@
     </div>
 
     <div class="share-actions-grid">
-      <button class="share-act-primary" id="btn-share-native">📤 Share Image / WhatsApp</button>
-      <button class="share-act-sec" id="btn-share-download">⬇️ Save PNG</button>
-      <button class="share-act-sec" id="btn-share-copy-txt">📋 Copy Text</button>
+      <button class="share-act-primary" id="btn-share-native">Share Image / WhatsApp</button>
+      <button class="share-act-sec" id="btn-share-download">Save PNG</button>
+      <button class="share-act-sec" id="btn-share-copy-txt">Copy Text</button>
     </div>
   </div>
 </div>
@@ -2278,7 +2664,7 @@
 <div class="share-modal" id="event-dates-modal" role="dialog" aria-modal="true" aria-labelledby="ed-modal-title">
   <div class="share-sheet">
     <div class="share-sheet-head">
-      <div class="share-sheet-title" id="ed-modal-title">📆 All Dates</div>
+      <div class="share-sheet-title" id="ed-modal-title">All Dates</div>
       <button class="share-close-btn" id="ed-modal-close" aria-label="Close">✕</button>
     </div>
     <div id="ed-modal-body"></div>
@@ -2289,7 +2675,7 @@
 <div class="share-modal" id="whatsnew-modal" role="dialog" aria-modal="true" aria-labelledby="wn-modal-title">
   <div class="share-sheet">
     <div class="share-sheet-head">
-      <div class="share-sheet-title" id="wn-modal-title">✨ What's New</div>
+      <div class="share-sheet-title" id="wn-modal-title">What's New</div>
       <button class="share-close-btn" id="wn-modal-close" aria-label="Close">✕</button>
     </div>
     <div id="wn-modal-body"></div>
@@ -2300,7 +2686,7 @@
 <div class="share-modal" id="update-modal" role="dialog" aria-modal="true" aria-labelledby="upd-modal-title">
   <div class="share-sheet">
     <div class="share-sheet-head">
-      <div class="share-sheet-title" id="upd-modal-title">🚀 New Update Available!</div>
+      <div class="share-sheet-title" id="upd-modal-title">New Update Available!</div>
       <button class="share-close-btn" id="upd-modal-close" aria-label="Close">✕</button>
     </div>
     <div id="upd-modal-body"></div>
@@ -2311,7 +2697,7 @@
 
 <!-- Live update ready banner (Android app) -->
 <div class="live-banner" id="live-banner" role="status">
-  <span id="live-banner-txt">✨ New version ready</span>
+  <span id="live-banner-txt">New version ready</span>
   <button id="live-banner-apply">Apply</button>
   <button id="live-banner-close" aria-label="Close">✕</button>
 </div>
@@ -2389,6 +2775,24 @@
     { pa: "ਸਚਹੁ ਓਰੈ ਸਭੁ ਕੋ ਉਪਰਿ ਸਚੁ ਆਚਾਰੁ।", en: "Truth is higher than everything; higher still is truthful living." },
     { pa: "ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ ਕੁਦਰਤਿ ਕੇ ਸਭ ਬੰਦੇ।", en: "First, the Divine created the Light; all beings are of one creation." },
     { pa: "ਵਿਦਿਆ ਵੀਚਾਰੀ ਤਾਂ ਪਰਉਪਕਾਰੀ।", en: "True wisdom inspires selfless service to humanity." }
+  ];
+
+  // Barah Maha (Raag Majh, Mahalla 5, Ang 133–136): the opening two lines of each month's verse, shown on that
+  // month's Sangrand. Index = Desi month (0 = Chet). Gurbani text from the Shabad OS database (vishraam marks
+  // removed); "en" is a short meaning written for this app, not a quoted translation.
+  const BARAH_MAHA = [
+    { ang: 133, l1: "ਚੇਤਿ ਗੋਵਿੰਦੁ ਅਰਾਧੀਐ ਹੋਵੈ ਅਨੰਦੁ ਘਣਾ ॥", l2: "ਸੰਤ ਜਨਾ ਮਿਲਿ ਪਾਈਐ ਰਸਨਾ ਨਾਮੁ ਭਣਾ ॥", en: "In Chet, meditate on the Lord of the Universe and deep bliss arises; He is found in the company of the saints." },
+    { ang: 133, l1: "ਵੈਸਾਖਿ ਧੀਰਨਿ ਕਿਉ ਵਾਢੀਆ ਜਿਨਾ ਪ੍ਰੇਮ ਬਿਛੋਹੁ ॥", l2: "ਹਰਿ ਸਾਜਨੁ ਪੁਰਖੁ ਵਿਸਾਰਿ ਕੈ ਲਗੀ ਮਾਇਆ ਧੋਹੁ ॥", en: "In Vaisakh, how can those parted from the Beloved find peace? Forgetting the Lord, they are lured by Maya." },
+    { ang: 134, l1: "ਹਰਿ ਜੇਠਿ ਜੁੜੰਦਾ ਲੋੜੀਐ ਜਿਸੁ ਅਗੈ ਸਭਿ ਨਿਵੰਨਿ ॥", l2: "ਹਰਿ ਸਜਣ ਦਾਵਣਿ ਲਗਿਆ ਕਿਸੈ ਨ ਦੇਈ ਬੰਨਿ ॥", en: "In Jeth, join the Lord before whom all bow; holding the Beloved's hem, no one can bind you." },
+    { ang: 134, l1: "ਆਸਾੜੁ ਤਪੰਦਾ ਤਿਸੁ ਲਗੈ ਹਰਿ ਨਾਹੁ ਨ ਜਿੰਨਾ ਪਾਸਿ ॥", l2: "ਜਗਜੀਵਨ ਪੁਰਖੁ ਤਿਆਗਿ ਕੈ ਮਾਣਸ ਸੰਦੀ ਆਸ ॥", en: "Harh burns those whose Lord is not near, who forsake the Life of the World and rely on mortals." },
+    { ang: 134, l1: "ਸਾਵਣਿ ਸਰਸੀ ਕਾਮਣੀ ਚਰਨ ਕਮਲ ਸਿਉ ਪਿਆਰੁ ॥", l2: "ਮਨੁ ਤਨੁ ਰਤਾ ਸਚ ਰੰਗਿ ਇਕੋ ਨਾਮੁ ਅਧਾਰੁ ॥", en: "In Sawan, she who loves His lotus feet blossoms; mind and body dyed in Truth, the Name her only support." },
+    { ang: 134, l1: "ਭਾਦੁਇ ਭਰਮਿ ਭੁਲਾਣੀਆ ਦੂਜੈ ਲਗਾ ਹੇਤੁ ॥", l2: "ਲਖ ਸੀਗਾਰ ਬਣਾਇਆ ਕਾਰਜਿ ਨਾਹੀ ਕੇਤੁ ॥", en: "In Bhadon, she wanders lost in doubt, in love with duality; countless adornments are of no use." },
+    { ang: 134, l1: "ਅਸੁਨਿ ਪ੍ਰੇਮ ਉਮਾਹੜਾ ਕਿਉ ਮਿਲੀਐ ਹਰਿ ਜਾਇ ॥", l2: "ਮਨਿ ਤਨਿ ਪਿਆਸ ਦਰਸਨ ਘਣੀ ਕੋਈ ਆਣਿ ਮਿਲਾਵੈ ਮਾਇ ॥", en: "In Assu, love wells up: how shall I meet the Lord? My mind and body thirst deeply for His sight." },
+    { ang: 135, l1: "ਕਤਿਕਿ ਕਰਮ ਕਮਾਵਣੇ ਦੋਸੁ ਨ ਕਾਹੂ ਜੋਗੁ ॥", l2: "ਪਰਮੇਸਰ ਤੇ ਭੁਲਿਆਂ ਵਿਆਪਨਿ ਸਭੇ ਰੋਗ ॥", en: "In Katak, we reap our own deeds, so blame no one else; forgetting the Supreme Lord, all ailments take hold." },
+    { ang: 135, l1: "ਮੰਘਿਰਿ ਮਾਹਿ ਸੋਹੰਦੀਆ ਹਰਿ ਪਿਰ ਸੰਗਿ ਬੈਠੜੀਆਹ ॥", l2: "ਤਿਨ ਕੀ ਸੋਭਾ ਕਿਆ ਗਣੀ ਜਿ ਸਾਹਿਬਿ ਮੇਲੜੀਆਹ ॥", en: "In Maghar, radiant are they who sit with the Beloved; who can count the glory of those the Master unites?" },
+    { ang: 135, l1: "ਪੋਖਿ ਤੁਖਾਰੁ ਨ ਵਿਆਪਈ ਕੰਠਿ ਮਿਲਿਆ ਹਰਿ ਨਾਹੁ ॥", l2: "ਮਨੁ ਬੇਧਿਆ ਚਰਨਾਰਬਿੰਦ ਦਰਸਨਿ ਲਗੜਾ ਸਾਹੁ ॥", en: "In Poh, the cold cannot touch one held in the Lord's embrace; the mind is pierced by His lotus feet." },
+    { ang: 135, l1: "ਮਾਘਿ ਮਜਨੁ ਸੰਗਿ ਸਾਧੂਆ ਧੂੜੀ ਕਰਿ ਇਸਨਾਨੁ ॥", l2: "ਹਰਿ ਕਾ ਨਾਮੁ ਧਿਆਇ ਸੁਣਿ ਸਭਨਾ ਨੋ ਕਰਿ ਦਾਨੁ ॥", en: "In Magh, bathe in the dust of the holy company; meditate on and hear the Lord's Name, and share it with all." },
+    { ang: 136, l1: "ਫਲਗੁਣਿ ਅਨੰਦ ਉਪਾਰਜਨਾ ਹਰਿ ਸਜਣ ਪ੍ਰਗਟੇ ਆਇ ॥", l2: "ਸੰਤ ਸਹਾਈ ਰਾਮ ਕੇ ਕਰਿ ਕਿਰਪਾ ਦੀਆ ਮਿਲਾਇ ॥", en: "In Phagan, bliss arises as the Lord, the Friend, is revealed; the saints, in His grace, have united me with Him." }
   ];
 
   // Solar-fixed SGPC / Punjabi events (by Desi month index & day); lunar Gurpurabs & festivals are computed astronomically below
@@ -2659,9 +3063,64 @@
     const isWaxing = frac < 0.5;
     return {
       icon,
+      frac,
       pa: isWaxing ? "ਸ਼ੁਕਲ ਪੱਖ (ਵਧਦਾ ਚੰਨ)" : "ਕ੍ਰਿਸ਼ਨ ਪੱਖ (ਘਟਦਾ ਚੰਨ)",
       en: isWaxing ? "Waxing Moon" : "Waning Moon"
     };
+  }
+
+  // Moon drawn as it looks that day (lit side on the right while waxing), instead of an emoji
+  function moonSvg(frac, size = 44) {
+    const r = 10, c = 12;
+    const k = Math.cos(2 * Math.PI * frac);
+    const rx = (Math.abs(k) * r).toFixed(2);
+    const waxing = frac < 0.5;
+    const limb = `M${c} ${c - r}A${r} ${r} 0 0 ${waxing ? 1 : 0} ${c} ${c + r}`;
+    const term = `A${rx} ${r} 0 0 ${waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)} ${c} ${c - r}Z`;
+    const lit = (frac < 0.015 || frac > 0.985) ? "" : `<path class="moon-lit" d="${limb}${term}"/>`;
+    return `<svg class="moon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle class="moon-dark" cx="12" cy="12" r="10"/>${lit}<circle class="moon-rim" cx="12" cy="12" r="10"/></svg>`;
+  }
+
+  const EV_ICON_PATHS = {
+    sangrand: '<path d="M4 17.5h16M7.5 17.5a4.5 4.5 0 0 1 9 0M12 7.5V10M6.6 10.6l1.6 1.4M17.4 10.6l-1.6 1.4M9 20.5h6"/>',
+    festival: '<path d="M12 4l1.9 5.1L19 11l-5.1 1.9L12 18l-1.9-5.1L5 11l5.1-1.9z"/>',
+    note: '<path d="M6.5 16v-4.5a5.5 5.5 0 0 1 11 0V16l1.5 1.8H5zM10 20.5h4"/>'
+  };
+  function evIconHtml(type) {
+    if (type === "gurpurab") return `<span class="ev-ico ev-gurpurab" aria-hidden="true" data-noconv>ੴ</span>`;
+    if (type === "puranmashi") return `<span class="ev-ico ev-puranmashi" aria-hidden="true">${moonSvg(0.5, 20)}</span>`;
+    if (type === "massya") return `<span class="ev-ico ev-massya" aria-hidden="true">${moonSvg(0, 20)}</span>`;
+    const p = EV_ICON_PATHS[type] || EV_ICON_PATHS.festival;
+    return `<span class="ev-ico ev-${type}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  }
+  const UI_EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}\u{200D}]/gu;
+  const plainText = (s) => String(s).replace(UI_EMOJI_RE, "").replace(/\s{2,}/g, " ").trim();
+
+  // Barah Maha lines for a date that is a Sangrand (1st of a Desi month), else null
+  function barahMahaFor(y, m, d) {
+    const ns = gregorianToNanakshahi(y, m, d);
+    if (ns.nsDay !== 1) return null;
+    return Object.assign({ monthIdx: ns.nsMonthIdx }, BARAH_MAHA[ns.nsMonthIdx]);
+  }
+  // "॥" stays on the line with the last word
+  const keepDanda = (s) => s.replace(/ (॥)/g, "\u00A0$1");
+  function barahMahaHtml(bm) {
+    const dm = DESI_MONTHS[bm.monthIdx];
+    const en = state.lang === "en";
+    const langAttr = (state.lang === "en" || state.lang === "pa") ? ' lang="pa"' : "";
+    return `<div class="bm-box" data-gurbani>
+        <div class="bm-eyebrow">${en ? `Barah Maha · ${dm.en}` : `ਬਾਰਹ ਮਾਹਾ · ${dm.pa}`}</div>
+        <p class="bm-line"${langAttr} dir="auto">${keepDanda(bm.l1)}</p>
+        <p class="bm-line"${langAttr} dir="auto">${keepDanda(bm.l2)}</p>
+        ${en ? `<div class="bm-en">${bm.en}</div>` : ""}
+        <div class="bm-ref">${en ? `Raag Majh, Mahalla 5 · Ang ${bm.ang}` : `ਮਾਂਝ ਮਹਲਾ ੫ · ਅੰਗ ${bm.ang}`}</div>
+      </div>`;
+  }
+  // Line for share cards / copied text: the month's Barah Maha on a Sangrand, else the daily quote
+  function shareQuoteFor(y, m, d) {
+    const bmq = barahMahaFor(y, m, d);
+    if (bmq) return { pa: `${bmq.l1} ${bmq.l2}`, en: bmq.en, barahMaha: true };
+    return DAILY_QUOTES[Math.abs(dayOfYearOf(y, m, d)) % DAILY_QUOTES.length];
   }
 
   function findElongJD(approxJD, targetDeg) {
@@ -2844,17 +3303,20 @@
     return events;
   }
 
-  function findNextUpcomingEvent(startY, startM, startD) {
-    for (let offset = 0; offset <= 60; offset++) {
+  // Coming special days for the home strip: every event (several on one day stay separate), Gurpurabs first within a day
+  const EVENT_ORDER = { gurpurab: 0, festival: 1, sangrand: 2, puranmashi: 3, massya: 4 };
+  function findUpcomingEvents(startY, startM, startD, maxItems = 8, maxDays = 60) {
+    const out = [];
+    for (let offset = 0; offset <= maxDays && out.length < maxItems; offset++) {
       const dt = new Date(startY, startM, startD + offset);
       const y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate();
-      const evs = getEventsForDate(y, m, d);
-      if (evs.length) {
-        const prio = evs.find(e => e.type === "gurpurab" || e.type === "festival") || evs[0];
-        return { offset, y, m, d, ev: prio };
+      const evs = getEventsForDate(y, m, d).slice().sort((p, q) => (EVENT_ORDER[p.type] ?? 9) - (EVENT_ORDER[q.type] ?? 9));
+      for (const ev of evs) {
+        if (out.length >= maxItems) break;
+        out.push({ offset, y, m, d, wd: dt.getDay(), ev });
       }
     }
-    return null;
+    return out;
   }
 
   // === State ===
@@ -3566,66 +4028,66 @@
   const GLOW_THEMES = [
     {
       id: "neon",
-      name: "Neon Night",
-      paDesc: "ਨੀਓਨ ਸਿਆਨ ਅਤੇ ਵਾਇਲੇਟ ਗਲੋ",
-      enDesc: "Electric cyan & deep violet glow",
-      bgSolid: "#0B0720",
-      orb: "linear-gradient(135deg,#22D3EE,#8B5CF6)",
-      orbGlow: "0 0 20px 3px rgba(34,211,238,.7),inset 0 2px 3px rgba(255,255,255,.6)"
+      name: "Amrit Vela",
+      paDesc: "ਗੂੜ੍ਹਾ ਨੀਲਾ ਅਤੇ ਸੁਨਹਿਰੀ",
+      enDesc: "Midnight blue & gold",
+      bgSolid: "#111A31",
+      orb: "radial-gradient(circle at 50% 50%, #D8B46A 0 30%, #0B1020 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     },
     {
       id: "gold",
-      name: "Royal Gold",
-      paDesc: "ਸ਼ਾਹੀ ਮਰੂਨ ਅਤੇ ਸੁਨਹਿਰੀ ਚਮਕ",
-      enDesc: "Deep crimson & radiant royal gold",
-      bgSolid: "#2A0610",
-      orb: "linear-gradient(135deg,#FDE68A,#D97706)",
-      orbGlow: "0 0 20px 3px rgba(251,191,36,.7),inset 0 2px 3px rgba(255,255,255,.6)"
+      name: "Shahi",
+      paDesc: "ਸ਼ਾਹੀ ਮਰੂਨ ਅਤੇ ਸੋਨਾ",
+      enDesc: "Deep maroon & gold",
+      bgSolid: "#221015",
+      orb: "radial-gradient(circle at 50% 50%, #E3BA62 0 30%, #150A0D 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     },
     {
       id: "aurora",
-      name: "Aurora",
-      paDesc: "ਹਰਾ ਪੰਨਾ ਅਤੇ ਨੀਲੀ ਰੌਸ਼ਨੀ",
-      enDesc: "Emerald northern lights & ocean blue",
-      bgSolid: "#04201C",
-      orb: "linear-gradient(135deg,#34D399,#3B82F6)",
-      orbGlow: "0 0 20px 3px rgba(52,211,153,.7),inset 0 2px 3px rgba(255,255,255,.6)"
+      name: "Hariyali",
+      paDesc: "ਗੂੜ੍ਹਾ ਹਰਾ ਅਤੇ ਜੇਡ",
+      enDesc: "Forest green & jade",
+      bgSolid: "#0E2019",
+      orb: "radial-gradient(circle at 50% 50%, #8FD0AD 0 30%, #08130F 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     },
     {
       id: "kesari",
-      name: "Kesari Punjab",
-      paDesc: "ਕੇਸਰੀ ਵਿਰਾਸਤ ਅਤੇ ਖ਼ਾਲਸਾਈ ਚਮਕ",
-      enDesc: "Sacred saffron glow & deep indigo",
-      bgSolid: "#180C06",
-      orb: "linear-gradient(135deg,#FACC15,#EA580C)",
-      orbGlow: "0 0 20px 3px rgba(249,115,22,.72),inset 0 2px 3px rgba(255,255,255,.6)"
+      name: "Kesari",
+      paDesc: "ਨਿੱਘਾ ਕਾਲਾ ਅਤੇ ਕੇਸਰੀ",
+      enDesc: "Warm charcoal & saffron",
+      bgSolid: "#1D1610",
+      orb: "radial-gradient(circle at 50% 50%, #EE9B3D 0 30%, #120E0A 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     },
     {
       id: "rose",
-      name: "Rose Quartz",
-      paDesc: "ਗੁਲਾਬੀ ਅਤੇ ਵਾਇਲੇਟ ਗਲੋ",
-      enDesc: "Velvet plum & neon rose magenta",
-      bgSolid: "#1E061B",
-      orb: "linear-gradient(135deg,#F472B6,#A855F7)",
-      orbGlow: "0 0 20px 3px rgba(244,114,182,.72),inset 0 2px 3px rgba(255,255,255,.6)"
+      name: "Phulkari",
+      paDesc: "ਜਾਮਣੀ ਅਤੇ ਗੁਲਾਬੀ",
+      enDesc: "Plum & dusty rose",
+      bgSolid: "#201321",
+      orb: "radial-gradient(circle at 50% 50%, #E7A6BC 0 30%, #140C14 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     },
     {
       id: "sapphire",
-      name: "Ocean Sapphire",
-      paDesc: "ਡੂੰਘਾ ਨੀਲਾ ਅਤੇ ਇਲੈਕਟ੍ਰਿਕ ਸਕਾਈ",
-      enDesc: "Midnight ocean & electric sky blue",
-      bgSolid: "#051226",
-      orb: "linear-gradient(135deg,#38BDF8,#3B82F6)",
-      orbGlow: "0 0 20px 3px rgba(56,189,248,.72),inset 0 2px 3px rgba(255,255,255,.6)"
+      name: "Neelam",
+      paDesc: "ਡੂੰਘਾ ਸਮੁੰਦਰੀ ਨੀਲਾ",
+      enDesc: "Deep sea blue & sky",
+      bgSolid: "#0D1B30",
+      orb: "radial-gradient(circle at 50% 50%, #8ABAF0 0 30%, #07101C 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     },
     {
       id: "crystal",
-      name: "Crystal Light",
-      paDesc: "ਸਾਫ਼ ਚਿੱਟਾ ਪਰਲ ਗਲਾਸ (ਦਿਨ ਲਈ)",
-      enDesc: "Frosted pearl glass light theme",
-      bgSolid: "#F2EEFA",
-      orb: "linear-gradient(135deg,#4F46E5,#06B6D4)",
-      orbGlow: "0 6px 18px rgba(79,70,229,.42),inset 0 2px 3px rgba(255,255,255,.7)"
+      name: "Savera",
+      paDesc: "ਸਾਫ਼ ਕਾਗ਼ਜ਼ੀ ਰੰਗ (ਦਿਨ ਲਈ)",
+      enDesc: "Warm paper & ochre, for daytime",
+      bgSolid: "#FBF8F2",
+      orb: "radial-gradient(circle at 50% 50%, #8A5A12 0 30%, #F4F0E7 31%)",
+      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
     }
   ];
 
@@ -3637,7 +4099,6 @@
   // daylight-saving time (Canada, USA, UK, Europe…), so the header and share card showed different quotes.
   function dayOfYearOf(y, m, d) { return Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 86400000); }
   let dayOfYear = dayOfYearOf(todayY, todayM, todayD);
-  let nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
 
   const savedLang = safeGet(LANG_KEY);
   const savedGlowTheme = safeGet(GLOW_THEME_KEY);
@@ -3707,31 +4168,34 @@
   // === Renders ===
   function renderHeader() {
     document.documentElement.lang = LANG_HTML[state.lang] || "pa";
-    $("lbl-install-txt").textContent = t("📲 ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਫ਼ੋਨ 'ਤੇ ਇੰਸਟਾਲ ਕਰੋ", "📲 Install Punjabi Calendar on your phone");
+    $("lbl-install-txt").textContent = t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਫ਼ੋਨ 'ਤੇ ਇੰਸਟਾਲ ਕਰੋ", "Install Punjabi Calendar on your phone");
     $("btn-install-pwa").textContent = t("ਇੰਸਟਾਲ ਕਰੋ", "Install");
     $("ui-app-title").textContent = t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar");
     $("ui-app-sub").textContent = t("ਨਾਨਕਸ਼ਾਹੀ · ਅੰਗਰੇਜ਼ੀ", "Nanakshahi · Gregorian");
     $("drawer-brand").textContent = t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar");
     $("drawer-ver").textContent = t(`ਵਰਜ਼ਨ ${APP_VERSION}`, `Version ${APP_VERSION}`);
-    $("ui-today-eyebrow").textContent = t("ਅੱਜ ਦੀ ਤਾਰੀਖ", "TODAY");
     $("btn-today").textContent = t("ਅੱਜ", "Today");
-    const shareTodayLbl = t("ਅੱਜ ਦਾ ਸ਼ੇਅਰ ਕਾਰਡ", "Share Today's Card");
-    $("btn-share-today").title = shareTodayLbl;
-    $("btn-share-today").setAttribute("aria-label", shareTodayLbl);
+    $("btn-today").title = t("ਅੱਜ ਦੀ ਤਾਰੀਖ਼ 'ਤੇ ਜਾਓ", "Go to today");
+    $("lbl-share-today").textContent = t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card");
+    $("btn-share-today").title = t("ਅੱਜ ਦਾ ਸ਼ੇਅਰ ਕਾਰਡ", "Share Today's Card");
+    $("lbl-upnext").textContent = t("ਅੱਗੇ ਆਉਣ ਵਾਲੇ ਦਿਨ", "Coming days");
+    $("lbl-upnext-all").textContent = t("ਸਾਰੇ", "All");
+    $("btn-upnext-all").title = t("ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ", "Festivals & Gurpurabs");
     $("lbl-tab-cal").textContent = t("ਕੈਲੰਡਰ", "Calendar");
     $("lbl-tab-fest").textContent = t("ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ", "Festivals & Gurpurabs");
     $("lbl-tab-conv").textContent = t("ਤਾਰੀਖ਼ ਬਦਲੋ (Converter)", "Date Converter");
     $("lbl-tab-notes").textContent = t("ਨੋਟਸ ਤੇ ਰੀਮਾਈਂਡਰ", "Notes & Reminders");
-    $("lbl-tab-themes").textContent = t("ਥੀਮ ਤੇ ਗਲੋ", "Themes & Glow");
+    $("lbl-tab-themes").textContent = t("ਥੀਮ", "Themes");
     $("lbl-tab-about").textContent = t("ਐਪ ਬਾਰੇ ਤੇ ਅੱਪਡੇਟ", "About & Updates");
     $("lbl-tab-settings").textContent = t("ਸੈਟਿੰਗਾਂ (ਭਾਸ਼ਾ, ਰੀਮਾਈਂਡਰ, ਬੈਕਅੱਪ)", "Settings (Language, Reminders, Backup)");
     $("lbl-drawer-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ (SGPC)", "Today's Hukamnama (SGPC)");
-    $("lbl-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib");
+    $("lbl-hukam").textContent = t("ਹੁਕਮਨਾਮਾ", "Hukamnama");
+    $("btn-hukamnama").title = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ (SGPC)", "Today's Hukamnama Sahib (SGPC)");
     $("btn-lang").setAttribute("aria-label", t("ਭਾਸ਼ਾ ਚੁਣੋ", "Choose language"));
     $("btn-mode-greg").textContent = t("ਅੰਗਰੇਜ਼ੀ ਮਹੀਨਾ", "Gregorian Month");
-    $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
+    $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ", "Desi Month");
+    $("btn-mode-desi").title = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
     $("jump-go").textContent = t("ਜਾਓ", "Go");
-    $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
       `ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v${APP_VERSION}) · ਡਿਵੈਲਪਰ: japnoordev`,
       `Punjabi Calendar v${APP_VERSION} · Developed by japnoordev`
@@ -3741,6 +4205,7 @@
     $("btn-mode-greg").classList.toggle("active", state.mode === "greg");
     $("btn-mode-desi").classList.toggle("active", state.mode === "desi");
 
+    document.querySelector(".app").dataset.tab = state.tab;
     ["cal", "conv", "fest", "notes", "themes", "settings", "about"].forEach(k => {
       $(`tab-${k}`).classList.toggle("active", state.tab === k);
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
@@ -3749,41 +4214,57 @@
     const todayWd = WEEKDAYS[new Date(todayY, todayM, todayD).getDay()];
     const dm = DESI_MONTHS[todayNS.nsMonthIdx];
     const gm = GREG_MONTHS[todayM];
+    $("ui-today-eyebrow").textContent = `${t("ਅੱਜ", "Today")} · ${(state.lang !== "en") ? todayWd.pa : todayWd.en}`;
     $("ui-today-desi").textContent = (state.lang !== "en")
-      ? `${todayNS.nsDay} ${dm.pa} ${todayNS.nsYear} ਨਾਨਕਸ਼ਾਹੀ`
-      : `${todayNS.nsDay} ${dm.en} ${todayNS.nsYear} NS`;
+      ? `${todayNS.nsDay} ${dm.pa}`
+      : `${todayNS.nsDay} ${dm.en}`;
     $("ui-today-greg").textContent = (state.lang !== "en")
-      ? `${todayWd.pa}, ${todayD} ${gm.pa} ${todayY}`
-      : `${todayWd.en}, ${todayD} ${gm.en} ${todayY}`;
+      ? `ਨਾਨਕਸ਼ਾਹੀ ${todayNS.nsYear} · ${todayD} ${gm.pa} ${todayY}`
+      : `Nanakshahi ${todayNS.nsYear} · ${todayD} ${gm.en} ${todayY}`;
+    const todayMoon = getMoonPhaseInfo(todayY, todayM, todayD);
+    $("ui-today-moon-ico").innerHTML = moonSvg(todayMoon.frac, 44);
+    $("ui-today-moon-lbl").textContent = (state.lang !== "en") ? todayMoon.pa.split(" (")[0] : todayMoon.en;
     $("drawer-today-sub").textContent = (state.lang !== "en")
       ? `${todayNS.nsDay} ${dm.pa} · ${todayWd.pa}`
       : `${todayNS.nsDay} ${dm.en} · ${todayWd.en}`;
 
-    // Next Upcoming Event Pill
-    const cdEl = $("ui-countdown");
-    if (nextUp) {
-      const badgeTxt = nextUp.offset === 0
-        ? t("ਅੱਜ!", "Today!")
-        : nextUp.offset === 1
-          ? t("ਕੱਲ੍ਹ", "Tomorrow")
-          : t(`${nextUp.offset} ਦਿਨ ਬਾਕੀ`, `In ${nextUp.offset} days`);
-      const evName = (state.lang !== "en") ? nextUp.ev.pa : nextUp.ev.en;
-      const evDate = (state.lang !== "en")
-        ? `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortPa}`
-        : `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortEn}`;
-      cdEl.innerHTML = `
-        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-          ${nextUp.ev.icon} <strong>${evName}</strong> · ${evDate}
-        </span>
-        <span class="countdown-badge">${badgeTxt}</span>
-      `;
-    }
+    // Coming days: side-scrolling cards inside the today card
+    renderUpcomingStrip();
 
-    // Daily Quote
-    const q = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
-    $("ui-quote").innerHTML = (state.lang !== "en")
-      ? `<div>✦ ${q.pa}</div><div class="quote-en">${q.en}</div>`
-      : `<div>✦ ${q.en}</div><div class="quote-en">${q.pa}</div>`;
+    // Daily line — on a Sangrand, the new month's Barah Maha instead
+    const bmToday = barahMahaFor(todayY, todayM, todayD);
+    $("ui-quote").classList.toggle("is-bm", Boolean(bmToday));
+    if (bmToday) {
+      $("ui-quote").innerHTML = barahMahaHtml(bmToday);
+    } else {
+      const q = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
+      $("ui-quote").innerHTML = (state.lang !== "en")
+        ? `<div class="q-line">${q.pa}</div><div class="quote-en">${q.en}</div>`
+        : `<div class="q-line">${q.en}</div><div class="quote-en">${q.pa}</div>`;
+    }
+  }
+
+  function renderUpcomingStrip() {
+    const el = $("ui-countdown");
+    const items = findUpcomingEvents(todayY, todayM, todayD);
+    if (!items.length) {
+      el.innerHTML = `<div class="no-event-txt">${t("ਅਗਲੇ 60 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਖ਼ਾਸ ਦਿਨ ਨਹੀਂ।", "No special days in the next 60 days.")}</div>`;
+      return;
+    }
+    el.innerHTML = items.map((u, i) => {
+      const badge = u.offset === 0
+        ? t("ਅੱਜ!", "Today!")
+        : u.offset === 1
+          ? t("ਕੱਲ੍ਹ", "Tomorrow")
+          : t(`${u.offset} ਦਿਨ`, `${u.offset} days`);
+      const wd = WEEKDAYS[u.wd], gm = GREG_MONTHS[u.m];
+      const date = (state.lang !== "en") ? `${wd.shortPa}, ${u.d} ${gm.shortPa}` : `${wd.shortEn}, ${u.d} ${gm.shortEn}`;
+      return `
+        <button class="up-card type-${u.ev.type}${i === 0 ? " first" : ""}" data-y="${u.y}" data-m="${u.m}" data-d="${u.d}">
+          <span class="up-top"><span class="up-date"><span class="dot ${u.ev.type}"></span>${date}</span><span class="up-badge">${badge}</span></span>
+          <span class="up-title">${(state.lang !== "en") ? u.ev.pa : u.ev.en}</span>
+        </button>`;
+    }).join("");
   }
 
   function renderWeekdays() {
@@ -3797,8 +4278,8 @@
       { cls: "sangrand", label: t("ਸੰਗਰਾਂਦ", "Sangrand") },
       { cls: "gurpurab", label: t("ਗੁਰਪੁਰਬ", "Gurpurab") },
       { cls: "festival", label: t("ਤਿਉਹਾਰ", "Festival") },
-      { cls: "puranmashi", label: t("ਪੂਰਨਮਾਸ਼ੀ 🌕", "Full Moon 🌕") },
-      { cls: "massya", label: t("ਮੱਸਿਆ 🌑", "New Moon 🌑") },
+      { cls: "puranmashi", label: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon") },
+      { cls: "massya", label: t("ਮੱਸਿਆ", "New Moon") },
       { cls: "note", label: t("ਨੋਟ", "Note") }
     ];
     $("ui-legend").innerHTML = items.map(it =>
@@ -3854,12 +4335,18 @@
     const anim = comet.animate([{transform:pose(0),opacity:0},{transform:pose(.2),opacity:1,offset:.2},{transform:pose(.85),opacity:1,offset:.85},{transform:pose(1),opacity:0}],{duration:390,easing:'ease-out'});
     anim.onfinish = anim.oncancel = () => comet.remove();
   }
+  // Jantri from the home screen: the Gregorian year of the month on screen
+  function homeJantriYear() {
+    if (state.mode === "greg") return state.viewGregY;
+    return nanakshahiToGregorian(state.viewDesiY, state.viewDesiM, 15).getFullYear();
+  }
+
   function renderCalendar() {
     const days = buildMonthDays();
     const first = days[0], last = days[days.length - 1];
     const midNS = days[Math.floor(days.length / 2)].ns;
     const seasonInfo = DESI_MONTHS[state.mode === "desi" ? state.viewDesiM : midNS.nsMonthIdx];
-    $("ui-season-badge").textContent = (state.lang !== "en") ? seasonInfo.ruttPa : seasonInfo.ruttEn;
+    $("ui-season-badge").textContent = plainText((state.lang !== "en") ? seasonInfo.ruttPa : seasonInfo.ruttEn);
 
     if (state.mode === "greg") {
       const gm = GREG_MONTHS[state.viewGregM];
@@ -3879,16 +4366,16 @@
       $("ui-month-secondary").textContent = `${first.d} ${g1} – ${last.d} ${g2} ${yTxt}`;
     }
 
+    $("lbl-jantri-home").textContent = t(`${homeJantriYear()} ਦੀ ਜੰਤਰੀ`, `${homeJantriYear()} Jantri`);
+
     const grid = $("ui-days-grid");
     const cellsHtml = [];
     for (let i = 0; i < first.wd; i++) cellsHtml.push(`<div class="day-cell empty"></div>`);
 
-    const monthEvents = [];
     for (const item of days) {
       const key = dateKey(item.y, item.m, item.d);
       const events = getEventsForDate(item.y, item.m, item.d);
       const dayNotes = notesMap[key] || [];
-      for (const ev of events) monthEvents.push({ item, ev });
 
       const isToday = item.y === todayY && item.m === todayM && item.d === todayD;
       const isSelected = item.y === state.selectedY && item.m === state.selectedM && item.d === state.selectedD;
@@ -3908,21 +4395,24 @@
 
       const mainNum = state.mode === "greg" ? item.d : item.ns.nsDay;
       let subTxt, subCls = "d-sub";
+      // Second line: just the other calendar's day number; the month name only where a month starts
       if (state.mode === "greg") {
         const dm = DESI_MONTHS[item.ns.nsMonthIdx];
-        subTxt = `${item.ns.nsDay} ${(state.lang !== "en") ? dm.pa : dm.shortEn}`;
+        const named = item.ns.nsDay === 1 || item === first;
+        subTxt = named ? `${item.ns.nsDay} ${(state.lang !== "en") ? dm.pa : dm.shortEn}` : `${item.ns.nsDay}`;
         if (item.ns.nsDay === 1) subCls += " sangrand-txt";
       } else {
         const gm = GREG_MONTHS[item.m];
-        subTxt = `${item.d} ${(state.lang !== "en") ? gm.shortPa : gm.shortEn}`;
+        const named = item.d === 1 || item === first;
+        subTxt = named ? `${item.d} ${(state.lang !== "en") ? gm.shortPa : gm.shortEn}` : `${item.d}`;
       }
 
       const markers = [];
       if (hasSangrand) markers.push(`<span class="dot sangrand"></span>`);
       if (hasGurpurab) markers.push(`<span class="dot gurpurab"></span>`);
       if (hasFestival) markers.push(`<span class="dot festival"></span>`);
-      if (hasPuranmashi) markers.push(`<span>🌕</span>`);
-      if (hasMassya) markers.push(`<span>🌑</span>`);
+      if (hasPuranmashi) markers.push(`<span class="dot puranmashi"></span>`);
+      if (hasMassya) markers.push(`<span class="dot massya"></span>`);
       if (dayNotes.length) markers.push(`<span class="dot note"></span>`);
 
       cellsHtml.push(`
@@ -3951,7 +4441,6 @@
       });
     });
 
-    renderMonthEventsList(monthEvents);
   }
 
   function renderDetail() {
@@ -3965,6 +4454,7 @@
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
     const dayNotes = notesMap[key] || [];
+    const bmSel = barahMahaFor(y, m, d);
 
     const desiTitle = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}` : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
     const gregTitle = (state.lang !== "en") ? `${wd.pa}, ${d} ${gm.pa} ${y}` : `${wd.en}, ${d} ${gm.en} ${y}`;
@@ -3972,12 +4462,12 @@
     const eventsHtml = events.length
       ? `<div class="detail-events">${events.map((ev, idx) => `
           <div class="event-pill clickable type-${ev.type}" data-ev-idx="${idx}" role="button" tabindex="0">
-            <div class="event-icon">${ev.icon}</div>
+            <div class="event-icon">${evIconHtml(ev.type)}</div>
             <div class="event-pill-main">
               <div class="event-title">${(state.lang !== "en") ? ev.pa : ev.en}</div>
               <div class="event-desc">${(state.lang !== "en") ? ev.paDesc : ev.enDesc}</div>
             </div>
-            <span class="event-pill-hint">${eventHistory(ev) ? `📜 ${t("ਇਤਿਹਾਸ", "History")}` : `📆 ${t("ਤਾਰੀਖ਼ਾਂ", "Dates")}`} ›</span>
+            <span class="event-pill-hint">${eventHistory(ev) ? t("ਇਤਿਹਾਸ", "History") : t("ਤਾਰੀਖ਼ਾਂ", "Dates")} ›</span>
           </div>
         `).join("")}</div>`
       : (!dayNotes.length
@@ -3989,8 +4479,8 @@
 
     const remindersHtml = dayNotes.length
       ? `<div class="detail-events" style="margin-top:${events.length ? "8px" : "12px"};">${dayNotes.map(n => `
-          <div class="event-pill" style="border-left-color:var(--note);background:rgba(96,165,250,0.14);">
-            <div class="event-icon">🔔</div>
+          <div class="event-pill type-note">
+            <div class="event-icon">${evIconHtml("note")}</div>
             <div class="event-pill-main">
               <div class="event-title" data-noconv>${escapeHtml(n.text)}</div>
               <div class="event-desc">${t("ਮੇਰਾ ਰੀਮਾਈਂਡਰ / ਨੋਟ", "My Reminder / Note")}</div>
@@ -4008,15 +4498,16 @@
         </div>
         <div class="detail-badges">
           <span class="pill-gold">${t(`ਨਾਨਕਸ਼ਾਹੀ ${ns.nsYear}`, `Nanakshahi ${ns.nsYear}`)}</span>
-          <span class="pill-moon">${moon.icon} ${(state.lang !== "en") ? moon.pa : moon.en}</span>
+          <span class="pill-moon">${moonSvg(moon.frac, 14)}${(state.lang !== "en") ? moon.pa : moon.en}</span>
         </div>
       </div>
       ${eventsHtml}
+      ${bmSel ? barahMahaHtml(bmSel) : ""}
       ${remindersHtml}
       ${onThisDayHtml(y, m, d)}
       <div class="detail-share-bar">
-        <button class="btn-share-main" id="detail-share-card-btn">🖼️ ${t("ਸ਼ੇਅਰ ਕਾਰਡ / WhatsApp ਪੋਸਟਰ", "Share Card / WhatsApp Poster")}</button>
-        <button class="btn-share-sub" id="detail-copy-txt-btn">📋 ${t("ਕਾਪੀ", "Copy")}</button>
+        <button class="btn-share-main" id="detail-share-card-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>${t("ਸ਼ੇਅਰ ਕਾਰਡ / WhatsApp ਪੋਸਟਰ", "Share Card / WhatsApp Poster")}</button>
+        <button class="btn-share-sub" id="detail-copy-txt-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>${t("ਕਾਪੀ", "Copy")}</button>
       </div>
     `;
 
@@ -4036,67 +4527,6 @@
           ? t("ਰੀਮਾਈਂਡਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Reminder deleted")
           : noteSaveFailedMsg());
         renderCalendar(); renderDetail(); renderAllNotes();
-      });
-    });
-  }
-
-  function renderMonthEventsList(monthEvents) {
-    $("ui-list-count").textContent = `${monthEvents.length}`;
-    const listEl = $("ui-event-list");
-    if (!monthEvents.length) {
-      listEl.innerHTML = `<div class="no-event-txt">${t("ਇਸ ਮਹੀਨੇ ਕੋਈ ਸੂਚੀਬੱਧ ਖ਼ਾਸ ਦਿਨ ਨਹੀਂ।", "No special days listed this month.")}</div>`;
-      return;
-    }
-    const tagNames = {
-      sangrand: t("ਸੰਗਰਾਂਦ", "Sangrand"),
-      gurpurab: t("ਗੁਰਪੁਰਬ", "Gurpurab"),
-      festival: t("ਤਿਉਹਾਰ", "Festival"),
-      puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
-      massya: t("ਮੱਸਿਆ", "New Moon")
-    };
-    listEl.innerHTML = monthEvents.map(({ item, ev }, idx) => {
-      const dm = DESI_MONTHS[item.ns.nsMonthIdx], gm = GREG_MONTHS[item.m];
-      const boxNum = state.mode === "greg" ? item.d : item.ns.nsDay;
-      const boxMon = state.mode === "greg"
-        ? ((state.lang !== "en") ? gm.shortPa : gm.shortEn)
-        : ((state.lang !== "en") ? dm.pa : dm.shortEn);
-      const subDate = (state.lang !== "en")
-        ? `${item.ns.nsDay} ${dm.pa} · ${item.d} ${gm.pa} (${WEEKDAYS[item.wd].shortPa})`
-        : `${item.ns.nsDay} ${dm.en} · ${item.d} ${gm.shortEn} (${WEEKDAYS[item.wd].shortEn})`;
-      return `
-        <div class="event-row" data-y="${item.y}" data-m="${item.m}" data-d="${item.d}" data-mev-idx="${idx}">
-          <div class="event-date-box">
-            <div class="event-date-num">${boxNum}</div>
-            <div class="event-date-mon">${boxMon}</div>
-          </div>
-          <div class="event-row-body">
-            <div class="event-row-title">${ev.icon} ${(state.lang !== "en") ? ev.pa : ev.en}</div>
-            <div class="event-row-sub">${subDate}</div>
-          </div>
-          <span class="tag ${ev.type}">${tagNames[ev.type]}</span>
-          <button class="row-share-btn row-dates-btn" data-dates-idx="${idx}" title="${t("ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ", "All Year Dates")}" aria-label="${t("ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ", "All Year Dates")}">📆</button>
-          <button class="row-share-btn" data-share-y="${item.y}" data-share-m="${item.m}" data-share-d="${item.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
-        </div>
-      `;
-    }).join("");
-    listEl.querySelectorAll(".event-row").forEach(row => {
-      row.addEventListener("click", (e) => {
-        if (e.target.closest(".row-share-btn")) return;
-        const entry = monthEvents[Number(row.dataset.mevIdx)];
-        if (entry) openEventDatesModal(entry.ev, entry.item.y);
-      });
-    });
-    listEl.querySelectorAll(".row-dates-btn").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const entry = monthEvents[Number(btn.dataset.datesIdx)];
-        if (entry) openEventDatesModal(entry.ev, entry.item.y);
-      });
-    });
-    listEl.querySelectorAll(".row-share-btn:not(.row-dates-btn)").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openShareModal(Number(btn.dataset.shareY), Number(btn.dataset.shareM), Number(btn.dataset.shareD));
       });
     });
   }
@@ -4160,7 +4590,7 @@
 
     $("conv-g2d-out").innerHTML = `
       <div class="conv-res-big">${ns1.nsDay} ${(state.lang !== "en") ? dm1.pa : dm1.en} ${ns1.nsYear} ${t("ਨਾਨਕਸ਼ਾਹੀ", "NS")}</div>
-      <div class="conv-res-sub">${(state.lang !== "en") ? wd1.pa : wd1.en}${ev1.length ? " · " + ev1.map(e => `${e.icon} ${(state.lang !== "en") ? e.pa : e.en}`).join(", ") : ""}</div>
+      <div class="conv-res-sub">${(state.lang !== "en") ? wd1.pa : wd1.en}${ev1.length ? " · " + ev1.map(e => (state.lang !== "en") ? e.pa : e.en).join(", ") : ""}</div>
       <div class="conv-actions"><button class="btn-navy" id="btn-open-g2d">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-g2d").addEventListener("click", () => jumpToDate(gy, gm, gd));
@@ -4176,14 +4606,14 @@
 
     $("conv-d2g-out").innerHTML = `
       <div class="conv-res-big">${d2} ${(state.lang !== "en") ? gm2.pa : gm2.en} ${y2}</div>
-      <div class="conv-res-sub">${(state.lang !== "en") ? wd2.pa : wd2.en}${ev2.length ? " · " + ev2.map(e => `${e.icon} ${(state.lang !== "en") ? e.pa : e.en}`).join(", ") : ""}</div>
+      <div class="conv-res-sub">${(state.lang !== "en") ? wd2.pa : wd2.en}${ev2.length ? " · " + ev2.map(e => (state.lang !== "en") ? e.pa : e.en).join(", ") : ""}</div>
       <div class="conv-actions"><button class="btn-navy" id="btn-open-d2g">${t("ਕੈਲੰਡਰ ਵਿੱਚ ਦੇਖੋ", "Open in Calendar")}</button></div>
     `;
     $("btn-open-d2g").addEventListener("click", () => jumpToDate(y2, m2, d2));
   }
 
   function renderAllNotes() {
-    $("lbl-my-notes").textContent = t("📝 ਮੇਰੇ ਨੋਟਸ ਅਤੇ ਯਾਦਦਾਸ਼ਤਾਂ", "📝 My Notes & Reminders");
+    $("lbl-my-notes").textContent = t("ਮੇਰੇ ਨੋਟਸ ਅਤੇ ਯਾਦਦਾਸ਼ਤਾਂ", "My Notes & Reminders");
     $("quick-note-text").placeholder = t("ਨੋਟ ਜਾਂ ਯਾਦਦਾਸ਼ਤ ਲਿਖੋ...", "Write a note or reminder...");
     $("quick-note-add").textContent = t("ਜੋੜੋ", "Add");
     if (!$("quick-note-date").value) $("quick-note-date").value = dateKey(state.selectedY, state.selectedM, state.selectedD);
@@ -4213,7 +4643,7 @@
             <div class="event-date-mon">${(state.lang !== "en") ? gm.shortPa : gm.shortEn}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">📝 <span data-noconv>${escapeHtml(item.text)}</span></div>
+            <div class="event-row-title"><span data-noconv>${escapeHtml(item.text)}</span></div>
             <div class="event-row-sub">${sub}</div>
           </div>
           <button class="note-del" data-del-key="${escapeHtml(String(item.key))}" data-del-id="${escapeHtml(String(item.id))}">${t("ਹਟਾਓ", "Del")}</button>
@@ -4240,8 +4670,8 @@
   }
 
   function renderYearFestivals() {
-    $("btn-jantri").textContent = t(`📄 ${state.festYear} ਦੀ ਜੰਤਰੀ — PDF / ਪ੍ਰਿੰਟ`, `📄 ${state.festYear} Jantri — PDF / Print`);
-    $("lbl-year-fest").textContent = t("🎉 ਪੰਜਾਬੀ ਤਿਉਹਾਰ ਅਤੇ ਗੁਰਪੁਰਬ", "🎉 Punjabi Festivals & Gurpurabs");
+    $("btn-jantri").textContent = t(`${state.festYear} ਦੀ ਜੰਤਰੀ — PDF / ਪ੍ਰਿੰਟ`, `${state.festYear} Jantri — PDF / Print`);
+    $("lbl-year-fest").textContent = t("ਪੰਜਾਬੀ ਤਿਉਹਾਰ ਅਤੇ ਗੁਰਪੁਰਬ", "Punjabi Festivals & Gurpurabs");
     $("fest-yr-label").textContent = state.festYear;
 
     const filters = [
@@ -4295,11 +4725,11 @@
             <div class="event-date-mon">${(state.lang !== "en") ? gm.shortPa : gm.shortEn}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">${r.ev.icon} ${(state.lang !== "en") ? r.ev.pa : r.ev.en}</div>
+            <div class="event-row-title">${(state.lang !== "en") ? r.ev.pa : r.ev.en}</div>
             <div class="event-row-sub">${sub}</div>
           </div>
           <span class="tag ${r.ev.type}">${tagNames[r.ev.type]}</span>
-          <button class="row-share-btn" data-share-y="${r.y}" data-share-m="${r.m}" data-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
+          <button class="row-share-btn" data-share-y="${r.y}" data-share-m="${r.m}" data-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></button>
         </div>
       `;
     }).join("");
@@ -4318,8 +4748,8 @@
     });
   }
 
-  const APP_VERSION = "1.5.3";
-  const APP_BUILD = "16";
+  const APP_VERSION = "1.6.0";
+  const APP_BUILD = "18";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4329,6 +4759,21 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.6.0",
+      build: "18",
+      date: "Dec 2026",
+      titlePa: "ਨਵਾਂ ਰੂਪ ਅਤੇ ਬਾਰਹ ਮਾਹਾ",
+      titleEn: "A New Look & Barah Maha",
+      changes: [
+        { ico: "•", pa: "ਹਰ ਸੰਗਰਾਂਦ 'ਤੇ ਉਸ ਦੇਸੀ ਮਹੀਨੇ ਦੀਆਂ ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫) ਦੀਆਂ ਪੰਕਤੀਆਂ — ਹੋਮ, ਤਾਰੀਖ਼ ਤੇ ਸ਼ੇਅਰ ਕਾਰਡ ਵਿੱਚ।", en: "On every Sangrand, the lines of Barah Maha (Majh, Mahalla 5) for that Desi month — on Home, on the date and on share cards." },
+        { ico: "•", pa: "ਨਵਾਂ ਗਲੌਸੀ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ।", en: "A new glossy, cleaner design: 7 new themes, refined type, and the moon drawn as it really looks." },
+        { ico: "📅", pa: "ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਹੁਣ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ, ਨਾਲ ਚੰਨ ਦਾ ਪੱਖ।", en: "Today's Desi date is now shown large, with the moon phase." },
+        { ico: "👉", pa: "ਅੱਗੇ ਆਉਣ ਵਾਲੇ ਖ਼ਾਸ ਦਿਨ ਹੁਣ ਅੱਜ ਵਾਲੇ ਕਾਰਡ ਵਿੱਚ — ਉਂਗਲ ਨਾਲ ਪਾਸੇ ਖਿਸਕਾਓ, ਪੂਰਾ ਨਾਂ ਤੇ ਕਿੰਨੇ ਦਿਨ ਬਾਕੀ।", en: "Coming special days now sit in the today card — swipe sideways to see full names and days left." },
+        { ico: "🔘", pa: "ਹੁਕਮਨਾਮਾ, ਸ਼ੇਅਰ ਕਾਰਡ ਤੇ ਜੰਤਰੀ ਲਈ ਤਿੰਨ ਵੱਡੇ ਬਟਨ।", en: "Three big buttons for Hukamnama, Share Card and Jantri." },
+        { ico: "🗓️", pa: "ਕੈਲੰਡਰ ਸਾਫ਼: ਦੂਜੀ ਲਾਈਨ ਵਿੱਚ ਸਿਰਫ਼ ਤਾਰੀਖ਼, ਮਹੀਨੇ ਦਾ ਨਾਂ ਸਿਰਫ਼ ਜਿੱਥੇ ਮਹੀਨਾ ਬਦਲਦਾ ਹੈ।", en: "Cleaner calendar: the second line shows just the date, with the month name only where a month starts." }
+      ]
+    },
     {
       version: "1.5.3",
       build: "16",
@@ -4512,23 +4957,23 @@
         <div class="about-logo">ੴ</div>
         <div class="about-app-name">${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}</div>
         <div class="about-tagline">${t("ਨਾਨਕਸ਼ਾਹੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਪੰਜਾਬੀ ਕੈਲੰਡਰ · 100% ਆਫ਼ਲਾਈਨ", "Nanakshahi & Gregorian Punjabi Calendar · 100% Offline")}</div>
-        <div class="version-badge">✨ ${t(`ਸੰਸਕਰਣ ${APP_VERSION} (ਬਿਲਡ ${APP_BUILD})`, `Version ${APP_VERSION} (Build ${APP_BUILD})`)}</div>
+        <div class="version-badge">${t(`ਸੰਸਕਰਣ ${APP_VERSION} (ਬਿਲਡ ${APP_BUILD})`, `Version ${APP_VERSION} (Build ${APP_BUILD})`)}</div>
       </div>
 
       <div class="card">
-        <h3 class="section-title">${t("👨‍💻 ਡਿਵੈਲਪਰ ਬਾਰੇ", "👨‍💻 Developer")}</h3>
+        <h3 class="section-title">${t("ਡਿਵੈਲਪਰ ਬਾਰੇ", "Developer")}</h3>
         <div class="dev-card">
           <div class="dev-avatar">JD</div>
           <div>
             <div class="dev-role">${t("ਡਿਵੈਲਪਰ", "Developed By")}</div>
             <div class="dev-name">${DEV_NAME}</div>
-            <div class="dev-note">${t("ਪੰਜਾਬ ਅਤੇ ਪੰਜਾਬੀ ਭਾਈਚਾਰੇ ਲਈ ❤️ ਨਾਲ ਬਣਾਇਆ", "Crafted with ❤️ for Punjab & the Punjabi community")}</div>
+            <div class="dev-note">${t("ਪੰਜਾਬ ਅਤੇ ਪੰਜਾਬੀ ਭਾਈਚਾਰੇ ਲਈ ਪਿਆਰ ਨਾਲ ਬਣਾਇਆ", "Made with love for Punjab & the Punjabi community")}</div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h3 class="section-title">${t("ℹ️ ਐਪ ਬਾਰੇ", "ℹ️ About This App")}</h3>
+        <h3 class="section-title">${t("ਐਪ ਬਾਰੇ", "About This App")}</h3>
         <p class="about-desc">${t(
           "ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਇੱਕ ਸੁੰਦਰ, ਤੇਜ਼ ਅਤੇ 100% ਆਫ਼ਲਾਈਨ ਐਪ ਹੈ ਜੋ ਨਾਨਕਸ਼ਾਹੀ ਦੇਸੀ ਮਹੀਨਿਆਂ (ਚੇਤ ਤੋਂ ਫੱਗਣ) ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਤਾਰੀਖ਼ਾਂ ਨੂੰ ਇਕੱਠੇ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਹਰ ਮਹੀਨੇ ਦੀ ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ, ਮੱਸਿਆ (IST ਸਮੇਂ ਸਮੇਤ), ਸਾਰੇ ਪ੍ਰਮੁੱਖ ਗੁਰਪੁਰਬ, ਪੰਜਾਬੀ ਤਿਉਹਾਰ, ਤਾਰੀਖ਼ ਕਨਵਰਟਰ ਅਤੇ ਨਿੱਜੀ ਯਾਦਦਾਸ਼ਤਾਂ ਸ਼ਾਮਲ ਹਨ।",
           "Punjabi Calendar is a fast, lightweight, 100% offline app bringing together Nanakshahi Desi months (Chet through Phagan) and Gregorian dates. It includes Sangrand, astronomically calculated Puranmashi & Massya in IST, major Gurpurabs, traditional Punjabi festivals, a two-way date converter, and personal notes."
@@ -4539,7 +4984,7 @@
       </div>
 
       <div class="card">
-        <h3 class="section-title">${t("📋 ਐਪ ਜਾਣਕਾਰੀ", "📋 App Information")}</h3>
+        <h3 class="section-title">${t("ਐਪ ਜਾਣਕਾਰੀ", "App Information")}</h3>
         <div class="info-table">
           <div class="info-row">
             <span class="info-k">${t("ਐਪ ਦਾ ਨਾਮ", "App Name")}</span>
@@ -4563,10 +5008,10 @@
           </div>
         </div>
         <div class="about-actions">
-          <button class="btn-primary" id="btn-check-update">🔄 ${t("ਅੱਪਡੇਟ ਚੈੱਕ ਕਰੋ", "Check for Updates")}</button>
-          <button class="btn-navy" id="btn-whats-new">✨ ${t("ਨਵੇਂ ਬਦਲਾਅ (What's New)", "What's New")}</button>
-          <button class="btn-navy" id="btn-share-app">🔗 ${t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy App Link")}</button>
-          <button class="btn-navy" id="btn-copy-repo">💻 ${t("GitHub ਲਿੰਕ", "GitHub Link")}</button>
+          <button class="btn-primary" id="btn-check-update">${t("ਅੱਪਡੇਟ ਚੈੱਕ ਕਰੋ", "Check for Updates")}</button>
+          <button class="btn-navy" id="btn-whats-new">${t("ਨਵੇਂ ਬਦਲਾਅ (What's New)", "What's New")}</button>
+          <button class="btn-navy" id="btn-share-app">${t("ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "Copy App Link")}</button>
+          <button class="btn-navy" id="btn-copy-repo">${t("GitHub ਲਿੰਕ", "GitHub Link")}</button>
         </div>
         <div class="about-copy">© ${todayY} ${DEV_NAME} · ${t("ਸਭ ਹੱਕ ਰਾਖਵੇਂ ਹਨ", "All rights reserved")}</div>
       </div>
@@ -4583,8 +5028,8 @@
   }
 
   function renderThemes() {
-    $("lbl-choose-theme").textContent = t("🎨 ਥੀਮ ਚੁਣੋ", "🎨 Choose Theme");
-    $("lbl-toggle-glow").textContent = t("ਗਲੋ ਇਫੈਕਟ (Glow Effect)", "Glow Effect");
+    $("lbl-choose-theme").textContent = t("ਥੀਮ ਚੁਣੋ", "Choose Theme");
+    $("lbl-toggle-glow").textContent = t("ਗਲੌਸੀ ਲੁੱਕ", "Glossy look");
     $("lbl-toggle-anim").textContent = t("ਐਨੀਮੇਸ਼ਨ (Animations)", "Animations");
     $("sw-glow").classList.toggle("on", state.glowOn);
     $("btn-toggle-glow").setAttribute("aria-checked", String(state.glowOn));
@@ -4658,7 +5103,7 @@
   // Subtle left-edge swipe to open side menu on mobile
   let edgeStartX = null;
   document.addEventListener("touchstart", e => {
-    if (e.touches.length === 1 && e.touches[0].clientX < 28) edgeStartX = e.touches[0].clientX;
+    if (e.touches.length === 1 && e.touches[0].clientX < 28 && !(e.target.closest && e.target.closest(".upnext-strip"))) edgeStartX = e.touches[0].clientX;
     else edgeStartX = null;
   }, { passive: true });
   document.addEventListener("touchend", e => {
@@ -4679,7 +5124,10 @@
     renderThemes();
   });
 
-  $("ui-countdown").addEventListener("click", () => { if (nextUp) jumpToDate(nextUp.y, nextUp.m, nextUp.d); });
+  $("ui-countdown").addEventListener("click", (e) => {
+    const card = e.target.closest(".up-card");
+    if (card) jumpToDate(Number(card.dataset.y), Number(card.dataset.m), Number(card.dataset.d));
+  });
   $("btn-today").addEventListener("click", () => jumpToDate(todayY, todayM, todayD));
 
   // === Step-by-Step Back Navigation Stack ===
@@ -4718,6 +5166,7 @@
   $("tab-themes").addEventListener("click", () => switchTab("themes", renderThemes));
   $("tab-about").addEventListener("click", () => switchTab("about", renderAbout));
   $("tab-settings").addEventListener("click", () => switchTab("settings", renderSettings));
+  $("btn-upnext-all").addEventListener("click", () => { state.festYear = todayY; switchTab("fest", renderYearFestivals); });
 
   window.__handleAndroidBack = () => {
     if ($("lang-menu").classList.contains("open")) { closeLangMenu(); return true; }
@@ -5013,8 +5462,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const doy = dayOfYearOf(y, m, d);
-    const q = DAILY_QUOTES[Math.abs(doy) % DAILY_QUOTES.length];
+    const q = shareQuoteFor(y, m, d);
     const lines = [
       `ੴ ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}`,
       `📅 ${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ (${ns.nsDay} ${dm.en} ${ns.nsYear} NS)`,
@@ -5033,7 +5481,15 @@
     if (wish) {
       out.push("", wish);
     }
-    out.push("", `✦ ${(state.lang !== "en") ? convScript(q.pa, state.lang, true) : q.en}`, `— ${conv(t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"))} (japnoordev)`);
+    if (q.barahMaha) {
+      const bmq = barahMahaFor(y, m, d);
+      out.push("", convScript(bmq.l1, state.lang, true), convScript(bmq.l2, state.lang, true),
+        conv(t(`(ਬਾਰਹ ਮਾਹਾ, ਅੰਗ ${bmq.ang})`, `(Barah Maha, Ang ${bmq.ang})`)));
+      if (state.lang === "en") out.push(q.en);
+      out.push(`— ${conv(t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"))} (japnoordev)`);
+    } else {
+      out.push("", `✦ ${(state.lang !== "en") ? convScript(q.pa, state.lang, true) : q.en}`, `— ${conv(t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar"))} (japnoordev)`);
+    }
     return out.join("\n");
   }
 
@@ -5122,8 +5578,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const doy = dayOfYearOf(y, m, d);
-    const quote = DAILY_QUOTES[Math.abs(doy) % DAILY_QUOTES.length];
+    const quote = shareQuoteFor(y, m, d);
 
     // 1. Background gradient
     const bgGrad = ctx.createLinearGradient(0, 0, W * 0.85, H);
@@ -5518,23 +5973,23 @@
   }
 
   function updateShareModalUI() {
-    $("share-modal-title").textContent = t("🖼️ ਸ਼ੇਅਰ ਕਾਰਡ · WhatsApp ਪੋਸਟਰ", "🖼️ Share Card · WhatsApp Poster");
+    $("share-modal-title").textContent = t("ਸ਼ੇਅਰ ਕਾਰਡ · WhatsApp ਪੋਸਟਰ", "Share Card · WhatsApp Poster");
     $("lbl-share-format").textContent = t("ਆਕਾਰ (Card Size)", "Card Size");
-    $("btn-fmt-square").textContent = t("⬜ 1:1 ਪੋਸਟ", "⬜ 1:1 Post");
-    $("btn-fmt-story").textContent = t("📱 9:16 ਸਟੇਟਸ", "📱 9:16 Status");
+    $("btn-fmt-square").textContent = t("1:1 ਪੋਸਟ", "1:1 Post");
+    $("btn-fmt-story").textContent = t("9:16 ਸਟੇਟਸ", "9:16 Status");
     $("lbl-share-theme").textContent = t("ਕਾਰਡ ਥੀਮ (Poster Theme)", "Poster Theme");
     $("btn-st-royal").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#0f1a36,#f59e0b)"></span>${t("ਸ਼ਾਹੀ", "Royal")}`;
     $("btn-st-kesari").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#9a3412,#f59e0b)"></span>${t("ਕੇਸਰੀ", "Kesari")}`;
     $("btn-st-pearl").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#fff5eb,#c9a2b8)"></span>${t("ਪਰਲ", "Pearl")}`;
     $("btn-st-moon").innerHTML = `<span class="swatch-dot" style="background:linear-gradient(135deg,#0a1428,#64748b)"></span>${t("ਚੰਨ ਰਾਤ", "Moon")}`;
     $("lbl-share-options").textContent = t("ਵਿਕਲਪ (Options)", "Options");
-    $("btn-share-quote").textContent = t("✦ ਵਿਚਾਰ / Quote", "✦ Daily Quote");
-    $("btn-share-bilingual").textContent = t("🌐 ਪੰਜਾਬੀ + EN", "🌐 Bilingual");
+    $("btn-share-quote").textContent = t("ਵਿਚਾਰ / Quote", "Daily Quote");
+    $("btn-share-bilingual").textContent = t("ਪੰਜਾਬੀ + EN", "Bilingual");
     $("lbl-share-wish").textContent = t("ਵਧਾਈ / ਸੁਨੇਹਾ (ਵਿਕਲਪਿਕ)", "Custom Wish / Message (Optional)");
     $("share-wish-input").placeholder = t("ਸਭ ਨੂੰ ਲੱਖ-ਲੱਖ ਵਧਾਈਆਂ...", "Write a custom greeting...");
-    $("btn-share-native").textContent = t("📤 WhatsApp / ਸ਼ੇਅਰ ਕਰੋ", "📤 Share Image / WhatsApp");
-    $("btn-share-download").textContent = t("⬇️ PNG ਸੇਵ ਕਰੋ", "⬇️ Save PNG");
-    $("btn-share-copy-txt").textContent = t("📋 ਟੈਕਸਟ ਕਾਪੀ", "📋 Copy Text");
+    $("btn-share-native").textContent = t("WhatsApp / ਸ਼ੇਅਰ ਕਰੋ", "Share Image / WhatsApp");
+    $("btn-share-download").textContent = t("PNG ਸੇਵ ਕਰੋ", "Save PNG");
+    $("btn-share-copy-txt").textContent = t("ਟੈਕਸਟ ਕਾਪੀ", "Copy Text");
 
     document.querySelectorAll("#share-format-row [data-fmt]").forEach(b => {
       b.classList.toggle("active", b.dataset.fmt === shareState.format);
@@ -5723,7 +6178,7 @@
       ? t("ਹਰ ਦੇਸੀ ਮਹੀਨੇ ਦਾ ਪਹਿਲਾ ਦਿਨ (SGPC / ਪੰਜਾਬੀ ਜੰਤਰੀ)", "First day of every Desi month (SGPC / Punjabi Bikrami)")
       : ((state.lang !== "en") ? ev.paDesc : ev.enDesc);
 
-    $("ed-modal-title").textContent = t(`📆 ${yr} ਦੀਆਂ ਸਾਰੀਆਂ ਤਾਰੀਖ਼ਾਂ`, `📆 All Dates in ${yr}`);
+    $("ed-modal-title").textContent = t(`${yr} ਦੀਆਂ ਸਾਰੀਆਂ ਤਾਰੀਖ਼ਾਂ`, `All Dates in ${yr}`);
 
     const inYear = findEventDatesInYear(ev.id, yr);
     const makeRow = (r, showYearBadge = false) => {
@@ -5746,10 +6201,10 @@
             <div class="event-date-mon">${showYearBadge ? (r.d + " " + ((state.lang !== "en") ? gm.shortPa : gm.shortEn)) : ((state.lang !== "en") ? gm.shortPa : gm.shortEn)}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">${r.ev.icon} ${mainTitle}</div>
+            <div class="event-row-title">${mainTitle}</div>
             <div class="event-row-sub">${subTxt}</div>
           </div>
-          <button class="row-share-btn" data-ed-share-y="${r.y}" data-ed-share-m="${r.m}" data-ed-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
+          <button class="row-share-btn" data-ed-share-y="${r.y}" data-ed-share-m="${r.m}" data-ed-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></button>
         </div>
       `;
     };
@@ -5771,7 +6226,7 @@
       multiYearHtml = `
         <div class="ed-section-gap">
           <div class="ed-bar">
-            <span class="ed-subhead">${t("📅 ਹੋਰ ਸਾਲਾਂ ਵਿੱਚ ਤਾਰੀਖ਼ਾਂ", "📅 Dates in Other Years")} (${yr - 1}–${yr + 4})</span>
+            <span class="ed-subhead">${t("ਹੋਰ ਸਾਲਾਂ ਵਿੱਚ ਤਾਰੀਖ਼ਾਂ", "Dates in Other Years")} (${yr - 1}–${yr + 4})</span>
           </div>
           <div class="event-list">
             ${otherRows.map(r => makeRow(r, true)).join("")}
@@ -5782,14 +6237,14 @@
 
     $("ed-modal-body").innerHTML = `
       <div class="ed-hero">
-        <div class="ed-hero-ico">${ev.icon}</div>
+        <div class="ed-hero-ico">${evIconHtml(ev.type)}</div>
         <div style="min-width:0;">
           <div class="ed-hero-title">${heroTitle}</div>
           <div class="ed-hero-desc">${heroDesc}</div>
         </div>
       </div>
       ${eventHistory(ev) ? `<div class="ed-history">
-        <div class="ed-history-head">📜 ${t("ਇਤਿਹਾਸ", "History")}</div>
+        <div class="ed-history-head">${t("ਇਤਿਹਾਸ", "History")}</div>
         <p>${t(eventHistory(ev).pa, eventHistory(ev).en)}</p>
         <div class="ed-history-src">${t("ਸੰਖੇਪ ਇਤਿਹਾਸਕ ਜਾਣਕਾਰੀ · ਸਾਲ ਈਸਵੀ (ਈ.) ਵਿੱਚ", "Short historical note · years are CE")}</div>
       </div>` : ""}
@@ -5851,7 +6306,7 @@
   // === What's New / App Update Changelog Modal ===
   function openWhatsNewModal(showHistory = false) {
     const latest = RELEASE_NOTES[0];
-    $("wn-modal-title").textContent = t("✨ ਐਪ ਅੱਪਡੇਟ — ਕੀ ਨਵਾਂ ਹੈ", "✨ What's New in This Update");
+    $("wn-modal-title").textContent = t("ਐਪ ਅੱਪਡੇਟ — ਕੀ ਨਵਾਂ ਹੈ", "What's New in This Update");
     const historyHtml = showHistory && RELEASE_NOTES.length > 1
       ? `<div class="wn-history-block">
           <div class="wn-hist-head">${t("ਪਿਛਲੇ ਅੱਪਡੇਟ (Previous Updates)", "Previous Updates")}</div>
@@ -5866,7 +6321,7 @@
 
     $("wn-modal-body").innerHTML = `
       <div class="wn-hero">
-        <div class="wn-badge-ico">🎉</div>
+        <div class="wn-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.9 5.1L19 11l-5.1 1.9L12 18l-1.9-5.1L5 11l5.1-1.9z"></path></svg></div>
         <div>
           <span class="wn-ver-pill">v${latest.version} · Build ${latest.build}</span>
           <div class="wn-title">${(state.lang !== "en") ? latest.titlePa : latest.titleEn}</div>
@@ -5999,10 +6454,10 @@
       : (Array.isArray(info.notesEn) && info.notesEn.length ? info.notesEn : ["New features, fixes, and improvements included."]);
     const apkUrl = sanitizeTrustedUpdateUrl(info.apkUrl);
 
-    $("upd-modal-title").textContent = t("🚀 ਨਵਾਂ ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ!", "🚀 New Update Available!");
+    $("upd-modal-title").textContent = t("ਨਵਾਂ ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ", "New Update Available");
     $("upd-modal-body").innerHTML = `
       <div class="wn-hero">
-        <div class="wn-badge-ico">🚀</div>
+        <div class="wn-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg></div>
         <div>
           <span class="wn-ver-pill">v${escapeHtml(isApk ? String(nativeCall("getNativeVersion") || APP_VERSION) : APP_VERSION)}  →  v${escapeHtml(newVer)}</span>
           <div class="wn-title">${escapeHtml(titleStr)}</div>
@@ -6814,6 +7269,7 @@
   $("btn-hukamnama").addEventListener("click", () => openExternal(HUKAMNAMA_URL));
   $("drawer-hukam").addEventListener("click", () => { closeDrawer(); openExternal(HUKAMNAMA_URL); });
   $("btn-jantri").addEventListener("click", () => printJantri(state.festYear));
+  $("btn-jantri-home").addEventListener("click", () => printJantri(homeJantriYear()));
 
   // === Keep "today" correct when the app stays open (or in the background) past midnight ===
   function refreshTodayIfChanged() {
@@ -6827,7 +7283,6 @@
     todayY = y; todayM = m; todayD = d;
     todayNS = gregorianToNanakshahi(y, m, d);
     dayOfYear = dayOfYearOf(y, m, d);
-    nextUp = findNextUpcomingEvent(y, m, d);
     if (wasOnToday) { state.selectedY = y; state.selectedM = m; state.selectedD = d; }
     if (wasOnTodayGreg) { state.viewGregY = y; state.viewGregM = m; }
     if (wasOnTodayDesi) { state.viewDesiY = todayNS.nsYear; state.viewDesiM = todayNS.nsMonthIdx; }
