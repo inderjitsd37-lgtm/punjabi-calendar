@@ -229,7 +229,8 @@
   [data-glow-theme="crystal"] .tag.puranmashi { background: #FEF3C7; color: #92400E; }
   [data-glow-theme="crystal"] .tag.massya { background: #E2E8F0; color: #334155; }
   [data-glow-theme="crystal"] .event-row,
-  [data-glow-theme="crystal"] .countdown-pill,
+  [data-glow-theme="crystal"] .up-card,
+  [data-glow-theme="crystal"] .moon-ico,
   [data-glow-theme="crystal"] .quote-strip,
   [data-glow-theme="crystal"] .feat-item,
   [data-glow-theme="crystal"] .wn-item,
@@ -240,10 +241,16 @@
   [data-glow-theme="crystal"] .btn-navy,
   [data-glow-theme="crystal"] .nav-arrow,
   [data-glow-theme="crystal"] .menu-btn,
-  [data-glow-theme="crystal"] .today-share-btn,
   [data-glow-theme="crystal"] .row-share-btn { background: rgba(255, 255, 255, 0.72); border-color: rgba(99, 102, 241, 0.22); }
   [data-glow-theme="crystal"] .share-preview-box { background: rgba(99, 102, 241, 0.08); }
   [data-glow-theme="crystal"] .theme-pick-card.active { border-color: #4F46E5; }
+  [data-glow-theme="crystal"] .up-card.type-gurpurab { background: var(--gurpurab-bg); }
+  [data-glow-theme="crystal"] .up-card.type-sangrand { background: var(--sangrand-bg); }
+  [data-glow-theme="crystal"] .up-card.type-festival { background: var(--festival-bg); }
+  [data-glow-theme="crystal"] .up-card.type-puranmashi { background: #FEF3C7; }
+  [data-glow-theme="crystal"] .up-card.type-massya { background: #E2E8F0; }
+  [data-glow-theme="crystal"] .up-badge { background: rgba(99, 102, 241, 0.12); }
+  [data-glow-theme="crystal"] .cal-card .mode-bar { background: rgba(99, 102, 241, 0.10); }
   [data-glow-theme="crystal"] .note-del { background: rgba(225, 29, 72, 0.14); color: #BE123C; }
 
   [data-glow="off"] {
@@ -342,13 +349,6 @@
     overflow: hidden;
   }
 
-  .hero-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
   .brand {
     display: flex;
     align-items: center;
@@ -384,13 +384,6 @@
     font-weight: 600;
     color: var(--accent);
     margin-top: 2px;
-  }
-
-  .hero-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
   }
 
   .lang-toggle {
@@ -481,29 +474,6 @@
     font-weight: 500;
   }
 
-  .today-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-  }
-
-  .today-share-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 13px;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.10);
-    color: var(--text);
-    font-size: calc(15px * var(--fs, 1));
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transition: transform 0.14s ease;
-  }
-  .today-share-btn:active { transform: scale(0.92); }
-
   .today-btn {
     border: none;
     background: var(--grad);
@@ -519,41 +489,6 @@
     transition: transform 0.14s ease;
   }
   .today-btn:active { transform: scale(0.94); }
-
-  /* Countdown & Daily Quote */
-  .hero-pills {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .countdown-pill {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 15px;
-    padding: 8px 12px;
-    font-size: calc(12.5px * var(--fs, 1));
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-  .countdown-pill:active { background: rgba(255, 255, 255, 0.14); }
-
-  .countdown-badge {
-    background: var(--grad);
-    color: var(--grad-text);
-    font-size: calc(11px * var(--fs, 1));
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-    box-shadow: var(--glow-soft);
-  }
 
   .quote-strip {
     background: rgba(255, 255, 255, 0.06);
@@ -1840,8 +1775,7 @@
   }
 
   /* ===== v1.5: language menu ===== */
-  /* The menu opens over the "today" block below, so the top row must paint above its siblings */
-  .hero > .hero-top { z-index: 6; }
+  /* The menu opens over the today card below, so the top bar paints above it */
   .lang-wrap { position: relative; }
   .lang-trigger {
     display: inline-flex; align-items: center; gap: 5px;
@@ -1865,15 +1799,88 @@
   .lang-opt.active { background: var(--grad); color: var(--grad-text); }
   #btn-lang-ur, #lbl-lang-cur[lang="pa-Arab"] { font-family: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif; }
 
-  /* ===== v1.5: Hukamnama link ===== */
-  .hukam-pill {
-    display: flex; align-items: center; gap: 6px; width: 100%; cursor: pointer;
-    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px; padding: 8px 12px; color: var(--text); font-family: inherit;
-    font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; text-align: start;
+  /* ===== v1.6: home screen — top bar, today card with coming days, quick actions ===== */
+  .top-bar { position: relative; z-index: 30; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .top-bar .menu-btn { flex-shrink: 0; }
+  .top-bar .brand { flex: 1; gap: 10px; }
+  .top-bar .emblem { width: 40px; height: 40px; border-radius: 13px; font-size: calc(21px * var(--fs, 1)); }
+  .top-bar .brand-title { font-size: calc(17.5px * var(--fs, 1)); }
+  .brand-txt { min-width: 0; }
+  .top-bar .lang-wrap { flex-shrink: 0; }
+
+  .today-card { border-radius: 26px; padding: 17px 16px 14px; overflow: hidden; }
+  .today-card .today-block { margin-top: 0; padding-top: 0; border-top: none; align-items: flex-start; }
+  .today-main { min-width: 0; }
+  .today-card .today-eyebrow { text-transform: none; letter-spacing: 0; font-size: calc(12.5px * var(--fs, 1)); }
+  .today-card .today-desi { font-size: calc(36px * var(--fs, 1)); line-height: 1.18; margin-top: 2px; }
+  .today-card .today-greg { font-size: calc(13.5px * var(--fs, 1)); margin-top: 4px; }
+  .moon-badge { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; max-width: 78px; text-align: center; }
+  .moon-ico {
+    width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center;
+    font-size: calc(28px * var(--fs, 1)); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border);
   }
-  .hukam-pill .hukam-src { margin-inline-start: auto; color: var(--accent); font-size: calc(11px * var(--fs, 1)); }
-  .hukam-pill:active { transform: scale(0.98); }
+  .moon-lbl { font-size: calc(10.5px * var(--fs, 1)); font-weight: 700; color: var(--text-2); line-height: 1.25; }
+
+  .upnext { margin-top: 12px; }
+  .upnext-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .upnext-title { font-size: calc(13px * var(--fs, 1)); font-weight: 800; color: var(--text-2); }
+  .upnext-all {
+    border: none; background: transparent; color: var(--accent); font-family: inherit; font-weight: 800;
+    font-size: calc(13px * var(--fs, 1)); min-height: 40px; padding: 0 2px 0 12px; cursor: pointer;
+  }
+  .upnext-strip {
+    display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px;
+    scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .upnext-strip::-webkit-scrollbar { display: none; }
+  .upnext-strip .no-event-txt { padding: 6px 0; }
+  .up-card {
+    flex: 0 0 168px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; text-align: start;
+    padding: 10px 11px 11px; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
+    color: var(--text); font-family: inherit; cursor: pointer; transition: transform 0.14s ease;
+  }
+  .up-card.first { flex-basis: 214px; }
+  .up-card:active { transform: scale(0.97); }
+  .up-card.type-gurpurab { background: var(--gurpurab-bg); }
+  .up-card.type-sangrand { background: var(--sangrand-bg); }
+  .up-card.type-festival { background: var(--festival-bg); }
+  .up-card.type-puranmashi { background: rgba(253, 224, 71, 0.10); }
+  .up-card.type-massya { background: rgba(148, 163, 184, 0.12); }
+  .up-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .up-date {
+    display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; padding-inline-start: 1px;
+    font-size: calc(11.5px * var(--fs, 1)); font-weight: 700; color: var(--text-2);
+  }
+  .up-date .dot { flex-shrink: 0; }
+  .up-badge {
+    flex-shrink: 0; white-space: nowrap; padding: 3px 8px; border-radius: 999px;
+    font-size: calc(11px * var(--fs, 1)); font-weight: 800; background: rgba(255, 255, 255, 0.12); color: var(--text);
+  }
+  .up-card.first .up-badge { background: var(--grad); color: var(--grad-text); box-shadow: var(--glow-soft); }
+  .up-title { font-size: calc(13.5px * var(--fs, 1)); font-weight: 800; line-height: 1.38; }
+
+  .quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+  .qa-btn {
+    min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 6px; border-radius: 19px; border: 1px solid var(--glass-border); background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    color: var(--text); font-family: inherit; font-weight: 800; font-size: calc(12.5px * var(--fs, 1)); line-height: 1.25;
+    text-align: center; cursor: pointer; transition: transform 0.14s ease;
+  }
+  .qa-btn:active { transform: scale(0.96); }
+  .qa-ico { color: var(--accent); display: grid; place-items: center; }
+  .quote-strip.home-only { margin-top: 12px; padding: 10px 13px; }
+  .app:not([data-tab="cal"]) .home-only { display: none; }
+
+  .cal-tools { display: flex; gap: 8px; align-items: stretch; margin-bottom: 12px; }
+  .cal-card .mode-bar {
+    flex: 1; min-width: 0; margin-bottom: 0; gap: 4px; padding: 4px; border-radius: 15px;
+    background: rgba(0, 0, 0, 0.22); backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .cal-card .mode-btn { padding: 8px 6px; border-radius: 11px; line-height: 1.25; }
+  .cal-tools .today-btn { flex-shrink: 0; min-width: 58px; }
+  @media (max-width: 360px) { html[data-fs-big] .top-bar .brand-sub { display: none; } }
 
   /* ===== v1.5: history ===== */
   .otd-box, .ed-history {
@@ -1943,7 +1950,7 @@
   html[data-lang="ur"] :is(p, h3, label, .event-title, .event-desc, .event-row-title, .event-row-sub, .no-event-txt,
     .ed-hero-title, .ed-hero-desc, .otd-item, .wn-item-txt, .about-desc, .set-hint, .quote-strip > div,
     .today-desi, .today-greg, .detail-desi, .detail-greg, .section-title > span, .theme-pick-desc, .info-k, .info-v,
-    .drawer-item > span, .brand-title, .brand-sub, .countdown-pill > span, .toast, .ed-subhead, .feat-item > span:last-child) { unicode-bidi: plaintext; }
+    .drawer-item > span, .brand-title, .brand-sub, .up-title, .up-date, .today-eyebrow, .upnext-title, .moon-lbl, .qa-btn > span, .toast, .ed-subhead, .feat-item > span:last-child) { unicode-bidi: plaintext; }
   html[data-lang="hi"] body { font-family: system-ui, -apple-system, Roboto, 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', sans-serif; }
 
   /* ===== v1.5: yearly Jantri print / PDF ===== */
@@ -2022,67 +2029,70 @@
   </div>
 </aside>
 
-<div class="app">
+<div class="app" data-tab="cal">
   <!-- PWA Install Banner -->
   <div class="install-banner" id="install-banner">
     <div class="install-banner-txt" id="lbl-install-txt">📲 Install Punjabi Calendar on your phone</div>
     <button class="install-banner-btn" id="btn-install-pwa">Install</button>
   </div>
 
-  <!-- Glossy Glow Hero Header -->
-  <div class="hero">
-    <div class="hero-top">
-      <div class="brand">
-        <div class="emblem">ੴ</div>
-        <div>
-          <div class="brand-title" id="ui-app-title">Punjabi Calendar</div>
-          <div class="brand-sub" id="ui-app-sub">Nanakshahi · Gregorian</div>
-        </div>
-      </div>
-      <div class="hero-controls">
-        <div class="lang-wrap">
-          <button class="lang-toggle lang-trigger" id="btn-lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-            <span aria-hidden="true">🌐</span><span id="lbl-lang-cur" data-noconv>ਪੰਜਾਬੀ</span><span class="lang-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="lang-menu" id="lang-menu" role="menu">
-            <button class="lang-opt" role="menuitem" id="btn-lang-pa" data-lang="pa" data-noconv>ਪੰਜਾਬੀ</button>
-            <button class="lang-opt" role="menuitem" id="btn-lang-en" data-lang="en">English</button>
-            <button class="lang-opt" role="menuitem" id="btn-lang-hi" data-lang="hi">हिन्दी</button>
-            <button class="lang-opt" role="menuitem" id="btn-lang-ur" data-lang="ur" data-noconv>شاہمکھی</button>
-          </div>
-        </div>
-        <button class="menu-btn" id="btn-menu-open" title="Menu" aria-label="Open Navigation Menu">
-          <span></span><span></span><span></span>
-        </button>
+  <!-- Top bar: side menu, app name, language -->
+  <header class="top-bar">
+    <button class="menu-btn" id="btn-menu-open" title="Menu" aria-label="Open Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <div class="emblem" aria-hidden="true">ੴ</div>
+      <div class="brand-txt">
+        <div class="brand-title" id="ui-app-title">Punjabi Calendar</div>
+        <div class="brand-sub" id="ui-app-sub">Nanakshahi · Gregorian</div>
       </div>
     </div>
+    <div class="lang-wrap">
+      <button class="lang-toggle lang-trigger" id="btn-lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+        <span aria-hidden="true">🌐</span><span id="lbl-lang-cur" data-noconv>ਪੰਜਾਬੀ</span><span class="lang-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" id="lang-menu" role="menu">
+        <button class="lang-opt" role="menuitem" id="btn-lang-pa" data-lang="pa" data-noconv>ਪੰਜਾਬੀ</button>
+        <button class="lang-opt" role="menuitem" id="btn-lang-en" data-lang="en">English</button>
+        <button class="lang-opt" role="menuitem" id="btn-lang-hi" data-lang="hi">हिन्दी</button>
+        <button class="lang-opt" role="menuitem" id="btn-lang-ur" data-lang="ur" data-noconv>شاہمکھی</button>
+      </div>
+    </div>
+  </header>
 
+  <!-- Home (calendar tab only): today, coming days, quick actions, daily line -->
+  <section class="hero today-card home-only">
     <div class="today-block">
-      <div>
+      <div class="today-main">
         <div class="today-eyebrow" id="ui-today-eyebrow">TODAY</div>
         <div class="today-desi" id="ui-today-desi">—</div>
         <div class="today-greg" id="ui-today-greg">—</div>
       </div>
-      <div class="today-actions">
-        <button class="today-share-btn" id="btn-share-today" title="Share Today's Card" aria-label="Share Today's Card">📤</button>
-        <button class="today-btn" id="btn-today">Today</button>
+      <div class="moon-badge">
+        <span class="moon-ico" id="ui-today-moon-ico" aria-hidden="true"></span>
+        <span class="moon-lbl" id="ui-today-moon-lbl"></span>
       </div>
     </div>
-
-    <div class="hero-pills">
-      <div class="countdown-pill" id="ui-countdown"></div>
-      <div class="quote-strip" id="ui-quote" data-gurbani></div>
-      <button class="hukam-pill" id="btn-hukamnama"><span aria-hidden="true">📜</span> <span id="lbl-hukam">Today's Hukamnama</span> <span class="hukam-src">SGPC ↗</span></button>
+    <div class="upnext">
+      <div class="upnext-head">
+        <span class="upnext-title" id="lbl-upnext">Coming days</span>
+        <button class="upnext-all" id="btn-upnext-all"><span id="lbl-upnext-all">All</span> <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="upnext-strip" id="ui-countdown"></div>
     </div>
+  </section>
+
+  <div class="quick-actions home-only">
+    <button class="qa-btn" id="btn-hukamnama"><span class="qa-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span><span id="lbl-hukam">Hukamnama</span></button>
+    <button class="qa-btn" id="btn-share-today"><span class="qa-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg></span><span id="lbl-share-today">Share Card</span></button>
+    <button class="qa-btn" id="btn-jantri-home"><span class="qa-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"></path></svg></span><span id="lbl-jantri-home">Jantri</span></button>
   </div>
+
+  <div class="quote-strip home-only" id="ui-quote" data-gurbani></div>
 
   <!-- TAB 1: CALENDAR -->
   <div class="tab-pane active" id="pane-cal">
-    <div class="mode-bar">
-      <button class="mode-btn active" id="btn-mode-greg">Gregorian Month</button>
-      <button class="mode-btn" id="btn-mode-desi">Desi Month (Nanakshahi)</button>
-    </div>
-
     <div class="card cal-card" id="cal-swipe-area">
       <div class="cal-nav">
         <button class="nav-arrow" id="btn-prev" aria-label="Previous Month">‹</button>
@@ -2092,6 +2102,14 @@
           <div class="season-badge" id="ui-season-badge">—</div>
         </div>
         <button class="nav-arrow" id="btn-next" aria-label="Next Month">›</button>
+      </div>
+
+      <div class="cal-tools">
+        <div class="mode-bar" role="group">
+          <button class="mode-btn active" id="btn-mode-greg">Gregorian Month</button>
+          <button class="mode-btn" id="btn-mode-desi">Desi Month</button>
+        </div>
+        <button class="today-btn" id="btn-today">Today</button>
       </div>
 
       <div class="jump-panel" id="jump-panel">
@@ -2107,15 +2125,6 @@
 
     <!-- Selected Date Detail + Quick Note -->
     <div class="card" id="ui-detail-card"></div>
-
-    <!-- This Month's Special Days -->
-    <div class="card">
-      <h3 class="section-title">
-        <span id="ui-list-heading">Special Days This Month</span>
-        <span id="ui-list-count" style="font-size: calc(12px * var(--fs, 1));color:var(--accent);font-weight:700;"></span>
-      </h3>
-      <div class="event-list" id="ui-event-list"></div>
-    </div>
   </div>
 
   <!-- TAB 2: DATE CONVERTER -->
@@ -2844,17 +2853,20 @@
     return events;
   }
 
-  function findNextUpcomingEvent(startY, startM, startD) {
-    for (let offset = 0; offset <= 60; offset++) {
+  // Coming special days for the home strip: every event (several on one day stay separate), Gurpurabs first within a day
+  const EVENT_ORDER = { gurpurab: 0, festival: 1, sangrand: 2, puranmashi: 3, massya: 4 };
+  function findUpcomingEvents(startY, startM, startD, maxItems = 8, maxDays = 60) {
+    const out = [];
+    for (let offset = 0; offset <= maxDays && out.length < maxItems; offset++) {
       const dt = new Date(startY, startM, startD + offset);
       const y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate();
-      const evs = getEventsForDate(y, m, d);
-      if (evs.length) {
-        const prio = evs.find(e => e.type === "gurpurab" || e.type === "festival") || evs[0];
-        return { offset, y, m, d, ev: prio };
+      const evs = getEventsForDate(y, m, d).slice().sort((p, q) => (EVENT_ORDER[p.type] ?? 9) - (EVENT_ORDER[q.type] ?? 9));
+      for (const ev of evs) {
+        if (out.length >= maxItems) break;
+        out.push({ offset, y, m, d, wd: dt.getDay(), ev });
       }
     }
-    return null;
+    return out;
   }
 
   // === State ===
@@ -3637,7 +3649,6 @@
   // daylight-saving time (Canada, USA, UK, Europe…), so the header and share card showed different quotes.
   function dayOfYearOf(y, m, d) { return Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 86400000); }
   let dayOfYear = dayOfYearOf(todayY, todayM, todayD);
-  let nextUp = findNextUpcomingEvent(todayY, todayM, todayD);
 
   const savedLang = safeGet(LANG_KEY);
   const savedGlowTheme = safeGet(GLOW_THEME_KEY);
@@ -3713,11 +3724,13 @@
     $("ui-app-sub").textContent = t("ਨਾਨਕਸ਼ਾਹੀ · ਅੰਗਰੇਜ਼ੀ", "Nanakshahi · Gregorian");
     $("drawer-brand").textContent = t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar");
     $("drawer-ver").textContent = t(`ਵਰਜ਼ਨ ${APP_VERSION}`, `Version ${APP_VERSION}`);
-    $("ui-today-eyebrow").textContent = t("ਅੱਜ ਦੀ ਤਾਰੀਖ", "TODAY");
     $("btn-today").textContent = t("ਅੱਜ", "Today");
-    const shareTodayLbl = t("ਅੱਜ ਦਾ ਸ਼ੇਅਰ ਕਾਰਡ", "Share Today's Card");
-    $("btn-share-today").title = shareTodayLbl;
-    $("btn-share-today").setAttribute("aria-label", shareTodayLbl);
+    $("btn-today").title = t("ਅੱਜ ਦੀ ਤਾਰੀਖ਼ 'ਤੇ ਜਾਓ", "Go to today");
+    $("lbl-share-today").textContent = t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card");
+    $("btn-share-today").title = t("ਅੱਜ ਦਾ ਸ਼ੇਅਰ ਕਾਰਡ", "Share Today's Card");
+    $("lbl-upnext").textContent = t("ਅੱਗੇ ਆਉਣ ਵਾਲੇ ਦਿਨ", "Coming days");
+    $("lbl-upnext-all").textContent = t("ਸਾਰੇ", "All");
+    $("btn-upnext-all").title = t("ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ", "Festivals & Gurpurabs");
     $("lbl-tab-cal").textContent = t("ਕੈਲੰਡਰ", "Calendar");
     $("lbl-tab-fest").textContent = t("ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ", "Festivals & Gurpurabs");
     $("lbl-tab-conv").textContent = t("ਤਾਰੀਖ਼ ਬਦਲੋ (Converter)", "Date Converter");
@@ -3726,12 +3739,13 @@
     $("lbl-tab-about").textContent = t("ਐਪ ਬਾਰੇ ਤੇ ਅੱਪਡੇਟ", "About & Updates");
     $("lbl-tab-settings").textContent = t("ਸੈਟਿੰਗਾਂ (ਭਾਸ਼ਾ, ਰੀਮਾਈਂਡਰ, ਬੈਕਅੱਪ)", "Settings (Language, Reminders, Backup)");
     $("lbl-drawer-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ (SGPC)", "Today's Hukamnama (SGPC)");
-    $("lbl-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib");
+    $("lbl-hukam").textContent = t("ਹੁਕਮਨਾਮਾ", "Hukamnama");
+    $("btn-hukamnama").title = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ (SGPC)", "Today's Hukamnama Sahib (SGPC)");
     $("btn-lang").setAttribute("aria-label", t("ਭਾਸ਼ਾ ਚੁਣੋ", "Choose language"));
     $("btn-mode-greg").textContent = t("ਅੰਗਰੇਜ਼ੀ ਮਹੀਨਾ", "Gregorian Month");
-    $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
+    $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ", "Desi Month");
+    $("btn-mode-desi").title = t("ਦੇਸੀ ਮਹੀਨਾ (ਨਾਨਕਸ਼ਾਹੀ)", "Desi Month (Nanakshahi)");
     $("jump-go").textContent = t("ਜਾਓ", "Go");
-    $("ui-list-heading").textContent = t("ਇਸ ਮਹੀਨੇ ਦੇ ਖ਼ਾਸ ਦਿਨ", "Special Days This Month");
     $("ui-footnote").textContent = t(
       `ਨਾਨਕਸ਼ਾਹੀ ਕੈਲੰਡਰ (v${APP_VERSION}) · ਡਿਵੈਲਪਰ: japnoordev`,
       `Punjabi Calendar v${APP_VERSION} · Developed by japnoordev`
@@ -3741,6 +3755,7 @@
     $("btn-mode-greg").classList.toggle("active", state.mode === "greg");
     $("btn-mode-desi").classList.toggle("active", state.mode === "desi");
 
+    document.querySelector(".app").dataset.tab = state.tab;
     ["cal", "conv", "fest", "notes", "themes", "settings", "about"].forEach(k => {
       $(`tab-${k}`).classList.toggle("active", state.tab === k);
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
@@ -3749,41 +3764,51 @@
     const todayWd = WEEKDAYS[new Date(todayY, todayM, todayD).getDay()];
     const dm = DESI_MONTHS[todayNS.nsMonthIdx];
     const gm = GREG_MONTHS[todayM];
+    $("ui-today-eyebrow").textContent = `${t("ਅੱਜ", "Today")} · ${(state.lang !== "en") ? todayWd.pa : todayWd.en}`;
     $("ui-today-desi").textContent = (state.lang !== "en")
-      ? `${todayNS.nsDay} ${dm.pa} ${todayNS.nsYear} ਨਾਨਕਸ਼ਾਹੀ`
-      : `${todayNS.nsDay} ${dm.en} ${todayNS.nsYear} NS`;
+      ? `${todayNS.nsDay} ${dm.pa}`
+      : `${todayNS.nsDay} ${dm.en}`;
     $("ui-today-greg").textContent = (state.lang !== "en")
-      ? `${todayWd.pa}, ${todayD} ${gm.pa} ${todayY}`
-      : `${todayWd.en}, ${todayD} ${gm.en} ${todayY}`;
+      ? `ਨਾਨਕਸ਼ਾਹੀ ${todayNS.nsYear} · ${todayD} ${gm.pa} ${todayY}`
+      : `Nanakshahi ${todayNS.nsYear} · ${todayD} ${gm.en} ${todayY}`;
+    const todayMoon = getMoonPhaseInfo(todayY, todayM, todayD);
+    $("ui-today-moon-ico").textContent = todayMoon.icon;
+    $("ui-today-moon-lbl").textContent = (state.lang !== "en") ? todayMoon.pa.split(" (")[0] : todayMoon.en;
     $("drawer-today-sub").textContent = (state.lang !== "en")
       ? `${todayNS.nsDay} ${dm.pa} · ${todayWd.pa}`
       : `${todayNS.nsDay} ${dm.en} · ${todayWd.en}`;
 
-    // Next Upcoming Event Pill
-    const cdEl = $("ui-countdown");
-    if (nextUp) {
-      const badgeTxt = nextUp.offset === 0
-        ? t("ਅੱਜ!", "Today!")
-        : nextUp.offset === 1
-          ? t("ਕੱਲ੍ਹ", "Tomorrow")
-          : t(`${nextUp.offset} ਦਿਨ ਬਾਕੀ`, `In ${nextUp.offset} days`);
-      const evName = (state.lang !== "en") ? nextUp.ev.pa : nextUp.ev.en;
-      const evDate = (state.lang !== "en")
-        ? `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortPa}`
-        : `${nextUp.d} ${GREG_MONTHS[nextUp.m].shortEn}`;
-      cdEl.innerHTML = `
-        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-          ${nextUp.ev.icon} <strong>${evName}</strong> · ${evDate}
-        </span>
-        <span class="countdown-badge">${badgeTxt}</span>
-      `;
-    }
+    // Coming days: side-scrolling cards inside the today card
+    renderUpcomingStrip();
 
     // Daily Quote
     const q = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
     $("ui-quote").innerHTML = (state.lang !== "en")
       ? `<div>✦ ${q.pa}</div><div class="quote-en">${q.en}</div>`
       : `<div>✦ ${q.en}</div><div class="quote-en">${q.pa}</div>`;
+  }
+
+  function renderUpcomingStrip() {
+    const el = $("ui-countdown");
+    const items = findUpcomingEvents(todayY, todayM, todayD);
+    if (!items.length) {
+      el.innerHTML = `<div class="no-event-txt">${t("ਅਗਲੇ 60 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਖ਼ਾਸ ਦਿਨ ਨਹੀਂ।", "No special days in the next 60 days.")}</div>`;
+      return;
+    }
+    el.innerHTML = items.map((u, i) => {
+      const badge = u.offset === 0
+        ? t("ਅੱਜ!", "Today!")
+        : u.offset === 1
+          ? t("ਕੱਲ੍ਹ", "Tomorrow")
+          : t(`${u.offset} ਦਿਨ`, `${u.offset} days`);
+      const wd = WEEKDAYS[u.wd], gm = GREG_MONTHS[u.m];
+      const date = (state.lang !== "en") ? `${wd.shortPa}, ${u.d} ${gm.shortPa}` : `${wd.shortEn}, ${u.d} ${gm.shortEn}`;
+      return `
+        <button class="up-card type-${u.ev.type}${i === 0 ? " first" : ""}" data-y="${u.y}" data-m="${u.m}" data-d="${u.d}">
+          <span class="up-top"><span class="up-date"><span class="dot ${u.ev.type}"></span>${date}</span><span class="up-badge">${badge}</span></span>
+          <span class="up-title">${(state.lang !== "en") ? u.ev.pa : u.ev.en}</span>
+        </button>`;
+    }).join("");
   }
 
   function renderWeekdays() {
@@ -3797,8 +3822,8 @@
       { cls: "sangrand", label: t("ਸੰਗਰਾਂਦ", "Sangrand") },
       { cls: "gurpurab", label: t("ਗੁਰਪੁਰਬ", "Gurpurab") },
       { cls: "festival", label: t("ਤਿਉਹਾਰ", "Festival") },
-      { cls: "puranmashi", label: t("ਪੂਰਨਮਾਸ਼ੀ 🌕", "Full Moon 🌕") },
-      { cls: "massya", label: t("ਮੱਸਿਆ 🌑", "New Moon 🌑") },
+      { cls: "puranmashi", label: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon") },
+      { cls: "massya", label: t("ਮੱਸਿਆ", "New Moon") },
       { cls: "note", label: t("ਨੋਟ", "Note") }
     ];
     $("ui-legend").innerHTML = items.map(it =>
@@ -3854,6 +3879,12 @@
     const anim = comet.animate([{transform:pose(0),opacity:0},{transform:pose(.2),opacity:1,offset:.2},{transform:pose(.85),opacity:1,offset:.85},{transform:pose(1),opacity:0}],{duration:390,easing:'ease-out'});
     anim.onfinish = anim.oncancel = () => comet.remove();
   }
+  // Jantri from the home screen: the Gregorian year of the month on screen
+  function homeJantriYear() {
+    if (state.mode === "greg") return state.viewGregY;
+    return nanakshahiToGregorian(state.viewDesiY, state.viewDesiM, 15).getFullYear();
+  }
+
   function renderCalendar() {
     const days = buildMonthDays();
     const first = days[0], last = days[days.length - 1];
@@ -3879,16 +3910,16 @@
       $("ui-month-secondary").textContent = `${first.d} ${g1} – ${last.d} ${g2} ${yTxt}`;
     }
 
+    $("lbl-jantri-home").textContent = t(`${homeJantriYear()} ਦੀ ਜੰਤਰੀ`, `${homeJantriYear()} Jantri`);
+
     const grid = $("ui-days-grid");
     const cellsHtml = [];
     for (let i = 0; i < first.wd; i++) cellsHtml.push(`<div class="day-cell empty"></div>`);
 
-    const monthEvents = [];
     for (const item of days) {
       const key = dateKey(item.y, item.m, item.d);
       const events = getEventsForDate(item.y, item.m, item.d);
       const dayNotes = notesMap[key] || [];
-      for (const ev of events) monthEvents.push({ item, ev });
 
       const isToday = item.y === todayY && item.m === todayM && item.d === todayD;
       const isSelected = item.y === state.selectedY && item.m === state.selectedM && item.d === state.selectedD;
@@ -3908,21 +3939,24 @@
 
       const mainNum = state.mode === "greg" ? item.d : item.ns.nsDay;
       let subTxt, subCls = "d-sub";
+      // Second line: just the other calendar's day number; the month name only where a month starts
       if (state.mode === "greg") {
         const dm = DESI_MONTHS[item.ns.nsMonthIdx];
-        subTxt = `${item.ns.nsDay} ${(state.lang !== "en") ? dm.pa : dm.shortEn}`;
+        const named = item.ns.nsDay === 1 || item === first;
+        subTxt = named ? `${item.ns.nsDay} ${(state.lang !== "en") ? dm.pa : dm.shortEn}` : `${item.ns.nsDay}`;
         if (item.ns.nsDay === 1) subCls += " sangrand-txt";
       } else {
         const gm = GREG_MONTHS[item.m];
-        subTxt = `${item.d} ${(state.lang !== "en") ? gm.shortPa : gm.shortEn}`;
+        const named = item.d === 1 || item === first;
+        subTxt = named ? `${item.d} ${(state.lang !== "en") ? gm.shortPa : gm.shortEn}` : `${item.d}`;
       }
 
       const markers = [];
       if (hasSangrand) markers.push(`<span class="dot sangrand"></span>`);
       if (hasGurpurab) markers.push(`<span class="dot gurpurab"></span>`);
       if (hasFestival) markers.push(`<span class="dot festival"></span>`);
-      if (hasPuranmashi) markers.push(`<span>🌕</span>`);
-      if (hasMassya) markers.push(`<span>🌑</span>`);
+      if (hasPuranmashi) markers.push(`<span class="dot puranmashi"></span>`);
+      if (hasMassya) markers.push(`<span class="dot massya"></span>`);
       if (dayNotes.length) markers.push(`<span class="dot note"></span>`);
 
       cellsHtml.push(`
@@ -3951,7 +3985,6 @@
       });
     });
 
-    renderMonthEventsList(monthEvents);
   }
 
   function renderDetail() {
@@ -4036,67 +4069,6 @@
           ? t("ਰੀਮਾਈਂਡਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ", "Reminder deleted")
           : noteSaveFailedMsg());
         renderCalendar(); renderDetail(); renderAllNotes();
-      });
-    });
-  }
-
-  function renderMonthEventsList(monthEvents) {
-    $("ui-list-count").textContent = `${monthEvents.length}`;
-    const listEl = $("ui-event-list");
-    if (!monthEvents.length) {
-      listEl.innerHTML = `<div class="no-event-txt">${t("ਇਸ ਮਹੀਨੇ ਕੋਈ ਸੂਚੀਬੱਧ ਖ਼ਾਸ ਦਿਨ ਨਹੀਂ।", "No special days listed this month.")}</div>`;
-      return;
-    }
-    const tagNames = {
-      sangrand: t("ਸੰਗਰਾਂਦ", "Sangrand"),
-      gurpurab: t("ਗੁਰਪੁਰਬ", "Gurpurab"),
-      festival: t("ਤਿਉਹਾਰ", "Festival"),
-      puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
-      massya: t("ਮੱਸਿਆ", "New Moon")
-    };
-    listEl.innerHTML = monthEvents.map(({ item, ev }, idx) => {
-      const dm = DESI_MONTHS[item.ns.nsMonthIdx], gm = GREG_MONTHS[item.m];
-      const boxNum = state.mode === "greg" ? item.d : item.ns.nsDay;
-      const boxMon = state.mode === "greg"
-        ? ((state.lang !== "en") ? gm.shortPa : gm.shortEn)
-        : ((state.lang !== "en") ? dm.pa : dm.shortEn);
-      const subDate = (state.lang !== "en")
-        ? `${item.ns.nsDay} ${dm.pa} · ${item.d} ${gm.pa} (${WEEKDAYS[item.wd].shortPa})`
-        : `${item.ns.nsDay} ${dm.en} · ${item.d} ${gm.shortEn} (${WEEKDAYS[item.wd].shortEn})`;
-      return `
-        <div class="event-row" data-y="${item.y}" data-m="${item.m}" data-d="${item.d}" data-mev-idx="${idx}">
-          <div class="event-date-box">
-            <div class="event-date-num">${boxNum}</div>
-            <div class="event-date-mon">${boxMon}</div>
-          </div>
-          <div class="event-row-body">
-            <div class="event-row-title">${ev.icon} ${(state.lang !== "en") ? ev.pa : ev.en}</div>
-            <div class="event-row-sub">${subDate}</div>
-          </div>
-          <span class="tag ${ev.type}">${tagNames[ev.type]}</span>
-          <button class="row-share-btn row-dates-btn" data-dates-idx="${idx}" title="${t("ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ", "All Year Dates")}" aria-label="${t("ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ", "All Year Dates")}">📆</button>
-          <button class="row-share-btn" data-share-y="${item.y}" data-share-m="${item.m}" data-share-d="${item.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">📤</button>
-        </div>
-      `;
-    }).join("");
-    listEl.querySelectorAll(".event-row").forEach(row => {
-      row.addEventListener("click", (e) => {
-        if (e.target.closest(".row-share-btn")) return;
-        const entry = monthEvents[Number(row.dataset.mevIdx)];
-        if (entry) openEventDatesModal(entry.ev, entry.item.y);
-      });
-    });
-    listEl.querySelectorAll(".row-dates-btn").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const entry = monthEvents[Number(btn.dataset.datesIdx)];
-        if (entry) openEventDatesModal(entry.ev, entry.item.y);
-      });
-    });
-    listEl.querySelectorAll(".row-share-btn:not(.row-dates-btn)").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openShareModal(Number(btn.dataset.shareY), Number(btn.dataset.shareM), Number(btn.dataset.shareD));
       });
     });
   }
@@ -4318,8 +4290,8 @@
     });
   }
 
-  const APP_VERSION = "1.5.3";
-  const APP_BUILD = "16";
+  const APP_VERSION = "1.6.0";
+  const APP_BUILD = "17";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4329,6 +4301,19 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.6.0",
+      build: "17",
+      date: "Dec 2026",
+      titlePa: "ਨਵਾਂ ਸਾਫ਼ ਹੋਮ ਸਕਰੀਨ",
+      titleEn: "A Cleaner Home Screen",
+      changes: [
+        { ico: "📅", pa: "ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਹੁਣ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ, ਨਾਲ ਚੰਨ ਦਾ ਪੱਖ।", en: "Today's Desi date is now shown large, with the moon phase." },
+        { ico: "👉", pa: "ਅੱਗੇ ਆਉਣ ਵਾਲੇ ਖ਼ਾਸ ਦਿਨ ਹੁਣ ਅੱਜ ਵਾਲੇ ਕਾਰਡ ਵਿੱਚ — ਉਂਗਲ ਨਾਲ ਪਾਸੇ ਖਿਸਕਾਓ, ਪੂਰਾ ਨਾਂ ਤੇ ਕਿੰਨੇ ਦਿਨ ਬਾਕੀ।", en: "Coming special days now sit in the today card — swipe sideways to see full names and days left." },
+        { ico: "🔘", pa: "ਹੁਕਮਨਾਮਾ, ਸ਼ੇਅਰ ਕਾਰਡ ਤੇ ਜੰਤਰੀ ਲਈ ਤਿੰਨ ਵੱਡੇ ਬਟਨ।", en: "Three big buttons for Hukamnama, Share Card and Jantri." },
+        { ico: "🗓️", pa: "ਕੈਲੰਡਰ ਸਾਫ਼: ਦੂਜੀ ਲਾਈਨ ਵਿੱਚ ਸਿਰਫ਼ ਤਾਰੀਖ਼, ਮਹੀਨੇ ਦਾ ਨਾਂ ਸਿਰਫ਼ ਜਿੱਥੇ ਮਹੀਨਾ ਬਦਲਦਾ ਹੈ।", en: "Cleaner calendar: the second line shows just the date, with the month name only where a month starts." }
+      ]
+    },
     {
       version: "1.5.3",
       build: "16",
@@ -4658,7 +4643,7 @@
   // Subtle left-edge swipe to open side menu on mobile
   let edgeStartX = null;
   document.addEventListener("touchstart", e => {
-    if (e.touches.length === 1 && e.touches[0].clientX < 28) edgeStartX = e.touches[0].clientX;
+    if (e.touches.length === 1 && e.touches[0].clientX < 28 && !(e.target.closest && e.target.closest(".upnext-strip"))) edgeStartX = e.touches[0].clientX;
     else edgeStartX = null;
   }, { passive: true });
   document.addEventListener("touchend", e => {
@@ -4679,7 +4664,10 @@
     renderThemes();
   });
 
-  $("ui-countdown").addEventListener("click", () => { if (nextUp) jumpToDate(nextUp.y, nextUp.m, nextUp.d); });
+  $("ui-countdown").addEventListener("click", (e) => {
+    const card = e.target.closest(".up-card");
+    if (card) jumpToDate(Number(card.dataset.y), Number(card.dataset.m), Number(card.dataset.d));
+  });
   $("btn-today").addEventListener("click", () => jumpToDate(todayY, todayM, todayD));
 
   // === Step-by-Step Back Navigation Stack ===
@@ -4718,6 +4706,7 @@
   $("tab-themes").addEventListener("click", () => switchTab("themes", renderThemes));
   $("tab-about").addEventListener("click", () => switchTab("about", renderAbout));
   $("tab-settings").addEventListener("click", () => switchTab("settings", renderSettings));
+  $("btn-upnext-all").addEventListener("click", () => { state.festYear = todayY; switchTab("fest", renderYearFestivals); });
 
   window.__handleAndroidBack = () => {
     if ($("lang-menu").classList.contains("open")) { closeLangMenu(); return true; }
@@ -6814,6 +6803,7 @@
   $("btn-hukamnama").addEventListener("click", () => openExternal(HUKAMNAMA_URL));
   $("drawer-hukam").addEventListener("click", () => { closeDrawer(); openExternal(HUKAMNAMA_URL); });
   $("btn-jantri").addEventListener("click", () => printJantri(state.festYear));
+  $("btn-jantri-home").addEventListener("click", () => printJantri(homeJantriYear()));
 
   // === Keep "today" correct when the app stays open (or in the background) past midnight ===
   function refreshTodayIfChanged() {
@@ -6827,7 +6817,6 @@
     todayY = y; todayM = m; todayD = d;
     todayNS = gregorianToNanakshahi(y, m, d);
     dayOfYear = dayOfYearOf(y, m, d);
-    nextUp = findNextUpcomingEvent(y, m, d);
     if (wasOnToday) { state.selectedY = y; state.selectedM = m; state.selectedD = d; }
     if (wasOnTodayGreg) { state.viewGregY = y; state.viewGregM = m; }
     if (wasOnTodayDesi) { state.viewDesiY = todayNS.nsYear; state.viewDesiM = todayNS.nsMonthIdx; }
