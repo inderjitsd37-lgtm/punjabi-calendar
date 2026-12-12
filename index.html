@@ -2239,6 +2239,119 @@
   [data-glow-theme="crystal"] .quote-strip .bm-box { background: var(--surface); }
 
   html[data-lang="ur"] :is(.bm-line, .bm-en, .bm-ref, .bm-eyebrow, .q-line) { unicode-bidi: plaintext; }
+
+  /* ===== v1.6: glossy glass finish on top of the calm themes (toggle: Themes → Glossy look) ===== */
+  :root, [data-glow-theme="neon"] {
+    --glass-fill: rgba(18, 26, 45, 0.62); --glass-fill-2: rgba(24, 33, 55, 0.62);
+    --blob-1: rgba(216, 180, 106, 0.16); --blob-2: rgba(64, 104, 214, 0.30); --blob-3: rgba(120, 90, 200, 0.14);
+    --glass-edge: rgba(255, 255, 255, 0.14); --glass-hi: rgba(255, 255, 255, 0.20);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0) 70%);
+  }
+  [data-glow-theme="gold"] {
+    --glass-fill: rgba(33, 18, 23, 0.62); --glass-fill-2: rgba(42, 24, 30, 0.62);
+    --blob-1: rgba(227, 186, 98, 0.15); --blob-2: rgba(150, 28, 58, 0.38); --blob-3: rgba(190, 90, 40, 0.14);
+  }
+  [data-glow-theme="aurora"] {
+    --glass-fill: rgba(15, 28, 23, 0.62); --glass-fill-2: rgba(21, 38, 31, 0.62);
+    --blob-1: rgba(143, 208, 173, 0.15); --blob-2: rgba(26, 112, 124, 0.36); --blob-3: rgba(60, 120, 70, 0.18);
+  }
+  [data-glow-theme="kesari"] {
+    --glass-fill: rgba(28, 22, 16, 0.62); --glass-fill-2: rgba(37, 29, 21, 0.62);
+    --blob-1: rgba(238, 155, 61, 0.17); --blob-2: rgba(156, 58, 20, 0.34); --blob-3: rgba(40, 60, 140, 0.16);
+  }
+  [data-glow-theme="rose"] {
+    --glass-fill: rgba(30, 19, 29, 0.62); --glass-fill-2: rgba(40, 26, 39, 0.62);
+    --blob-1: rgba(231, 166, 188, 0.16); --blob-2: rgba(108, 48, 140, 0.36); --blob-3: rgba(170, 50, 90, 0.16);
+  }
+  [data-glow-theme="sapphire"] {
+    --glass-fill: rgba(14, 24, 40, 0.62); --glass-fill-2: rgba(20, 33, 53, 0.62);
+    --blob-1: rgba(138, 186, 240, 0.16); --blob-2: rgba(28, 78, 172, 0.38); --blob-3: rgba(20, 130, 150, 0.16);
+  }
+  [data-glow-theme="crystal"] {
+    --glass-fill: rgba(255, 255, 255, 0.60); --glass-fill-2: rgba(255, 255, 255, 0.55);
+    --blob-1: rgba(222, 176, 92, 0.26); --blob-2: rgba(140, 176, 232, 0.36); --blob-3: rgba(214, 150, 170, 0.20);
+    --glass-edge: rgba(255, 255, 255, 0.85); --glass-hi: rgba(255, 255, 255, 0.95);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0) 45%);
+  }
+
+  /* Soft colour light behind the glass, so the frosting has something to show */
+  html[data-glow="on"], html[data-glow="on"] body {
+    background-color: var(--bg-solid);
+    background-image:
+      radial-gradient(circle at 8% 4%, var(--blob-1) 0, transparent 38%),
+      radial-gradient(circle at 96% 34%, var(--blob-2) 0, transparent 46%),
+      radial-gradient(circle at 10% 86%, var(--blob-3) 0, transparent 44%),
+      linear-gradient(180deg, var(--bg-top) 0, var(--bg-solid) 60%);
+    background-attachment: fixed;
+  }
+
+  /* Frosted glass panels with a top sheen */
+  [data-glow="on"] :is(.card, .hero, .qa-btn, .about-hero, .theme-pick-card, .toggle-card, .install-banner),
+  [data-glow="on"] .quote-strip .bm-box {
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 12px 32px -8px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  [data-glow="on"] :is(.gl, .card, .hero)::before {
+    display: block; content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: var(--sheen); pointer-events: none; z-index: 0;
+  }
+  [data-glow="on"] :is(.qa-btn, .theme-pick-card, .toggle-card, .about-hero) { background-image: var(--sheen); }
+  [data-glow="on"] .quote-strip .bm-box { background-image: var(--sheen); }
+  [data-glow="on"] .theme-pick-card.active { border-color: var(--accent); }
+
+  /* Inner tiles: lighter glass, no extra blur */
+  [data-glow="on"] :is(.up-card, .event-pill, .event-row, .card .bm-box, .conv-result, .otd-box, .ed-history,
+    .feat-item, .wn-item, .wn-hist-row, .ed-hero, .wn-hero, .upd-status, .mode-bar, .cal-card .mode-bar, .jump-panel) {
+    background-color: var(--glass-fill-2);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 60%);
+    border-color: var(--glass-edge);
+  }
+  [data-glow="on"] .up-card { box-shadow: inset 2px 0 0 var(--accent), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-gurpurab { box-shadow: inset 2px 0 0 var(--gurpurab), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-sangrand { box-shadow: inset 2px 0 0 var(--sangrand), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-festival { box-shadow: inset 2px 0 0 var(--festival), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-puranmashi { box-shadow: inset 2px 0 0 var(--puranmashi), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .up-card.type-massya { box-shadow: inset 2px 0 0 var(--massya), inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] :is(.event-pill, .event-row, .card .bm-box) { box-shadow: inset 0 1px 0 var(--glass-hi); }
+  [data-glow="on"] .mode-btn.active {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+  [data-glow="on"][data-glow-theme="crystal"] .mode-btn.active { background-color: #FFFFFF; }
+
+  /* Glossy accent: buttons, selected day, switches */
+  [data-glow="on"] :is(.btn-primary, .wn-ok-btn, .share-act-primary, #live-banner-apply, .install-banner-btn,
+    .detail-share-bar .btn-share-main, .day-cell.is-selected) {
+    background-color: var(--accent);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0.06) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 20px -8px var(--accent-glow);
+  }
+  [data-glow="on"] .glow-switch.on, [data-glow="on"] .ts-step.on {
+    background-color: var(--accent);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 60%);
+  }
+  [data-glow="on"] .qa-ico, [data-glow="on"] .ev-ico {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+  [data-glow="on"] .emblem, [data-glow="on"] .drawer-emblem, [data-glow="on"] .about-logo, [data-glow="on"] .dev-avatar {
+    background-image: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 70%);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
+  }
+
+  /* Drawer, sheets, menus: frosted too */
+  [data-glow="on"] :is(.side-drawer, .share-sheet, .lang-menu, .toast, .live-banner) {
+    background: var(--glass-fill);
+    background-image: var(--sheen);
+    border-color: var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  [data-glow="on"] .side-drawer, [data-glow="on"] .share-sheet { background-color: var(--glass-fill); }
+  [data-glow="on"] :is(.drawer-backdrop, .share-modal) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 </style>
 </head>
 <body>
@@ -2472,7 +2585,7 @@
       <div id="ui-theme-cards"></div>
       <div style="margin-top:14px;">
         <div class="toggle-card" id="btn-toggle-glow" role="switch" aria-checked="true" tabindex="0">
-          <span id="lbl-toggle-glow">Soft shadows</span>
+          <span id="lbl-toggle-glow">Glossy look</span>
           <div class="glow-switch on" id="sw-glow"></div>
         </div>
         <div class="toggle-card" id="btn-toggle-anim" role="switch" aria-checked="true" tabindex="0">
@@ -4654,7 +4767,7 @@
       titleEn: "A New Look & Barah Maha",
       changes: [
         { ico: "•", pa: "ਹਰ ਸੰਗਰਾਂਦ 'ਤੇ ਉਸ ਦੇਸੀ ਮਹੀਨੇ ਦੀਆਂ ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫) ਦੀਆਂ ਪੰਕਤੀਆਂ — ਹੋਮ, ਤਾਰੀਖ਼ ਤੇ ਸ਼ੇਅਰ ਕਾਰਡ ਵਿੱਚ।", en: "On every Sangrand, the lines of Barah Maha (Majh, Mahalla 5) for that Desi month — on Home, on the date and on share cards." },
-        { ico: "•", pa: "ਨਵਾਂ ਸ਼ਾਂਤ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ।", en: "A calmer, cleaner design: 7 new themes, refined type, and the moon drawn as it really looks." },
+        { ico: "•", pa: "ਨਵਾਂ ਗਲੌਸੀ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ।", en: "A new glossy, cleaner design: 7 new themes, refined type, and the moon drawn as it really looks." },
         { ico: "📅", pa: "ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਹੁਣ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ, ਨਾਲ ਚੰਨ ਦਾ ਪੱਖ।", en: "Today's Desi date is now shown large, with the moon phase." },
         { ico: "👉", pa: "ਅੱਗੇ ਆਉਣ ਵਾਲੇ ਖ਼ਾਸ ਦਿਨ ਹੁਣ ਅੱਜ ਵਾਲੇ ਕਾਰਡ ਵਿੱਚ — ਉਂਗਲ ਨਾਲ ਪਾਸੇ ਖਿਸਕਾਓ, ਪੂਰਾ ਨਾਂ ਤੇ ਕਿੰਨੇ ਦਿਨ ਬਾਕੀ।", en: "Coming special days now sit in the today card — swipe sideways to see full names and days left." },
         { ico: "🔘", pa: "ਹੁਕਮਨਾਮਾ, ਸ਼ੇਅਰ ਕਾਰਡ ਤੇ ਜੰਤਰੀ ਲਈ ਤਿੰਨ ਵੱਡੇ ਬਟਨ।", en: "Three big buttons for Hukamnama, Share Card and Jantri." },
@@ -4916,7 +5029,7 @@
 
   function renderThemes() {
     $("lbl-choose-theme").textContent = t("ਥੀਮ ਚੁਣੋ", "Choose Theme");
-    $("lbl-toggle-glow").textContent = t("ਹਲਕੇ ਪਰਛਾਵੇਂ", "Soft shadows");
+    $("lbl-toggle-glow").textContent = t("ਗਲੌਸੀ ਲੁੱਕ", "Glossy look");
     $("lbl-toggle-anim").textContent = t("ਐਨੀਮੇਸ਼ਨ (Animations)", "Animations");
     $("sw-glow").classList.toggle("on", state.glowOn);
     $("btn-toggle-glow").setAttribute("aria-checked", String(state.glowOn));
