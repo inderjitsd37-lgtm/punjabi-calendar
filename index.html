@@ -2367,6 +2367,90 @@
   [data-glow="on"] .side-drawer, [data-glow="on"] .share-sheet { background-color: var(--glass-fill); }
   [data-glow="on"] :is(.drawer-backdrop, .share-modal) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
+  /* ===== Festivals page: one month at a time ===== */
+  .fest-next {
+    display: block; width: 100%; margin: 2px 0 14px; padding: 13px 14px 14px 16px; border-radius: 16px; text-align: start;
+    font: inherit; color: var(--text); cursor: pointer;
+    background: var(--surface-2); border: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .fest-next[hidden], .fest-month-head[hidden], .fest-hint[hidden] { display: none; }
+  .fest-next.type-gurpurab { box-shadow: inset 3px 0 0 var(--gurpurab); }
+  .fest-next.type-sangrand { box-shadow: inset 3px 0 0 var(--sangrand); }
+  .fest-next.type-festival { box-shadow: inset 3px 0 0 var(--festival); }
+  .fest-next.type-puranmashi { box-shadow: inset 3px 0 0 var(--puranmashi); }
+  .fest-next.type-massya { box-shadow: inset 3px 0 0 var(--massya); }
+  .fest-next-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fest-next-lbl { font-size: calc(12px * var(--fs, 1)); font-weight: 600; color: var(--muted); }
+  .fest-next-badge {
+    flex-shrink: 0; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent); font-size: calc(11.5px * var(--fs, 1)); font-weight: 600;
+  }
+  .fest-next-title { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 600; font-size: calc(18px * var(--fs, 1)); line-height: 1.3; }
+  .fest-next-sub { display: block; margin-top: 4px; font-size: calc(12.5px * var(--fs, 1)); color: var(--text-2); }
+
+  .fest-chips, .fest-months {
+    flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .fest-chips::-webkit-scrollbar, .fest-months::-webkit-scrollbar { display: none; }
+  .fest-chips { margin-bottom: 10px; padding-bottom: 2px; }
+  .fest-chips .chip { flex-shrink: 0; white-space: nowrap; }
+  .fest-months { display: flex; gap: 6px; margin-bottom: 12px; padding-top: 2px; padding-bottom: 4px; scroll-snap-type: x proximity; }
+  .fm-pill {
+    flex: 0 0 auto; min-width: 50px; padding: 7px 10px 6px; border-radius: 12px; scroll-snap-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: transparent; border: 1px solid var(--line-strong); color: var(--text-2); font: inherit; cursor: pointer;
+  }
+  .fm-name { font-size: calc(13px * var(--fs, 1)); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .fm-count { font-size: calc(10.5px * var(--fs, 1)); font-weight: 600; color: var(--muted); line-height: 1.2; }
+  .fm-pill.now .fm-name { color: var(--accent); }
+  .fm-pill.empty { opacity: 0.45; }
+  .fm-pill.fm-year { padding-left: 12px; padding-right: 12px; }
+  .fm-pill.active { background: var(--accent); border-color: var(--accent); }
+  .fm-pill.active .fm-name, .fm-pill.active .fm-count { color: var(--accent-ink); }
+  [data-glow="on"] .fm-pill.active {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.06) 50%, rgba(0, 0, 0, 0.05));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 14px -6px var(--accent-glow);
+  }
+
+  .fest-month-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
+  .fm-title { flex: 1; text-align: center; font-family: var(--serif); font-weight: 600; font-size: calc(17px * var(--fs, 1)); line-height: 1.3; }
+  .fm-title small { display: block; font-family: inherit; font-size: calc(11.5px * var(--fs, 1)); font-weight: 500; color: var(--muted); }
+  .fest-list { gap: 7px; }
+  .fest-row { padding: 9px 8px 9px 12px; gap: 11px; }
+  .fest-row .event-date-box { min-width: 44px; width: 44px; height: 46px; }
+  .fest-row .event-date-num { font-size: calc(17px * var(--fs, 1)); line-height: 1.1; }
+  .fest-row .event-date-mon { font-size: calc(10.5px * var(--fs, 1)); }
+  .fest-row .event-row-body { min-width: 0; flex: 1; }
+  .fest-row .event-row-title { font-size: calc(14px * var(--fs, 1)); line-height: 1.35; }
+  .fest-row .event-row-sub { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: calc(11.5px * var(--fs, 1)); }
+  .fest-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--accent); }
+  .fest-dot.gurpurab { background: var(--gurpurab); }
+  .fest-dot.sangrand { background: var(--sangrand); }
+  .fest-dot.festival { background: var(--festival); }
+  .fest-dot.puranmashi { background: var(--puranmashi); }
+  .fest-dot.massya { background: var(--massya); }
+  .fest-row.is-past { opacity: 0.5; }
+  .fest-row.is-today { border-color: var(--accent-line); }
+  .fest-now { color: var(--accent); font-weight: 600; }
+  .fest-row .row-share-btn { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; }
+  .fest-mhead { margin: 10px 2px 0; font-size: calc(12px * var(--fs, 1)); font-weight: 600; color: var(--muted); }
+  .fest-mhead:first-child { margin-top: 0; }
+  .fest-empty {
+    padding: 22px 14px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 14px;
+    color: var(--muted); font-size: calc(13px * var(--fs, 1));
+  }
+  .fest-empty .btn-navy { margin-top: 12px; padding: 8px 14px; }
+  .fest-hint { margin-top: 10px; text-align: center; font-size: calc(11px * var(--fs, 1)); color: var(--muted); }
+  .fest-list.slide-next { animation: fest-in-next 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .fest-list.slide-prev { animation: fest-in-prev 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes fest-in-next { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+  @keyframes fest-in-prev { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+  [data-anim="off"] .fest-list { animation: none !important; }
+  .fest-swipe { touch-action: pan-y; }
+  #pane-fest .jantri-btn { margin: 14px 0 0; }
+  #pane-fest .section-title { margin-bottom: 12px; }
+
   /* ===== Entry screen: shown when the app opens (4 s, tap to skip) ===== */
   .entry {
     position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -2722,9 +2806,15 @@
           <button class="mini-btn" id="fest-yr-next">›</button>
         </div>
       </div>
-      <div class="chip-row" id="fest-filter-chips"></div>
+      <button class="fest-next" id="fest-next" hidden></button>
+      <div class="chip-row fest-chips" id="fest-filter-chips"></div>
+      <div class="fest-months" id="fest-month-strip"></div>
+      <div class="fest-swipe" id="fest-swipe">
+        <div class="fest-month-head" id="fest-month-head"></div>
+        <div class="event-list fest-list" id="ui-year-fest-list"></div>
+        <div class="fest-hint" id="fest-hint"></div>
+      </div>
       <button class="btn-navy jantri-btn" id="btn-jantri">Jantri PDF</button>
-      <div class="event-list" id="ui-year-fest-list"></div>
     </div>
   </div>
 
@@ -4835,10 +4925,40 @@
     });
   }
 
+  function festMatches(ev) {
+    const f = state.festFilter;
+    return (f === "all" && (ev.type === "gurpurab" || ev.type === "festival")) ||
+      (f === "gurpurab" && ev.type === "gurpurab") ||
+      (f === "festival" && ev.type === "festival") ||
+      (f === "sangrand" && ev.type === "sangrand") ||
+      (f === "lunar" && (ev.type === "puranmashi" || ev.type === "massya"));
+  }
+  // The next day (from today) that matches the chosen filter
+  function festNextUp() {
+    for (let i = 0; i <= 400; i++) {
+      const dt = new Date(todayY, todayM, todayD + i);
+      const y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate();
+      const ev = getEventsForDate(y, m, d).find(festMatches);
+      if (ev) return { y, m, d, ev, offset: i };
+    }
+    return null;
+  }
+  let festSlide = 0;
+  function festGoMonth(step) {
+    let m = state.festMonth + step, y = state.festYear;
+    if (m > 11) { m = 0; y++; }
+    if (m < 0) { m = 11; y--; }
+    if (y < 1900 || y > 2100) return;
+    state.festMonth = m; state.festYear = y; festSlide = step;
+    renderYearFestivals();
+  }
+
   function renderYearFestivals() {
     $("btn-jantri").textContent = t(`${state.festYear} ਦੀ ਜੰਤਰੀ — PDF / ਪ੍ਰਿੰਟ`, `${state.festYear} Jantri — PDF / Print`);
-    $("lbl-year-fest").textContent = t("ਪੰਜਾਬੀ ਤਿਉਹਾਰ ਅਤੇ ਗੁਰਪੁਰਬ", "Punjabi Festivals & Gurpurabs");
+    $("lbl-year-fest").textContent = t("ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ", "Festivals & Gurpurabs");
     $("fest-yr-label").textContent = state.festYear;
+    if (typeof state.festMonth !== "number") state.festMonth = (state.festYear === todayY) ? todayM : 0;
+    const pa = state.lang !== "en";
 
     const filters = [
       { id: "all", pa: "ਸਭ", en: "All" },
@@ -4849,28 +4969,23 @@
     ];
     const chipsEl = $("fest-filter-chips");
     chipsEl.innerHTML = filters.map(f =>
-      `<button class="chip${state.festFilter === f.id ? " active" : ""}" data-f="${f.id}">${(state.lang !== "en") ? f.pa : f.en}</button>`
+      `<button class="chip${state.festFilter === f.id ? " active" : ""}" data-f="${f.id}">${pa ? f.pa : f.en}</button>`
     ).join("");
     chipsEl.querySelectorAll(".chip").forEach(btn => {
       btn.addEventListener("click", () => { state.festFilter = btn.dataset.f; renderYearFestivals(); });
     });
 
-    const yr = state.festYear, rows = [];
+    const yr = state.festYear, rows = [], perMonth = new Array(12).fill(0);
     for (let m = 0; m < 12; m++) {
       const daysInM = new Date(yr, m + 1, 0).getDate();
       for (let d = 1; d <= daysInM; d++) {
         for (const ev of getEventsForDate(yr, m, d)) {
-          const match =
-            (state.festFilter === "all" && (ev.type === "gurpurab" || ev.type === "festival")) ||
-            (state.festFilter === "gurpurab" && ev.type === "gurpurab") ||
-            (state.festFilter === "festival" && ev.type === "festival") ||
-            (state.festFilter === "sangrand" && ev.type === "sangrand") ||
-            (state.festFilter === "lunar" && (ev.type === "puranmashi" || ev.type === "massya"));
-          if (match) rows.push({ y: yr, m, d, wd: new Date(yr, m, d).getDay(), ns: gregorianToNanakshahi(yr, m, d), ev });
+          if (!festMatches(ev)) continue;
+          rows.push({ y: yr, m, d, wd: new Date(yr, m, d).getDay(), ns: gregorianToNanakshahi(yr, m, d), ev });
+          perMonth[m]++;
         }
       }
     }
-
     const tagNames = {
       sangrand: t("ਸੰਗਰਾਂਦ", "Sangrand"),
       gurpurab: t("ਗੁਰਪੁਰਬ", "Gurpurab"),
@@ -4878,27 +4993,98 @@
       puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
       massya: t("ਮੱਸਿਆ", "New Moon")
     };
+    const todayKey = todayY * 10000 + todayM * 100 + todayD;
+    const keyOf = (r) => r.y * 10000 + r.m * 100 + r.d;
+
+    // Next special day (only while looking at this year)
+    const nextEl = $("fest-next");
+    const nx = (yr === todayY) ? festNextUp() : null;
+    nextEl.hidden = !nx;
+    if (nx) {
+      const gm = GREG_MONTHS[nx.m], wd = WEEKDAYS[new Date(nx.y, nx.m, nx.d).getDay()];
+      const ns = gregorianToNanakshahi(nx.y, nx.m, nx.d), dm = DESI_MONTHS[ns.nsMonthIdx];
+      const badge = nx.offset === 0 ? t("ਅੱਜ", "Today") : nx.offset === 1 ? t("ਕੱਲ੍ਹ", "Tomorrow")
+        : t(`${nx.offset} ਦਿਨ ਬਾਕੀ`, `in ${nx.offset} days`);
+      nextEl.className = `fest-next type-${nx.ev.type}`;
+      nextEl.dataset.y = nx.y; nextEl.dataset.m = nx.m; nextEl.dataset.d = nx.d;
+      nextEl.innerHTML = `
+        <span class="fest-next-top"><span class="fest-next-lbl">${t("ਅਗਲਾ ਦਿਹਾੜਾ", "Next up")}</span><span class="fest-next-badge">${badge}</span></span>
+        <span class="fest-next-title">${pa ? nx.ev.pa : nx.ev.en}</span>
+        <span class="fest-next-sub">${pa ? `${wd.pa}, ${nx.d} ${gm.pa} · ${ns.nsDay} ${dm.pa}` : `${wd.en}, ${nx.d} ${gm.en} · ${ns.nsDay} ${dm.en}`}</span>`;
+      nextEl._ev = nx.ev;
+    }
+
+    // Month strip: full year + 12 months, each with how many days it has
+    const strip = $("fest-month-strip");
+    strip.innerHTML =
+      `<button class="fm-pill fm-year${state.festMonth === -1 ? " active" : ""}" data-fm="-1"><span class="fm-name">${t("ਪੂਰਾ ਸਾਲ", "Full year")}</span><span class="fm-count">${rows.length}</span></button>` +
+      GREG_MONTHS.map((gm, i) => `<button class="fm-pill${state.festMonth === i ? " active" : ""}${perMonth[i] ? "" : " empty"}${yr === todayY && i === todayM ? " now" : ""}" data-fm="${i}"><span class="fm-name">${pa ? gm.shortPa : gm.shortEn}</span><span class="fm-count">${perMonth[i]}</span></button>`).join("");
+    strip.querySelectorAll(".fm-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const to = Number(btn.dataset.fm);
+        festSlide = (to === -1 || state.festMonth === -1) ? 0 : Math.sign(to - state.festMonth);
+        state.festMonth = to;
+        renderYearFestivals();
+      });
+    });
+    if ($("pane-fest").classList.contains("active")) {
+      const act = strip.querySelector(".fm-pill.active");
+      if (act) requestAnimationFrame(() => act.scrollIntoView({ inline: "center", block: "nearest", behavior: state.animOn ? "smooth" : "auto" }));
+    }
+
+    // Month heading with arrows (month view only)
+    const head = $("fest-month-head");
+    const monthView = state.festMonth >= 0;
+    head.hidden = !monthView;
+    $("fest-hint").hidden = !monthView;
+    const shown = monthView ? rows.filter(r => r.m === state.festMonth) : rows;
+    if (monthView) {
+      const gm = GREG_MONTHS[state.festMonth], n = shown.length;
+      head.innerHTML = `
+        <button class="nav-arrow" id="fm-prev" aria-label="${t("ਪਿਛਲਾ ਮਹੀਨਾ", "Previous month")}">‹</button>
+        <div class="fm-title">${pa ? gm.pa : gm.en} ${yr}<small>${n ? t(`${n} ਖ਼ਾਸ ਦਿਨ`, n === 1 ? "1 special day" : `${n} special days`) : t("ਕੋਈ ਖ਼ਾਸ ਦਿਨ ਨਹੀਂ", "No special days")}</small></div>
+        <button class="nav-arrow" id="fm-next" aria-label="${t("ਅਗਲਾ ਮਹੀਨਾ", "Next month")}">›</button>`;
+      $("fm-prev").addEventListener("click", () => festGoMonth(-1));
+      $("fm-next").addEventListener("click", () => festGoMonth(1));
+      $("fest-hint").textContent = t("ਖੱਬੇ-ਸੱਜੇ ਸਵਾਈਪ ਕਰਕੇ ਮਹੀਨਾ ਬਦਲੋ", "Swipe left or right to change month");
+    }
+
     const listEl = $("ui-year-fest-list");
-    listEl.innerHTML = rows.map((r, idx) => {
-      const dm = DESI_MONTHS[r.ns.nsMonthIdx], gm = GREG_MONTHS[r.m];
-      const sub = (state.lang !== "en")
-        ? `${r.ns.nsDay} ${dm.pa} ${r.ns.nsYear} · ${r.d} ${gm.pa} (${WEEKDAYS[r.wd].shortPa})`
-        : `${r.ns.nsDay} ${dm.en} ${r.ns.nsYear} NS · ${r.d} ${gm.shortEn} (${WEEKDAYS[r.wd].shortEn})`;
-      return `
-        <div class="event-row" data-y="${r.y}" data-m="${r.m}" data-d="${r.d}" data-fidx="${idx}">
+    const shareSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>';
+    if (!shown.length) {
+      // Point to the nearest later month that has something
+      let later = -1;
+      for (let i = state.festMonth + 1; i < 12; i++) if (perMonth[i]) { later = i; break; }
+      listEl.innerHTML = `<div class="fest-empty">${t("ਇਸ ਮਹੀਨੇ ਇਸ ਕਿਸਮ ਦਾ ਕੋਈ ਦਿਹਾੜਾ ਨਹੀਂ।", "Nothing of this kind this month.")}${later >= 0
+        ? `<br><button class="btn-navy" id="fest-goto-later">${t(`${GREG_MONTHS[later].pa} ਵੇਖੋ`, `See ${GREG_MONTHS[later].en}`)} ›</button>` : ""}</div>`;
+      if (later >= 0) $("fest-goto-later").addEventListener("click", () => { festSlide = 1; state.festMonth = later; renderYearFestivals(); });
+    } else {
+      let lastM = -1;
+      listEl.innerHTML = shown.map((r) => {
+        const idx = rows.indexOf(r);
+        const dm = DESI_MONTHS[r.ns.nsMonthIdx], wd = WEEKDAYS[r.wd];
+        const k = keyOf(r);
+        const cls = `${k < todayKey ? " is-past" : ""}${k === todayKey ? " is-today" : ""}`;
+        const mh = (!monthView && r.m !== lastM) ? `<div class="fest-mhead">${pa ? GREG_MONTHS[r.m].pa : GREG_MONTHS[r.m].en}</div>` : "";
+        lastM = r.m;
+        return `${mh}
+        <div class="event-row fest-row type-${r.ev.type}${cls}" data-fidx="${idx}">
           <div class="event-date-box">
             <div class="event-date-num">${r.d}</div>
-            <div class="event-date-mon">${(state.lang !== "en") ? gm.shortPa : gm.shortEn}</div>
+            <div class="event-date-mon">${pa ? wd.shortPa : wd.shortEn}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">${(state.lang !== "en") ? r.ev.pa : r.ev.en}</div>
-            <div class="event-row-sub">${sub}</div>
+            <div class="event-row-title">${pa ? r.ev.pa : r.ev.en}</div>
+            <div class="event-row-sub"><span class="fest-dot ${r.ev.type}"></span><span>${pa ? `${r.ns.nsDay} ${dm.pa}` : `${r.ns.nsDay} ${dm.en}`} · ${tagNames[r.ev.type]}${k === todayKey ? ` · <b class="fest-now">${t("ਅੱਜ", "Today")}</b>` : ""}</span></div>
           </div>
-          <span class="tag ${r.ev.type}">${tagNames[r.ev.type]}</span>
-          <button class="row-share-btn" data-share-y="${r.y}" data-share-m="${r.m}" data-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></button>
-        </div>
-      `;
-    }).join("");
+          <button class="row-share-btn" data-share-y="${r.y}" data-share-m="${r.m}" data-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">${shareSvg}</button>
+        </div>`;
+      }).join("");
+    }
+    listEl.classList.remove("slide-next", "slide-prev");
+    if (festSlide && state.animOn) { void listEl.offsetWidth; listEl.classList.add(festSlide > 0 ? "slide-next" : "slide-prev"); }
+    festSlide = 0;
+
     listEl.querySelectorAll(".event-row").forEach(row => {
       row.addEventListener("click", (e) => {
         if (e.target.closest(".row-share-btn")) return;
@@ -4913,9 +5099,30 @@
       });
     });
   }
+  $("fest-next").addEventListener("click", () => {
+    const el = $("fest-next");
+    if (el._ev) openEventDatesModal(el._ev, Number(el.dataset.y));
+  });
+  // Swipe the list left/right to change month
+  (function festSwipe() {
+    const area = $("fest-swipe");
+    let sx = null, sy = 0;
+    area.addEventListener("touchstart", (e) => {
+      if (state.festMonth < 0 || e.touches.length !== 1 || e.touches[0].clientX < 28) { sx = null; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    area.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < 1.6 * Math.abs(dy)) return;
+      const rtl = state.lang === "ur";
+      festGoMonth(((dx < 0) !== rtl) ? 1 : -1);
+    }, { passive: true });
+  })();
 
   const APP_VERSION = "1.6.0";
-  const APP_BUILD = "20";
+  const APP_BUILD = "21";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4927,13 +5134,14 @@
   const RELEASE_NOTES = [
     {
       version: "1.6.0",
-      build: "20",
+      build: "21",
       date: "Dec 2026",
       titlePa: "ਨਵਾਂ ਰੂਪ ਅਤੇ ਬਾਰਹ ਮਾਹਾ",
       titleEn: "A New Look & Barah Maha",
       changes: [
         { ico: "•", pa: "ਹਰ ਸੰਗਰਾਂਦ 'ਤੇ ਉਸ ਦੇਸੀ ਮਹੀਨੇ ਦੀਆਂ ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫) ਦੀਆਂ ਪੰਕਤੀਆਂ — ਹੋਮ, ਤਾਰੀਖ਼ ਤੇ ਸ਼ੇਅਰ ਕਾਰਡ ਵਿੱਚ।", en: "On every Sangrand, the lines of Barah Maha (Majh, Mahalla 5) for that Desi month — on Home, on the date and on share cards." },
         { ico: "•", pa: "ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ ਨਵੀਂ ਸੁੰਦਰ ਐਂਟਰੀ ਸਕਰੀਨ — ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਅਤੇ ਦਿਹਾੜੇ ਨਾਲ।", en: "A new entry screen when the app opens, with today's Desi date and the day's occasion." },
+        { ico: "•", pa: "ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ: ਹੁਣ ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਮਹੀਨਾ, ਸਵਾਈਪ ਨਾਲ ਮਹੀਨਾ ਬਦਲੋ, ਸਭ ਤੋਂ ਉੱਪਰ ਅਗਲਾ ਦਿਹਾੜਾ।", en: "Festivals & Gurpurabs: one month at a time, swipe to change month, and the next one on top." },
         { ico: "•", pa: "ਹਰ ਟੈਪ 'ਤੇ ਹਲਕੀ ਲਹਿਰ ਤੇ ਦਬਣ ਵਾਲਾ ਅਹਿਸਾਸ।", en: "A soft ripple and press on every tap." },
         { ico: "•", pa: "ਨਵਾਂ ਗਲੌਸੀ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ।", en: "A new glossy, cleaner design: 7 new themes, refined type, and the moon drawn as it really looks." },
         { ico: "📅", pa: "ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਹੁਣ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ, ਨਾਲ ਚੰਨ ਦਾ ਪੱਖ।", en: "Today's Desi date is now shown large, with the moon phase." },
@@ -5334,7 +5542,7 @@
   $("tab-themes").addEventListener("click", () => switchTab("themes", renderThemes));
   $("tab-about").addEventListener("click", () => switchTab("about", renderAbout));
   $("tab-settings").addEventListener("click", () => switchTab("settings", renderSettings));
-  $("btn-upnext-all").addEventListener("click", () => { state.festYear = todayY; switchTab("fest", renderYearFestivals); });
+  $("btn-upnext-all").addEventListener("click", () => { state.festYear = todayY; state.festMonth = todayM; switchTab("fest", renderYearFestivals); });
 
   window.__handleAndroidBack = () => {
     if ($("lang-menu").classList.contains("open")) { closeLangMenu(); return true; }
