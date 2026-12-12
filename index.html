@@ -14,6 +14,20 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
 <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 <title>Punjabi Calendar · ਪੰਜਾਬੀ ਕੈਲੰਡਰ</title>
+<script>
+  // Saved theme and language on <html> before the first paint (the entry screen uses them)
+  (function () {
+    try {
+      var h = document.documentElement, ls = window.localStorage;
+      var th = ls.getItem("punjabi_calendar_glow_theme_v1");
+      if (["neon", "gold", "aurora", "kesari", "rose", "sapphire", "crystal"].indexOf(th) >= 0) h.setAttribute("data-glow-theme", th);
+      if (ls.getItem("punjabi_calendar_glow_fx_v1") === "off") h.setAttribute("data-glow", "off");
+      if (ls.getItem("punjabi_calendar_anim_fx_v1") === "off") h.setAttribute("data-anim", "off");
+      var lg = ls.getItem("punjabi_calendar_lang_v1");
+      h.setAttribute("data-lang", ["pa", "en", "hi", "ur"].indexOf(lg) >= 0 ? lg : "pa");
+    } catch (e) {}
+  })();
+</script>
 <style>
   /* === Themes (v1.6): calm surfaces, one accent colour each, no neon ===
      Each theme sets the base tokens; the older names (--glass, --grad, --glow-…) are mapped onto them below,
@@ -2352,9 +2366,108 @@
   }
   [data-glow="on"] .side-drawer, [data-glow="on"] .share-sheet { background-color: var(--glass-fill); }
   [data-glow="on"] :is(.drawer-backdrop, .share-modal) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  /* ===== Entry screen: shown when the app opens (about 2 s, tap to skip) ===== */
+  .entry {
+    position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; color: var(--text); overflow: hidden;
+    background-color: var(--bg-solid);
+    background-image:
+      radial-gradient(circle at 50% 40%, var(--accent-soft) 0, transparent 44%),
+      radial-gradient(circle at 8% 4%, var(--blob-1) 0, transparent 40%),
+      radial-gradient(circle at 96% 30%, var(--blob-2) 0, transparent 48%),
+      radial-gradient(circle at 12% 92%, var(--blob-3) 0, transparent 46%),
+      linear-gradient(180deg, var(--bg-top) 0, var(--bg-solid) 70%);
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    animation: entry-gone 0.4s ease 6s forwards; /* safety net: never blocks the app if start-up stalls */
+  }
+  .entry.leave { animation: entry-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards; pointer-events: none; }
+  .entry [data-l] { display: none; }
+  html[data-lang="pa"] .entry [data-l="pa"], html:not([data-lang]) .entry [data-l="pa"],
+  html[data-lang="en"] .entry [data-l="en"], html[data-lang="hi"] .entry [data-l="hi"], html[data-lang="ur"] .entry [data-l="ur"] { display: inline; }
+  html[data-lang="ur"] .entry-title, html[data-lang="ur"] .entry-sub { font-family: 'Noto Naskh Arabic', serif; }
+
+  .entry-mark { position: relative; width: 132px; height: 132px; display: grid; place-items: center; margin-bottom: 30px; }
+  .entry-halo {
+    position: absolute; inset: -46px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0, transparent 62%);
+    opacity: 0.5; animation: entry-breathe 2.8s ease-in-out infinite;
+  }
+  .entry-disc {
+    position: absolute; inset: 10px; border-radius: 50%;
+    background-color: var(--glass-fill);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 52%, rgba(0, 0, 0, 0.10));
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 22px 44px -14px rgba(0, 0, 0, 0.55);
+    animation: entry-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .entry-disc::after { /* moving shine across the glass */
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+    background-size: 260% 100%; background-position: 120% 0; animation: entry-shine 1.4s ease-in-out 0.9s both;
+  }
+  .entry-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+  .entry-ring circle { fill: none; stroke-linecap: round; }
+  .entry-ring .ring-a { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 352; stroke-dashoffset: 352; animation: entry-draw 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; }
+  .entry-ring .ring-b { stroke: var(--accent-line); stroke-width: 0.8; opacity: 0; animation: entry-fade 0.6s ease 0.7s forwards; }
+  .entry-ik {
+    position: relative; font-family: var(--serif); font-size: 58px; line-height: 1; color: var(--accent);
+    text-shadow: 0 2px 20px var(--accent-glow); animation: entry-pop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+  }
+  .entry-title {
+    font-family: var(--serif); font-weight: 600; font-size: 31px; letter-spacing: 0.005em; line-height: 1.25;
+    animation: entry-up 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+  }
+  .entry-sub { margin-top: 8px; color: var(--muted); font-size: 13px; letter-spacing: 0.02em; animation: entry-up 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both; }
+  .entry-rule { width: 44px; height: 1px; margin: 24px auto 18px; background: var(--accent-line); animation: entry-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both; }
+  .entry-today { min-height: 22px; color: var(--text-2); font-size: 14.5px; line-height: 1.5; animation: entry-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both; }
+  .entry-today b { display: block; margin-top: 6px; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .entry-today b.ev-sangrand { color: var(--sangrand); }
+  .entry-today b.ev-gurpurab { color: var(--gurpurab); }
+  .entry-today b.ev-festival { color: var(--festival); }
+  .entry-foot {
+    position: absolute; left: 0; right: 0; bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; align-items: center; gap: 12px; animation: entry-fade 0.6s ease 0.9s both;
+  }
+  .entry-bar { position: relative; width: 76px; height: 2px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+  .entry-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 2px; background: var(--accent); animation: entry-load 1.15s ease-in-out infinite; }
+  .entry-by { font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
+
+  html.entry-done .app { animation: app-in 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  @keyframes entry-draw { to { stroke-dashoffset: 0; } }
+  @keyframes entry-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes entry-pop { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
+  @keyframes entry-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes entry-grow { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes entry-breathe { 0%, 100% { transform: scale(0.92); opacity: 0.4; } 50% { transform: scale(1.05); opacity: 0.68; } }
+  @keyframes entry-shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+  @keyframes entry-load { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+  @keyframes entry-out { to { opacity: 0; visibility: hidden; transform: scale(1.03); } }
+  @keyframes entry-gone { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+  @keyframes app-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+  [data-anim="off"] .entry *, [data-anim="off"] .entry *::after, [data-anim="off"].entry-done .app {
+    animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry *, .entry *::after, html.entry-done .app { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  }
 </style>
 </head>
 <body>
+<div class="entry" id="entry" aria-hidden="true" data-noconv>
+  <div class="entry-mark">
+    <div class="entry-halo"></div>
+    <div class="entry-disc"></div>
+    <svg class="entry-ring" viewBox="0 0 132 132"><circle class="ring-b" cx="66" cy="66" r="62"></circle><circle class="ring-a" cx="66" cy="66" r="56"></circle></svg>
+    <span class="entry-ik">ੴ</span>
+  </div>
+  <div class="entry-title"><span data-l="pa" lang="pa">ਪੰਜਾਬੀ ਕੈਲੰਡਰ</span><span data-l="en" lang="en">Punjabi Calendar</span><span data-l="hi" lang="hi">पंजाबी कैलेंडर</span><span data-l="ur" lang="ur" dir="rtl">پنجابی کیلنڈر</span></div>
+  <div class="entry-sub"><span data-l="pa" lang="pa">ਦੇਸੀ ਮਹੀਨੇ · ਗੁਰਪੁਰਬ · ਤਿਉਹਾਰ</span><span data-l="en" lang="en">Desi months · Gurpurabs · Festivals</span><span data-l="hi" lang="hi">देसी महीने · गुरपुरब · त्योहार</span><span data-l="ur" lang="ur" dir="rtl">دیسی مہینے · گرپرب · تہوار</span></div>
+  <div class="entry-rule"></div>
+  <div class="entry-today" id="entry-today" dir="auto"></div>
+  <div class="entry-foot"><span class="entry-bar"></span><span class="entry-by">JAPNOORDEV</span></div>
+</div>
 <!-- Slide-Out Side Navigation Drawer -->
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
 <aside class="side-drawer" id="side-drawer" aria-label="Main Navigation">
@@ -4749,7 +4862,7 @@
   }
 
   const APP_VERSION = "1.6.0";
-  const APP_BUILD = "18";
+  const APP_BUILD = "19";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -4761,12 +4874,13 @@
   const RELEASE_NOTES = [
     {
       version: "1.6.0",
-      build: "18",
+      build: "19",
       date: "Dec 2026",
       titlePa: "ਨਵਾਂ ਰੂਪ ਅਤੇ ਬਾਰਹ ਮਾਹਾ",
       titleEn: "A New Look & Barah Maha",
       changes: [
         { ico: "•", pa: "ਹਰ ਸੰਗਰਾਂਦ 'ਤੇ ਉਸ ਦੇਸੀ ਮਹੀਨੇ ਦੀਆਂ ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫) ਦੀਆਂ ਪੰਕਤੀਆਂ — ਹੋਮ, ਤਾਰੀਖ਼ ਤੇ ਸ਼ੇਅਰ ਕਾਰਡ ਵਿੱਚ।", en: "On every Sangrand, the lines of Barah Maha (Majh, Mahalla 5) for that Desi month — on Home, on the date and on share cards." },
+        { ico: "•", pa: "ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ ਨਵੀਂ ਸੁੰਦਰ ਐਂਟਰੀ ਸਕਰੀਨ — ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਅਤੇ ਦਿਹਾੜੇ ਨਾਲ।", en: "A new entry screen when the app opens, with today's Desi date and the day's occasion." },
         { ico: "•", pa: "ਨਵਾਂ ਗਲੌਸੀ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ।", en: "A new glossy, cleaner design: 7 new themes, refined type, and the moon drawn as it really looks." },
         { ico: "📅", pa: "ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਹੁਣ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ, ਨਾਲ ਚੰਨ ਦਾ ਪੱਖ।", en: "Today's Desi date is now shown large, with the moon phase." },
         { ico: "👉", pa: "ਅੱਗੇ ਆਉਣ ਵਾਲੇ ਖ਼ਾਸ ਦਿਨ ਹੁਣ ਅੱਜ ਵਾਲੇ ਕਾਰਡ ਵਿੱਚ — ਉਂਗਲ ਨਾਲ ਪਾਸੇ ਖਿਸਕਾਓ, ਪੂਰਾ ਨਾਂ ਤੇ ਕਿੰਨੇ ਦਿਨ ਬਾਕੀ।", en: "Coming special days now sit in the today card — swipe sideways to see full names and days left." },
@@ -7303,6 +7417,31 @@
   applyTextSize();
   applyTheme();
   renderAll();
+
+  // ---------- Entry screen ----------
+  function finishEntry() {
+    const el = document.getElementById("entry");
+    if (!el || el.classList.contains("leave")) return;
+    el.classList.add("leave");
+    document.documentElement.classList.add("entry-done");
+    setTimeout(() => el.remove(), 650);
+  }
+  (function runEntry() {
+    const el = document.getElementById("entry");
+    if (!el) return;
+    try {
+      const dm = DESI_MONTHS[todayNS.nsMonthIdx];
+      const line = t(`ਅੱਜ · ${todayNS.nsDay} ${dm.pa}, ਨਾਨਕਸ਼ਾਹੀ ${todayNS.nsYear}`,
+        `Today · ${todayNS.nsDay} ${dm.en}, Nanakshahi ${todayNS.nsYear}`);
+      const ev = getEventsForDate(todayY, todayM, todayD).find(e => ["gurpurab", "sangrand", "festival"].includes(e.type));
+      const evName = ev ? ((state.lang !== "en") ? ev.pa : ev.en) : "";
+      $("entry-today").innerHTML = escapeHtml(convScript(line, state.lang)) +
+        (ev ? `<b class="ev-${ev.type}">${escapeHtml(convScript(evName, state.lang))}</b>` : "");
+    } catch {}
+    const quick = !state.animOn || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setTimeout(finishEntry, Math.max(0, (quick ? 500 : 1900) - performance.now()));
+    el.addEventListener("click", finishEntry);
+  })();
   checkAppUpdateModal(isFirstRun);
   setTimeout(() => checkForAppUpdate(false), 1200);
   scheduleNativeSync();
