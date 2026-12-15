@@ -503,18 +503,31 @@ public class MainActivity extends Activity {
         return m.find() ? Integer.parseInt(m.group(1)) : -1;
     }
 
-    /** APP_BUILD of the page inside the APK (read once per installed version). */
+    /**
+     * APP_BUILD of the page inside the APK (read once per install). Keyed on the install time too, so an APK
+     * reinstalled with the same versionCode (a test build) is read again instead of using the old number.
+     */
     private int bundledWebBuild() {
         SharedPreferences p = livePrefs();
         int vc = nativeBuild();
-        if (p.getInt("bundled_vc", -1) == vc && p.getInt("bundled_build", -1) > 0) return p.getInt("bundled_build", 0);
+        long installedAt = apkUpdateTime();
+        if (p.getInt("bundled_vc", -1) == vc && p.getLong("bundled_at", -1L) == installedAt
+                && p.getInt("bundled_build", -1) > 0) return p.getInt("bundled_build", 0);
         int build = 0;
         try (InputStream in = getAssets().open("www/index.html")) {
             build = Math.max(0, matchInt(APP_BUILD_RE, readAllUtf8(in, MAX_LIVE_HTML_CHARS)));
         } catch (Exception ignored) {
         }
-        p.edit().putInt("bundled_vc", vc).putInt("bundled_build", build).apply();
+        p.edit().putInt("bundled_vc", vc).putLong("bundled_at", installedAt).putInt("bundled_build", build).apply();
         return build;
+    }
+
+    private long apkUpdateTime() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime;
+        } catch (Exception e) {
+            return 0L;
+        }
     }
 
     private static String readAllUtf8(InputStream in, int maxBytes) throws IOException {
@@ -1156,10 +1169,10 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#0B0720"));
+        window.setStatusBarColor(Color.parseColor("#111A31"));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#0B0720"));
+        webView.setBackgroundColor(Color.parseColor("#0B1020"));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
