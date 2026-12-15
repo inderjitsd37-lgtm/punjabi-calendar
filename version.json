@@ -1,24 +1,24 @@
 {
-  "version": "1.5.2",
-  "build": 15,
+  "version": "1.6.0",
+  "build": 16,
   "webVersion": "1.6.0",
   "webBuild": 21,
   "minNativeBuild": 15,
   "date": "2026-12-16",
-  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.5.2/PunjabiCalendar.apk",
-  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.5.2",
-  "titlePa": "ਹੋਰ ਸੁਰੱਖਿਅਤ ਅੱਪਡੇਟ",
-  "titleEn": "Safer Updates",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.6.0/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.6.0",
+  "titlePa": "ਨਵਾਂ ਰੂਪ ਅਤੇ ਬਾਰਹ ਮਾਹਾ",
+  "titleEn": "A New Look & Barah Maha",
   "notesPa": [
-    "ਲਾਈਵ ਅੱਪਡੇਟ ਹੁਣ ਡਿਜੀਟਲ ਦਸਤਖ਼ਤ ਨਾਲ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ।",
-    "ਐਪ ਸਿਰਫ਼ ਆਪਣੇ ਤੈਅ ਲਿੰਕ ਹੀ ਖੋਲ੍ਹਦਾ ਹੈ।",
-    "ਅੱਪਡੇਟ ਬਟਨ ਦੋ ਵਾਰ ਦੱਬਣ 'ਤੇ ਦੋ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੁੰਦੇ।",
-    "ਨਵੇਂ Android 'ਤੇ ਬੈਕ ਬਟਨ ਠੀਕ ਕੀਤਾ।"
+    "ਹਰ ਸੰਗਰਾਂਦ 'ਤੇ ਉਸ ਦੇਸੀ ਮਹੀਨੇ ਦੀਆਂ ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫) ਦੀਆਂ ਪੰਕਤੀਆਂ — ਹੋਮ, ਤਾਰੀਖ਼ ਤੇ ਸ਼ੇਅਰ ਕਾਰਡ ਵਿੱਚ।",
+    "ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ ਨਵੀਂ ਸੁੰਦਰ ਐਂਟਰੀ ਸਕਰੀਨ — ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਅਤੇ ਦਿਹਾੜੇ ਨਾਲ।",
+    "ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ: ਹੁਣ ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਮਹੀਨਾ, ਸਵਾਈਪ ਨਾਲ ਮਹੀਨਾ ਬਦਲੋ, ਸਭ ਤੋਂ ਉੱਪਰ ਅਗਲਾ ਦਿਹਾੜਾ।",
+    "ਨਵਾਂ ਗਲੌਸੀ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ ਅਤੇ ਟੈਪ ਲਹਿਰ।"
   ],
   "notesEn": [
-    "Live Update is now checked with a digital signature.",
-    "The app opens only its own fixed links.",
-    "Tapping Update twice no longer starts two downloads.",
-    "Back button fixed on newer Android."
+    "On every Sangrand, the lines of Barah Maha (Majh, Mahalla 5) for that Desi month — on Home, on the date and on share cards.",
+    "A new entry screen when the app opens, with today's Desi date and the day's occasion.",
+    "Festivals & Gurpurabs: one month at a time, swipe to change month, and the next occasion on top.",
+    "A new glossy, cleaner design: 7 new themes, refined type, real moon shape and soft tap ripple."
   ]
 }
