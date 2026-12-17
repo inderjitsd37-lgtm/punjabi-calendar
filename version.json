@@ -1,24 +1,24 @@
 {
-  "version": "1.6.0",
-  "build": 16,
+  "version": "1.7.0",
+  "build": 19,
   "webVersion": "1.7.0",
   "webBuild": 24,
   "minNativeBuild": 19,
   "date": "2026-12-17",
-  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.6.0/PunjabiCalendar.apk",
-  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.6.0",
-  "titlePa": "ਨਵਾਂ ਰੂਪ ਅਤੇ ਬਾਰਹ ਮਾਹਾ",
-  "titleEn": "A New Look & Barah Maha",
+  "apkUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.7.0/PunjabiCalendar.apk",
+  "releaseUrl": "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/tag/v1.7.0",
+  "titlePa": "16 ਨਵੇਂ ਸ਼ਾਨਦਾਰ ਥੀਮ, ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਤੇ ਪੂਰਾ ਬਾਰਹ ਮਾਹਾ",
+  "titleEn": "16 Rich Themes, In-App Hukamnama & Full Barah Maha",
   "notesPa": [
-    "ਹਰ ਸੰਗਰਾਂਦ 'ਤੇ ਉਸ ਦੇਸੀ ਮਹੀਨੇ ਦੀਆਂ ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫) ਦੀਆਂ ਪੰਕਤੀਆਂ — ਹੋਮ, ਤਾਰੀਖ਼ ਤੇ ਸ਼ੇਅਰ ਕਾਰਡ ਵਿੱਚ।",
-    "ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ ਨਵੀਂ ਸੁੰਦਰ ਐਂਟਰੀ ਸਕਰੀਨ — ਅੱਜ ਦੀ ਦੇਸੀ ਤਾਰੀਖ਼ ਅਤੇ ਦਿਹਾੜੇ ਨਾਲ।",
-    "ਤਿਉਹਾਰ ਤੇ ਗੁਰਪੁਰਬ: ਹੁਣ ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਮਹੀਨਾ, ਸਵਾਈਪ ਨਾਲ ਮਹੀਨਾ ਬਦਲੋ, ਸਭ ਤੋਂ ਉੱਪਰ ਅਗਲਾ ਦਿਹਾੜਾ।",
-    "ਨਵਾਂ ਗਲੌਸੀ ਤੇ ਸਾਫ਼ ਡਿਜ਼ਾਈਨ: ਨਵੇਂ 7 ਥੀਮ, ਸੁੰਦਰ ਅੱਖਰ, ਅਸਲ ਚੰਨ ਦੀ ਸ਼ਕਲ ਅਤੇ ਟੈਪ ਲਹਿਰ।"
+    "4 ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ 16 ਨਵੇਂ ਸ਼ਾਨਦਾਰ ਥੀਮ: ਸ਼ਾਹੀ (ਦਰਬਾਰ ਸਾਹਿਬ ਗੋਲਡ, ਖ਼ਾਲਸਾ ਕੇਸਰੀ), ਗਲੌਸੀ, Pure AMOLED (#000) ਤੇ ਦਿਨ ਦੇ ਲਾਈਟ ਥੀਮ।",
+    "ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦਾ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਹੁਣ ਸਿੱਧਾ ਐਪ ਦੇ ਅੰਦਰ — ਪੰਜਾਬੀ ਅਰਥ, English meaning, ਆਫ਼ਲਾਈਨ ਸੇਵ ਤੇ ਪੋਸਟਰ ਨਾਲ।",
+    "ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫, ਅੰਗ 133–136): ਚੇਤ ਤੋਂ ਫੱਗਣ ਸਾਰੀਆਂ 14 ਪਉੜੀਆਂ ਦਾ ਪੂਰਾ ਪਾਠ ਤੇ ਅਰਥ — 100% ਆਫ਼ਲਾਈਨ।",
+    "ਦੇਸੀ ਤਾਰੀਖ਼ ਅਨੁਸਾਰ ਹਰ ਸਾਲ ਰੀਮਾਈਂਡਰ (ਬਰਸੀਆਂ/ਜਨਮਦਿਨ), ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ, ਤੁਰੰਤ ਖੋਜ (Search) ਅਤੇ ਅੰਮ੍ਰਿਤ ਵੇਲਾ / ਸੂਰਜ ਸਮਾਂ।"
   ],
   "notesEn": [
-    "On every Sangrand, the lines of Barah Maha (Majh, Mahalla 5) for that Desi month — on Home, on the date and on share cards.",
-    "A new entry screen when the app opens, with today's Desi date and the day's occasion.",
-    "Festivals & Gurpurabs: one month at a time, swipe to change month, and the next occasion on top.",
-    "A new glossy, cleaner design: 7 new themes, refined type, real moon shape and soft tap ripple."
+    "16 handcrafted themes across 4 categories: Shahi & Heritage (Darbar Sahib Gold, Khalsa Kesari), Vibrant Glossy, Pure AMOLED (#000) and Daylight.",
+    "Today's Hukamnama Sahib from Sri Harmandir Sahib right inside the app — with Punjabi & English meanings, offline cache and WhatsApp poster.",
+    "Full Barah Maha (Raag Majh, Mahalla 5, Ang 133–136): all 14 Pauris from Chet to Phagan with meanings, 100% offline.",
+    "Yearly Desi-date reminders (Barsiyan/birthdays), Punjab Govt Gazetted Holidays, instant Search, and offline Amrit Vela / Sunrise / Sunset times."
   ]
 }
