@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pa" data-glow-theme="neon" data-glow="on" data-anim="on">
+<html lang="pa" data-glow-theme="darbar" data-theme-mode="dark" data-glow="on" data-anim="on">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://inderjitsd37-lgtm.github.io https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://inderjitsd37-lgtm.github.io https://api.github.com https://api.banidb.com https://api.gurbaninow.com; object-src 'none'; base-uri 'none'; form-action 'none';" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#111A31" id="meta-theme-color" />
-<meta name="min-native-build" content="15" />
+<meta name="min-native-build" content="19" />
 <meta name="description" content="Punjabi Calendar (Nanakshahi & Gregorian) — Glossy Glow UI with SGPC Sangrand, Puranmashi, Massya, Gurpurabs, Punjabi Festivals, Date Converter, Notes & Share Cards." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,8 +19,12 @@
   (function () {
     try {
       var h = document.documentElement, ls = window.localStorage;
-      var th = ls.getItem("punjabi_calendar_glow_theme_v1");
-      if (["neon", "gold", "aurora", "kesari", "rose", "sapphire", "crystal"].indexOf(th) >= 0) h.setAttribute("data-glow-theme", th);
+      var th = ls.getItem("punjabi_calendar_glow_theme_v1") || "darbar";
+      var allTh = ["darbar","kesari","gold","rose","neon","aurora","sapphire","sunset","amoled_gold","amoled_kesari","amoled_cyan","amoled_emerald","daylight","crystal","rose_day","mint_day"];
+      if (allTh.indexOf(th) < 0) th = "darbar";
+      h.setAttribute("data-glow-theme", th);
+      var mode = ["daylight","crystal","rose_day","mint_day"].indexOf(th) >= 0 ? "light" : (th.indexOf("amoled_") === 0 ? "amoled" : "dark");
+      h.setAttribute("data-theme-mode", mode);
       if (ls.getItem("punjabi_calendar_glow_fx_v1") === "off") h.setAttribute("data-glow", "off");
       if (ls.getItem("punjabi_calendar_anim_fx_v1") === "off") h.setAttribute("data-anim", "off");
       var lg = ls.getItem("punjabi_calendar_lang_v1");
@@ -29,184 +33,511 @@
   })();
 </script>
 <style>
-  /* === Themes (v1.6): calm surfaces, one accent colour each, no neon ===
-     Each theme sets the base tokens; the older names (--glass, --grad, --glow-…) are mapped onto them below,
-     so every older rule follows the theme too. Theme ids stay the same so saved choices keep working. */
+  /* === Themes (v1.7): 16 Rich Handcrafted Themes across 4 Categories (Shahi, Vibrant Glossy, Pure AMOLED, Daylight) === */
   :root,
-  [data-glow-theme="neon"] {
-    /* Amrit Vela: midnight blue & gold */
-    --bg-solid: #0B1020;
-    --bg-top: #111A31;
-    --surface: #121A2D;
-    --surface-2: #182137;
-    --surface-3: #212B44;
-    --line: rgba(214, 222, 255, 0.08);
-    --line-strong: rgba(214, 222, 255, 0.15);
-    --text: #F2EEE4;
-    --text-2: #C4C8D3;
-    --muted: #8D94A8;
-    --accent: #D8B46A;
-    --accent-ink: #1A1305;
-    --accent-soft: rgba(216, 180, 106, 0.13);
-    --accent-line: rgba(216, 180, 106, 0.45);
-    --accent-glow: rgba(216, 180, 106, 0.42);
-    --sunday: #E99A92;
-    --moon-lit: #F1E6C8;
-    --moon-dark: rgba(255, 255, 255, 0.08);
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.22);
-    --overlay: rgba(4, 6, 14, 0.66);
+  [data-glow-theme="darbar"] {
+    /* 1. Darbar Sahib Gold: Sarovar Royal Indigo & Liquid 24K Gold */
+    --bg-solid: #071226;
+    --bg-top: #122854;
+    --surface: #0F1D3A;
+    --surface-2: #16284C;
+    --surface-3: #1F3562;
+    --line: rgba(255, 224, 140, 0.14);
+    --line-strong: rgba(255, 224, 140, 0.28);
+    --text: #FFF9EC;
+    --text-2: #D6E0F5;
+    --muted: #93A5C9;
+    --accent: #F6B93B;
+    --accent-grad: linear-gradient(135deg, #FFE680 0%, #F59E0B 52%, #D97706 100%);
+    --accent-ink: #1C1102;
+    --accent-soft: rgba(246, 185, 59, 0.17);
+    --accent-line: rgba(255, 209, 102, 0.55);
+    --accent-glow: rgba(245, 158, 11, 0.55);
+    --sunday: #FF9B9B;
+    --moon-lit: #FFE9A8;
+    --moon-dark: rgba(255, 255, 255, 0.10);
+    --shadow-1: 0 2px 6px rgba(0, 0, 0, 0.36), 0 14px 34px rgba(3, 8, 22, 0.45);
+    --overlay: rgba(3, 7, 18, 0.72);
 
-    --sangrand: #E9A45E;
-    --gurpurab: #E592AD;
-    --festival: #66C6B4;
-    --puranmashi: #E9D38C;
-    --massya: #8F9AB0;
-    --note: #88AAEA;
-    --sangrand-bg: rgba(233, 164, 94, 0.11);
-    --gurpurab-bg: rgba(229, 146, 173, 0.11);
-    --festival-bg: rgba(102, 198, 180, 0.11);
-    --puranmashi-bg: rgba(233, 211, 140, 0.10);
-    --massya-bg: rgba(143, 154, 176, 0.12);
-    --note-bg: rgba(136, 170, 234, 0.12);
+    --sangrand: #FFA94D;
+    --gurpurab: #FF85B3;
+    --festival: #4FD1C5;
+    --puranmashi: #FFE066;
+    --massya: #94A3B8;
+    --note: #7CC4FA;
+    --sangrand-bg: rgba(255, 169, 77, 0.14);
+    --gurpurab-bg: rgba(255, 133, 179, 0.14);
+    --festival-bg: rgba(79, 209, 197, 0.14);
+    --puranmashi-bg: rgba(255, 224, 102, 0.13);
+    --massya-bg: rgba(148, 163, 184, 0.14);
+    --note-bg: rgba(124, 196, 250, 0.14);
+    --glass-fill: rgba(15, 29, 58, 0.68);
+    --glass-fill-2: rgba(22, 40, 76, 0.66);
+    --blob-1: rgba(251, 191, 36, 0.30);
+    --blob-2: rgba(37, 99, 235, 0.42);
+    --blob-3: rgba(217, 119, 6, 0.24);
+    --glass-edge: rgba(255, 224, 150, 0.22);
+    --glass-hi: rgba(255, 244, 210, 0.26);
+    --sheen: linear-gradient(180deg, rgba(255, 240, 200, 0.15), rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0) 75%);
     --radius: 20px;
     color-scheme: dark;
   }
 
-  [data-glow-theme="gold"] {
-    /* Shahi: deep maroon & gold */
-    --bg-solid: #150A0D;
-    --bg-top: #221015;
-    --surface: #211217;
-    --surface-2: #2A181E;
-    --surface-3: #352027;
-    --line: rgba(255, 226, 214, 0.08);
-    --line-strong: rgba(255, 226, 214, 0.15);
-    --text: #F7EEE4;
-    --text-2: #DAC7BC;
-    --muted: #A68F87;
-    --accent: #E3BA62;
-    --accent-ink: #241703;
-    --accent-soft: rgba(227, 186, 98, 0.14);
-    --accent-line: rgba(227, 186, 98, 0.45);
-    --accent-glow: rgba(227, 186, 98, 0.40);
-    --sunday: #F0A196;
-  }
-
-  [data-glow-theme="aurora"] {
-    /* Hariyali: forest green & jade */
-    --bg-solid: #08130F;
-    --bg-top: #0E2019;
-    --surface: #0F1C17;
-    --surface-2: #15261F;
-    --surface-3: #1C3128;
-    --line: rgba(214, 255, 236, 0.08);
-    --line-strong: rgba(214, 255, 236, 0.15);
-    --text: #EEF3EE;
-    --text-2: #C3D2C9;
-    --muted: #8BA197;
-    --accent: #8FD0AD;
-    --accent-ink: #06170F;
-    --accent-soft: rgba(143, 208, 173, 0.13);
-    --accent-line: rgba(143, 208, 173, 0.45);
-    --accent-glow: rgba(143, 208, 173, 0.38);
-    --sunday: #EBA29B;
-  }
-
   [data-glow-theme="kesari"] {
-    /* Kesari: warm charcoal & saffron */
-    --bg-solid: #120E0A;
-    --bg-top: #1D1610;
-    --surface: #1C1610;
-    --surface-2: #251D15;
-    --surface-3: #30261B;
-    --line: rgba(255, 236, 214, 0.08);
-    --line-strong: rgba(255, 236, 214, 0.15);
-    --text: #F7EFE4;
-    --text-2: #DACCBA;
-    --muted: #A69582;
-    --accent: #EE9B3D;
-    --accent-ink: #251102;
-    --accent-soft: rgba(238, 155, 61, 0.14);
-    --accent-line: rgba(238, 155, 61, 0.48);
-    --accent-glow: rgba(238, 155, 61, 0.40);
-    --sunday: #F2A292;
+    /* 2. Khalsa Kesari: Nishan Sahib Royal Navy & Blazing Saffron */
+    --bg-solid: #091022;
+    --bg-top: #182348;
+    --surface: #121A33;
+    --surface-2: #1A2444;
+    --surface-3: #243159;
+    --line: rgba(255, 176, 92, 0.14);
+    --line-strong: rgba(255, 176, 92, 0.28);
+    --text: #FFF7ED;
+    --text-2: #DCE2F2;
+    --muted: #98A3C2;
+    --accent: #FF851B;
+    --accent-grad: linear-gradient(135deg, #FFC978 0%, #FF7A00 52%, #E65100 100%);
+    --accent-ink: #1F0B00;
+    --accent-soft: rgba(255, 133, 27, 0.18);
+    --accent-line: rgba(255, 154, 60, 0.56);
+    --accent-glow: rgba(255, 122, 0, 0.56);
+    --sunday: #FFA08E;
+    --glass-fill: rgba(18, 26, 51, 0.68);
+    --glass-fill-2: rgba(26, 36, 68, 0.66);
+    --blob-1: rgba(255, 122, 0, 0.34);
+    --blob-2: rgba(49, 84, 209, 0.40);
+    --blob-3: rgba(234, 88, 12, 0.26);
+    --glass-edge: rgba(255, 186, 120, 0.22);
+    --glass-hi: rgba(255, 224, 190, 0.25);
+  }
+
+  [data-glow-theme="gold"] {
+    /* 3. Shahi Mahal: Velvet Crimson Maroon & Antique Kundan Gold */
+    --bg-solid: #18050C;
+    --bg-top: #3B0D1E;
+    --surface: #260A15;
+    --surface-2: #34101E;
+    --surface-3: #461729;
+    --line: rgba(255, 215, 140, 0.14);
+    --line-strong: rgba(255, 215, 140, 0.28);
+    --text: #FFF6EB;
+    --text-2: #ECCFD6;
+    --muted: #B9929D;
+    --accent: #F4C44E;
+    --accent-grad: linear-gradient(135deg, #FFF099 0%, #F59E0B 55%, #B45309 100%);
+    --accent-ink: #241200;
+    --accent-soft: rgba(244, 196, 78, 0.18);
+    --accent-line: rgba(244, 196, 78, 0.55);
+    --accent-glow: rgba(245, 158, 11, 0.52);
+    --sunday: #FF9E9E;
+    --glass-fill: rgba(38, 10, 21, 0.68);
+    --glass-fill-2: rgba(52, 16, 30, 0.66);
+    --blob-1: rgba(245, 180, 50, 0.28);
+    --blob-2: rgba(190, 24, 93, 0.42);
+    --blob-3: rgba(153, 27, 27, 0.34);
+    --glass-edge: rgba(255, 216, 155, 0.22);
+    --glass-hi: rgba(255, 236, 200, 0.25);
   }
 
   [data-glow-theme="rose"] {
-    /* Phulkari: plum & dusty rose */
-    --bg-solid: #140C14;
-    --bg-top: #201321;
-    --surface: #1E131D;
-    --surface-2: #281A27;
-    --surface-3: #332232;
-    --line: rgba(255, 222, 240, 0.08);
-    --line-strong: rgba(255, 222, 240, 0.15);
-    --text: #F6EDF2;
-    --text-2: #DAC7D2;
-    --muted: #A88F9E;
-    --accent: #E7A6BC;
-    --accent-ink: #26101A;
-    --accent-soft: rgba(231, 166, 188, 0.14);
-    --accent-line: rgba(231, 166, 188, 0.46);
-    --accent-glow: rgba(231, 166, 188, 0.38);
-    --sunday: #F2A69C;
+    /* 4. Phulkari Rani: Deep Plum-Wine & Vibrant Rani Pink Embroidery */
+    --bg-solid: #17071C;
+    --bg-top: #381042;
+    --surface: #250D2C;
+    --surface-2: #33143C;
+    --surface-3: #441C50;
+    --line: rgba(255, 168, 216, 0.15);
+    --line-strong: rgba(255, 168, 216, 0.28);
+    --text: #FFF5FA;
+    --text-2: #EBCBE0;
+    --muted: #B891AC;
+    --accent: #F472B6;
+    --accent-grad: linear-gradient(135deg, #FF9ED2 0%, #EC4899 50%, #BE185D 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(244, 114, 182, 0.18);
+    --accent-line: rgba(244, 114, 182, 0.56);
+    --accent-glow: rgba(236, 72, 153, 0.55);
+    --sunday: #FFA4AF;
+    --glass-fill: rgba(37, 13, 44, 0.68);
+    --glass-fill-2: rgba(51, 20, 60, 0.66);
+    --blob-1: rgba(244, 114, 182, 0.34);
+    --blob-2: rgba(147, 51, 234, 0.40);
+    --blob-3: rgba(245, 158, 11, 0.22);
+    --glass-edge: rgba(255, 184, 226, 0.23);
+    --glass-hi: rgba(255, 225, 242, 0.26);
+  }
+
+  [data-glow-theme="neon"] {
+    /* 5. Cyber Neon Night: Cosmic Violet & Electric Cyan-Purple */
+    --bg-solid: #0A061E;
+    --bg-top: #1E114A;
+    --surface: #140D31;
+    --surface-2: #1D1444;
+    --surface-3: #281D5A;
+    --line: rgba(167, 139, 250, 0.16);
+    --line-strong: rgba(103, 232, 249, 0.30);
+    --text: #F6F3FF;
+    --text-2: #D4CEFA;
+    --muted: #9890C7;
+    --accent: #A78BFA;
+    --accent-grad: linear-gradient(135deg, #C084FC 0%, #7C3AED 48%, #06B6D4 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(167, 139, 250, 0.19);
+    --accent-line: rgba(139, 92, 246, 0.58);
+    --accent-glow: rgba(124, 58, 237, 0.60);
+    --sunday: #FF94B2;
+    --glass-fill: rgba(20, 13, 49, 0.66);
+    --glass-fill-2: rgba(29, 20, 68, 0.64);
+    --blob-1: rgba(168, 85, 247, 0.38);
+    --blob-2: rgba(6, 182, 212, 0.36);
+    --blob-3: rgba(236, 72, 153, 0.26);
+    --glass-edge: rgba(165, 180, 252, 0.24);
+    --glass-hi: rgba(224, 231, 255, 0.28);
+  }
+
+  [data-glow-theme="aurora"] {
+    /* 6. Punjabi Bagh Emerald: Lush Deep Forest & Luminous Mint-Jade */
+    --bg-solid: #041712;
+    --bg-top: #0A362A;
+    --surface: #09241C;
+    --surface-2: #0F3127;
+    --surface-3: #164235;
+    --line: rgba(110, 231, 183, 0.14);
+    --line-strong: rgba(110, 231, 183, 0.28);
+    --text: #EEFFF8;
+    --text-2: #C2E9DA;
+    --muted: #84B5A3;
+    --accent: #34D399;
+    --accent-grad: linear-gradient(135deg, #6EE7B7 0%, #10B981 52%, #047857 100%);
+    --accent-ink: #022015;
+    --accent-soft: rgba(52, 211, 153, 0.18);
+    --accent-line: rgba(52, 211, 153, 0.54);
+    --accent-glow: rgba(16, 185, 129, 0.55);
+    --sunday: #FFA39E;
+    --glass-fill: rgba(9, 36, 28, 0.66);
+    --glass-fill-2: rgba(15, 49, 39, 0.64);
+    --blob-1: rgba(16, 185, 129, 0.36);
+    --blob-2: rgba(14, 165, 233, 0.32);
+    --blob-3: rgba(250, 204, 21, 0.20);
+    --glass-edge: rgba(110, 231, 183, 0.24);
+    --glass-hi: rgba(209, 250, 229, 0.26);
   }
 
   [data-glow-theme="sapphire"] {
-    /* Neelam: deep sea blue & sky */
-    --bg-solid: #07101C;
-    --bg-top: #0D1B30;
-    --surface: #0E1828;
-    --surface-2: #142135;
-    --surface-3: #1B2B43;
-    --line: rgba(214, 232, 255, 0.08);
-    --line-strong: rgba(214, 232, 255, 0.15);
-    --text: #EEF3FA;
-    --text-2: #C2CEDD;
-    --muted: #8898AE;
-    --accent: #8ABAF0;
-    --accent-ink: #061427;
-    --accent-soft: rgba(138, 186, 240, 0.14);
-    --accent-line: rgba(138, 186, 240, 0.46);
-    --accent-glow: rgba(138, 186, 240, 0.38);
-    --sunday: #EDA29C;
+    /* 7. Neelam Ocean: Deep Abyss Sapphire & Electric Sky Crystal */
+    --bg-solid: #041124;
+    --bg-top: #0B2E59;
+    --surface: #091E3A;
+    --surface-2: #10294D;
+    --surface-3: #173764;
+    --line: rgba(125, 211, 252, 0.15);
+    --line-strong: rgba(125, 211, 252, 0.28);
+    --text: #F0F8FF;
+    --text-2: #C5DDF8;
+    --muted: #85A6CC;
+    --accent: #38BDF8;
+    --accent-grad: linear-gradient(135deg, #7DD3FC 0%, #0284C7 50%, #1D4ED8 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(56, 189, 248, 0.18);
+    --accent-line: rgba(56, 189, 248, 0.55);
+    --accent-glow: rgba(14, 165, 233, 0.56);
+    --sunday: #FFA3A3;
+    --glass-fill: rgba(9, 30, 58, 0.66);
+    --glass-fill-2: rgba(16, 41, 77, 0.64);
+    --blob-1: rgba(56, 189, 248, 0.36);
+    --blob-2: rgba(37, 99, 235, 0.42);
+    --blob-3: rgba(45, 212, 191, 0.24);
+    --glass-edge: rgba(125, 211, 252, 0.24);
+    --glass-hi: rgba(224, 242, 254, 0.27);
+  }
+
+  [data-glow-theme="sunset"] {
+    /* 8. Sandhia Sunset: Twilight Plum-Dusk & Glowing Peach-Orange-Rose */
+    --bg-solid: #190814;
+    --bg-top: #3D1229;
+    --surface: #270D1F;
+    --surface-2: #36142B;
+    --surface-3: #481C3A;
+    --line: rgba(253, 186, 116, 0.15);
+    --line-strong: rgba(251, 113, 133, 0.28);
+    --text: #FFF6F2;
+    --text-2: #F0CED9;
+    --muted: #BA92A0;
+    --accent: #FB923C;
+    --accent-grad: linear-gradient(135deg, #FDE047 0%, #F97316 48%, #E11D48 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(251, 146, 60, 0.18);
+    --accent-line: rgba(251, 146, 60, 0.55);
+    --accent-glow: rgba(249, 115, 22, 0.56);
+    --sunday: #FDA4AF;
+    --glass-fill: rgba(39, 13, 31, 0.68);
+    --glass-fill-2: rgba(54, 20, 43, 0.66);
+    --blob-1: rgba(251, 146, 60, 0.34);
+    --blob-2: rgba(225, 29, 72, 0.38);
+    --blob-3: rgba(168, 85, 247, 0.26);
+    --glass-edge: rgba(253, 186, 116, 0.24);
+    --glass-hi: rgba(255, 237, 213, 0.26);
+  }
+
+  /* === Category 3: Pure AMOLED Pitch Black (#000000) === */
+  [data-glow-theme="amoled_gold"] {
+    /* 9. AMOLED 24K Gold */
+    --bg-solid: #000000;
+    --bg-top: #000000;
+    --surface: #0A0A0E;
+    --surface-2: #121218;
+    --surface-3: #1B1B24;
+    --line: rgba(250, 204, 21, 0.18);
+    --line-strong: rgba(250, 204, 21, 0.36);
+    --text: #FFFFFF;
+    --text-2: #D8D8E2;
+    --muted: #8E8E9E;
+    --accent: #FACC15;
+    --accent-grad: linear-gradient(135deg, #FEF08A 0%, #F59E0B 55%, #CA8A04 100%);
+    --accent-ink: #170F00;
+    --accent-soft: rgba(250, 204, 21, 0.16);
+    --accent-line: rgba(250, 204, 21, 0.60);
+    --accent-glow: rgba(250, 204, 21, 0.48);
+    --sunday: #FF8A8A;
+    --glass-fill: rgba(10, 10, 14, 0.92);
+    --glass-fill-2: rgba(18, 18, 24, 0.94);
+    --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+    --glass-edge: rgba(250, 204, 21, 0.28);
+    --glass-hi: rgba(254, 240, 138, 0.20);
+  }
+
+  [data-glow-theme="amoled_kesari"] {
+    /* 10. AMOLED Kesari Flame */
+    --bg-solid: #000000;
+    --bg-top: #000000;
+    --surface: #0B0908;
+    --surface-2: #15110E;
+    --surface-3: #211A15;
+    --line: rgba(255, 138, 36, 0.20);
+    --line-strong: rgba(255, 138, 36, 0.38);
+    --text: #FFFFFF;
+    --text-2: #E4D8CE;
+    --muted: #9C8E82;
+    --accent: #FF7A00;
+    --accent-grad: linear-gradient(135deg, #FDBA74 0%, #FF6B00 52%, #DC2626 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(255, 122, 0, 0.18);
+    --accent-line: rgba(255, 122, 0, 0.62);
+    --accent-glow: rgba(255, 107, 0, 0.52);
+    --sunday: #FF8E8E;
+    --glass-fill: rgba(11, 9, 8, 0.92);
+    --glass-fill-2: rgba(21, 17, 14, 0.94);
+    --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+    --glass-edge: rgba(255, 138, 36, 0.30);
+    --glass-hi: rgba(254, 215, 170, 0.20);
+  }
+
+  [data-glow-theme="amoled_cyan"] {
+    /* 11. AMOLED Electric Cyan */
+    --bg-solid: #000000;
+    --bg-top: #000000;
+    --surface: #070B10;
+    --surface-2: #0E151F;
+    --surface-3: #162130;
+    --line: rgba(34, 211, 238, 0.20);
+    --line-strong: rgba(34, 211, 238, 0.38);
+    --text: #FFFFFF;
+    --text-2: #CFE4F2;
+    --muted: #849EB3;
+    --accent: #22D3EE;
+    --accent-grad: linear-gradient(135deg, #A5F3FC 0%, #06B6D4 50%, #2563EB 100%);
+    --accent-ink: #02131C;
+    --accent-soft: rgba(34, 211, 238, 0.17);
+    --accent-line: rgba(34, 211, 238, 0.60);
+    --accent-glow: rgba(6, 182, 212, 0.52);
+    --sunday: #FF8FA3;
+    --glass-fill: rgba(7, 11, 16, 0.92);
+    --glass-fill-2: rgba(14, 21, 31, 0.94);
+    --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+    --glass-edge: rgba(34, 211, 238, 0.30);
+    --glass-hi: rgba(207, 250, 254, 0.22);
+  }
+
+  [data-glow-theme="amoled_emerald"] {
+    /* 12. AMOLED Jade Matrix */
+    --bg-solid: #000000;
+    --bg-top: #000000;
+    --surface: #070D0A;
+    --surface-2: #0D1813;
+    --surface-3: #15261E;
+    --line: rgba(52, 211, 153, 0.20);
+    --line-strong: rgba(52, 211, 153, 0.38);
+    --text: #FFFFFF;
+    --text-2: #CCE8DC;
+    --muted: #82A697;
+    --accent: #34D399;
+    --accent-grad: linear-gradient(135deg, #A7F3D0 0%, #10B981 52%, #059669 100%);
+    --accent-ink: #021C12;
+    --accent-soft: rgba(52, 211, 153, 0.17);
+    --accent-line: rgba(52, 211, 153, 0.60);
+    --accent-glow: rgba(16, 185, 129, 0.52);
+    --sunday: #FF9494;
+    --glass-fill: rgba(7, 13, 10, 0.92);
+    --glass-fill-2: rgba(13, 24, 19, 0.94);
+    --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+    --glass-edge: rgba(52, 211, 153, 0.30);
+    --glass-hi: rgba(209, 250, 229, 0.22);
+  }
+
+  /* === Category 4: Bright Daylight Themes === */
+  [data-glow-theme="daylight"] {
+    /* 13. Crisp Porcelain & Royal Cobalt Blue */
+    --bg-solid: #EAF1FF;
+    --bg-top: #F7FAFF;
+    --surface: #FFFFFF;
+    --surface-2: #F1F6FF;
+    --surface-3: #E2ECFF;
+    --line: rgba(30, 64, 175, 0.11);
+    --line-strong: rgba(37, 99, 235, 0.24);
+    --text: #0F172A;
+    --text-2: #334155;
+    --muted: #64748B;
+    --accent: #2563EB;
+    --accent-grad: linear-gradient(135deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --accent-line: rgba(37, 99, 235, 0.44);
+    --accent-glow: rgba(37, 99, 235, 0.32);
+    --sunday: #DC2626;
+    --moon-lit: #F59E0B;
+    --moon-dark: rgba(15, 23, 42, 0.11);
+    --shadow-1: 0 2px 6px rgba(15, 23, 42, 0.05), 0 12px 28px rgba(37, 99, 235, 0.10);
+    --overlay: rgba(15, 23, 42, 0.44);
+    --sangrand: #D97706; --gurpurab: #BE185D; --festival: #0D9488;
+    --puranmashi: #B45309; --massya: #475569; --note: #2563EB;
+    --sangrand-bg: rgba(217, 119, 6, 0.10); --gurpurab-bg: rgba(190, 24, 93, 0.09);
+    --festival-bg: rgba(13, 148, 136, 0.10); --puranmashi-bg: rgba(180, 83, 9, 0.10);
+    --massya-bg: rgba(71, 85, 105, 0.10); --note-bg: rgba(37, 99, 235, 0.10);
+    --glass-fill: rgba(255, 255, 255, 0.78);
+    --glass-fill-2: rgba(244, 248, 255, 0.82);
+    --blob-1: rgba(96, 165, 250, 0.34);
+    --blob-2: rgba(167, 139, 250, 0.26);
+    --blob-3: rgba(56, 189, 248, 0.24);
+    --glass-edge: rgba(255, 255, 255, 0.92);
+    --glass-hi: rgba(255, 255, 255, 0.98);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 50%);
+    color-scheme: light;
   }
 
   [data-glow-theme="crystal"] {
-    /* Savera: warm paper & ochre (light) */
-    --bg-solid: #F4F0E7;
-    --bg-top: #FBF8F2;
+    /* 14. Savera Kesari: Silk Ivory & Vibrant Saffron-Amber */
+    --bg-solid: #FCEFD8;
+    --bg-top: #FFFDF7;
     --surface: #FFFFFF;
-    --surface-2: #F6F2EA;
-    --surface-3: #ECE5D7;
-    --line: rgba(64, 48, 22, 0.10);
-    --line-strong: rgba(64, 48, 22, 0.18);
-    --text: #1F1B15;
-    --text-2: #4D463B;
-    --muted: #7A7164;
-    --accent: #8A5A12;
+    --surface-2: #FFF7E8;
+    --surface-3: #F9EAD0;
+    --line: rgba(180, 83, 9, 0.12);
+    --line-strong: rgba(217, 119, 6, 0.25);
+    --text: #1F160A;
+    --text-2: #4A3923;
+    --muted: #7C674B;
+    --accent: #D97706;
+    --accent-grad: linear-gradient(135deg, #F59E0B 0%, #EA580C 60%, #C2410C 100%);
     --accent-ink: #FFFFFF;
-    --accent-soft: rgba(138, 90, 18, 0.09);
-    --accent-line: rgba(138, 90, 18, 0.38);
-    --accent-glow: rgba(138, 90, 18, 0.28);
-    --sunday: #B2453B;
-    --moon-lit: #D8BE7E;
-    --moon-dark: rgba(64, 48, 22, 0.10);
-    --shadow-1: 0 1px 2px rgba(60, 40, 10, 0.06), 0 8px 24px rgba(60, 40, 10, 0.07);
-    --overlay: rgba(30, 24, 14, 0.42);
+    --accent-soft: rgba(217, 119, 6, 0.12);
+    --accent-line: rgba(217, 119, 6, 0.45);
+    --accent-glow: rgba(234, 88, 12, 0.32);
+    --sunday: #C81E1E;
+    --moon-lit: #D97706;
+    --moon-dark: rgba(64, 48, 22, 0.11);
+    --shadow-1: 0 2px 6px rgba(120, 60, 10, 0.06), 0 12px 28px rgba(180, 83, 9, 0.10);
+    --overlay: rgba(30, 20, 10, 0.44);
+    --sangrand: #C2410C; --gurpurab: #BE185D; --festival: #0F766E;
+    --puranmashi: #B45309; --massya: #57534E; --note: #1D4ED8;
+    --sangrand-bg: rgba(194, 65, 12, 0.10); --gurpurab-bg: rgba(190, 24, 93, 0.09);
+    --festival-bg: rgba(15, 118, 110, 0.10); --puranmashi-bg: rgba(180, 83, 9, 0.10);
+    --massya-bg: rgba(87, 83, 78, 0.10); --note-bg: rgba(29, 78, 216, 0.10);
+    --glass-fill: rgba(255, 255, 255, 0.80);
+    --glass-fill-2: rgba(255, 248, 235, 0.84);
+    --blob-1: rgba(251, 191, 36, 0.36);
+    --blob-2: rgba(251, 113, 133, 0.24);
+    --blob-3: rgba(249, 115, 22, 0.22);
+    --glass-edge: rgba(255, 255, 255, 0.92);
+    --glass-hi: rgba(255, 255, 255, 0.98);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 50%);
+    color-scheme: light;
+  }
 
-    --sangrand: #B5600F;
-    --gurpurab: #A3325A;
-    --festival: #1E7D6E;
-    --puranmashi: #9A7710;
-    --massya: #5B6577;
-    --note: #3B69C2;
-    --sangrand-bg: rgba(181, 96, 15, 0.09);
-    --gurpurab-bg: rgba(163, 50, 90, 0.08);
-    --festival-bg: rgba(30, 125, 110, 0.09);
-    --puranmashi-bg: rgba(154, 119, 16, 0.10);
-    --massya-bg: rgba(91, 101, 119, 0.10);
-    --note-bg: rgba(59, 105, 194, 0.09);
+  [data-glow-theme="rose_day"] {
+    /* 15. Gulabi Savera: Rose Blossom Blush & Phulkari Berry */
+    --bg-solid: #FFE8F0;
+    --bg-top: #FFF9FB;
+    --surface: #FFFFFF;
+    --surface-2: #FFF1F6;
+    --surface-3: #FFE0EC;
+    --line: rgba(190, 24, 93, 0.11);
+    --line-strong: rgba(219, 39, 119, 0.24);
+    --text: #240E18;
+    --text-2: #572B3F;
+    --muted: #8A5A70;
+    --accent: #DB2777;
+    --accent-grad: linear-gradient(135deg, #F472B6 0%, #DB2777 52%, #9D174D 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(219, 39, 119, 0.11);
+    --accent-line: rgba(219, 39, 119, 0.44);
+    --accent-glow: rgba(219, 39, 119, 0.32);
+    --sunday: #E11D48;
+    --moon-lit: #EAB308;
+    --moon-dark: rgba(87, 43, 63, 0.11);
+    --shadow-1: 0 2px 6px rgba(131, 24, 67, 0.05), 0 12px 28px rgba(219, 39, 119, 0.10);
+    --overlay: rgba(36, 14, 24, 0.44);
+    --sangrand: #C2410C; --gurpurab: #BE185D; --festival: #0F766E;
+    --puranmashi: #B45309; --massya: #64748B; --note: #2563EB;
+    --sangrand-bg: rgba(194, 65, 12, 0.10); --gurpurab-bg: rgba(190, 24, 93, 0.10);
+    --festival-bg: rgba(15, 118, 110, 0.10); --puranmashi-bg: rgba(180, 83, 9, 0.10);
+    --massya-bg: rgba(100, 116, 139, 0.10); --note-bg: rgba(37, 99, 235, 0.10);
+    --glass-fill: rgba(255, 255, 255, 0.80);
+    --glass-fill-2: rgba(255, 242, 247, 0.84);
+    --blob-1: rgba(244, 114, 182, 0.34);
+    --blob-2: rgba(192, 132, 252, 0.26);
+    --blob-3: rgba(251, 191, 36, 0.22);
+    --glass-edge: rgba(255, 255, 255, 0.92);
+    --glass-hi: rgba(255, 255, 255, 0.98);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 50%);
+    color-scheme: light;
+  }
+
+  [data-glow-theme="mint_day"] {
+    /* 16. Hariyaval Mint: Fresh Mint-Ivory & Lush Emerald */
+    --bg-solid: #E0F7EC;
+    --bg-top: #F7FEFA;
+    --surface: #FFFFFF;
+    --surface-2: #EEFBF4;
+    --surface-3: #D8F3E5;
+    --line: rgba(4, 120, 87, 0.11);
+    --line-strong: rgba(16, 185, 129, 0.25);
+    --text: #0B2118;
+    --text-2: #284D3E;
+    --muted: #5A8271;
+    --accent: #059669;
+    --accent-grad: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(5, 150, 105, 0.11);
+    --accent-line: rgba(5, 150, 105, 0.44);
+    --accent-glow: rgba(5, 150, 105, 0.30);
+    --sunday: #DC2626;
+    --moon-lit: #D97706;
+    --moon-dark: rgba(11, 33, 24, 0.11);
+    --shadow-1: 0 2px 6px rgba(6, 78, 59, 0.05), 0 12px 28px rgba(5, 150, 105, 0.10);
+    --overlay: rgba(11, 33, 24, 0.44);
+    --sangrand: #C2410C; --gurpurab: #BE185D; --festival: #047857;
+    --puranmashi: #B45309; --massya: #475569; --note: #2563EB;
+    --sangrand-bg: rgba(194, 65, 12, 0.10); --gurpurab-bg: rgba(190, 24, 93, 0.09);
+    --festival-bg: rgba(4, 120, 87, 0.10); --puranmashi-bg: rgba(180, 83, 9, 0.10);
+    --massya-bg: rgba(71, 85, 105, 0.10); --note-bg: rgba(37, 99, 235, 0.10);
+    --glass-fill: rgba(255, 255, 255, 0.80);
+    --glass-fill-2: rgba(238, 251, 244, 0.84);
+    --blob-1: rgba(52, 211, 153, 0.34);
+    --blob-2: rgba(56, 189, 248, 0.25);
+    --blob-3: rgba(250, 204, 21, 0.20);
+    --glass-edge: rgba(255, 255, 255, 0.92);
+    --glass-hi: rgba(255, 255, 255, 0.98);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 50%);
     color-scheme: light;
   }
 
@@ -222,7 +553,7 @@
     --drawer-bg: var(--surface);
     --drawer-border: var(--line);
     --drawer-glow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    --grad: var(--accent);
+    --grad: var(--accent-grad, var(--accent));
     --grad-text: var(--accent-ink);
     --glow-shadow: 0 6px 16px -6px var(--accent-glow);
     --glow-soft: none;
@@ -2246,47 +2577,14 @@
   .share-preview-box { background: var(--surface-2); border: 1px solid var(--line); }
   .toast, .live-banner { background: var(--surface-3); border: 1px solid var(--line-strong); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); font-weight: 600; }
 
-  /* Light theme (Savera): keep text on coloured days readable */
-  [data-glow-theme="crystal"] .day-cell.is-selected .d-main { color: var(--accent-ink); }
-  [data-glow-theme="crystal"] .mode-btn.active { background: var(--surface); box-shadow: 0 1px 2px rgba(60, 40, 10, 0.12); }
-  [data-glow-theme="crystal"] .lang-menu, [data-glow-theme="crystal"] .toast, [data-glow-theme="crystal"] .live-banner { background: var(--surface); }
-  [data-glow-theme="crystal"] .quote-strip .bm-box { background: var(--surface); }
+  /* Light themes: crisp readable contrast across all 4 daylight palettes */
+  [data-theme-mode="light"] .day-cell.is-selected .d-main,
+  [data-theme-mode="light"] .day-cell.is-selected .d-sub { color: var(--accent-ink); }
+  [data-theme-mode="light"] .mode-btn.active { background: var(--surface); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+  [data-theme-mode="light"] .lang-menu, [data-theme-mode="light"] .toast, [data-theme-mode="light"] .live-banner { background: var(--surface); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); }
+  [data-theme-mode="light"] .quote-strip .bm-box { background: var(--surface); }
 
   html[data-lang="ur"] :is(.bm-line, .bm-en, .bm-ref, .bm-eyebrow, .q-line) { unicode-bidi: plaintext; }
-
-  /* ===== v1.6: glossy glass finish on top of the calm themes (toggle: Themes → Glossy look) ===== */
-  :root, [data-glow-theme="neon"] {
-    --glass-fill: rgba(18, 26, 45, 0.62); --glass-fill-2: rgba(24, 33, 55, 0.62);
-    --blob-1: rgba(216, 180, 106, 0.16); --blob-2: rgba(64, 104, 214, 0.30); --blob-3: rgba(120, 90, 200, 0.14);
-    --glass-edge: rgba(255, 255, 255, 0.14); --glass-hi: rgba(255, 255, 255, 0.20);
-    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0) 70%);
-  }
-  [data-glow-theme="gold"] {
-    --glass-fill: rgba(33, 18, 23, 0.62); --glass-fill-2: rgba(42, 24, 30, 0.62);
-    --blob-1: rgba(227, 186, 98, 0.15); --blob-2: rgba(150, 28, 58, 0.38); --blob-3: rgba(190, 90, 40, 0.14);
-  }
-  [data-glow-theme="aurora"] {
-    --glass-fill: rgba(15, 28, 23, 0.62); --glass-fill-2: rgba(21, 38, 31, 0.62);
-    --blob-1: rgba(143, 208, 173, 0.15); --blob-2: rgba(26, 112, 124, 0.36); --blob-3: rgba(60, 120, 70, 0.18);
-  }
-  [data-glow-theme="kesari"] {
-    --glass-fill: rgba(28, 22, 16, 0.62); --glass-fill-2: rgba(37, 29, 21, 0.62);
-    --blob-1: rgba(238, 155, 61, 0.17); --blob-2: rgba(156, 58, 20, 0.34); --blob-3: rgba(40, 60, 140, 0.16);
-  }
-  [data-glow-theme="rose"] {
-    --glass-fill: rgba(30, 19, 29, 0.62); --glass-fill-2: rgba(40, 26, 39, 0.62);
-    --blob-1: rgba(231, 166, 188, 0.16); --blob-2: rgba(108, 48, 140, 0.36); --blob-3: rgba(170, 50, 90, 0.16);
-  }
-  [data-glow-theme="sapphire"] {
-    --glass-fill: rgba(14, 24, 40, 0.62); --glass-fill-2: rgba(20, 33, 53, 0.62);
-    --blob-1: rgba(138, 186, 240, 0.16); --blob-2: rgba(28, 78, 172, 0.38); --blob-3: rgba(20, 130, 150, 0.16);
-  }
-  [data-glow-theme="crystal"] {
-    --glass-fill: rgba(255, 255, 255, 0.60); --glass-fill-2: rgba(255, 255, 255, 0.55);
-    --blob-1: rgba(222, 176, 92, 0.26); --blob-2: rgba(140, 176, 232, 0.36); --blob-3: rgba(214, 150, 170, 0.20);
-    --glass-edge: rgba(255, 255, 255, 0.85); --glass-hi: rgba(255, 255, 255, 0.95);
-    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0) 45%);
-  }
 
   /* Soft colour light behind the glass, so the frosting has something to show */
   html[data-glow="on"], html[data-glow="on"] body {
@@ -2334,18 +2632,34 @@
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
     box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 6px rgba(0, 0, 0, 0.25);
   }
-  [data-glow="on"][data-glow-theme="crystal"] .mode-btn.active { background-color: #FFFFFF; }
+  [data-glow="on"][data-theme-mode="light"] .mode-btn.active { background-color: #FFFFFF; }
+  [data-glow="on"][data-theme-mode="light"] :is(.card, .hero, .qa-btn, .about-hero, .theme-pick-card, .toggle-card) {
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 28px -8px rgba(15, 23, 42, 0.12);
+  }
+  html[data-theme-mode="amoled"], html[data-theme-mode="amoled"] body {
+    background: #000000 !important;
+    background-image: none !important;
+  }
 
-  /* Glossy accent: buttons, selected day, switches */
+  /* Glossy jewel-gradient accent: buttons, selected day, active pills & switches */
+  :is(.btn-primary, .wn-ok-btn, .share-act-primary, #live-banner-apply, .install-banner-btn,
+    .detail-share-bar .btn-share-main, .day-cell.is-selected, .fm-pill.active) {
+    background: var(--accent-grad, var(--accent));
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+  .day-cell.is-selected .d-main, .day-cell.is-selected .d-sub { color: var(--accent-ink) !important; }
   [data-glow="on"] :is(.btn-primary, .wn-ok-btn, .share-act-primary, #live-banner-apply, .install-banner-btn,
     .detail-share-bar .btn-share-main, .day-cell.is-selected) {
-    background-color: var(--accent);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0.06) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 20px -8px var(--accent-glow);
+    background: var(--accent-grad, var(--accent));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px -6px var(--accent-glow);
+  }
+  [data-glow="on"] .hero {
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--glass-edge));
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 14px 36px -10px rgba(0, 0, 0, 0.42), 0 0 28px -14px var(--accent-glow);
   }
   [data-glow="on"] .glow-switch.on, [data-glow="on"] .ts-step.on {
-    background-color: var(--accent);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 60%);
+    background: var(--accent-grad, var(--accent));
   }
   [data-glow="on"] .qa-ico, [data-glow="on"] .ev-ico {
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
@@ -2587,6 +2901,242 @@
     .tap-layer { display: none; }
     :is(button, .day-cell, .qa-btn, .up-card, .event-pill.clickable, .event-row):active { transform: none !important; }
   }
+
+  /* ===== v1.7: Hukamnama Sahib, Full Barah Maha, Search, Govt Holidays, Recurring Desi Reminders & Sun Timings ===== */
+  :root {
+    --holiday: #E2B45A;
+    --holiday-bg: rgba(226, 180, 90, 0.12);
+  }
+  [data-theme-mode="light"] {
+    --holiday: #9A6708;
+    --holiday-bg: rgba(154, 103, 8, 0.11);
+  }
+  /* Visual 4-Category Theme Studio */
+  .theme-live-preview {
+    padding: 13px 14px; border-radius: 16px; margin-bottom: 12px;
+    background: linear-gradient(145deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--accent-line);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .tlp-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tlp-ik {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-grad, var(--accent)); color: var(--accent-ink);
+    font-weight: 800; font-size: calc(19px * var(--fs, 1)); flex-shrink: 0;
+    box-shadow: 0 6px 16px -6px var(--accent-glow);
+  }
+  .tlp-title { font-weight: 700; font-size: calc(14.5px * var(--fs, 1)); color: var(--text); }
+  .tlp-sub { font-size: calc(11.5px * var(--fs, 1)); color: var(--text-2); }
+  .theme-cat-head {
+    font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; color: var(--accent);
+    margin: 14px 2px 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .theme-cat-head:first-child { margin-top: 4px; }
+  .theme-grid-2 {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  }
+  @media (max-width: 335px) { .theme-grid-2 { grid-template-columns: 1fr; } }
+  .th-card {
+    border-radius: 16px; padding: 9px; cursor: pointer;
+    background: var(--surface-2); border: 1.5px solid var(--line-strong);
+    display: flex; flex-direction: column; gap: 8px; text-align: start; font: inherit; color: var(--text);
+  }
+  .th-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 10px 24px -10px var(--accent-glow);
+  }
+  .th-mock {
+    height: 66px; border-radius: 11px; padding: 8px 9px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .th-mock-top { display: flex; align-items: center; justify-content: space-between; }
+  .th-mock-ik {
+    font-size: 12px; font-weight: 800; padding: 1px 6px; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .th-mock-pill {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 7px;
+  }
+  .th-mock-bot { display: flex; align-items: center; justify-content: space-between; }
+  .th-mock-lines { display: flex; flex-direction: column; gap: 3px; width: 55%; }
+  .th-mock-ln1 { height: 5px; border-radius: 3px; width: 85%; opacity: 0.85; }
+  .th-mock-ln2 { height: 4px; border-radius: 3px; width: 58%; opacity: 0.45; }
+  .th-mock-dots { display: flex; gap: 3px; }
+  .th-mock-dots i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+  .th-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; padding: 0 2px; }
+  .th-name { font-size: calc(13px * var(--fs, 1)); font-weight: 700; color: var(--text); line-height: 1.25; }
+  .th-desc { font-size: calc(10.8px * var(--fs, 1)); color: var(--muted); margin-top: 2px; line-height: 1.25; }
+  .th-tick {
+    font-size: calc(11px * var(--fs, 1)); font-weight: 800; color: var(--accent-ink);
+    background: var(--accent-grad, var(--accent)); border-radius: 999px;
+    padding: 1px 6px; flex-shrink: 0;
+  }
+  .dot.holiday, .fest-dot.holiday { background: var(--holiday); }
+  .ev-ico.ev-holiday { color: var(--holiday); background: var(--holiday-bg); }
+  .event-pill.type-holiday { border-left: 3px solid var(--holiday); background: var(--holiday-bg); }
+  .fest-row.type-holiday .event-date-box { border-color: color-mix(in srgb, var(--holiday) 36%, var(--line)); }
+  .up-card.type-holiday { border-color: color-mix(in srgb, var(--holiday) 36%, var(--line)); }
+  .gov-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: calc(10px * var(--fs, 1)); font-weight: 700;
+    padding: 1px 7px; border-radius: 999px;
+    color: var(--holiday); background: var(--holiday-bg);
+    border: 1px solid color-mix(in srgb, var(--holiday) 32%, transparent);
+    vertical-align: middle; margin-inline-start: 5px;
+  }
+
+  .top-right-tools { display: flex; align-items: center; gap: 7px; }
+  .top-icon-btn {
+    width: 36px; height: 36px; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--surface-2);
+    color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .top-icon-btn:hover { border-color: var(--accent-line); color: var(--accent); }
+
+  /* Sunrise, Sunset & Amrit Vela Strip */
+  .today-sun-line {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line);
+    font-size: calc(11.5px * var(--fs, 1)); color: var(--text-2);
+  }
+  .today-sun-line span { display: inline-flex; align-items: center; gap: 4px; }
+  .today-sun-line b { color: var(--accent); font-weight: 600; }
+  .sun-strip {
+    margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .sun-strip-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; font-size: calc(11px * var(--fs, 1)); color: var(--muted);
+  }
+  .sun-city-sel {
+    background: var(--surface-3); color: var(--text); border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 2px 9px; font-size: calc(11px * var(--fs, 1));
+    font-family: inherit; cursor: pointer; max-width: 175px;
+  }
+  .sun-grid {
+    display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px;
+  }
+  @media (max-width: 350px) { .sun-grid { grid-template-columns: 1fr; } }
+  .sun-cell {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 11px; padding: 7px 9px; text-align: center;
+  }
+  .sun-lbl { font-size: calc(10.5px * var(--fs, 1)); color: var(--muted); margin-bottom: 2px; }
+  .sun-val { font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; color: var(--text); }
+  .sun-cell.av .sun-val { color: var(--accent); }
+
+  /* Search box in Festivals & Gurpurabs */
+  .fest-search-wrap {
+    position: relative; display: flex; align-items: center; margin-bottom: 10px;
+  }
+  .fest-search-ico {
+    position: absolute; inset-inline-start: 12px; color: var(--muted); pointer-events: none;
+    display: inline-flex; align-items: center;
+  }
+  .fest-search-inp {
+    width: 100%; padding: 9px 36px 9px 36px; border-radius: 13px;
+    border: 1px solid var(--line-strong); background: var(--surface-2);
+    color: var(--text); font-size: calc(13.5px * var(--fs, 1)); font-family: inherit;
+    outline: none;
+  }
+  .fest-search-inp:focus { border-color: var(--accent-line); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .fest-search-clr {
+    position: absolute; inset-inline-end: 8px; width: 24px; height: 24px;
+    border-radius: 50%; border: none; background: var(--surface-3); color: var(--text-2);
+    font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* Recurring Desi Date Reminders */
+  .note-recur-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
+  .recur-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: calc(10.5px * var(--fs, 1)); font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--accent-line); border-radius: 999px;
+    padding: 1px 8px; margin-inline-start: 5px;
+  }
+
+  /* Barah Maha Read More link on Sangrand box */
+  .bm-foot-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .bm-read-btn {
+    border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 3px 10px; font-size: calc(11.5px * var(--fs, 1));
+    font-weight: 600; font-family: inherit; cursor: pointer;
+  }
+
+  /* In-App Hukamnama Sahib & Full Barah Maha Gurbani Reader */
+  .gb-hero {
+    padding: 14px 15px; border-radius: 16px;
+    background: linear-gradient(145deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--accent-line); margin-bottom: 12px;
+  }
+  .gb-eyebrow {
+    font-size: calc(11px * var(--fs, 1)); font-weight: 700; letter-spacing: 0.05em;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .gb-title {
+    font-size: calc(19px * var(--fs, 1)); font-weight: 800; color: var(--text);
+    margin-top: 3px; line-height: 1.3;
+  }
+  .gb-sub {
+    font-size: calc(12.5px * var(--fs, 1)); color: var(--text-2); margin-top: 4px;
+  }
+  .gb-meta-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-top: 10px;
+  }
+  .gb-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gb-pill {
+    font-size: calc(11px * var(--fs, 1)); font-weight: 600; padding: 3px 9px;
+    border-radius: 999px; background: var(--surface-3); color: var(--text-2);
+    border: 1px solid var(--line-strong);
+  }
+  .gb-pill.gold { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+  .gb-toggles {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
+  .gb-verses {
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .gb-verse {
+    padding: 11px 13px; border-radius: 14px; background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .gb-verse.is-rahao {
+    border-color: var(--accent-line);
+    background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-2));
+  }
+  .gb-tuk {
+    font-size: calc(17px * var(--fs, 1)); font-weight: 700; color: var(--text);
+    line-height: 1.68; margin: 0; text-align: center;
+    font-family: "Noto Serif Gurmukhi", "Noto Sans Gurmukhi", Georgia, serif;
+  }
+  .gb-tuk.larivaar { word-break: break-all; letter-spacing: 0.01em; }
+  .gb-arth-pa {
+    margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line-strong);
+    font-size: calc(13px * var(--fs, 1)); color: var(--text-2); line-height: 1.55;
+  }
+  .gb-arth-en {
+    margin-top: 5px; font-size: calc(12.5px * var(--fs, 1)); color: var(--muted); line-height: 1.5;
+  }
+  .gb-actions {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  }
+  .gb-actions > button { flex: 1 1 140px; }
+  .gb-status-box {
+    padding: 22px 14px; text-align: center; color: var(--text-2);
+    font-size: calc(13.5px * var(--fs, 1));
+  }
+  @keyframes gb-spin { to { transform: rotate(360deg); } }
+  .gb-spinning svg { animation: gb-spin 0.85s linear infinite; }
+
 </style>
 </head>
 <body>
@@ -2625,6 +3175,14 @@
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"></path></svg>
       <span id="lbl-tab-fest">Festivals & Gurpurabs</span>
     </button>
+    <button class="drawer-item" id="tab-hukam">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>
+      <span id="lbl-tab-hukam">Hukamnama Sahib</span>
+    </button>
+    <button class="drawer-item" id="tab-bm">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5z"></path><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5z"></path></svg>
+      <span id="lbl-tab-bm">Barah Maha</span>
+    </button>
     <button class="drawer-item" id="tab-conv">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"></path></svg>
       <span id="lbl-tab-conv">Date Converter</span>
@@ -2640,10 +3198,6 @@
     <button class="drawer-item" id="tab-settings">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
       <span id="lbl-tab-settings">Settings</span>
-    </button>
-    <button class="drawer-item" id="drawer-hukam">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>
-      <span id="lbl-drawer-hukam">Hukamnama Sahib</span>
     </button>
     <button class="drawer-item" id="tab-about">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
@@ -2675,7 +3229,11 @@
         <div class="brand-sub" id="ui-app-sub">Nanakshahi · Gregorian</div>
       </div>
     </div>
-    <div class="lang-wrap">
+    <div class="top-right-tools">
+      <button class="top-icon-btn" id="btn-top-search" title="Search" aria-label="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <div class="lang-wrap">
       <button class="lang-toggle lang-trigger" id="btn-lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lbl-lang-cur" data-noconv>ਪੰਜਾਬੀ</span><span class="lang-caret" aria-hidden="true">▾</span>
       </button>
@@ -2684,6 +3242,7 @@
         <button class="lang-opt" role="menuitem" id="btn-lang-en" data-lang="en">English</button>
         <button class="lang-opt" role="menuitem" id="btn-lang-hi" data-lang="hi">हिन्दी</button>
         <button class="lang-opt" role="menuitem" id="btn-lang-ur" data-lang="ur" data-noconv>شاہمکھی</button>
+      </div>
       </div>
     </div>
   </header>
@@ -2701,6 +3260,7 @@
         <span class="moon-lbl" id="ui-today-moon-lbl"></span>
       </div>
     </div>
+    <div class="today-sun-line" id="ui-today-sun"></div>
     <div class="upnext">
       <div class="upnext-head">
         <span class="upnext-title" id="lbl-upnext">Coming days</span>
@@ -2806,6 +3366,11 @@
           <button class="mini-btn" id="fest-yr-next">›</button>
         </div>
       </div>
+      <div class="fest-search-wrap">
+        <span class="fest-search-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+        <input class="fest-search-inp" id="fest-search-inp" type="search" maxlength="80" placeholder="Search Gurpurabs, holidays, Sangrand, notes..." autocomplete="off" />
+        <button class="fest-search-clr" id="fest-search-clr" hidden aria-label="Clear">✕</button>
+      </div>
       <button class="fest-next" id="fest-next" hidden></button>
       <div class="chip-row fest-chips" id="fest-filter-chips"></div>
       <div class="fest-months" id="fest-month-strip"></div>
@@ -2825,11 +3390,12 @@
         <span id="lbl-my-notes">Notes & Reminders</span>
         <span id="ui-notes-count" style="font-size: calc(12px * var(--fs, 1));color:var(--accent);"></span>
       </h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <input class="input-field" id="quick-note-date" type="date" style="flex:0 0 auto;" />
         <input class="input-field" id="quick-note-text" type="text" maxlength="500" placeholder="Write a reminder or note..." style="flex:1;min-width:150px;" />
         <button class="btn-primary" id="quick-note-add">Save</button>
       </div>
+      <div class="note-recur-row" id="note-recur-chips"></div>
       <div class="event-list" id="ui-all-notes-list"></div>
     </div>
   </div>
@@ -2855,6 +3421,16 @@
   <!-- TAB 7: SETTINGS -->
   <div class="tab-pane" id="pane-settings">
     <div id="ui-settings-content"></div>
+  </div>
+
+  <!-- TAB 8: IN-APP HUKAMNAMA SAHIB -->
+  <div class="tab-pane" id="pane-hukam">
+    <div class="card" id="ui-hukam-content"></div>
+  </div>
+
+  <!-- TAB 9: FULL BARAH MAHA (MAJH MAHALLA 5) -->
+  <div class="tab-pane" id="pane-bm">
+    <div class="card" id="ui-bm-content"></div>
   </div>
 
   <!-- TAB 6: ABOUT APP -->
@@ -3053,13 +3629,13 @@
 
   // Solar-fixed SGPC / Punjabi events (by Desi month index & day); lunar Gurpurabs & festivals are computed astronomically below
   const FIXED_NS_EVENTS = [
-    [0, 1, "gurpurab", "⭐", "ਨਾਨਕਸ਼ਾਹੀ ਨਵਾਂ ਸਾਲ (1 ਚੇਤ)", "Nanakshahi New Year (1 Chet)", "ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ਦਾ ਪਹਿਲਾ ਦਿਨ", "First day of the Nanakshahi New Year", "nanakshahi_new_year"],
-    [1, 1, "gurpurab", "🌾", "ਵੈਸਾਖੀ · ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ", "Vaisakhi · Khalsa Sajna Divas", "1699 ਵਿੱਚ ਖ਼ਾਲਸਾ ਪੰਥ ਦੀ ਸਾਜਨਾ ਤੇ ਪੰਜਾਬ ਦਾ ਵਾਢੀ ਦਾ ਤਿਉਹਾਰ", "Creation of the Khalsa (1699) & Punjabi harvest festival", "vaisakhi"],
-    [1, 5, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "Parkash Sri Guru Angad Dev Ji", "ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 2nd Guru, Sri Guru Angad Dev Ji", "gp_angad"],
-    [9, 8, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ (ਚਮਕੌਰ ਸਾਹਿਬ)", "Shaheedi Vadde Sahibzade (Chamkaur Sahib)", "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦੀ ਸ਼ਹਾਦਤ (8 ਪੋਹ)", "Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)", "shaheedi_vadde_sahibzade"],
-    [9, 13, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ", "Shaheedi Chhote Sahibzade & Mata Gujri Ji", "ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ, ਬਾਬਾ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਸ਼ਹਾਦਤ (13 ਪੋਹ)", "Martyrdom of Baba Zorawar Singh Ji, Baba Fateh Singh Ji & Mata Gujri Ji (13 Poh)", "shaheedi_chhote_sahibzade"],
-    [10, 1, "gurpurab", "⭐", "ਮਾਘੀ (ਚਾਲੀ ਮੁਕਤੇ)", "Maghi (Chali Mukte)", "ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਵਿਖੇ ਚਾਲੀ ਮੁਕਤਿਆਂ ਦੀ ਸ਼ਹੀਦੀ ਯਾਦਗਾਰ (1 ਮਾਘ)", "Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)", "maghi"],
-    [10, 19, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ", "Parkash Sri Guru Har Rai Ji", "ਸੱਤਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 7th Guru, Sri Guru Har Rai Ji", "gp_harrai"]
+    [0, 1, "gurpurab", "⭐", "ਨਾਨਕਸ਼ਾਹੀ ਨਵਾਂ ਸਾਲ (1 ਚੇਤ)", "Nanakshahi New Year (1 Chet)", "ਨਾਨਕਸ਼ਾਹੀ ਸੰਮਤ ਦਾ ਪਹਿਲਾ ਦਿਨ", "First day of the Nanakshahi New Year", "nanakshahi_new_year", false],
+    [1, 1, "gurpurab", "🌾", "ਵੈਸਾਖੀ · ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ", "Vaisakhi · Khalsa Sajna Divas", "1699 ਵਿੱਚ ਖ਼ਾਲਸਾ ਪੰਥ ਦੀ ਸਾਜਨਾ ਤੇ ਪੰਜਾਬ ਦਾ ਵਾਢੀ ਦਾ ਤਿਉਹਾਰ", "Creation of the Khalsa (1699) & Punjabi harvest festival", "vaisakhi", true],
+    [1, 5, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "Parkash Sri Guru Angad Dev Ji", "ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 2nd Guru, Sri Guru Angad Dev Ji", "gp_angad", false],
+    [9, 8, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ (ਚਮਕੌਰ ਸਾਹਿਬ)", "Shaheedi Vadde Sahibzade (Chamkaur Sahib)", "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦੀ ਸ਼ਹਾਦਤ (8 ਪੋਹ)", "Martyrdom of Baba Ajit Singh Ji & Baba Jujhar Singh Ji (8 Poh)", "shaheedi_vadde_sahibzade", false],
+    [9, 13, "gurpurab", "⭐", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ", "Shaheedi Chhote Sahibzade & Mata Gujri Ji", "ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ, ਬਾਬਾ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ ਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਸ਼ਹਾਦਤ (13 ਪੋਹ)", "Martyrdom of Baba Zorawar Singh Ji, Baba Fateh Singh Ji & Mata Gujri Ji (13 Poh)", "shaheedi_chhote_sahibzade", true],
+    [10, 1, "gurpurab", "⭐", "ਮਾਘੀ (ਚਾਲੀ ਮੁਕਤੇ)", "Maghi (Chali Mukte)", "ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਵਿਖੇ ਚਾਲੀ ਮੁਕਤਿਆਂ ਦੀ ਸ਼ਹੀਦੀ ਯਾਦਗਾਰ (1 ਮਾਘ)", "Commemoration of the 40 Mukte at Sri Muktsar Sahib (1 Magh)", "maghi", false],
+    [10, 19, "gurpurab", "⭐", "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ", "Parkash Sri Guru Har Rai Ji", "ਸੱਤਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ", "Birth anniversary of the 7th Guru, Sri Guru Har Rai Ji", "gp_harrai", false]
   ];
 
   // === Storage ===
@@ -3074,8 +3650,17 @@
   }
 
   // Saved notes are read defensively: one damaged entry is skipped instead of breaking the app
+  function sanitizeNoteObj(n) {
+    const out = { id: Number.isFinite(Number(n.id)) ? Number(n.id) : Date.now() + Math.random(), text: n.text };
+    if (n.recur === "desi" && Number.isInteger(n.nsM) && n.nsM >= 0 && n.nsM < 12 && Number.isInteger(n.nsD) && n.nsD >= 1 && n.nsD <= 32) {
+      out.recur = "desi"; out.nsM = n.nsM; out.nsD = n.nsD;
+    } else if (n.recur === "greg" && Number.isInteger(n.gM) && n.gM >= 0 && n.gM < 12 && Number.isInteger(n.gD) && n.gD >= 1 && n.gD <= 31) {
+      out.recur = "greg"; out.gM = n.gM; out.gD = n.gD;
+    }
+    return out;
+  }
   function loadNotes() {
-    const raw = safeGet(STORAGE_KEY);
+    const raw = typeof window !== "undefined" ? safeGet(STORAGE_KEY) : null;
     if (!raw) return memoryNotes;
     let data;
     try { data = JSON.parse(raw); } catch { return memoryNotes; }
@@ -3085,7 +3670,7 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Array.isArray(list)) continue;
       const notes = list
         .filter(n => n && typeof n.text === "string" && n.text.trim())
-        .map(n => ({ id: Number.isFinite(Number(n.id)) ? Number(n.id) : Date.now() + Math.random(), text: n.text }));
+        .map(sanitizeNoteObj);
       if (notes.length) clean[key] = notes;
     }
     return clean;
@@ -3106,13 +3691,52 @@
     notesMap = JSON.parse(before);
     return false;
   }
-  function addNote(key, text) {
+  function addNote(key, text, recurMode = "none") {
     const clean = String(text || "").trim().slice(0, NOTE_MAX_CHARS);
-    if (!clean) return false;
+    if (!clean || !isValidDateKey(key)) return false;
     const before = JSON.stringify(notesMap);
     if (!notesMap[key]) notesMap[key] = [];
-    notesMap[key].push({ id: Date.now() + Math.random(), text: clean });
+    const entry = { id: Date.now() + Math.random(), text: clean };
+    if (recurMode === "desi") {
+      const { y, m, d } = parseDateKey(key);
+      const ns = gregorianToNanakshahi(y, m, d);
+      entry.recur = "desi"; entry.nsM = ns.nsMonthIdx; entry.nsD = ns.nsDay;
+    } else if (recurMode === "greg") {
+      const { m, d } = parseDateKey(key);
+      entry.recur = "greg"; entry.gM = m; entry.gD = d;
+    }
+    notesMap[key].push(entry);
     return commitNotes(before) ? true : NOTE_SAVE_FAILED;
+  }
+  function getNotesForDate(y, m, d) {
+    const key = dateKey(y, m, d);
+    const out = [];
+    const seen = new Set();
+    let ns = null;
+    for (const [oKey, list] of Object.entries(notesMap)) {
+      for (const n of list) {
+        let match = false;
+        if (!n.recur) {
+          match = (oKey === key);
+        } else if (n.recur === "desi") {
+          if (!ns) ns = gregorianToNanakshahi(y, m, d);
+          if (ns.nsMonthIdx === n.nsM) {
+            const maxD = nanakshahiMonthLength(ns.nsYear, ns.nsMonthIdx);
+            match = (ns.nsDay === Math.min(n.nsD, maxD));
+          }
+        } else if (n.recur === "greg") {
+          if (m === n.gM) {
+            const maxD = new Date(y, m + 1, 0).getDate();
+            match = (d === Math.min(n.gD, maxD));
+          }
+        }
+        if (match && !seen.has(n.id)) {
+          seen.add(n.id);
+          out.push(Object.assign({ originKey: oKey }, n));
+        }
+      }
+    }
+    return out;
   }
   function deleteNote(key, id) {
     if (!notesMap[key]) return true;
@@ -3340,6 +3964,7 @@
   const EV_ICON_PATHS = {
     sangrand: '<path d="M4 17.5h16M7.5 17.5a4.5 4.5 0 0 1 9 0M12 7.5V10M6.6 10.6l1.6 1.4M17.4 10.6l-1.6 1.4M9 20.5h6"/>',
     festival: '<path d="M12 4l1.9 5.1L19 11l-5.1 1.9L12 18l-1.9-5.1L5 11l5.1-1.9z"/>',
+    holiday: '<path d="M3 20h18M5 20V10m4 10V10m6 10V10m4 10V10M2 10l10-6 10 6"/>',
     note: '<path d="M6.5 16v-4.5a5.5 5.5 0 0 1 11 0V16l1.5 1.8H5zM10 20.5h4"/>'
   };
   function evIconHtml(type) {
@@ -3369,7 +3994,10 @@
         <p class="bm-line"${langAttr} dir="auto">${keepDanda(bm.l1)}</p>
         <p class="bm-line"${langAttr} dir="auto">${keepDanda(bm.l2)}</p>
         ${en ? `<div class="bm-en">${bm.en}</div>` : ""}
-        <div class="bm-ref">${en ? `Raag Majh, Mahalla 5 · Ang ${bm.ang}` : `ਮਾਂਝ ਮਹਲਾ ੫ · ਅੰਗ ${bm.ang}`}</div>
+        <div class="bm-foot-row">
+          <div class="bm-ref">${en ? `Raag Majh, Mahalla 5 · Ang ${bm.ang}` : `ਮਾਂਝ ਮਹਲਾ ੫ · ਅੰਗ ${bm.ang}`}</div>
+          <button class="bm-read-btn" data-open-bm="${bm.monthIdx}">${en ? "Full Verse & Meaning ›" : "ਪੂਰਾ ਪਾਠ ਤੇ ਅਰਥ ›"}</button>
+        </div>
       </div>`;
   }
   // Line for share cards / copied text: the month's Barah Maha on a Sangrand, else the daily quote
@@ -3447,42 +4075,50 @@
       if (r1 !== r2) { // Skip Adhik Maas (leap lunar month) automatically
         const mn = RASHI_MONTH[r1];
         if (mn === "Chet") {
-          addEv(findTithiDay(nm1JDE, 20, "sunrise"), { id: "gp_teghbahadur_parkash", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", en: "Parkash Sri Guru Tegh Bahadur Ji", paDesc: "ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਵਦੀ 5)", enDesc: "Birth anniversary of the 9th Guru, Sri Guru Tegh Bahadur Ji" });
+          addEv(findTithiDay(nm1JDE, 9, "noon"), { id: "ram_navami", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਰਾਮ ਨੌਮੀ", en: "Ram Navami", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਚੇਤ ਸੁਦੀ 9)", enDesc: "Punjab Government Gazetted Holiday (Chaitra Shukla Navami)" });
+          addEv(findTithiDay(nm1JDE, 13, "sunrise"), { id: "mahavir_jayanti", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਮਹਾਵੀਰ ਜੈਅੰਤੀ", en: "Mahavir Jayanti", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਚੇਤ ਸੁਦੀ 13)", enDesc: "Punjab Government Gazetted Holiday" });
+          addEv(findTithiDay(nm1JDE, 20, "sunrise"), { id: "gp_teghbahadur_parkash", type: "gurpurab", pbGov: true, icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", en: "Parkash Sri Guru Tegh Bahadur Ji", paDesc: "ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਵਦੀ 5)", enDesc: "Birth anniversary of the 9th Guru, Sri Guru Tegh Bahadur Ji" });
           addEv(findTithiDay(nm1JDE, 22, "sunrise"), { id: "gp_arjan_parkash", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Arjan Dev Ji", paDesc: "ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਵਦੀ 7)", enDesc: "Birth anniversary of the 5th Guru, Sri Guru Arjan Dev Ji" });
         } else if (mn === "Vaisakh") {
+          addEv(findTithiDay(nm1JDE, 3, "sunrise"), { id: "parshuram_jayanti", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਜਨਮ ਦਿਵਸ ਭਗਵਾਨ ਪਰਸ਼ੂਰਾਮ ਜੀ", en: "Bhagwan Parshuram Jayanti", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਵੈਸਾਖ ਸੁਦੀ 3 · ਅਕਸ਼ੈ ਤ੍ਰਿਤੀਆ)", enDesc: "Punjab Government Gazetted Holiday (Akshaya Tritiya)" });
           addEv(findTithiDay(nm1JDE, 14, "sunrise"), { id: "gp_amardas", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", en: "Parkash Sri Guru Amar Das Ji", paDesc: "ਤੀਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਵੈਸਾਖ ਸੁਦੀ 14)", enDesc: "Birth anniversary of the 3rd Guru, Sri Guru Amar Das Ji" });
         } else if (mn === "Jeth") {
-          addEv(findTithiDay(nm1JDE, 4, "sunrise"), { id: "gp_arjan_shaheedi", type: "gurpurab", icon: "⭐", pa: "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", en: "Shaheedi Sri Guru Arjan Dev Ji", paDesc: "ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ (ਜੇਠ ਸੁਦੀ 4)", enDesc: "Martyrdom day of the 5th Guru, Sri Guru Arjan Dev Ji" });
+          addEv(findTithiDay(nm1JDE, 4, "sunrise"), { id: "gp_arjan_shaheedi", type: "gurpurab", pbGov: true, icon: "⭐", pa: "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", en: "Shaheedi Sri Guru Arjan Dev Ji", paDesc: "ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ (ਜੇਠ ਸੁਦੀ 4)", enDesc: "Martyrdom day of the 5th Guru, Sri Guru Arjan Dev Ji" });
+          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "kabir_jayanti", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਭਗਤ ਕਬੀਰ ਜੈਅੰਤੀ", en: "Sant Kabir Jayanti", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਜੇਠ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Punjab Government Gazetted Holiday (Jeth Puranmashi)" });
           addEv(findTithiDay(nm1JDE, 21, "sunrise"), { id: "gp_hargobind", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ", en: "Parkash Sri Guru Hargobind Sahib Ji", paDesc: "ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਮੀਰੀ-ਪੀਰੀ ਦੇ ਮਾਲਕ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਹਾੜ੍ਹ ਵਦੀ 6)", enDesc: "Birth anniversary of the 6th Guru, Sri Guru Hargobind Sahib Ji" });
         } else if (mn === "Harh") {
           addEv(findTithiDay(nm1JDE, 23, "sunrise"), { id: "gp_harkrishan", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ", en: "Parkash Sri Guru Harkrishan Sahib Ji", paDesc: "ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਸਾਵਣ ਵਦੀ 8)", enDesc: "Birth anniversary of the 8th Guru, Sri Guru Harkrishan Sahib Ji" });
         } else if (mn === "Sawan") {
           addEv(findTithiDay(nm1JDE, 3, "sunrise"), { id: "teeyan", type: "festival", icon: "🌿", pa: "ਤੀਆਂ (ਹਰਿਆਲੀ ਤੀਜ)", en: "Teeyan (Hariyali Teej)", paDesc: "ਸਾਵਣ ਮਹੀਨੇ ਵਿੱਚ ਪੰਜਾਬਣਾਂ ਦਾ ਪੀਂਘਾਂ, ਗਿੱਧੇ ਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Punjabi monsoon festival of swings, Giddha, and family gatherings" });
           addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "rakhri", type: "festival", icon: "🧵", pa: "ਰੱਖੜੀ (ਰਕਸ਼ਾ ਬੰਧਨ)", en: "Rakhri (Raksha Bandhan)", paDesc: "ਭੈਣ-ਭਰਾ ਦੇ ਪਿਆਰ ਦਾ ਤਿਉਹਾਰ (ਸਾਵਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Festival celebrating the bond between sisters and brothers" });
-          addEv(findTithiDay(nm1JDE, 23, "midnight"), { id: "janmashtami", type: "festival", icon: "🦚", pa: "ਜਨਮ ਅਸ਼ਟਮੀ", en: "Janmashtami", paDesc: "ਭਗਵਾਨ ਸ੍ਰੀ ਕ੍ਰਿਸ਼ਨ ਜਨਮ ਅਸ਼ਟਮੀ (ਭਾਦੋਂ ਵਦੀ 8)", enDesc: "Celebration of Krishna Janmashtami" });
+          addEv(findTithiDay(nm1JDE, 23, "midnight"), { id: "janmashtami", type: "festival", pbGov: true, icon: "🦚", pa: "ਜਨਮ ਅਸ਼ਟਮੀ", en: "Janmashtami", paDesc: "ਭਗਵਾਨ ਸ੍ਰੀ ਕ੍ਰਿਸ਼ਨ ਜਨਮ ਅਸ਼ਟਮੀ (ਭਾਦੋਂ ਵਦੀ 8)", enDesc: "Celebration of Krishna Janmashtami" });
         } else if (mn === "Bhadon") {
           addEv(findTithiDay(nm1JDE, 1, "sunrise"), { id: "sggs_first_parkash", type: "gurpurab", icon: "⭐", pa: "ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", en: "First Parkash Sri Guru Granth Sahib Ji", paDesc: "ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਵਿਖੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਦਾ ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ (ਭਾਦੋਂ ਸੁਦੀ 1)", enDesc: "First installation of Adi Granth at Sri Harmandir Sahib (1604)" });
         } else if (mn === "Assu") {
-          addEv(findTithiDay(nm1JDE, 10, "afternoon"), { id: "dussehra", type: "festival", icon: "🏹", pa: "ਦੁਸਹਿਰਾ (ਵਿਜੈਦਸ਼ਮੀ)", en: "Dussehra (Vijayadashami)", paDesc: "ਬੁਰਾਈ ਉੱਤੇ ਚੰਗਿਆਈ ਦੀ ਜਿੱਤ ਦਾ ਤਿਉਹਾਰ (ਅੱਸੂ ਸੁਦੀ 10)", enDesc: "Festival celebrating the victory of good over evil" });
-          addEv(findTithiDay(nm1JDE, 17, "sunrise"), { id: "gp_ramdas", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", en: "Parkash Sri Guru Ram Das Ji", paDesc: "ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਤੇ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਦੇ ਬਾਨੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਕੱਤਕ ਵਦੀ 2)", enDesc: "Birth anniversary of the 4th Guru & founder of Amritsar" });
+          addEv(findTithiDay(nm1JDE, 10, "afternoon"), { id: "dussehra", type: "festival", pbGov: true, icon: "🏹", pa: "ਦੁਸਹਿਰਾ (ਵਿਜੈਦਸ਼ਮੀ)", en: "Dussehra (Vijayadashami)", paDesc: "ਬੁਰਾਈ ਉੱਤੇ ਚੰਗਿਆਈ ਦੀ ਜਿੱਤ ਦਾ ਤਿਉਹਾਰ (ਅੱਸੂ ਸੁਦੀ 10)", enDesc: "Festival celebrating the victory of good over evil" });
+          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "valmiki_jayanti", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਮਹਾਰਿਸ਼ੀ ਵਾਲਮੀਕਿ ਜੈਅੰਤੀ", en: "Maharishi Valmiki Jayanti", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਅੱਸੂ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Punjab Government Gazetted Holiday (Assu Puranmashi)" });
+          addEv(findTithiDay(nm1JDE, 17, "sunrise"), { id: "gp_ramdas", type: "gurpurab", pbGov: true, icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", en: "Parkash Sri Guru Ram Das Ji", paDesc: "ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਤੇ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਦੇ ਬਾਨੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਕੱਤਕ ਵਦੀ 2)", enDesc: "Birth anniversary of the 4th Guru & founder of Amritsar" });
           addEv(findTithiDay(nm1JDE, 19, "moonrise"), { id: "karwa_chauth", type: "festival", icon: "🌙", pa: "ਕਰਵਾ ਚੌਥ", en: "Karwa Chauth", paDesc: "ਪੰਜਾਬ ਅਤੇ ਉੱਤਰ ਭਾਰਤ ਵਿੱਚ ਮਨਾਇਆ ਜਾਣ ਵਾਲਾ ਪਰੰਪਰਾਗਤ ਵਰਤ (ਕੱਤਕ ਵਦੀ 4)", enDesc: "Traditional Punjabi & North Indian fasting festival" });
         } else if (mn === "Katak") {
-          addEv(findTithiDay(nm1JDE - 29.53, 30, "pradosh"), { id: "diwali", type: "gurpurab", icon: "🪔", pa: "ਬੰਦੀ ਛੋੜ ਦਿਵਸ · ਦੀਵਾਲੀ", en: "Bandi Chhor Divas · Diwali", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗਵਾਲੀਅਰ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਤੇ ਦੀਪਮਾਲਾ", enDesc: "Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Lights" });
+          const diwaliDay = findTithiDay(nm1JDE - 29.53, 30, "pradosh");
+          addEv(diwaliDay, { id: "diwali", type: "gurpurab", pbGov: true, icon: "🪔", pa: "ਬੰਦੀ ਛੋੜ ਦਿਵਸ · ਦੀਵਾਲੀ", en: "Bandi Chhor Divas · Diwali", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗਵਾਲੀਅਰ ਕਿਲ੍ਹੇ ਤੋਂ ਰਿਹਾਈ ਤੇ ਦੀਪਮਾਲਾ", enDesc: "Day of Liberation (Guru Hargobind Sahib Ji) & Festival of Lights" });
+          addEv(nextDayParts(diwaliDay), { id: "vishwakarma_day", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਵਿਸ਼ਵਕਰਮਾ ਦਿਵਸ", en: "Vishwakarma Day", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਦੀਵਾਲੀ ਤੋਂ ਅਗਲਾ ਦਿਨ)", enDesc: "Punjab Government Gazetted Holiday" });
           addEv(findTithiDay(nm1JDE, 2, "sunrise"), { id: "sggs_gurgaddi", type: "gurpurab", icon: "⭐", pa: "ਗੁਰਗੱਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", en: "Gurgaddi Divas Sri Guru Granth Sahib Ji", paDesc: "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਨੂੰ ਸਦੀਵੀ ਗੁਰਗੱਦੀ ਪ੍ਰਾਪਤ ਹੋਈ (ਕੱਤਕ ਸੁਦੀ 2)", enDesc: "Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji" });
-          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "gp_nanak", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Nanak Dev Ji (Gurpurab)", paDesc: "ਕੱਤਕ ਦੀ ਪੂਰਨਮਾਸ਼ੀ · ਪਹਿਲੇ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", enDesc: "Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji" });
+          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "gp_nanak", type: "gurpurab", pbGov: true, icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", en: "Parkash Sri Guru Nanak Dev Ji (Gurpurab)", paDesc: "ਕੱਤਕ ਦੀ ਪੂਰਨਮਾਸ਼ੀ · ਪਹਿਲੇ ਪਾਤਸ਼ਾਹ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ", enDesc: "Katak Puranmashi · Birth anniversary of Sri Guru Nanak Dev Ji" });
         } else if (mn === "Maghar") {
-          addEv(findTithiDay(nm1JDE, 5, "sunrise"), { id: "gp_teghbahadur_shaheedi", type: "gurpurab", icon: "⭐", pa: "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", en: "Shaheedi Sri Guru Tegh Bahadur Ji", paDesc: "ਹਿੰਦ ਦੀ ਚਾਦਰ ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ (ਮੱਘਰ ਸੁਦੀ 5)", enDesc: "Martyrdom day of the 9th Guru, Sri Guru Tegh Bahadur Ji" });
+          addEv(findTithiDay(nm1JDE, 5, "sunrise"), { id: "gp_teghbahadur_shaheedi", type: "gurpurab", pbGov: true, icon: "⭐", pa: "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ", en: "Shaheedi Sri Guru Tegh Bahadur Ji", paDesc: "ਹਿੰਦ ਦੀ ਚਾਦਰ ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਦਾ ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ (ਮੱਘਰ ਸੁਦੀ 5)", enDesc: "Martyrdom day of the 9th Guru, Sri Guru Tegh Bahadur Ji" });
         } else if (mn === "Poh") {
-          addEv(findTithiDay(nm1JDE, 7, "sunrise"), { id: "gp_gobindsingh", type: "gurpurab", icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ", en: "Parkash Sri Guru Gobind Singh Ji", paDesc: "ਦਸਮੇਸ਼ ਪਿਤਾ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਪੋਹ ਸੁਦੀ 7)", enDesc: "Birth anniversary of the 10th Guru, Sri Guru Gobind Singh Ji" });
+          addEv(findTithiDay(nm1JDE, 7, "sunrise"), { id: "gp_gobindsingh", type: "gurpurab", pbGov: true, icon: "⭐", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ", en: "Parkash Sri Guru Gobind Singh Ji", paDesc: "ਦਸਮੇਸ਼ ਪਿਤਾ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਪੋਹ ਸੁਦੀ 7)", enDesc: "Birth anniversary of the 10th Guru, Sri Guru Gobind Singh Ji" });
         } else if (mn === "Magh") {
           addEv(findTithiDay(nm1JDE, 5, "noon"), { id: "basant_panchami", type: "festival", icon: "🌼", pa: "ਬਸੰਤ ਪੰਚਮੀ", en: "Basant Panchami", paDesc: "ਬਸੰਤ ਰੁੱਤ ਦੀ ਆਮਦ, ਪੀਲੇ ਰੰਗ ਤੇ ਪਤੰਗਬਾਜ਼ੀ ਦਾ ਪੰਜਾਬੀ ਤਿਉਹਾਰ (ਮਾਘ ਸੁਦੀ 5)", enDesc: "Punjabi festival of spring, yellow attire, and kite flying" });
-          addEv(findTithiDay(nm1JDE, 29, "midnight"), { id: "maha_shivratri", type: "festival", icon: "🔱", pa: "ਮਹਾਂ ਸ਼ਿਵਰਾਤਰੀ", en: "Maha Shivratri", paDesc: "ਫੱਗਣ ਕ੍ਰਿਸ਼ਨ ਚਤੁਰਦਸ਼ੀ ਦਾ ਪਾਵਨ ਤਿਉਹਾਰ", enDesc: "Sacred festival of Maha Shivratri" });
+          addEv(findTithiDay(nm1JDE, 15, "sunrise"), { id: "ravidass_jayanti", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਗੁਰੂ ਰਵਿਦਾਸ ਮਹਾਰਾਜ ਜੀ", en: "Sri Guru Ravidass Maharaj Ji Jayanti", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਮਾਘ ਦੀ ਪੂਰਨਮਾਸ਼ੀ)", enDesc: "Punjab Government Gazetted Holiday (Magh Puranmashi)" });
+          addEv(findTithiDay(nm1JDE, 29, "midnight"), { id: "maha_shivratri", type: "festival", pbGov: true, icon: "🔱", pa: "ਮਹਾਂ ਸ਼ਿਵਰਾਤਰੀ", en: "Maha Shivratri", paDesc: "ਫੱਗਣ ਕ੍ਰਿਸ਼ਨ ਚਤੁਰਦਸ਼ੀ ਦਾ ਪਾਵਨ ਤਿਉਹਾਰ", enDesc: "Sacred festival of Maha Shivratri" });
         } else if (mn === "Phagan") {
           const holika = findTithiDay(nm1JDE, 15, "pradosh");
           const holiDay = nextDayParts(holika);
           addEv(holika, { id: "holika_dahan", type: "festival", icon: "🔥", pa: "ਹੋਲਿਕਾ ਦਹਨ", en: "Holika Dahan", paDesc: "ਫੱਗਣ ਦੀ ਪੂਰਨਮਾਸ਼ੀ ਦੀ ਸ਼ਾਮ ਹੋਲਿਕਾ ਦਹਨ", enDesc: "Bonfire evening on Phagan Puranmashi before Holi" });
-          addEv(holiDay, { id: "holi", type: "festival", icon: "🎨", pa: "ਹੋਲੀ", en: "Holi", paDesc: "ਰੰਗਾਂ ਅਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Festival of colours and joy" });
-          addEv(holiDay, { id: "hola_mohalla", type: "gurpurab", icon: "⚔️", pa: "ਹੋਲਾ ਮਹੱਲਾ", en: "Hola Mohalla", paDesc: "ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਦਾ ਖ਼ਾਲਸਾਈ ਜੋੜ ਮੇਲਾ ਤੇ ਬਹਾਦਰੀ ਦਾ ਤਿਉਹਾਰ (ਚੇਤ ਵਦੀ 1)", enDesc: "Sikh festival of martial spirit at Sri Anandpur Sahib" });
+          addEv(holiDay, { id: "holi", type: "festival", pbGov: true, icon: "🎨", pa: "ਹੋਲੀ", en: "Holi", paDesc: "ਰੰਗਾਂ ਅਤੇ ਖੁਸ਼ੀਆਂ ਦਾ ਤਿਉਹਾਰ", enDesc: "Festival of colours and joy" });
+          addEv(holiDay, { id: "hola_mohalla", type: "gurpurab", pbGov: true, icon: "⚔️", pa: "ਹੋਲਾ ਮਹੱਲਾ", en: "Hola Mohalla", paDesc: "ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਦਾ ਖ਼ਾਲਸਾਈ ਜੋੜ ਮੇਲਾ ਤੇ ਬਹਾਦਰੀ ਦਾ ਤਿਉਹਾਰ (ਚੇਤ ਵਦੀ 1)", enDesc: "Sikh festival of martial spirit at Sri Anandpur Sahib" });
         }
       }
     }
@@ -3551,16 +4187,75 @@
     }
     for (const fe of FIXED_NS_EVENTS) {
       if (fe[0] === ns.nsMonthIdx && fe[1] === ns.nsDay) {
-        events.push({ id: fe[8], type: fe[2], icon: fe[3], pa: fe[4], en: fe[5], paDesc: fe[6], enDesc: fe[7] });
+        events.push({ id: fe[8], type: fe[2], pbGov: Boolean(fe[9]), icon: fe[3], pa: fe[4], en: fe[5], paDesc: fe[6], enDesc: fe[7] });
       }
     }
+    const showGov = typeof window !== "undefined" && (window.__pbGovOn !== false);
     const lEvents = getLunarEventsForYear(y).get(dateKey(y, m, d));
-    if (lEvents) for (const le of lEvents) events.push(le.utcMs ? withLocalTime(le) : le);
+    if (lEvents) {
+      for (const le of lEvents) {
+        if (le.type === "holiday" && !showGov) continue;
+        events.push(le.utcMs ? withLocalTime(le) : le);
+      }
+    }
+    if (showGov) {
+      for (const ge of getPunjabCivilHolidays(y, m, d)) events.push(ge);
+    }
     return events;
   }
 
+  const FIXED_PB_GOV_GREG = [
+    [0, 26, "republic_day", "ਗਣਤੰਤਰ ਦਿਵਸ (26 ਜਨਵਰੀ)", "Republic Day (26 January)", "ਪੰਜਾਬ ਅਤੇ ਭਾਰਤ ਦੀ ਰਾਸ਼ਟਰੀ ਸਰਕਾਰੀ ਛੁੱਟੀ", "National & Punjab Government Gazetted Holiday"],
+    [2, 23, "shaheedi_bhagat_singh", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ. ਭਗਤ ਸਿੰਘ, ਰਾਜਗੁਰੂ ਤੇ ਸੁਖਦੇਵ ਜੀ", "Shaheedi Divas S. Bhagat Singh, Rajguru & Sukhdev", "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (23 ਮਾਰਚ 1931)", "Punjab Government Gazetted Holiday (23 March)"],
+    [3, 14, "ambedkar_jayanti", "ਜਨਮ ਦਿਵਸ ਡਾ. ਬੀ. ਆਰ. ਅੰਬੇਡਕਰ", "Dr. B.R. Ambedkar Jayanti", "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (14 ਅਪ੍ਰੈਲ)", "Punjab Government Gazetted Holiday (14 April)"],
+    [4, 1, "may_day", "ਮਈ ਦਿਵਸ (ਮਜ਼ਦੂਰ ਦਿਵਸ)", "May Day (Labour Day)", "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (1 ਮਈ)", "Punjab Government Gazetted Holiday (1 May)"],
+    [6, 31, "shaheedi_udham_singh", "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ਼ਹੀਦ ਊਧਮ ਸਿੰਘ ਜੀ", "Shaheedi Divas Shaheed Udham Singh Ji", "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (31 ਜੁਲਾਈ 1940)", "Punjab Government Gazetted Holiday (31 July)"],
+    [7, 15, "independence_day", "ਸੁਤੰਤਰਤਾ ਦਿਵਸ (15 ਅਗਸਤ)", "Independence Day (15 August)", "ਪੰਜਾਬ ਅਤੇ ਭਾਰਤ ਦੀ ਰਾਸ਼ਟਰੀ ਸਰਕਾਰੀ ਛੁੱਟੀ", "National & Punjab Government Gazetted Holiday"],
+    [9, 2, "gandhi_jayanti", "ਮਹਾਤਮਾ ਗਾਂਧੀ ਜੈਅੰਤੀ (2 ਅਕਤੂਬਰ)", "Mahatma Gandhi Jayanti (2 October)", "ਪੰਜਾਬ ਅਤੇ ਭਾਰਤ ਦੀ ਰਾਸ਼ਟਰੀ ਸਰਕਾਰੀ ਛੁੱਟੀ", "National & Punjab Government Gazetted Holiday"],
+    [11, 25, "christmas", "ਕ੍ਰਿਸਮਸ ਦਿਵਸ (25 ਦਸੰਬਰ)", "Christmas Day (25 December)", "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (25 ਦਸੰਬਰ)", "Punjab Government Gazetted Holiday (25 December)"]
+  ];
+  const EID_PB_GOV_BY_KEY = {
+    "2026-03-21": ["eid_ul_fitr", "ਈਦ-ਉਲ-ਫ਼ਿਤਰ", "Id-ul-Fitr"],
+    "2026-05-27": ["eid_ul_zuha", "ਈਦ-ਉਲ-ਜ਼ੁਹਾ (ਬਕਰੀਦ)", "Id-ul-Zuha (Bakrid)"],
+    "2027-03-10": ["eid_ul_fitr", "ਈਦ-ਉਲ-ਫ਼ਿਤਰ", "Id-ul-Fitr"],
+    "2027-05-17": ["eid_ul_zuha", "ਈਦ-ਉਲ-ਜ਼ੁਹਾ (ਬਕਰੀਦ)", "Id-ul-Zuha (Bakrid)"],
+    "2028-02-27": ["eid_ul_fitr", "ਈਦ-ਉਲ-ਫ਼ਿਤਰ", "Id-ul-Fitr"],
+    "2028-05-05": ["eid_ul_zuha", "ਈਦ-ਉਲ-ਜ਼ੁਹਾ (ਬਕਰੀਦ)", "Id-ul-Zuha (Bakrid)"]
+  };
+  function goodFridayForYear(y) {
+    // Meeus/Jones/Butcher Gregorian Easter algorithm -> Good Friday is 2 days before Easter Sunday
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const em = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+    const ed = ((h + l - 7 * m + 114) % 31) + 1;
+    const gf = new Date(Date.UTC(y, em, ed - 2));
+    return { m: gf.getUTCMonth(), d: gf.getUTCDate() };
+  }
+  function getPunjabCivilHolidays(y, m, d) {
+    const out = [];
+    for (const g of FIXED_PB_GOV_GREG) {
+      if (g[0] === m && g[1] === d) {
+        out.push({ id: g[2], type: "holiday", pbGov: true, icon: "🏛️", pa: g[3], en: g[4], paDesc: g[5], enDesc: g[6] });
+      }
+    }
+    const gf = goodFridayForYear(y);
+    if (gf.m === m && gf.d === d) {
+      out.push({ id: "good_friday", type: "holiday", pbGov: true, icon: "🏛️", pa: "ਗੁੱਡ ਫ਼ਰਾਈਡੇ", en: "Good Friday", paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ", enDesc: "Punjab Government Gazetted Holiday" });
+    }
+    const eid = EID_PB_GOV_BY_KEY[dateKey(y, m, d)];
+    if (eid) {
+      out.push({ id: eid[0], type: "holiday", pbGov: true, icon: "🏛️", pa: eid[1], en: eid[2], paDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀ (ਚੰਨ ਦਿਖਣ ਅਨੁਸਾਰ)", enDesc: "Punjab Government Gazetted Holiday (subject to moon sighting)" });
+    }
+    return out;
+  }
+
   // Coming special days for the home strip: every event (several on one day stay separate), Gurpurabs first within a day
-  const EVENT_ORDER = { gurpurab: 0, festival: 1, sangrand: 2, puranmashi: 3, massya: 4 };
+  const EVENT_ORDER = { gurpurab: 0, festival: 1, holiday: 2, sangrand: 3, puranmashi: 4, massya: 5 };
   function findUpcomingEvents(startY, startM, startD, maxItems = 8, maxDays = 60) {
     const out = [];
     for (let offset = 0; offset <= maxDays && out.length < maxItems; offset++) {
@@ -4281,69 +4976,149 @@
   const GLOW_FX_KEY = "punjabi_calendar_glow_fx_v1";
   const ANIM_FX_KEY = "punjabi_calendar_anim_fx_v1";
 
+  const THEME_CATEGORIES = [
+    { id: "all", pa: "ਸਭ (16)", en: "All (16)" },
+    { id: "shahi", pa: "👑 ਸ਼ਾਹੀ ਤੇ ਵਿਰਾਸਤੀ", en: "👑 Shahi & Heritage" },
+    { id: "glossy", pa: "✨ ਚਮਕਦਾਰ ਗਲੌਸੀ", en: "✨ Vibrant Glossy" },
+    { id: "amoled", pa: "🖤 Pure AMOLED", en: "🖤 Pure AMOLED" },
+    { id: "light", pa: "☀️ ਦਿਨ ਦੇ ਲਾਈਟ ਥੀਮ", en: "☀️ Bright Daylight" }
+  ];
+
   const GLOW_THEMES = [
+    // Category 1: Shahi & Heritage
     {
-      id: "neon",
-      name: "Amrit Vela",
-      paDesc: "ਗੂੜ੍ਹਾ ਨੀਲਾ ਅਤੇ ਸੁਨਹਿਰੀ",
-      enDesc: "Midnight blue & gold",
-      bgSolid: "#111A31",
-      orb: "radial-gradient(circle at 50% 50%, #D8B46A 0 30%, #0B1020 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "darbar", cat: "shahi", mode: "dark",
+      paName: "ਦਰਬਾਰ ਸਾਹਿਬ ਗੋਲਡ", name: "Darbar Sahib Gold",
+      paDesc: "ਸਰੋਵਰ ਨੀਲਾ ਤੇ 24K ਸੋਨਾ", enDesc: "Sarovar indigo & 24K gold",
+      bgSolid: "#122854",
+      mockBg: "radial-gradient(circle at 18% 15%, rgba(251,191,36,0.35), transparent 55%), linear-gradient(145deg, #122854, #071226)",
+      mockText: "#FFF9EC", mockPill: "linear-gradient(135deg,#FFE680,#F59E0B)", mockInk: "#1C1102"
     },
     {
-      id: "gold",
-      name: "Shahi",
-      paDesc: "ਸ਼ਾਹੀ ਮਰੂਨ ਅਤੇ ਸੋਨਾ",
-      enDesc: "Deep maroon & gold",
-      bgSolid: "#221015",
-      orb: "radial-gradient(circle at 50% 50%, #E3BA62 0 30%, #150A0D 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "kesari", cat: "shahi", mode: "dark",
+      paName: "ਖ਼ਾਲਸਾ ਕੇਸਰੀ", name: "Khalsa Kesari",
+      paDesc: "ਨਿਸ਼ਾਨ ਸਾਹਿਬ ਕੇਸਰੀ ਤੇ ਨੇਵੀ", enDesc: "Blazing saffron & royal navy",
+      bgSolid: "#182348",
+      mockBg: "radial-gradient(circle at 82% 20%, rgba(255,122,0,0.40), transparent 55%), linear-gradient(145deg, #182348, #091022)",
+      mockText: "#FFF7ED", mockPill: "linear-gradient(135deg,#FFC978,#FF7A00)", mockInk: "#1F0B00"
     },
     {
-      id: "aurora",
-      name: "Hariyali",
-      paDesc: "ਗੂੜ੍ਹਾ ਹਰਾ ਅਤੇ ਜੇਡ",
-      enDesc: "Forest green & jade",
-      bgSolid: "#0E2019",
-      orb: "radial-gradient(circle at 50% 50%, #8FD0AD 0 30%, #08130F 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "gold", cat: "shahi", mode: "dark",
+      paName: "ਸ਼ਾਹੀ ਮਹਿਲ ਮਰੂਨ", name: "Shahi Mahal Maroon",
+      paDesc: "ਮਖ਼ਮਲੀ ਮਰੂਨ ਤੇ ਕੁੰਦਨ ਸੋਨਾ", enDesc: "Velvet crimson & kundan gold",
+      bgSolid: "#3B0D1E",
+      mockBg: "radial-gradient(circle at 80% 22%, rgba(245,158,11,0.34), transparent 55%), linear-gradient(145deg, #3B0D1E, #18050C)",
+      mockText: "#FFF6EB", mockPill: "linear-gradient(135deg,#FFF099,#F59E0B)", mockInk: "#241200"
     },
     {
-      id: "kesari",
-      name: "Kesari",
-      paDesc: "ਨਿੱਘਾ ਕਾਲਾ ਅਤੇ ਕੇਸਰੀ",
-      enDesc: "Warm charcoal & saffron",
-      bgSolid: "#1D1610",
-      orb: "radial-gradient(circle at 50% 50%, #EE9B3D 0 30%, #120E0A 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "rose", cat: "shahi", mode: "dark",
+      paName: "ਫੁਲਕਾਰੀ ਰਾਣੀ", name: "Phulkari Rani",
+      paDesc: "ਗੂੜ੍ਹਾ ਵਾਈਨ ਤੇ ਰਾਣੀ ਗੁਲਾਬੀ", enDesc: "Plum wine & vibrant rani pink",
+      bgSolid: "#381042",
+      mockBg: "radial-gradient(circle at 80% 20%, rgba(244,114,182,0.40), transparent 55%), linear-gradient(145deg, #381042, #17071C)",
+      mockText: "#FFF5FA", mockPill: "linear-gradient(135deg,#FF9ED2,#EC4899)", mockInk: "#FFFFFF"
+    },
+
+    // Category 2: Vibrant Glossy & Modern
+    {
+      id: "neon", cat: "glossy", mode: "dark",
+      paName: "ਨੀਓਨ ਨਾਈਟ", name: "Cyber Neon Night",
+      paDesc: "ਬੈਂਗਣੀ-ਸਿਆਨ ਚਮਕਦਾਰ ਗਲਾਸ", enDesc: "Electric violet & cyan aurora",
+      bgSolid: "#1E114A",
+      mockBg: "radial-gradient(circle at 85% 25%, rgba(6,182,212,0.42), transparent 55%), linear-gradient(145deg, #241358, #0A061E)",
+      mockText: "#F6F3FF", mockPill: "linear-gradient(135deg,#C084FC,#7C3AED,#06B6D4)", mockInk: "#FFFFFF"
     },
     {
-      id: "rose",
-      name: "Phulkari",
-      paDesc: "ਜਾਮਣੀ ਅਤੇ ਗੁਲਾਬੀ",
-      enDesc: "Plum & dusty rose",
-      bgSolid: "#201321",
-      orb: "radial-gradient(circle at 50% 50%, #E7A6BC 0 30%, #140C14 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "aurora", cat: "glossy", mode: "dark",
+      paName: "ਪੰਜਾਬੀ ਬਾਗ਼ ਪੰਨਾ", name: "Emerald Aurora",
+      paDesc: "ਚਮਕਦਾਰ ਪੰਨਾ ਹਰਾ ਤੇ ਜੇਡ", enDesc: "Lush forest & glowing emerald",
+      bgSolid: "#0A362A",
+      mockBg: "radial-gradient(circle at 82% 22%, rgba(52,211,153,0.40), transparent 55%), linear-gradient(145deg, #0A362A, #041712)",
+      mockText: "#EEFFF8", mockPill: "linear-gradient(135deg,#6EE7B7,#10B981)", mockInk: "#022015"
     },
     {
-      id: "sapphire",
-      name: "Neelam",
-      paDesc: "ਡੂੰਘਾ ਸਮੁੰਦਰੀ ਨੀਲਾ",
-      enDesc: "Deep sea blue & sky",
-      bgSolid: "#0D1B30",
-      orb: "radial-gradient(circle at 50% 50%, #8ABAF0 0 30%, #07101C 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "sapphire", cat: "glossy", mode: "dark",
+      paName: "ਨੀਲਮ ਸਮੁੰਦਰ", name: "Royal Sapphire",
+      paDesc: "ਡੂੰਘਾ ਨੀਲਮ ਤੇ ਆਸਮਾਨੀ ਚਮਕ", enDesc: "Deep ocean & electric sky blue",
+      bgSolid: "#0B2E59",
+      mockBg: "radial-gradient(circle at 82% 22%, rgba(56,189,248,0.42), transparent 55%), linear-gradient(145deg, #0B2E59, #041124)",
+      mockText: "#F0F8FF", mockPill: "linear-gradient(135deg,#7DD3FC,#0284C7,#1D4ED8)", mockInk: "#FFFFFF"
     },
     {
-      id: "crystal",
-      name: "Savera",
-      paDesc: "ਸਾਫ਼ ਕਾਗ਼ਜ਼ੀ ਰੰਗ (ਦਿਨ ਲਈ)",
-      enDesc: "Warm paper & ochre, for daytime",
-      bgSolid: "#FBF8F2",
-      orb: "radial-gradient(circle at 50% 50%, #8A5A12 0 30%, #F4F0E7 31%)",
-      orbGlow: "0 0 0 1px rgba(127,127,127,.25)"
+      id: "sunset", cat: "glossy", mode: "dark",
+      paName: "ਸੰਧਿਆ ਲਾਲੀ", name: "Punjabi Sunset",
+      paDesc: "ਸ਼ਾਮ ਦੀ ਲਾਲੀ, ਸੰਤਰੀ ਤੇ ਗੁਲਾਬੀ", enDesc: "Warm twilight amber & coral rose",
+      bgSolid: "#3D1229",
+      mockBg: "radial-gradient(circle at 82% 22%, rgba(251,146,60,0.42), transparent 55%), linear-gradient(145deg, #3D1229, #190814)",
+      mockText: "#FFF6F2", mockPill: "linear-gradient(135deg,#FDE047,#F97316,#E11D48)", mockInk: "#FFFFFF"
+    },
+
+    // Category 3: Pure AMOLED Black (#000000)
+    {
+      id: "amoled_gold", cat: "amoled", mode: "amoled",
+      paName: "AMOLED 24K ਗੋਲਡ", name: "AMOLED 24K Gold",
+      paDesc: "ਪੂਰਾ ਕਾਲਾ (#000) ਤੇ ਖਰਾ ਸੋਨਾ", enDesc: "Pitch black OLED & pure gold",
+      bgSolid: "#000000",
+      mockBg: "linear-gradient(145deg, #09090C, #000000)",
+      mockText: "#FFFFFF", mockPill: "linear-gradient(135deg,#FEF08A,#F59E0B)", mockInk: "#170F00"
+    },
+    {
+      id: "amoled_kesari", cat: "amoled", mode: "amoled",
+      paName: "AMOLED ਕੇਸਰੀ", name: "AMOLED Kesari",
+      paDesc: "ਪੂਰਾ ਕਾਲਾ ਤੇ ਚਮਕਦਾ ਕੇਸਰੀ", enDesc: "Pitch black OLED & saffron flame",
+      bgSolid: "#000000",
+      mockBg: "linear-gradient(145deg, #0C0907, #000000)",
+      mockText: "#FFFFFF", mockPill: "linear-gradient(135deg,#FDBA74,#FF6B00)", mockInk: "#FFFFFF"
+    },
+    {
+      id: "amoled_cyan", cat: "amoled", mode: "amoled",
+      paName: "AMOLED ਨੀਓਨ ਸਿਆਨ", name: "AMOLED Ice Cyan",
+      paDesc: "ਪੂਰਾ ਕਾਲਾ ਤੇ ਬਰਫ਼ੀਲਾ ਨੀਲਾ", enDesc: "Pitch black OLED & electric cyan",
+      bgSolid: "#000000",
+      mockBg: "linear-gradient(145deg, #060B10, #000000)",
+      mockText: "#FFFFFF", mockPill: "linear-gradient(135deg,#A5F3FC,#06B6D4,#2563EB)", mockInk: "#02131C"
+    },
+    {
+      id: "amoled_emerald", cat: "amoled", mode: "amoled",
+      paName: "AMOLED ਪੰਨਾ ਹਰਾ", name: "AMOLED Jade",
+      paDesc: "ਪੂਰਾ ਕਾਲਾ ਤੇ ਚਮਕਦਾਰ ਹਰਾ", enDesc: "Pitch black OLED & emerald glow",
+      bgSolid: "#000000",
+      mockBg: "linear-gradient(145deg, #060C09, #000000)",
+      mockText: "#FFFFFF", mockPill: "linear-gradient(135deg,#A7F3D0,#10B981)", mockInk: "#021C12"
+    },
+
+    // Category 4: Bright Daylight
+    {
+      id: "daylight", cat: "light", mode: "light",
+      paName: "ਸਿੱਧਾ ਚਾਨਣ (ਨੀਲਾ)", name: "Crisp Porcelain",
+      paDesc: "ਸਫ਼ੈਦ ਗਲਾਸ ਤੇ ਸ਼ਾਹੀ ਨੀਲਾ", enDesc: "Pure white glass & royal blue",
+      bgSolid: "#EAF1FF",
+      mockBg: "radial-gradient(circle at 80% 20%, rgba(59,130,246,0.25), transparent 55%), linear-gradient(145deg, #FFFFFF, #DCE8FF)",
+      mockText: "#0F172A", mockPill: "linear-gradient(135deg,#3B82F6,#1D4ED8)", mockInk: "#FFFFFF"
+    },
+    {
+      id: "crystal", cat: "light", mode: "light",
+      paName: "ਸਵੇਰਾ ਕੇਸਰੀ", name: "Kesari Ivory",
+      paDesc: "ਕ੍ਰੀਮ ਕਾਗ਼ਜ਼ ਤੇ ਕੇਸਰੀ ਸੋਨਾ", enDesc: "Warm silk ivory & saffron gold",
+      bgSolid: "#FCEFD8",
+      mockBg: "radial-gradient(circle at 80% 20%, rgba(245,158,11,0.28), transparent 55%), linear-gradient(145deg, #FFFDF8, #F9E5C2)",
+      mockText: "#1F160A", mockPill: "linear-gradient(135deg,#F59E0B,#EA580C)", mockInk: "#FFFFFF"
+    },
+    {
+      id: "rose_day", cat: "light", mode: "light",
+      paName: "ਗੁਲਾਬੀ ਸਵੇਰ", name: "Gulabi Savera",
+      paDesc: "ਹਲਕਾ ਗੁਲਾਬੀ ਤੇ ਫੁਲਕਾਰੀ ਰੰਗ", enDesc: "Soft rose blush & berry pink",
+      bgSolid: "#FFE8F0",
+      mockBg: "radial-gradient(circle at 80% 20%, rgba(236,72,153,0.24), transparent 55%), linear-gradient(145deg, #FFFBFD, #FFD9E6)",
+      mockText: "#240E18", mockPill: "linear-gradient(135deg,#F472B6,#DB2777)", mockInk: "#FFFFFF"
+    },
+    {
+      id: "mint_day", cat: "light", mode: "light",
+      paName: "ਹਰਿਆਵਲ ਸਵੇਰ", name: "Fresh Mint Light",
+      paDesc: "ਤਾਜ਼ਾ ਪੁਦੀਨਾ ਸਫ਼ੈਦ ਤੇ ਹਰਾ", enDesc: "Fresh mint white & forest jade",
+      bgSolid: "#E0F7EC",
+      mockBg: "radial-gradient(circle at 80% 20%, rgba(16,185,129,0.25), transparent 55%), linear-gradient(145deg, #FAFFFC, #CCF2E0)",
+      mockText: "#0B2118", mockPill: "linear-gradient(135deg,#10B981,#047857)", mockInk: "#FFFFFF"
     }
   ];
 
@@ -4360,7 +5135,8 @@
   const savedGlowTheme = safeGet(GLOW_THEME_KEY);
   const state = {
     lang: LANG_LIST.includes(savedLang) ? savedLang : "pa",
-    glowTheme: GLOW_THEMES.some(x => x.id === savedGlowTheme) ? savedGlowTheme : "neon",
+    glowTheme: GLOW_THEMES.some(x => x.id === savedGlowTheme) ? savedGlowTheme : "darbar",
+    themeCat: "all",
     glowOn: safeGet(GLOW_FX_KEY) !== "off",
     animOn: safeGet(ANIM_FX_KEY) !== "off",
     tab: "cal",
@@ -4382,12 +5158,13 @@
   const t = (pa, en) => (state.lang === "en" ? en : pa);
 
   function applyTheme() {
-    document.documentElement.setAttribute("data-glow-theme", state.glowTheme);
+    const th = GLOW_THEMES.find(x => x.id === state.glowTheme) || GLOW_THEMES[0];
+    document.documentElement.setAttribute("data-glow-theme", th.id);
+    document.documentElement.setAttribute("data-theme-mode", th.mode || "dark");
     document.documentElement.setAttribute("data-glow", state.glowOn ? "on" : "off");
     document.documentElement.setAttribute("data-anim", state.animOn ? "on" : "off");
     document.documentElement.lang = LANG_HTML[state.lang] || "pa";
     document.documentElement.setAttribute("data-lang", state.lang);
-    const th = GLOW_THEMES.find(x => x.id === state.glowTheme) || GLOW_THEMES[0];
     $("meta-theme-color").setAttribute("content", th.bgSolid);
     try {
       if (window.AndroidApp && typeof window.AndroidApp.setStatusBarColor === "function") {
@@ -4444,9 +5221,12 @@
     $("lbl-tab-themes").textContent = t("ਥੀਮ", "Themes");
     $("lbl-tab-about").textContent = t("ਐਪ ਬਾਰੇ ਤੇ ਅੱਪਡੇਟ", "About & Updates");
     $("lbl-tab-settings").textContent = t("ਸੈਟਿੰਗਾਂ (ਭਾਸ਼ਾ, ਰੀਮਾਈਂਡਰ, ਬੈਕਅੱਪ)", "Settings (Language, Reminders, Backup)");
-    $("lbl-drawer-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ (SGPC)", "Today's Hukamnama (SGPC)");
+    $("lbl-tab-hukam").textContent = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib");
+    $("lbl-tab-bm").textContent = t("ਬਾਰਹ ਮਾਹਾ (ਪੂਰਾ ਪਾਠ ਤੇ ਅਰਥ)", "Barah Maha (Full Path & Meaning)");
     $("lbl-hukam").textContent = t("ਹੁਕਮਨਾਮਾ", "Hukamnama");
-    $("btn-hukamnama").title = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ (SGPC)", "Today's Hukamnama Sahib (SGPC)");
+    $("btn-hukamnama").title = t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਪੜ੍ਹੋ", "Read Today's Hukamnama Sahib");
+    $("btn-top-search").title = t("ਤਿਉਹਾਰ, ਛੁੱਟੀਆਂ ਤੇ ਨੋਟਸ ਲੱਭੋ", "Search festivals, holidays & notes");
+    $("btn-top-search").setAttribute("aria-label", t("ਲੱਭੋ", "Search"));
     $("btn-lang").setAttribute("aria-label", t("ਭਾਸ਼ਾ ਚੁਣੋ", "Choose language"));
     $("btn-mode-greg").textContent = t("ਅੰਗਰੇਜ਼ੀ ਮਹੀਨਾ", "Gregorian Month");
     $("btn-mode-desi").textContent = t("ਦੇਸੀ ਮਹੀਨਾ", "Desi Month");
@@ -4462,7 +5242,7 @@
     $("btn-mode-desi").classList.toggle("active", state.mode === "desi");
 
     document.querySelector(".app").dataset.tab = state.tab;
-    ["cal", "conv", "fest", "notes", "themes", "settings", "about"].forEach(k => {
+    ["cal", "conv", "fest", "hukam", "bm", "notes", "themes", "settings", "about"].forEach(k => {
       $(`tab-${k}`).classList.toggle("active", state.tab === k);
       $(`pane-${k}`).classList.toggle("active", state.tab === k);
     });
@@ -4483,6 +5263,8 @@
     $("drawer-today-sub").textContent = (state.lang !== "en")
       ? `${todayNS.nsDay} ${dm.pa} · ${todayWd.pa}`
       : `${todayNS.nsDay} ${dm.en} · ${todayWd.en}`;
+    const sunT = getSunTimingsForDate(todayY, todayM, todayD);
+    $("ui-today-sun").innerHTML = `<span>🌅 ${t("ਅੰਮ੍ਰਿਤ ਵੇਲਾ", "Amrit Vela")}: <b>${sunT.amritStart}</b></span><span>☀️ ${t("ਸੂਰਜ ਚੜ੍ਹਨਾ", "Sunrise")}: <b>${sunT.sunrise}</b></span><span>🌇 ${t("ਡੁੱਬਣਾ", "Sunset")}: <b>${sunT.sunset}</b></span>`;
 
     // Coming days: side-scrolling cards inside the today card
     renderUpcomingStrip();
@@ -4492,6 +5274,8 @@
     $("ui-quote").classList.toggle("is-bm", Boolean(bmToday));
     if (bmToday) {
       $("ui-quote").innerHTML = barahMahaHtml(bmToday);
+      const bmBtn = $("ui-quote").querySelector("[data-open-bm]");
+      if (bmBtn) bmBtn.addEventListener("click", () => openBarahMahaMonth(Number(bmBtn.dataset.openBm)));
     } else {
       const q = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
       $("ui-quote").innerHTML = (state.lang !== "en")
@@ -4534,6 +5318,7 @@
       { cls: "sangrand", label: t("ਸੰਗਰਾਂਦ", "Sangrand") },
       { cls: "gurpurab", label: t("ਗੁਰਪੁਰਬ", "Gurpurab") },
       { cls: "festival", label: t("ਤਿਉਹਾਰ", "Festival") },
+      ...(pbGovHolidaysOn ? [{ cls: "holiday", label: t("ਸਰਕਾਰੀ ਛੁੱਟੀ", "Govt Holiday") }] : []),
       { cls: "puranmashi", label: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon") },
       { cls: "massya", label: t("ਮੱਸਿਆ", "New Moon") },
       { cls: "note", label: t("ਨੋਟ", "Note") }
@@ -4629,15 +5414,15 @@
     for (let i = 0; i < first.wd; i++) cellsHtml.push(`<div class="day-cell empty"></div>`);
 
     for (const item of days) {
-      const key = dateKey(item.y, item.m, item.d);
       const events = getEventsForDate(item.y, item.m, item.d);
-      const dayNotes = notesMap[key] || [];
+      const dayNotes = getNotesForDate(item.y, item.m, item.d);
 
       const isToday = item.y === todayY && item.m === todayM && item.d === todayD;
       const isSelected = item.y === state.selectedY && item.m === state.selectedM && item.d === state.selectedD;
       const hasSangrand = events.some(e => e.type === "sangrand");
       const hasGurpurab = events.some(e => e.type === "gurpurab");
       const hasFestival = events.some(e => e.type === "festival");
+      const hasHoliday = events.some(e => e.type === "holiday");
       const hasPuranmashi = events.some(e => e.type === "puranmashi");
       const hasMassya = events.some(e => e.type === "massya");
 
@@ -4667,6 +5452,7 @@
       if (hasSangrand) markers.push(`<span class="dot sangrand"></span>`);
       if (hasGurpurab) markers.push(`<span class="dot gurpurab"></span>`);
       if (hasFestival) markers.push(`<span class="dot festival"></span>`);
+      if (hasHoliday) markers.push(`<span class="dot holiday"></span>`);
       if (hasPuranmashi) markers.push(`<span class="dot puranmashi"></span>`);
       if (hasMassya) markers.push(`<span class="dot massya"></span>`);
       if (dayNotes.length) markers.push(`<span class="dot note"></span>`);
@@ -4709,7 +5495,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const dayNotes = notesMap[key] || [];
+    const dayNotes = getNotesForDate(y, m, d);
     const bmSel = barahMahaFor(y, m, d);
 
     const desiTitle = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa} ${ns.nsYear}` : `${ns.nsDay} ${dm.en} ${ns.nsYear}`;
@@ -4720,7 +5506,7 @@
           <div class="event-pill clickable type-${ev.type}" data-ev-idx="${idx}" role="button" tabindex="0">
             <div class="event-icon">${evIconHtml(ev.type)}</div>
             <div class="event-pill-main">
-              <div class="event-title">${(state.lang !== "en") ? ev.pa : ev.en}</div>
+              <div class="event-title">${(state.lang !== "en") ? ev.pa : ev.en}${(pbGovHolidaysOn && ev.pbGov) ? `<span class="gov-badge">${t("ਸਰਕਾਰੀ ਛੁੱਟੀ", "Govt Holiday")}</span>` : ""}</div>
               <div class="event-desc">${(state.lang !== "en") ? ev.paDesc : ev.enDesc}</div>
             </div>
             <span class="event-pill-hint">${eventHistory(ev) ? t("ਇਤਿਹਾਸ", "History") : t("ਤਾਰੀਖ਼ਾਂ", "Dates")} ›</span>
@@ -4738,10 +5524,10 @@
           <div class="event-pill type-note">
             <div class="event-icon">${evIconHtml("note")}</div>
             <div class="event-pill-main">
-              <div class="event-title" data-noconv>${escapeHtml(n.text)}</div>
-              <div class="event-desc">${t("ਮੇਰਾ ਰੀਮਾਈਂਡਰ / ਨੋਟ", "My Reminder / Note")}</div>
+              <div class="event-title"><span data-noconv>${escapeHtml(n.text)}</span>${noteRecurBadgeHtml(n)}</div>
+              <div class="event-desc">${noteRecurDesc(n)}</div>
             </div>
-            <button class="note-del" data-del-key="${escapeHtml(String(key))}" data-del-id="${escapeHtml(String(n.id))}">${t("ਹਟਾਓ", "Delete")}</button>
+            <button class="note-del" data-del-key="${escapeHtml(String(n.originKey || key))}" data-del-id="${escapeHtml(String(n.id))}">${t("ਹਟਾਓ", "Delete")}</button>
           </div>
         `).join("")}</div>`
       : "";
@@ -4757,6 +5543,7 @@
           <span class="pill-moon">${moonSvg(moon.frac, 14)}${(state.lang !== "en") ? moon.pa : moon.en}</span>
         </div>
       </div>
+      ${sunStripHtml(y, m, d)}
       ${eventsHtml}
       ${bmSel ? barahMahaHtml(bmSel) : ""}
       ${remindersHtml}
@@ -4767,6 +5554,10 @@
       </div>
     `;
 
+    const citySel = $("ui-detail-card").querySelector("#sun-city-sel");
+    if (citySel) citySel.addEventListener("change", () => { setSunCity(citySel.value); renderHeader(); renderDetail(); });
+    const bmOpenBtn = $("ui-detail-card").querySelector("[data-open-bm]");
+    if (bmOpenBtn) bmOpenBtn.addEventListener("click", () => openBarahMahaMonth(Number(bmOpenBtn.dataset.openBm)));
     $("detail-share-card-btn").addEventListener("click", () => openShareModal(y, m, d));
     $("detail-copy-txt-btn").addEventListener("click", () => {
       copyText(buildShareText(y, m, d), t("ਤਾਰੀਖ਼ ਵੇਰਵਾ ਕਾਪੀ ਹੋ ਗਿਆ!", "Date summary copied!"));
@@ -4868,11 +5659,50 @@
     $("btn-open-d2g").addEventListener("click", () => jumpToDate(y2, m2, d2));
   }
 
+  let noteRecurMode = "none";
+  function renderNoteRecurChips() {
+    const wrap = $("note-recur-chips");
+    if (!wrap) return;
+    const val = $("quick-note-date").value;
+    const pk = isValidDateKey(val) ? parseDateKey(val) : { y: state.selectedY, m: state.selectedM, d: state.selectedD };
+    const ns = gregorianToNanakshahi(pk.y, pk.m, pk.d);
+    const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[pk.m];
+    const desiLbl = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa}` : `${ns.nsDay} ${dm.en}`;
+    const gregLbl = (state.lang !== "en") ? `${pk.d} ${gm.shortPa}` : `${pk.d} ${gm.shortEn}`;
+    const opts = [
+      { id: "none", label: t("ਇੱਕ ਵਾਰ", "Once") },
+      { id: "desi", label: t(`🔁 ਹਰ ਸਾਲ ਦੇਸੀ ਤਾਰੀਖ਼ (${desiLbl})`, `🔁 Yearly Desi Date (${desiLbl})`) },
+      { id: "greg", label: t(`🔁 ਹਰ ਸਾਲ (${gregLbl})`, `🔁 Yearly (${gregLbl})`) }
+    ];
+    wrap.innerHTML = opts.map(o => `<button type="button" class="chip${noteRecurMode === o.id ? " active" : ""}" data-nrec="${o.id}">${o.label}</button>`).join("");
+    wrap.querySelectorAll("[data-nrec]").forEach(b => b.addEventListener("click", () => {
+      noteRecurMode = b.dataset.nrec;
+      renderNoteRecurChips();
+    }));
+  }
+  function noteRecurBadgeHtml(n) {
+    if (n.recur === "desi") {
+      const dm = DESI_MONTHS[n.nsM];
+      return `<span class="recur-badge">🔁 ${t(`ਹਰ ਸਾਲ · ${n.nsD} ${dm.pa}`, `Yearly · ${n.nsD} ${dm.en}`)}</span>`;
+    }
+    if (n.recur === "greg") {
+      const gm = GREG_MONTHS[n.gM];
+      return `<span class="recur-badge">🔁 ${t(`ਹਰ ਸਾਲ · ${n.gD} ${gm.shortPa}`, `Yearly · ${n.gD} ${gm.shortEn}`)}</span>`;
+    }
+    return "";
+  }
+  function noteRecurDesc(n) {
+    if (n.recur === "desi") return t("ਦੇਸੀ ਤਾਰੀਖ਼ ਅਨੁਸਾਰ ਹਰ ਸਾਲ ਰੀਮਾਈਂਡਰ (ਬਰਸੀ / ਜਨਮਦਿਨ)", "Repeats every year on this Desi (Nanakshahi) date");
+    if (n.recur === "greg") return t("ਅੰਗਰੇਜ਼ੀ ਤਾਰੀਖ਼ ਅਨੁਸਾਰ ਹਰ ਸਾਲ ਰੀਮਾਈਂਡਰ", "Repeats every year on this Gregorian date");
+    return t("ਮੇਰਾ ਰੀਮਾਈਂਡਰ / ਨੋਟ", "My Reminder / Note");
+  }
+
   function renderAllNotes() {
     $("lbl-my-notes").textContent = t("ਮੇਰੇ ਨੋਟਸ ਅਤੇ ਯਾਦਦਾਸ਼ਤਾਂ", "My Notes & Reminders");
-    $("quick-note-text").placeholder = t("ਨੋਟ ਜਾਂ ਯਾਦਦਾਸ਼ਤ ਲਿਖੋ...", "Write a note or reminder...");
+    $("quick-note-text").placeholder = t("ਨੋਟ, ਜਨਮਦਿਨ ਜਾਂ ਬਰਸੀ ਰੀਮਾਈਂਡਰ ਲਿਖੋ...", "Write a note, birthday or Barsi reminder...");
     $("quick-note-add").textContent = t("ਜੋੜੋ", "Add");
     if (!$("quick-note-date").value) $("quick-note-date").value = dateKey(state.selectedY, state.selectedM, state.selectedD);
+    renderNoteRecurChips();
 
     const allEntries = [];
     for (const [key, list] of Object.entries(notesMap)) for (const n of list) allEntries.push({ key, ...n });
@@ -4892,14 +5722,21 @@
       const ns = gregorianToNanakshahi(y, m, d);
       const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[m];
       const sub = (state.lang !== "en") ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} · ${d} ${gm.pa} ${y}` : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${d} ${gm.shortEn} ${y}`;
+      let jumpKey = item.key;
+      if (item.recur === "desi") {
+        const dtThis = nanakshahiToGregorian(todayNS.nsYear, item.nsM, Math.min(item.nsD, nanakshahiMonthLength(todayNS.nsYear, item.nsM)));
+        jumpKey = dateKey(dtThis.getFullYear(), dtThis.getMonth(), dtThis.getDate());
+      } else if (item.recur === "greg") {
+        jumpKey = dateKey(todayY, item.gM, Math.min(item.gD, new Date(todayY, item.gM + 1, 0).getDate()));
+      }
       return `
-        <div class="event-row" data-jump-key="${item.key}">
+        <div class="event-row" data-jump-key="${jumpKey}">
           <div class="event-date-box">
-            <div class="event-date-num">${d}</div>
-            <div class="event-date-mon">${(state.lang !== "en") ? gm.shortPa : gm.shortEn}</div>
+            <div class="event-date-num">${item.recur === "desi" ? item.nsD : d}</div>
+            <div class="event-date-mon">${item.recur === "desi" ? ((state.lang !== "en") ? dm.pa : dm.shortEn) : ((state.lang !== "en") ? gm.shortPa : gm.shortEn)}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title"><span data-noconv>${escapeHtml(item.text)}</span></div>
+            <div class="event-row-title"><span data-noconv>${escapeHtml(item.text)}</span>${noteRecurBadgeHtml(item)}</div>
             <div class="event-row-sub">${sub}</div>
           </div>
           <button class="note-del" data-del-key="${escapeHtml(String(item.key))}" data-del-id="${escapeHtml(String(item.id))}">${t("ਹਟਾਓ", "Del")}</button>
@@ -4927,9 +5764,10 @@
 
   function festMatches(ev) {
     const f = state.festFilter;
-    return (f === "all" && (ev.type === "gurpurab" || ev.type === "festival")) ||
+    return (f === "all" && (ev.type === "gurpurab" || ev.type === "festival" || ev.type === "holiday")) ||
       (f === "gurpurab" && ev.type === "gurpurab") ||
       (f === "festival" && ev.type === "festival") ||
+      (f === "pbgov" && Boolean(ev.pbGov)) ||
       (f === "sangrand" && ev.type === "sangrand") ||
       (f === "lunar" && (ev.type === "puranmashi" || ev.type === "massya"));
   }
@@ -4960,10 +5798,20 @@
     if (typeof state.festMonth !== "number") state.festMonth = (state.festYear === todayY) ? todayM : 0;
     const pa = state.lang !== "en";
 
+    const sInp = $("fest-search-inp");
+    if (sInp) {
+      sInp.placeholder = t("ਗੁਰਪੁਰਬ, ਸਰਕਾਰੀ ਛੁੱਟੀ, ਸੰਗਰਾਂਦ ਜਾਂ ਨੋਟ ਲੱਭੋ...", "Search Gurpurabs, holidays, Sangrand or notes...");
+      if (sInp.value !== (state.festSearch || "")) sInp.value = state.festSearch || "";
+    }
+    const qRaw = String(state.festSearch || "").trim();
+    const qNorm = qRaw.toLowerCase();
+    if ($("fest-search-clr")) $("fest-search-clr").hidden = !qRaw;
+
     const filters = [
       { id: "all", pa: "ਸਭ", en: "All" },
       { id: "gurpurab", pa: "ਗੁਰਪੁਰਬ", en: "Gurpurabs" },
       { id: "festival", pa: "ਪੰਜਾਬੀ ਤਿਉਹਾਰ", en: "Festivals" },
+      ...(pbGovHolidaysOn ? [{ id: "pbgov", pa: "🏛️ ਪੰਜਾਬ ਛੁੱਟੀਆਂ", en: "🏛️ Punjab Holidays" }] : []),
       { id: "sangrand", pa: "ਸੰਗਰਾਂਦ", en: "Sangrand" },
       { id: "lunar", pa: "ਪੂਰਨਮਾਸ਼ੀ / ਮੱਸਿਆ", en: "Full & New Moon" }
     ];
@@ -4990,9 +5838,46 @@
       sangrand: t("ਸੰਗਰਾਂਦ", "Sangrand"),
       gurpurab: t("ਗੁਰਪੁਰਬ", "Gurpurab"),
       festival: t("ਤਿਉਹਾਰ", "Festival"),
+      holiday: t("ਸਰਕਾਰੀ ਛੁੱਟੀ", "Govt Holiday"),
       puranmashi: t("ਪੂਰਨਮਾਸ਼ੀ", "Full Moon"),
-      massya: t("ਮੱਸਿਆ", "New Moon")
+      massya: t("ਮੱਸਿਆ", "New Moon"),
+      note: t("ਮੇਰਾ ਨੋਟ", "My Note")
     };
+    if (qNorm) {
+      // Search across ALL occasions of the year + saved notes (regardless of active filter chip)
+      rows.length = 0;
+      perMonth.fill(0);
+      const matchesQ = (hay) => {
+        const low = hay.toLowerCase();
+        if (low.includes(qNorm)) return true;
+        if (GURMUKHI_RE.test(hay)) {
+          if (convScript(hay, "hi").toLowerCase().includes(qNorm)) return true;
+          if (convScript(hay, "ur").toLowerCase().includes(qNorm)) return true;
+        }
+        return false;
+      };
+      for (let m = 0; m < 12; m++) {
+        const daysInM = new Date(yr, m + 1, 0).getDate();
+        for (let d = 1; d <= daysInM; d++) {
+          const ns = gregorianToNanakshahi(yr, m, d);
+          const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[m];
+          for (const ev of getEventsForDate(yr, m, d)) {
+            const hay = `${ev.pa} ${ev.en} ${ev.paDesc} ${ev.enDesc} ${dm.pa} ${dm.en} ${gm.pa} ${gm.en} ${d} ${ns.nsDay} ${ev.pbGov ? "holiday chhutti ਸਰਕਾਰੀ ਛੁੱਟੀ" : ""}`;
+            if (matchesQ(hay)) {
+              rows.push({ y: yr, m, d, wd: new Date(yr, m, d).getDay(), ns, ev });
+              perMonth[m]++;
+            }
+          }
+          for (const n of getNotesForDate(yr, m, d)) {
+            const hay = `${n.text} ${dm.pa} ${dm.en} ${gm.pa} ${gm.en} note reminder ਨੋਟ ਰੀਮਾਈਂਡਰ`;
+            if (matchesQ(hay)) {
+              rows.push({ y: yr, m, d, wd: new Date(yr, m, d).getDay(), ns, isNote: true, ev: { id: "note", type: "note", icon: "📝", pa: n.text, en: n.text, paDesc: "", enDesc: "" } });
+              perMonth[m]++;
+            }
+          }
+        }
+      }
+    }
     const todayKey = todayY * 10000 + todayM * 100 + todayD;
     const keyOf = (r) => r.y * 10000 + r.m * 100 + r.d;
 
@@ -5032,9 +5917,13 @@
       if (act) requestAnimationFrame(() => act.scrollIntoView({ inline: "center", block: "nearest", behavior: state.animOn ? "smooth" : "auto" }));
     }
 
-    // Month heading with arrows (month view only)
+    // Month heading with arrows (month view only; search always shows all matches across the year)
     const head = $("fest-month-head");
-    const monthView = state.festMonth >= 0;
+    const searching = Boolean(qNorm);
+    $("fest-filter-chips").hidden = searching;
+    $("fest-month-strip").hidden = searching;
+    if (searching) nextEl.hidden = true;
+    const monthView = !searching && state.festMonth >= 0;
     head.hidden = !monthView;
     $("fest-hint").hidden = !monthView;
     const shown = monthView ? rows.filter(r => r.m === state.festMonth) : rows;
@@ -5074,7 +5963,7 @@
             <div class="event-date-mon">${pa ? wd.shortPa : wd.shortEn}</div>
           </div>
           <div class="event-row-body">
-            <div class="event-row-title">${pa ? r.ev.pa : r.ev.en}</div>
+            <div class="event-row-title">${r.isNote ? `<span data-noconv>${escapeHtml(r.ev.pa)}</span>` : (pa ? r.ev.pa : r.ev.en)}${(pbGovHolidaysOn && r.ev.pbGov && r.ev.type !== "holiday") ? `<span class="gov-badge">${t("ਛੁੱਟੀ", "Holiday")}</span>` : ""}</div>
             <div class="event-row-sub"><span class="fest-dot ${r.ev.type}"></span><span>${pa ? `${r.ns.nsDay} ${dm.pa}` : `${r.ns.nsDay} ${dm.en}`} · ${tagNames[r.ev.type]}${k === todayKey ? ` · <b class="fest-now">${t("ਅੱਜ", "Today")}</b>` : ""}</span></div>
           </div>
           <button class="row-share-btn" data-share-y="${r.y}" data-share-m="${r.m}" data-share-d="${r.d}" title="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}" aria-label="${t("ਸ਼ੇਅਰ ਕਾਰਡ", "Share Card")}">${shareSvg}</button>
@@ -5089,7 +5978,9 @@
       row.addEventListener("click", (e) => {
         if (e.target.closest(".row-share-btn")) return;
         const r = rows[Number(row.dataset.fidx)];
-        if (r) openEventDatesModal(r.ev, state.festYear);
+        if (!r) return;
+        if (r.isNote) jumpToDate(r.y, r.m, r.d);
+        else openEventDatesModal(r.ev, state.festYear);
       });
     });
     listEl.querySelectorAll(".row-share-btn").forEach(btn => {
@@ -5121,8 +6012,8 @@
     }, { passive: true });
   })();
 
-  const APP_VERSION = "1.6.0";
-  const APP_BUILD = "21";
+  const APP_VERSION = "1.7.0";
+  const APP_BUILD = "24";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -5132,6 +6023,21 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.7.0",
+      build: "24",
+      date: "Dec 2026",
+      titlePa: "16 ਨਵੇਂ ਸ਼ਾਨਦਾਰ ਥੀਮ, ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਤੇ ਪੂਰਾ ਬਾਰਹ ਮਾਹਾ",
+      titleEn: "16 Rich Themes, In-App Hukamnama, Full Barah Maha & Search",
+      changes: [
+        { ico: "🎨", pa: "4 ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ 16 ਨਵੇਂ ਸ਼ਾਨਦਾਰ ਥੀਮ: ਸ਼ਾਹੀ ਤੇ ਵਿਰਾਸਤੀ (ਦਰਬਾਰ ਸਾਹਿਬ ਗੋਲਡ, ਖ਼ਾਲਸਾ ਕੇਸਰੀ), ਚਮਕਦਾਰ ਗਲੌਸੀ, Pure AMOLED Black (#000) ਅਤੇ ਦਿਨ ਦੇ ਸਾਫ਼ ਲਾਈਟ ਥੀਮ।", en: "16 handcrafted themes across 4 categories: Shahi & Heritage (Darbar Sahib Gold, Khalsa Kesari), Vibrant Glossy, Pure AMOLED Black (#000) and Bright Daylight themes." },
+        { ico: "🙏", pa: "ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦਾ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਹੁਣ ਸਿੱਧਾ ਐਪ ਦੇ ਅੰਦਰ — ਪੰਜਾਬੀ ਅਰਥ, English meaning, ਲੜੀਵਾਰ, ਆਫ਼ਲਾਈਨ ਸੇਵ ਤੇ WhatsApp ਪੋਸਟਰ ਨਾਲ।", en: "Today's Hukamnama Sahib from Sri Harmandir Sahib right inside the app — with Punjabi Viakhia, English meaning, Larivaar, offline cache & WhatsApp poster." },
+        { ico: "📖", pa: "ਬਾਰਹ ਮਾਹਾ (ਮਾਂਝ ਮਹਲਾ ੫, ਅੰਗ 133–136): ਚੇਤ ਤੋਂ ਫੱਗਣ ਤੱਕ ਸਾਰੀਆਂ 14 ਪਉੜੀਆਂ ਦਾ ਪੂਰਾ ਪਾਠ ਤੇ ਸਰਲ ਅਰਥ — ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ।", en: "Full Barah Maha (Raag Majh, Mahalla 5, Ang 133–136): all 14 Pauris from Chet to Phagan with meanings, 100% offline." },
+        { ico: "🔁", pa: "ਦੇਸੀ ਤਾਰੀਖ਼ ਅਨੁਸਾਰ ਹਰ ਸਾਲ ਰੀਮਾਈਂਡਰ (ਬਰਸੀਆਂ ਤੇ ਜਨਮਦਿਨ) — ਹਰ ਸਾਲ ਆਪਣੇ-ਆਪ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ।", en: "Yearly reminders by Desi (Nanakshahi) date for Barsiyan & birthdays, with automatic offline notifications." },
+        { ico: "🏛️", pa: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ (2026–2028+) ਅਤੇ ਤੁਰੰਤ ਖੋਜ (Search) ਬਟਨ।", en: "Punjab Government Gazetted Holidays filter & instant Search across festivals, holidays and notes." },
+        { ico: "🌅", pa: "ਹਰ ਤਾਰੀਖ਼ ਲਈ ਅੰਮ੍ਰਿਤ ਵੇਲਾ, ਸੂਰਜ ਚੜ੍ਹਨ ਤੇ ਡੁੱਬਣ ਦਾ ਸਮਾਂ (ਪੰਜਾਬ ਦੇ ਸ਼ਹਿਰਾਂ ਅਨੁਸਾਰ, ਆਫ਼ਲਾਈਨ)।", en: "Offline Amrit Vela, Sunrise & Sunset timings for Punjab cities on every date." }
+      ]
+    },
     {
       version: "1.6.0",
       build: "21",
@@ -5404,32 +6310,88 @@
   }
 
   function renderThemes() {
-    $("lbl-choose-theme").textContent = t("ਥੀਮ ਚੁਣੋ", "Choose Theme");
-    $("lbl-toggle-glow").textContent = t("ਗਲੌਸੀ ਲੁੱਕ", "Glossy look");
+    $("lbl-choose-theme").textContent = t("ਥੀਮ ਸਟੂਡੀਓ (16 ਥੀਮ)", "Theme Studio (16 Themes)");
+    $("lbl-toggle-glow").textContent = t("ਗਲੌਸੀ ਗਲਾਸ ਲੁੱਕ (Glossy Glass)", "Glossy Glass Finish");
     $("lbl-toggle-anim").textContent = t("ਐਨੀਮੇਸ਼ਨ (Animations)", "Animations");
     $("sw-glow").classList.toggle("on", state.glowOn);
     $("btn-toggle-glow").setAttribute("aria-checked", String(state.glowOn));
     $("sw-anim").classList.toggle("on", state.animOn);
     $("btn-toggle-anim").setAttribute("aria-checked", String(state.animOn));
 
-    const wrap = $("ui-theme-cards");
-    wrap.innerHTML = GLOW_THEMES.map(th => `
-      <div class="theme-pick-card${state.glowTheme === th.id ? " active" : ""}" data-pick-theme="${th.id}" role="button" tabindex="0">
-        <div class="theme-orb" style="background:${th.orb};box-shadow:${th.orbGlow};"></div>
-        <div class="theme-pick-info">
-          <div class="theme-pick-name">${th.name}</div>
-          <div class="theme-pick-desc">${(state.lang !== "en") ? th.paDesc : th.enDesc}</div>
-        </div>
-        <div class="theme-check">${state.glowTheme === th.id ? t("ਚੁਣਿਆ ✓", "Active ✓") : ""}</div>
-      </div>
-    `).join("");
+    const pa = state.lang !== "en";
+    const curTh = GLOW_THEMES.find(x => x.id === state.glowTheme) || GLOW_THEMES[0];
+    const dm = DESI_MONTHS[todayNS.nsMonthIdx];
+    const cat = state.themeCat || "all";
 
+    const cardHtml = (th) => {
+      const active = state.glowTheme === th.id;
+      const borderCol = th.mode === "light" ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.16)";
+      return `<button type="button" class="th-card${active ? " active" : ""}" data-pick-theme="${th.id}">
+        <div class="th-mock" style="background:${th.mockBg};color:${th.mockText};border-color:${borderCol};">
+          <div class="th-mock-top">
+            <span class="th-mock-ik" data-noconv style="color:${th.mockText};">ੴ</span>
+            <span class="th-mock-pill" style="background:${th.mockPill};color:${th.mockInk};">${todayNS.nsDay} ${pa ? dm.pa : dm.shortEn}</span>
+          </div>
+          <div class="th-mock-bot">
+            <div class="th-mock-lines">
+              <span class="th-mock-ln1" style="background:${th.mockText};"></span>
+              <span class="th-mock-ln2" style="background:${th.mockText};"></span>
+            </div>
+            <div class="th-mock-dots">
+              <i style="background:#FFA94D"></i><i style="background:#FF85B3"></i><i style="background:#34D399"></i>
+            </div>
+          </div>
+        </div>
+        <div class="th-meta">
+          <div style="min-width:0;">
+            <div class="th-name">${pa ? th.paName : th.name}</div>
+            <div class="th-desc">${pa ? th.paDesc : th.enDesc}</div>
+          </div>
+          ${active ? `<span class="th-tick">✓</span>` : ""}
+        </div>
+      </button>`;
+    };
+
+    const catsToShow = cat === "all"
+      ? THEME_CATEGORIES.filter(c => c.id !== "all")
+      : THEME_CATEGORIES.filter(c => c.id === cat);
+
+    const sectionsHtml = catsToShow.map(c => {
+      const list = GLOW_THEMES.filter(th => th.cat === c.id);
+      return `<div class="theme-cat-head">${pa ? c.pa : c.en}</div>
+        <div class="theme-grid-2">${list.map(cardHtml).join("")}</div>`;
+    }).join("");
+
+    const wrap = $("ui-theme-cards");
+    wrap.innerHTML = `
+      <div class="theme-live-preview">
+        <div class="tlp-left">
+          <div class="tlp-ik" data-noconv>ੴ</div>
+          <div>
+            <div class="tlp-title">${pa ? curTh.paName : curTh.name}</div>
+            <div class="tlp-sub">${pa ? `ਅੱਜ: ${todayNS.nsDay} ${dm.pa} ${todayNS.nsYear}` : `Today: ${todayNS.nsDay} ${dm.en} ${todayNS.nsYear}`}</div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="btn-theme-see-cal" style="padding:7px 13px;font-size:calc(12.5px * var(--fs,1));">${t("ਕੈਲੰਡਰ 'ਤੇ ਦੇਖੋ ›", "View Calendar ›")}</button>
+      </div>
+      <div class="chip-row fest-chips" id="theme-cat-chips" style="margin-bottom:8px;">
+        ${THEME_CATEGORIES.map(c => `<button type="button" class="chip${cat === c.id ? " active" : ""}" data-tcat="${c.id}">${pa ? c.pa : c.en}</button>`).join("")}
+      </div>
+      ${sectionsHtml}
+    `;
+
+    $("btn-theme-see-cal").addEventListener("click", () => switchTab("cal"));
+    wrap.querySelectorAll("[data-tcat]").forEach(b => b.addEventListener("click", () => {
+      state.themeCat = b.dataset.tcat;
+      renderThemes();
+    }));
     wrap.querySelectorAll("[data-pick-theme]").forEach(card => {
       card.addEventListener("click", () => {
         state.glowTheme = card.dataset.pickTheme;
         applyTheme();
         renderThemes();
-        showToast(t(`${card.querySelector(".theme-pick-name").textContent} ਥੀਮ ਲੱਗ ਗਿਆ!`, `${card.querySelector(".theme-pick-name").textContent} theme applied!`));
+        const picked = GLOW_THEMES.find(x => x.id === state.glowTheme);
+        if (picked) showToast(t(`${picked.paName} ਥੀਮ ਲੱਗ ਗਿਆ!`, `${picked.name} theme applied!`));
       });
     });
   }
@@ -5444,6 +6406,8 @@
     renderConverter();
     renderAllNotes();
     renderYearFestivals();
+    if (state.tab === "hukam") renderHukamnamaPage();
+    if (state.tab === "bm") renderBarahMahaPage();
     renderThemes();
     renderSettings();
     renderAbout();
@@ -5514,6 +6478,8 @@
     state.tab = tabId;
     renderHeader();
     if (tabId === "fest") renderYearFestivals();
+    else if (tabId === "hukam") renderHukamnamaPage();
+    else if (tabId === "bm") renderBarahMahaPage();
     else if (tabId === "conv") renderConverter();
     else if (tabId === "notes") renderAllNotes();
     else if (tabId === "themes") renderThemes();
@@ -5537,7 +6503,25 @@
   };
   $("tab-cal").addEventListener("click", () => switchTab("cal"));
   $("tab-fest").addEventListener("click", () => switchTab("fest", renderYearFestivals));
+  $("tab-hukam").addEventListener("click", () => openHukamnamaTab(false));
+  $("tab-bm").addEventListener("click", () => openBarahMahaMonth(todayNS.nsMonthIdx));
   $("tab-conv").addEventListener("click", () => switchTab("conv", renderConverter));
+  $("btn-top-search").addEventListener("click", () => {
+    switchTab("fest", () => {
+      renderYearFestivals();
+      setTimeout(() => { const inp = $("fest-search-inp"); if (inp) inp.focus(); }, 60);
+    });
+  });
+  $("fest-search-inp").addEventListener("input", (e) => {
+    state.festSearch = e.target.value;
+    renderYearFestivals();
+  });
+  $("fest-search-clr").addEventListener("click", () => {
+    state.festSearch = "";
+    $("fest-search-inp").value = "";
+    renderYearFestivals();
+    $("fest-search-inp").focus();
+  });
   $("tab-notes").addEventListener("click", () => switchTab("notes", renderAllNotes));
   $("tab-themes").addEventListener("click", () => switchTab("themes", renderThemes));
   $("tab-about").addEventListener("click", () => switchTab("about", renderAbout));
@@ -5552,6 +6536,12 @@
     if (eventDatesState.open) { closeEventDatesModal(); return true; }
     if ($("side-drawer").classList.contains("open")) { closeDrawer(); return true; }
     if (state.jumpOpen) { state.jumpOpen = false; renderJumpControls(); return true; }
+    if (state.tab === "fest" && state.festSearch) {
+      state.festSearch = "";
+      if ($("fest-search-inp")) $("fest-search-inp").value = "";
+      renderYearFestivals();
+      return true;
+    }
     if (tabHistory.length > 1) {
       tabHistory.pop();
       const prevTab = tabHistory[tabHistory.length - 1] || "cal";
@@ -5646,14 +6636,16 @@
   $("conv-d-yr").addEventListener("change", fixDesiConvInputs);
   $("conv-d-mon").addEventListener("change", onDesiConvChange);
 
+  $("quick-note-date").addEventListener("change", renderNoteRecurChips);
   const submitQuickNote = () => {
     const dtVal = $("quick-note-date").value || dateKey(todayY, todayM, todayD);
-    const res = addNote(dtVal, $("quick-note-text").value);
+    const res = addNote(dtVal, $("quick-note-text").value, noteRecurMode);
     if (res === NOTE_SAVE_FAILED) {
       // The typed text stays in the box, so nothing is lost
       showToast(noteSaveFailedMsg());
     } else if (res) {
       $("quick-note-text").value = "";
+      noteRecurMode = "none";
       showToast(t("ਨੋਟ ਸੇਵ ਹੋ ਗਿਆ!", "Note saved!"));
       renderCalendar(); renderDetail(); renderAllNotes();
     }
@@ -5785,7 +6777,8 @@
     theme: "royal",
     showQuote: true,
     bilingual: true,
-    wish: ""
+    wish: "",
+    customQuote: null
   };
   const shareCanvas = document.createElement("canvas");
   let shareWishTimer = null;
@@ -5838,7 +6831,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const q = shareQuoteFor(y, m, d);
+    const q = (shareState.open && shareState.customQuote) ? shareState.customQuote : shareQuoteFor(y, m, d);
     const lines = [
       `ੴ ${t("ਪੰਜਾਬੀ ਕੈਲੰਡਰ", "Punjabi Calendar")}`,
       `📅 ${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ (${ns.nsDay} ${dm.en} ${ns.nsYear} NS)`,
@@ -5954,7 +6947,7 @@
     const wd = WEEKDAYS[dt.getDay()];
     const moon = getMoonPhaseInfo(y, m, d);
     const events = getEventsForDate(y, m, d);
-    const quote = shareQuoteFor(y, m, d);
+    const quote = shareState.customQuote || shareQuoteFor(y, m, d);
 
     // 1. Background gradient
     const bgGrad = ctx.createLinearGradient(0, 0, W * 0.85, H);
@@ -6380,23 +7373,28 @@
     $("share-preview-img").src = shareCanvas.toDataURL("image/png");
   }
 
-  function openShareModal(y, m, d) {
+  function openShareModal(y, m, d, customOpts = null) {
     shareState.open = true;
     shareState.y = y;
     shareState.m = m;
     shareState.d = d;
+    shareState.customQuote = (customOpts && customOpts.quote) ? customOpts.quote : null;
     const events = getEventsForDate(y, m, d);
-    if (events.some(e => e.type === "gurpurab" || e.type === "festival")) {
+    if (customOpts && customOpts.theme) {
+      shareState.theme = customOpts.theme;
+    } else if (events.some(e => e.type === "gurpurab" || e.type === "festival")) {
       shareState.theme = events.some(isSolemnEvent) ? "royal" : "kesari";
     } else if (events.some(e => e.type === "puranmashi" || e.type === "massya")) {
       shareState.theme = "moon";
     } else {
-      shareState.theme = (state.glowTheme === "gold" || state.glowTheme === "kesari") ? "kesari"
-        : state.glowTheme === "crystal" ? "pearl"
-        : (state.glowTheme === "aurora" || state.glowTheme === "sapphire") ? "moon"
+      const curTh = GLOW_THEMES.find(x => x.id === state.glowTheme);
+      shareState.theme = (state.glowTheme === "gold" || state.glowTheme === "kesari" || state.glowTheme === "sunset" || state.glowTheme === "amoled_kesari") ? "kesari"
+        : (curTh && curTh.mode === "light") ? "pearl"
+        : (state.glowTheme === "aurora" || state.glowTheme === "sapphire" || state.glowTheme === "amoled_cyan") ? "moon"
         : "royal";
     }
-    shareState.wish = getDefaultWish(events);
+    if (customOpts && customOpts.quote) shareState.showQuote = true;
+    shareState.wish = (customOpts && typeof customOpts.wish === "string") ? customOpts.wish : getDefaultWish(events);
     $("share-wish-input").value = shareState.wish;
     $("share-modal").classList.add("open");
     updateShareModalUI();
@@ -7102,10 +8100,10 @@
         const todayEv = evs[i].filter(typeOn);
         const tmrEv = rs.dayBefore && i + 1 < N ? evs[i + 1].filter(typeOn) : [];
         const notesOn = rs.types.notes !== false;
-        const notes = notesOn ? (notesMap[key] || []) : [];
-        // "Also remind one day before" now covers the user's own notes too
+        const notes = notesOn ? getNotesForDate(it.y, it.m, it.d) : [];
+        // "Also remind one day before" now covers the user's own notes (including yearly Desi reminders) too
         const nx = list[i + 1];
-        const tmrNotes = notesOn && rs.dayBefore && nx ? (notesMap[dateKey(nx.y, nx.m, nx.d)] || []) : [];
+        const tmrNotes = notesOn && rs.dayBefore && nx ? getNotesForDate(nx.y, nx.m, nx.d) : [];
         if (todayEv.length || tmrEv.length || notes.length || tmrNotes.length) {
           let title;
           const body = [];
@@ -7221,7 +8219,7 @@
         const existing = notesMap[key] || [];
         if (existing.some(x => x.text === txt)) continue;
         if (!notesMap[key]) notesMap[key] = [];
-        notesMap[key].push({ id: Date.now() + Math.random(), text: txt });
+        notesMap[key].push(sanitizeNoteObj(Object.assign({}, n, { id: Date.now() + Math.random(), text: txt })));
         added++;
       }
     }
@@ -7500,6 +8498,12 @@
       </div>
 
       <div class="card">
+        <h3 class="section-title">${t("🏛️ ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ", "🏛️ Punjab Govt Holidays")}</h3>
+        ${switchHtml("sw-pbgov", pbGovHolidaysOn, t("ਕੈਲੰਡਰ ਵਿੱਚ ਪੰਜਾਬ ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ ਦਿਖਾਓ", "Show Punjab Govt Gazetted Holidays"))}
+        <div class="set-hint">${t("ਗਣਤੰਤਰ ਦਿਵਸ, ਸ਼ਹੀਦ ਭਗਤ ਸਿੰਘ ਤੇ ਸ਼ਹੀਦ ਊਧਮ ਸਿੰਘ ਸ਼ਹੀਦੀ ਦਿਵਸ, ਗੁਰੂ ਰਵਿਦਾਸ ਜੈਅੰਤੀ, ਵਾਲਮੀਕਿ ਜੈਅੰਤੀ, ਕ੍ਰਿਸਮਸ ਤੇ ਹੋਰ ਸਰਕਾਰੀ ਛੁੱਟੀਆਂ।", "Includes Republic Day, Shaheed Bhagat Singh & Shaheed Udham Singh days, Guru Ravidass Jayanti, Valmiki Jayanti, Christmas & other gazetted holidays.")}</div>
+      </div>
+
+      <div class="card">
         <h3 class="section-title">${t("🔠 ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ", "🔠 Text Size")}</h3>
         <div class="ts-row">
           <button class="mini-btn ts-btn" id="btn-ts-minus" aria-label="${t("ਛੋਟੇ ਅੱਖਰ", "Smaller text")}">A−</button>
@@ -7570,6 +8574,8 @@
     `;
 
     el.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+    const swGov = $("sw-pbgov");
+    if (swGov) swGov.addEventListener("click", () => { setPbGovHolidays(!pbGovHolidaysOn); renderAll(); scheduleNativeSync(); });
     $("btn-ts-minus").addEventListener("click", () => setTextSize(TEXT_SIZES[Math.max(0, sizeIdx - 1)]));
     $("btn-ts-plus").addEventListener("click", () => setTextSize(TEXT_SIZES[Math.min(TEXT_SIZES.length - 1, sizeIdx + 1)]));
     el.querySelectorAll("[data-ts]").forEach(b => b.addEventListener("click", () => setTextSize(Number(b.dataset.ts))));
@@ -7642,8 +8648,433 @@
     }
   }
 
-  $("btn-hukamnama").addEventListener("click", () => openExternal(HUKAMNAMA_URL));
-  $("drawer-hukam").addEventListener("click", () => { closeDrawer(); openExternal(HUKAMNAMA_URL); });
+
+  // === v1.7 Module: Sun Timings, Punjab Holidays pref, Full Barah Maha (Ang 133-136) & In-App Live Hukamnama Sahib ===
+  const PBGOV_KEY = "punjabi_calendar_pbgov_v1";
+  const SUN_CITY_KEY = "punjabi_calendar_sun_city_v1";
+  const GB_PREFS_KEY = "punjabi_calendar_gb_prefs_v1";
+  const HUKAM_CACHE_KEY = "punjabi_calendar_hukam_cache_v1";
+
+  let pbGovHolidaysOn = safeGet(PBGOV_KEY) !== "off";
+  window.__pbGovOn = pbGovHolidaysOn;
+  function setPbGovHolidays(on) {
+    pbGovHolidaysOn = Boolean(on);
+    window.__pbGovOn = pbGovHolidaysOn;
+    safeSet(PBGOV_KEY, pbGovHolidaysOn ? "on" : "off");
+  }
+
+  const SUN_CITIES = [
+    { id: "amritsar", pa: "ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਸਾਹਿਬ", en: "Sri Amritsar Sahib", lat: 31.634, lon: 74.872 },
+    { id: "chandigarh", pa: "ਚੰਡੀਗੜ੍ਹ / ਮੋਹਾਲੀ", en: "Chandigarh / Mohali", lat: 30.733, lon: 76.779 },
+    { id: "ludhiana", pa: "ਲੁਧਿਆਣਾ", en: "Ludhiana", lat: 30.901, lon: 75.857 },
+    { id: "jalandhar", pa: "ਜਲੰਧਰ", en: "Jalandhar", lat: 31.326, lon: 75.576 },
+    { id: "patiala", pa: "ਪਟਿਆਲਾ", en: "Patiala", lat: 30.340, lon: 76.386 },
+    { id: "bathinda", pa: "ਬਠਿੰਡਾ", en: "Bathinda", lat: 30.211, lon: 74.945 },
+    { id: "delhi", pa: "ਦਿੱਲੀ", en: "New Delhi", lat: 28.614, lon: 77.209 }
+  ];
+  let sunCityId = safeGet(SUN_CITY_KEY) || "amritsar";
+  if (!SUN_CITIES.some(c => c.id === sunCityId)) sunCityId = "amritsar";
+  function setSunCity(id) {
+    if (!SUN_CITIES.some(c => c.id === id)) return;
+    sunCityId = id;
+    safeSet(SUN_CITY_KEY, id);
+  }
+  function getSunTimingsForDate(y, m, d) {
+    const city = SUN_CITIES.find(c => c.id === sunCityId) || SUN_CITIES[0];
+    const jd = Date.UTC(y, m, d) / 86400000 + 2440587.5 + 6.5 / 24;
+    const T = (jd - 2451545.0) / 36525.0;
+    const L0 = ((280.46646 + 36000.76983 * T) % 360 + 360) % 360;
+    const M = (357.52911 + 35999.05029 * T) * DEG;
+    const e = 0.016708634 - 0.000042037 * T;
+    const C = (1.914602 - 0.004817 * T) * Math.sin(M) + 0.019993 * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+    const sunLon = (L0 + C) * DEG;
+    const eps = (23.439291 - 0.0130042 * T) * DEG;
+    const decl = Math.asin(Math.sin(eps) * Math.sin(sunLon));
+    const yTerm = Math.pow(Math.tan(eps / 2), 2);
+    const L0r = L0 * DEG;
+    const eqMin = 4 * RAD * (yTerm * Math.sin(2 * L0r) - 2 * e * Math.sin(M) + 4 * e * yTerm * Math.sin(M) * Math.cos(2 * L0r) - 0.5 * yTerm * yTerm * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * M));
+    const latR = city.lat * DEG;
+    const cosH = (Math.sin(-0.833 * DEG) - Math.sin(latR) * Math.sin(decl)) / (Math.cos(latR) * Math.cos(decl));
+    const Hmin = Math.acos(Math.max(-1, Math.min(1, cosH))) * RAD * 4;
+    const noonIST = 720 - 4 * city.lon - eqMin + 330;
+    const sr = Math.round(noonIST - Hmin);
+    const ss = Math.round(noonIST + Hmin);
+    const av = sr - 180;
+    const fmt = (mins) => {
+      const mn = ((mins % 1440) + 1440) % 1440;
+      const hh = Math.floor(mn / 60), mm = mn % 60;
+      return `${hh % 12 || 12}:${String(mm).padStart(2, "0")} ${hh >= 12 ? "PM" : "AM"}`;
+    };
+    return { city, amritStart: fmt(av), amritVela: `${fmt(av)} – ${fmt(sr)}`, sunrise: fmt(sr), sunset: fmt(ss) };
+  }
+  function sunStripHtml(y, m, d) {
+    const st = getSunTimingsForDate(y, m, d);
+    const pa = state.lang !== "en";
+    return `<div class="sun-strip">
+      <div class="sun-strip-top">
+        <span>☀️ ${t("ਸੂਰਜ ਤੇ ਅੰਮ੍ਰਿਤ ਵੇਲਾ (IST)", "Sun & Amrit Vela (IST)")}</span>
+        <select class="sun-city-sel" id="sun-city-sel" aria-label="${t("ਸ਼ਹਿਰ ਚੁਣੋ", "Choose city")}">
+          ${SUN_CITIES.map(c => `<option value="${c.id}"${c.id === sunCityId ? " selected" : ""}>📍 ${pa ? c.pa : c.en}</option>`).join("")}
+        </select>
+      </div>
+      <div class="sun-grid">
+        <div class="sun-cell av"><div class="sun-lbl">${t("ਅੰਮ੍ਰਿਤ ਵੇਲਾ", "Amrit Vela")}</div><div class="sun-val">${st.amritVela}</div></div>
+        <div class="sun-cell"><div class="sun-lbl">${t("ਸੂਰਜ ਚੜ੍ਹਨਾ", "Sunrise")}</div><div class="sun-val">${st.sunrise}</div></div>
+        <div class="sun-cell"><div class="sun-lbl">${t("ਸੂਰਜ ਡੁੱਬਣਾ / ਰਹਿਰਾਸ", "Sunset / Rehras")}</div><div class="sun-val">${st.sunset}</div></div>
+      </div>
+    </div>`;
+  }
+
+  // Shared Gurbani reader toggles (Larivaar, Punjabi Viakhia, English Meaning)
+  function readGbPrefs() {
+    try {
+      const o = JSON.parse(safeGet(GB_PREFS_KEY) || "null");
+      if (o && typeof o === "object") {
+        return { larivaar: o.larivaar === true, arthPa: o.arthPa !== false, arthEn: o.arthEn !== false };
+      }
+    } catch {}
+    return { larivaar: false, arthPa: true, arthEn: true };
+  }
+  let gbPrefs = readGbPrefs();
+  function saveGbPrefs() { safeSet(GB_PREFS_KEY, JSON.stringify(gbPrefs)); }
+
+  // Full Barah Maha Majh Mahalla 5 (Ang 133–136, all 14 Pauris from BaniDB / Shabad OS)
+  const BARAH_MAHA_FULL = [[{"a":133,"g":"ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ ਮਹਲਾ ੫ ਘਰੁ ੪","l":"ਬਾਰਹਮਾਹਾਮਾਂਝਮਹਲਾ੫ਘਰੁ੪","p":"","e":"Baarah Maahaa ~ The Twelve Months: Maajh, Fifth Mehla, Fourth House:"},{"a":133,"g":"ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥","l":"ੴਸਤਿਗੁਰਪ੍ਰਸਾਦਿ॥","p":"","e":"One Universal Creator God. By The Grace Of The True Guru:"},{"a":133,"g":"ਕਿਰਤਿ ਕਰਮ ਕੇ ਵੀਛੁੜੇ ਕਰਿ ਕਿਰਪਾ ਮੇਲਹੁ ਰਾਮ ॥","l":"ਕਿਰਤਿਕਰਮਕੇਵੀਛੁੜੇਕਰਿਕਿਰਪਾਮੇਲਹੁਰਾਮ॥","p":"ਹੇ ਪ੍ਰਭੂ ! ਅਸੀ ਆਪਣੇ ਕਰਮਾਂ ਦੀ ਕਮਾਈ ਅਨੁਸਾਰ (ਤੈਥੋਂ) ਵਿੱਛੁੜੇ ਹੋਏ ਹਾਂ (ਤੈਨੂੰ ਵਿਸਾਰੀ ਬੈਠੇ ਹਾਂ), ਮਿਹਰ ਕਰ ਕੇ ਸਾਨੂੰ ਆਪਣੇ ਨਾਲ ਮਿਲਾਵੋ ।","e":"By the actions we have committed, we are separated from You. Please show Your Mercy, and unite us with Yourself, Lord."},{"a":133,"g":"ਚਾਰਿ ਕੁੰਟ ਦਹ ਦਿਸ ਭ੍ਰਮੇ ਥਕਿ ਆਏ ਪ੍ਰਭ ਕੀ ਸਾਮ ॥","l":"ਚਾਰਿਕੁੰਟਦਹਦਿਸਭ੍ਰਮੇਥਕਿਆਏਪ੍ਰਭਕੀਸਾਮ॥","p":"(ਮਾਇਆ ਦੇ ਮੋਹ ਵਿਚ ਫਸ ਕੇ) ਚੁਫੇਰੇ ਹਰ ਪਾਸੇ (ਸੁਖਾਂ ਦੀ ਖ਼ਾਤਰ) ਭਟਕਦੇ ਰਹੇ ਹਾਂ, ਹੁਣ, ਹੇ ਪ੍ਰਭੂ ! ਥੱਕ ਕੇ ਤੇਰੀ ਸਰਨ ਆਏ ਹਾਂ ।","e":"We have grown weary of wandering to the four corners of the earth and in the ten directions. We have come to Your Sanctuary, God."},{"a":133,"g":"ਧੇਨੁ ਦੁਧੈ ਤੇ ਬਾਹਰੀ ਕਿਤੈ ਨ ਆਵੈ ਕਾਮ ॥","l":"ਧੇਨੁਦੁਧੈਤੇਬਾਹਰੀਕਿਤੈਨਆਵੈਕਾਮ॥","p":"(ਜਿਵੇਂ) ਦੁੱਧ ਤੋਂ ਸੱਖਣੀ ਗਾਂ ਕਿਸੇ ਕੰਮ ਨਹੀਂ ਆਉਂਦੀ,","e":"Without milk, a cow serves no purpose."},{"a":133,"g":"ਜਲ ਬਿਨੁ ਸਾਖ ਕੁਮਲਾਵਤੀ ਉਪਜਹਿ ਨਾਹੀ ਦਾਮ ॥","l":"ਜਲਬਿਨੁਸਾਖਕੁਮਲਾਵਤੀਉਪਜਹਿਨਾਹੀਦਾਮ॥","p":"(ਜਿਵੇਂ) ਪਾਣੀ ਤੋਂ ਬਿਨਾ ਖੇਤੀ ਸੁੱਕ ਜਾਂਦੀ ਹੈ (ਫ਼ਸਲ ਨਹੀਂ ਪੱਕਦੀ, ਤੇ ਉਸ ਖੇਤੀ ਵਿਚੋਂ) ਧਨ ਦੀ ਕਮਾਈ ਨਹੀਂ ਹੋ ਸਕਦੀ (ਤਿਵੇਂ ਪ੍ਰਭੂ ਦੇ ਨਾਮ ਤੋਂ ਬਿਨਾ ਸਾਡਾ ਜੀਵਨ ਵਿਅਰਥ ਚਲਾ ਜਾਂਦਾ ਹੈ) ।","e":"Without water, the crop withers, and it will not bring a good price."},{"a":133,"g":"ਹਰਿ ਨਾਹ ਨ ਮਿਲੀਐ ਸਾਜਨੈ ਕਤ ਪਾਈਐ ਬਿਸਰਾਮ ॥","l":"ਹਰਿਨਾਹਨਮਿਲੀਐਸਾਜਨੈਕਤਪਾਈਐਬਿਸਰਾਮ॥","p":"ਸੱਜਣ ਖਸਮ-ਪ੍ਰਭੂ ਨੂੰ ਮਿਲਣ ਤੋਂ ਬਿਨਾ ਕਿਸੇ ਹੋਰ ਥਾਂ ਸੁਖ ਭੀ ਨਹੀਂ ਮਿਲਦਾ ।","e":"If we do not meet the Lord, our Friend, how can we find our place of rest?"},{"a":133,"g":"ਜਿਤੁ ਘਰਿ ਹਰਿ ਕੰਤੁ ਨ ਪ੍ਰਗਟਈ ਭਠਿ ਨਗਰ ਸੇ ਗ੍ਰਾਮ ॥","l":"ਜਿਤੁਘਰਿਹਰਿਕੰਤੁਨਪ੍ਰਗਟਈਭਠਿਨਗਰਸੇਗ੍ਰਾਮ॥","p":"(ਸੁਖ ਮਿਲੇ ਭੀ ਕਿਵੇਂ ?) ਜਿਸ ਹਿਰਦੇ-ਘਰ ਵਿਚ ਪਤੀ ਪ੍ਰਭੂ ਆ ਵੱਸੇ, ਉਸ ਦੇ ਭਾ ਦੇ (ਵੱਸਦੇ) ਪਿੰਡ ਤੇ ਸ਼ਹਰ ਤੱਪਦੀ ਭੱਠੀ ਵਰਗੇ ਹੁੰਦੇ ਹਨ ।","e":"Those homes, those hearts, in which the Husband Lord is not manifest-those towns and villages are like burning furnaces."},{"a":133,"g":"ਸ੍ਰਬ ਸੀਗਾਰ ਤੰਬੋਲ ਰਸ ਸਣੁ ਦੇਹੀ ਸਭ ਖਾਮ ॥","l":"ਸ੍ਰਬਸੀਗਾਰਤੰਬੋਲਰਸਸਣੁਦੇਹੀਸਭਖਾਮ॥","p":"(ਇਸਤ੍ਰੀ ਨੂੰ ਪਤੀ ਤੋਂ ਬਿਨਾ) ਸਰੀਰ ਦੇ ਸਾਰੇ ਸ਼ਿੰਗਾਰ ਪਾਨਾਂ ਦੇ ਬੀੜੇ ਤੇ ਹੋਰ ਰਸ (ਆਪਣੇ) ਸਰੀਰ ਸਮੇਤ ਹੀ ਵਿਅਰਥ ਦਿੱਸਦੇ ਹਨ, ","e":"All decorations, the chewing of betel to sweeten the breath, and the body itself, are all useless and vain."},{"a":133,"g":"ਪ੍ਰਭ ਸੁਆਮੀ ਕੰਤ ਵਿਹੂਣੀਆ ਮੀਤ ਸਜਣ ਸਭਿ ਜਾਮ ॥","l":"ਪ੍ਰਭਸੁਆਮੀਕੰਤਵਿਹੂਣੀਆਮੀਤਸਜਣਸਭਿਜਾਮ॥","p":"(ਤਿਵੇਂ) ਮਾਲਕ ਖਸਮ-ਪ੍ਰਭੂ (ਦੀ ਯਾਦ) ਤੋਂ ਬਿਨਾ ਸਾਰੇ ਸੱਜਣ ਮਿਤ੍ਰ ਜਿੰਦ ਦੇ ਵੈਰੀ ਹੋ ਢੁਕਦੇ ਹਨ ।","e":"Without God, our Husband, our Lord and Master, all friends and companions are like the Messenger of Death."},{"a":133,"g":"ਨਾਨਕ ਕੀ ਬੇਨੰਤੀਆ ਕਰਿ ਕਿਰਪਾ ਦੀਜੈ ਨਾਮੁ ॥","l":"ਨਾਨਕਕੀਬੇਨੰਤੀਆਕਰਿਕਿਰਪਾਦੀਜੈਨਾਮੁ॥","p":"(ਤਾਹੀਏਂ) ਨਾਨਕ ਦੀ ਬੇਨਤੀ ਹੈ ਕਿ (ਹੇ ਪ੍ਰਭੂ !) ਕਿਰਪਾ ਕਰ ਕੇ ਆਪਣੇ ਨਾਮ ਦੀ ਦਾਤਿ ਬਖ਼ਸ਼ । ","e":"This is Nanak's prayer: \"\"Please show Your Mercy, and bestow Your Name."},{"a":133,"g":"ਹਰਿ ਮੇਲਹੁ ਸੁਆਮੀ ਸੰਗਿ ਪ੍ਰਭ ਜਿਸ ਕਾ ਨਿਹਚਲ ਧਾਮ ॥੧॥","l":"ਹਰਿਮੇਲਹੁਸੁਆਮੀਸੰਗਿਪ੍ਰਭਜਿਸਕਾਨਿਹਚਲਧਾਮ॥੧॥","p":"ਹੇ ਹਰੀ ! ਆਪਣੇ ਚਰਨਾਂ ਵਿਚ (ਮੈਨੂੰ) ਜੋੜੀ ਰੱਖ, (ਹੋਰ ਸਾਰੇ ਆਸਰੇ-ਪਰਨੇ ਨਾਸਵੰਤ ਹਨ) ਇਕ ਤੇਰਾ ਘਰ ਸਦਾ ਅਟੱਲ ਰਹਿਣ ਵਾਲਾ ਹੈ ।੧।","e":"O my Lord and Master, please unite me with Yourself, O God, in the Eternal Mansion of Your Presence\"\". ||1||"}],[{"a":133,"g":"ਚੇਤਿ ਗੋਵਿੰਦੁ ਅਰਾਧੀਐ ਹੋਵੈ ਅਨੰਦੁ ਘਣਾ ॥","l":"ਚੇਤਿਗੋਵਿੰਦੁਅਰਾਧੀਐਹੋਵੈਅਨੰਦੁਘਣਾ॥","p":"ਚੇਤ ਵਿਚ (ਬਸੰਤ ਰੁੱਤ ਆਉਂਦੀ ਹੈ, ਹਰ ਪਾਸੇ ਖਿੜੀ ਫੁਲਵਾੜੀ ਮਨ ਨੂੰ ਆਨੰਦ ਦੇਂਦੀ ਹੈ, ਜੇ) ਪਰਮਾਤਮਾ ਨੂੰ ਸਿਮਰੀਏ (ਤਾਂ ਸਿਮਰਨ ਦੀ ਬਰਕਤਿ ਨਾਲ) ਬਹੁਤ ਆਤਮਕ ਆਨੰਦ ਹੋ ਸਕਦਾ ਹੈ । ","e":"In the month of Chayt, by meditating on the Lord of the Universe, a deep and profound joy arises."},{"a":133,"g":"ਸੰਤ ਜਨਾ ਮਿਲਿ ਪਾਈਐ ਰਸਨਾ ਨਾਮੁ ਭਣਾ ॥","l":"ਸੰਤਜਨਾਮਿਲਿਪਾਈਐਰਸਨਾਨਾਮੁਭਣਾ॥","p":"ਪਰ ਜੀਭ ਨਾਲ ਪ੍ਰਭੂ ਦਾ ਨਾਮ ਜਪਣ ਦੀ ਦਾਤਿ ਸੰਤ ਜਨਾਂ ਨੂੰ ਮਿਲ ਕੇ ਹੀ ਪ੍ਰਾਪਤ ਹੁੰਦੀ ਹੈ ।","e":"Meeting with the humble Saints, the Lord is found, as we chant His Name with our tongues."},{"a":133,"g":"ਜਿਨਿ ਪਾਇਆ ਪ੍ਰਭੁ ਆਪਣਾ ਆਏ ਤਿਸਹਿ ਗਣਾ ॥","l":"ਜਿਨਿਪਾਇਆਪ੍ਰਭੁਆਪਣਾਆਏਤਿਸਹਿਗਣਾ॥","p":"ਉਸੇ ਬੰਦੇ ਨੂੰ ਜਗਤ ਵਿਚ ਜੰਮਿਆ ਜਾਣੋ (ਉਸੇ ਦਾ ਜਨਮ ਸਫਲਾ ਸਮਝੋ) ਜਿਸ ਨੇ (ਸਿਮਰਨ ਦੀ ਸਹਾਇਤਾ ਨਾਲ) ਆਪਣੇ ਪਰਮਾਤਮਾ ਦਾ ਮਿਲਾਪ ਹਾਸਲ ਕਰ ਲਿਆ ","e":"Those who have found God-blessed is their coming into this world."},{"a":133,"g":"ਇਕੁ ਖਿਨੁ ਤਿਸੁ ਬਿਨੁ ਜੀਵਣਾ ਬਿਰਥਾ ਜਨਮੁ ਜਣਾ ॥","l":"ਇਕੁਖਿਨੁਤਿਸੁਬਿਨੁਜੀਵਣਾਬਿਰਥਾਜਨਮੁਜਣਾ॥","p":"(ਕਿਉਂਕਿ) ਪਰਮਾਤਮਾ ਦੀ ਯਾਦ ਤੋਂ ਬਿਨਾ ਇਕ ਖਿਨ ਮਾਤ੍ਰ ਸਮਾ ਗੁਜ਼ਾਰਿਆਂ ਭੀ ਜ਼ਿੰਦਗੀ ਵਿਅਰਥ ਬੀਤਦੀ ਜਾਣੋ ।","e":"Those who live without Him, for even an instant-their lives are rendered useless."},{"a":133,"g":"ਜਲਿ ਥਲਿ ਮਹੀਅਲਿ ਪੂਰਿਆ ਰਵਿਆ ਵਿਚਿ ਵਣਾ ॥","l":"ਜਲਿਥਲਿਮਹੀਅਲਿਪੂਰਿਆਰਵਿਆਵਿਚਿਵਣਾ॥","p":"ਜੇਹੜਾ ਪ੍ਰਭੂ ਪਾਣੀ ਵਿਚ ਧਰਤੀ ਵਿਚ ਅਕਾਸ਼ ਵਿਚ ਜੰਗਲਾਂ ਵਿਚ ਹਰ ਥਾਂ ਵਿਅਪਕ ਹੈ, ","e":"The Lord is totally pervading the water, the land, and all space. He is contained in the forests as well."},{"a":133,"g":"ਸੋ ਪ੍ਰਭੁ ਚਿਤਿ ਨ ਆਵਈ ਕਿਤੜਾ ਦੁਖੁ ਗਣਾ ॥","l":"ਸੋਪ੍ਰਭੁਚਿਤਿਨਆਵਈਕਿਤੜਾਦੁਖੁਗਣਾ॥","p":"ਜੇ ਐਸਾ ਪ੍ਰਭੂ ਕਿਸੇ ਮਨੁੱਖ ਦੇ ਹਿਰਦੇ ਵਿਚ ਨਾਹ ਵੱਸੇ, ਤਾਂ ਉਸ ਮਨੁੱਖ ਦਾ (ਮਾਨਸਕ) ਦੁੱਖ ਬਿਆਨ ਨਹੀਂ ਹੋ ਸਕਦਾ ।","e":"Those who do not remember God-how much pain must they suffer!"},{"a":133,"g":"ਜਿਨੀ ਰਾਵਿਆ ਸੋ ਪ੍ਰਭੂ ਤਿੰਨਾ ਭਾਗੁ ਮਣਾ ॥","l":"ਜਿਨੀਰਾਵਿਆਸੋਪ੍ਰਭੂਤਿੰਨਾਭਾਗੁਮਣਾ॥","p":"(ਪਰ) ਜਿਨ੍ਹਾਂ ਬੰਦਿਆਂ ਨੇ ਉਸ (ਸਰਬ ਵਿਆਪਕ) ਪ੍ਰਭੂ ਨੂੰ ਆਪਣੇ ਹਿਰਦੇ ਵਿਚ ਵਸਾਇਆ ਹੈ, ਉਹਨਾਂ ਦਾ ਬੜਾ ਭਾਗ ਜਾਗ ਪੈਂਦਾ ਹੈ ।","e":"Those who dwell upon their God have great good fortune."},{"a":133,"g":"ਹਰਿ ਦਰਸਨ ਕੰਉ ਮਨੁ ਲੋਚਦਾ ਨਾਨਕ ਪਿਆਸ ਮਨਾ ॥","l":"ਹਰਿਦਰਸਨਕੰਉਮਨੁਲੋਚਦਾਨਾਨਕਪਿਆਸਮਨਾ॥","p":"ਨਾਨਕ ਦਾ ਮਨ (ਭੀ ਹਰੀ ਦੇ ਦੀਦਾਰ ਨੂੰ ਤਾਂਘਦਾ ਹੈ, ਨਾਨਕ ਦੇ ਮਨ ਵਿਚ ਹਰੀ‑ਦਰਸਨ ਦੀ ਪਿਆਸ ਹੈ ।","e":"My mind yearns for the Blessed Vision of the Lord's Darshan. O Nanak, my mind is so thirsty!"},{"a":133,"g":"ਚੇਤਿ ਮਿਲਾਏ ਸੋ ਪ੍ਰਭੂ ਤਿਸ ਕੈ ਪਾਇ ਲਗਾ ॥੨॥","l":"ਚੇਤਿਮਿਲਾਏਸੋਪ੍ਰਭੂਤਿਸਕੈਪਾਇਲਗਾ॥੨॥","p":"ਜੇਹੜਾ ਮਨੁੱਖ ਮੈਨੂੰ ਹਰੀ ਦਾ ਮਿਲਾਪ ਕਰਾ ਦੇਵੇ ਮੈਂ ਉਸ ਦੀ ਚਰਨੀਂ ਲੱਗਾਂਗਾ ।੨।","e":"I touch the feet of one who unites me with God in the month of Chayt. ||2||"}],[{"a":133,"g":"ਵੈਸਾਖਿ ਧੀਰਨਿ ਕਿਉ ਵਾਢੀਆ ਜਿਨਾ ਪ੍ਰੇਮ ਬਿਛੋਹੁ ॥","l":"ਵੈਸਾਖਿਧੀਰਨਿਕਿਉਵਾਢੀਆਜਿਨਾਪ੍ਰੇਮਬਿਛੋਹੁ॥","p":"(ਵੈਸਾਖੀ ਵਾਲਾ ਦਿਨ ਹਰੇਕ ਇਸਤ੍ਰੀ ਮਰਦ ਵਾਸਤੇ ਰੀਝਾਂ ਵਾਲਾ ਦਿਨ ਹੁੰਦਾ ਹੈ, ਪਰ) ਵੈਸਾਖ ਵਿਚ ਉਹਨਾਂ ਇਸਤ੍ਰੀਆਂ ਦਾ ਦਿਲ ਕਿਵੇਂ ਖਲੋਵੇ ਜੋ ਪਤੀ ਤੋਂ ਵਿੱਛੁੜੀਆਂ ਪਈਆਂ ਹਨ, ","e":"In the month of Vaisaakh, how can the bride be patient? She is separated from her Beloved."},{"a":133,"g":"ਹਰਿ ਸਾਜਨੁ ਪੁਰਖੁ ਵਿਸਾਰਿ ਕੈ ਲਗੀ ਮਾਇਆ ਧੋਹੁ ॥","l":"ਹਰਿਸਾਜਨੁਪੁਰਖੁਵਿਸਾਰਿਕੈਲਗੀਮਾਇਆਧੋਹੁ॥","p":"ਜਿਨ੍ਹਾਂ ਦੇ ਅੰਦਰ ਪਿਆਰ (ਦੇ ਪ੍ਰਗਟਾਵੇ) ਦੀ ਅਣਹੋਂਦ ਹੈ, (ਇਸ ਤਰ੍ਹਾਂ ਉਸ ਜੀਵ ਨੂੰ ਧੀਰਜ ਕਿਵੇਂ ਆਵੇ ਜਿਸ ਨੂੰ) ਸੱਜਣ-ਪ੍ਰਭੂ ਵਿਸਾਰ ਕੇ ਮਨ-ਮੋਹਣੀ ਮਾਇਆ ਚੰਬੜੀ ਹੋਈ ਹੈ ?","e":"She has forgotten the Lord, her Life-companion, her Master; she has become attached to Maya, the deceitful one."},{"a":133,"g":"ਪੁਤ੍ਰ ਕਲਤ੍ਰ ਨ ਸੰਗਿ ਧਨਾ ਹਰਿ ਅਵਿਨਾਸੀ ਓਹੁ ॥","l":"ਪੁਤ੍ਰਕਲਤ੍ਰਨਸੰਗਿਧਨਾਹਰਿਅਵਿਨਾਸੀਓਹੁ॥","p":"ਨਾਹ ਪੁਤ੍ਰ, ਨਾਹ ਇਸਤ੍ਰੀ, ਨਾਹ ਧਨ, ਕੋਈ ਭੀ ਮਨੁੱਖ ਦੇ ਨਾਲ ਨਹੀਂ ਨਿਭਦਾ ਇਕ ਅਬਿਨਾਸੀ ਪਰਮਾਤਮਾ ਹੀ ਅਸਲ ਸਾਥੀ ਹੈ । ","e":"Neither son, nor spouse, nor wealth shall go along with you-only the Eternal Lord."},{"a":133,"g":"ਪਲਚਿ ਪਲਚਿ ਸਗਲੀ ਮੁਈ ਝੂਠੈ ਧੰਧੈ ਮੋਹੁ ॥","l":"ਪਲਚਿਪਲਚਿਸਗਲੀਮੁਈਝੂਠੈਧੰਧੈਮੋਹੁ॥","p":"ਨਾਸਵੰਤ ਧੰਧੇ ਦਾ ਮੋਹ (ਸਾਰੀ ਲੁਕਾਈ ਨੂੰ ਹੀ) ਵਿਆਪ ਰਿਹਾ ਹੈ, (ਮਾਇਆ ਦੇ ਮੋਹ ਵਿਚ) ਮੁੜ ਮੁੜ ਫਸ ਕੇ ਸਾਰੀ ਲੁਕਾਈ ਹੀ (ਆਤਮਕ ਮੌਤੇ) ਮਰ ਰਹੀ ਹੈ । ","e":"Entangled and enmeshed in the love of false occupations, the whole world is perishing."},{"a":133,"g":"ਇਕਸੁ ਹਰਿ ਕੇ ਨਾਮ ਬਿਨੁ ਅਗੈ ਲਈਅਹਿ ਖੋਹਿ ॥","l":"ਇਕਸੁਹਰਿਕੇਨਾਮਬਿਨੁਅਗੈਲਈਅਹਿਖੋਹਿ॥","p":"ਇਕ ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਸਿਮਰਨ ਤੋਂ ਬਿਨਾ ਹੋਰ ਜਿਤਨੇ ਭੀ ਕਰਮ ਇਥੇ ਕਰੀਦੇ ਹਨ, ਉਹ ਸਾਰੇ ਮਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਖੋਹ ਲਏ ਜਾਂਦੇ ਹਨ (ਭਾਵ, ਉਹ ਉੱਚੇ ਆਤਮਕ ਜੀਵਨ ਦਾ ਅੰਗ ਨਹੀਂ ਬਣ ਸਕਦੇ) ।","e":"Without the Naam, the Name of the One Lord, they lose their lives in the hereafter."},{"a":133,"g":"ਦਯੁ ਵਿਸਾਰਿ ਵਿਗੁਚਣਾ ਪ੍ਰਭ ਬਿਨੁ ਅਵਰੁ ਨ ਕੋਇ ॥","l":"ਦਯੁਵਿਸਾਰਿਵਿਗੁਚਣਾਪ੍ਰਭਬਿਨੁਅਵਰੁਨਕੋਇ॥","p":"ਪਿਆਰ-ਸਰੂਪ ਪ੍ਰਭੂ ਨੂੰ ਵਿਸਾਰ ਕੇ ਖ਼ੁਆਰੀ ਹੀ ਹੁੰਦੀ ਹੈ, ਪਰਮਾਤਮਾ ਤੋਂ ਬਿਨਾ ਜਿੰਦ ਦਾ ਹੋਰ ਕੋਈ ਸਾਥੀ ਹੀ ਨਹੀਂ ਹੁੰਦਾ ।","e":"Forgetting the Merciful Lord, they are ruined. Without God, there is no other at all."},{"a":133,"g":"ਪ੍ਰੀਤਮ ਚਰਣੀ ਜੋ ਲਗੇ ਤਿਨ ਕੀ ਨਿਰਮਲ ਸੋਇ ॥","l":"ਪ੍ਰੀਤਮਚਰਣੀਜੋਲਗੇਤਿਨਕੀਨਿਰਮਲਸੋਇ॥","p":"ਪ੍ਰਭੂ ਪ੍ਰੀਤਮ ਦੀ ਚਰਨੀਂ ਜੇਹੜੇ ਬੰਦੇ ਲਗਦੇ ਹਨ, ਉਹਨਾਂ ਦੀ (ਲੋਕ ਪਰਲੋਕ ਵਿਚ) ਭਲੀ ਸੋਭਾ ਹੁੰਦੀ ਹੈ ।","e":"Pure is the reputation of those who are attached to the Feet of the Beloved Lord."},{"a":134,"g":"ਨਾਨਕ ਕੀ ਪ੍ਰਭ ਬੇਨਤੀ ਪ੍ਰਭ ਮਿਲਹੁ ਪਰਾਪਤਿ ਹੋਇ ॥","l":"ਨਾਨਕਕੀਪ੍ਰਭਬੇਨਤੀਪ੍ਰਭਮਿਲਹੁਪਰਾਪਤਿਹੋਇ॥","p":"ਹੇ ਪ੍ਰਭੂ ! (ਤੇਰੇ ਦਰ ਤੇ) ਮੇਰੀ ਬੇਨਤੀ ਹੈ ਕਿ ਮੈਨੂੰ ਤੇਰਾ ਦਿਲ-ਰੱਜਵਾਂ ਮਿਲਾਪ ਨਸੀਬ ਹੋਵੇ ।","e":"Nanak makes this prayer to God: \"\"Please, come and unite me with Yourself.\"\""},{"a":134,"g":"ਵੈਸਾਖੁ ਸੁਹਾਵਾ ਤਾਂ ਲਗੈ ਜਾ ਸੰਤੁ ਭੇਟੈ ਹਰਿ ਸੋਇ ॥੩॥","l":"ਵੈਸਾਖੁਸੁਹਾਵਾਤਾਂਲਗੈਜਾਸੰਤੁਭੇਟੈਹਰਿਸੋਇ॥੩॥","p":"(ਰੁੱਤ ਫਿਰਨ ਨਾਲ ਚੁਫੇਰੇ ਬਨਸਪਤੀ ਪਈ ਸੁਹਾਵਣੀ ਹੋ ਜਾਏ, ਪਰ) ਜਿੰਦ ਨੂੰ ਵੈਸਾਖ ਦਾ ਮਹੀਨਾ ਤਦੋਂ ਹੀ ਸੋਹਣਾ ਲੱਗ ਸਕਦਾ ਹੈ ਜੇ ਹਰੀ ਸੰਤ-ਪ੍ਰਭੂ ਮਿਲ ਪਏ ।੩।","e":"The month of Vaisaakh is beautiful and pleasant, when the Saint causes me to meet the Lord. ||3||"}],[{"a":134,"g":"ਹਰਿ ਜੇਠਿ ਜੁੜੰਦਾ ਲੋੜੀਐ ਜਿਸੁ ਅਗੈ ਸਭਿ ਨਿਵੰਨਿ ॥","l":"ਹਰਿਜੇਠਿਜੁੜੰਦਾਲੋੜੀਐਜਿਸੁਅਗੈਸਭਿਨਿਵੰਨਿ॥","p":"ਜਿਸ ਹਰੀ ਦੇ ਅੱਗੇ ਸਾਰੇ ਜੀਵ ਸਿਰ ਨਿਵਾਂਦੇ ਹਨ, ਜੇਠ ਦੇ ਮਹੀਨੇ ਵਿਚ ਉਸ ਦੇ ਚਰਨਾਂ ਵਿਚ ਜੁੜਨਾ ਚਾਹੀਦਾ ਹੈ ।","e":"In the month of Jayt'h, the bride longs to meet with the Lord. All bow in humility before Him."},{"a":134,"g":"ਹਰਿ ਸਜਣ ਦਾਵਣਿ ਲਗਿਆ ਕਿਸੈ ਨ ਦੇਈ ਬੰਨਿ ॥","l":"ਹਰਿਸਜਣਦਾਵਣਿਲਗਿਆਕਿਸੈਨਦੇਈਬੰਨਿ॥","p":"ਜੇ ਹਰੀ ਸੱਜਣ ਦੇ ਲੜ ਲੱਗੇ ਰਹੀਏ ਤਾਂ ਉਹ ਕਿਸੇ (ਜਮ ਆਦਿਕ) ਨੂੰ ਆਗਿਆ ਨਹੀਂ ਦੇਂਦਾ ਕਿ ਬੰਨ੍ਹ ਕੇ ਅੱਗੇ ਲਾ ਲਏ (ਭਾਵ, ਪ੍ਰਭੂ ਦੇ ਲੜ ਲੱਗਿਆਂ ਜਮਾਂ ਦਾ ਡਰ ਨਹੀਂ ਰਹਿ ਜਾਂਦਾ) ।","e":"One who has grasped the hem of the robe of the Lord, the True Friend-no one can keep him in bondage."},{"a":134,"g":"ਮਾਣਕ ਮੋਤੀ ਨਾਮੁ ਪ੍ਰਭ ਉਨ ਲਗੈ ਨਾਹੀ ਸੰਨਿ ॥","l":"ਮਾਣਕਮੋਤੀਨਾਮੁਪ੍ਰਭਉਨਲਗੈਨਾਹੀਸੰਨਿ॥","p":"(ਲੋਕ ਹੀਰੇ ਮੋਤੀ ਲਾਲ ਆਦਿਕ ਕੀਮਤੀ ਧਨ ਇਕੱਠਾ ਕਰਨ ਲਈ ਦੌੜ-ਭੱਜ ਕਰਦੇ ਹਨ, ਪਰ ਉਸ ਧਨ ਦੇ ਚੋਰੀ ਹੋ ਜਾਣ ਦਾ ਭੀ ਤੌਖ਼ਲਾ ਰਹਿੰਦਾ ਹੈ) ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਹੀਰੇ ਮੋਤੀ ਆਦਿਕ ਐਸਾ ਕੀਮਤਿ ਧਨ ਹੈ ਕਿ ਉਹ ਚੁਰਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ । ","e":"God's Name is the Jewel, the Pearl. It cannot be stolen or taken away."},{"a":134,"g":"ਰੰਗ ਸਭੇ ਨਾਰਾਇਣੈ ਜੇਤੇ ਮਨਿ ਭਾਵੰਨਿ ॥","l":"ਰੰਗਸਭੇਨਾਰਾਇਣੈਜੇਤੇਮਨਿਭਾਵੰਨਿ॥","p":"ਪਰਮਾਤਮਾ ਦੇ ਜਿਤਨੇ ਭੀ ਕੌਤਕ ਹੋ ਰਹੇ ਹਨ, (ਨਾਮ-ਧਨ ਦੀ ਬਰਕਤਿ ਨਾਲ) ਉਹ ਸਾਰੇ ਮਨ ਵਿਚ ਪਿਆਰੇ ਲੱਗਦੇ ਹਨ ।","e":"In the Lord are all pleasures which please the mind."},{"a":134,"g":"ਜੋ ਹਰਿ ਲੋੜੇ ਸੋ ਕਰੇ ਸੋਈ ਜੀਅ ਕਰੰਨਿ ॥","l":"ਜੋਹਰਿਲੋੜੇਸੋਕਰੇਸੋਈਜੀਅਕਰੰਨਿ॥","p":"(ਇਹ ਭੀ ਸਮਝ ਆ ਜਾਂਦੀ ਹੈ ਕਿ) ਪ੍ਰਭੂ ਆਪ ਤੇ ਉਸ ਦੇ ਪੈਦਾ ਕੀਤੇ ਜੀਵ ਉਹੀ ਕੁਝ ਕਰਦੇ ਹਨ ਜੋ ਉਸ ਪ੍ਰਭੂ ਨੂੰ ਚੰਗਾ ਲੱਗਦਾ ਹੈ ।","e":"As the Lord wishes, so He acts, and so His creatures act."},{"a":134,"g":"ਜੋ ਪ੍ਰਭਿ ਕੀਤੇ ਆਪਣੇ ਸੇਈ ਕਹੀਅਹਿ ਧੰਨਿ ॥","l":"ਜੋਪ੍ਰਭਿਕੀਤੇਆਪਣੇਸੇਈਕਹੀਅਹਿਧੰਨਿ॥","p":"ਜਿਨ੍ਹਾਂ ਬੰਦਿਆਂ ਨੂੰ ਪ੍ਰਭੂ ਨੇ (ਆਪਣੀ ਸਿਫ਼ਤਿ-ਸਾਲਾਹ ਦੀ ਦਾਤਿ ਦੇ ਕੇ) ਆਪਣਾ ਬਣਾ ਲਿਆ ਹੈ, ਉਹਨਾਂ ਨੂੰ ਹੀ (ਜਗਤ ਵਿਚ) ਸ਼ਾਬਾਸ਼ੇ ਮਿਲਦੀ ਹੈ ।","e":"They alone are called blessed, whom God has made His Own."},{"a":134,"g":"ਆਪਣ ਲੀਆ ਜੇ ਮਿਲੈ ਵਿਛੁੜਿ ਕਿਉ ਰੋਵੰਨਿ ॥","l":"ਆਪਣਲੀਆਜੇਮਿਲੈਵਿਛੁੜਿਕਿਉਰੋਵੰਨਿ॥","p":"(ਪਰ ਪਰਮਾਤਮਾ ਜੀਵਾਂ ਦੇ ਆਪਣੇ ਉੱਦਮ ਨਾਲ ਨਹੀਂ ਮਿਲ ਸਕਦਾ) ਜੇ ਜੀਵਾਂ ਦੇ ਆਪਣੇ ਉੱਦਮ ਨਾਲ ਮਿਲ ਸਕਦਾ ਹੋਵੇ, ਤਾਂ ਜੀਵ ਉਸ ਤੋਂ ਵਿੱਛੁੜ ਕੇ ਦੁਖੀ ਕਿਉਂ ਹੋਣ ?","e":"If people could meet the Lord by their own efforts, why would they be crying out in the pain of separation?"},{"a":134,"g":"ਸਾਧੂ ਸੰਗੁ ਪਰਾਪਤੇ ਨਾਨਕ ਰੰਗ ਮਾਣੰਨਿ ॥","l":"ਸਾਧੂਸੰਗੁਪਰਾਪਤੇਨਾਨਕਰੰਗਮਾਣੰਨਿ॥","p":"ਹੇ ਨਾਨਕ ! (ਪ੍ਰਭੂ ਦੇ ਮਿਲਾਪ ਦੇ) ਆਨੰਦ (ਉਹੀ ਬੰਦੇ) ਮਾਣਦੇ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਗੁਰੂ ਦਾ ਸਾਥ ਮਿਲ ਜਾਏ । ","e":"Meeting Him in the Saadh Sangat, the Company of the Holy, O Nanak, celestial bliss is enjoyed."},{"a":134,"g":"ਹਰਿ ਜੇਠੁ ਰੰਗੀਲਾ ਤਿਸੁ ਧਣੀ ਜਿਸ ਕੈ ਭਾਗੁ ਮਥੰਨਿ ॥੪॥","l":"ਹਰਿਜੇਠੁਰੰਗੀਲਾਤਿਸੁਧਣੀਜਿਸਕੈਭਾਗੁਮਥੰਨਿ॥੪॥","p":"ਜਿਸ ਮਨੁੱਖ ਦੇ ਮੱਥੇ ਉੱਤੇ ਭਾਗ ਜਾਗੇ, ਉਸ ਨੂੰ ਜੇਠ ਮਹੀਨਾ ਸੁਹਾਵਣਾ ਲੱਗਦਾ ਹੈ, ਉਸੇ ਨੂੰ ਪ੍ਰਭੂ-ਮਾਲਕ ਮਿਲਦਾ ਹੈ ।੪।","e":"In the month of Jayt'h, the playful Husband Lord meets her, upon whose forehead such good destiny is recorded. ||4||"}],[{"a":134,"g":"ਆਸਾੜੁ ਤਪੰਦਾ ਤਿਸੁ ਲਗੈ ਹਰਿ ਨਾਹੁ ਨ ਜਿੰਨਾ ਪਾਸਿ ॥","l":"ਆਸਾੜੁਤਪੰਦਾਤਿਸੁਲਗੈਹਰਿਨਾਹੁਨਜਿੰਨਾਪਾਸਿ॥","p":"ਹਾੜ ਦਾ ਮਹੀਨਾ ਉਸ ਜੀਵ ਨੂੰ ਤਪਦਾ ਪ੍ਰਤੀਤ ਹੁੰਦਾ ਹੈ (ਉਹ ਬੰਦੇ ਹਾੜ ਦੇ ਮਹੀਨੇ ਵਾਂਗ ਤਪਦੇ-ਕਲਪਦੇ ਰਹਿੰਦੇ ਹਨ) ਜਿਨ੍ਹਾਂ ਦੇ ਹਿਰਦੇ ਵਿਚ ਪ੍ਰਭੂ-ਪਤੀ ਨਹੀਂ ਵੱਸਦਾ,","e":"The month of Aasaarh seems burning hot, to those who are not close to their Husband Lord."},{"a":134,"g":"ਜਗਜੀਵਨ ਪੁਰਖੁ ਤਿਆਗਿ ਕੈ ਮਾਣਸ ਸੰਦੀ ਆਸ ॥","l":"ਜਗਜੀਵਨਪੁਰਖੁਤਿਆਗਿਕੈਮਾਣਸਸੰਦੀਆਸ॥","p":"ਜੇਹੜੇ ਜਗਤ-ਦੇ-ਸਹਾਰੇ ਪਰਮਾਤਮਾ (ਦਾ ਆਸਰਾ) ਛੱਡ ਕੇ ਬੰਦਿਆਂ ਦੀਆਂ ਆਸਾਂ ਬਣਾਈ ਰੱਖਦੇ ਹਨ ।","e":"They have forsaken God the Primal Being, the Life of the World, and they have come to rely upon mere mortals."},{"a":134,"g":"ਦੁਯੈ ਭਾਇ ਵਿਗੁਚੀਐ ਗਲਿ ਪਈਸੁ ਜਮ ਕੀ ਫਾਸ ॥","l":"ਦੁਯੈਭਾਇਵਿਗੁਚੀਐਗਲਿਪਈਸੁਜਮਕੀਫਾਸ॥","p":"(ਪ੍ਰਭੂ ਤੋਂ ਬਿਨਾ) ਕਿਸੇ ਹੋਰ ਦੇ ਆਸਰੇ ਰਿਹਾਂ ਖ਼ੁਆਰ ਹੀ ਹੋਈਦਾ ਹੈ, (ਜੋ ਭੀ ਕੋਈ ਹੋਰ ਸਹਾਰਾ ਤੱਕਦਾ ਹੈ) ਉਸ ਦੇ ਗਲ ਵਿਚ ਜਮ ਦੀ ਫਾਹੀ ਪੈਂਦੀ ਹੈ (ਉਸ ਦਾ ਜੀਵਨ ਸਦਾ ਸਹਮ ਵਿਚ ਬੀਤਦਾ ਹੈ) । ","e":"In the love of duality, the soul-bride is ruined; around her neck she wears the noose of Death."},{"a":134,"g":"ਜੇਹਾ ਬੀਜੈ ਸੋ ਲੁਣੈ ਮਥੈ ਜੋ ਲਿਖਿਆਸੁ ॥","l":"ਜੇਹਾਬੀਜੈਸੋਲੁਣੈਮਥੈਜੋਲਿਖਿਆਸੁ॥","p":"(ਕੁਦਰਤਿ ਦਾ ਨਿਯਮ ਹੀ ਐਸਾ ਹੈ ਕਿ) ਮਨੁੱਖ ਜੇਹਾ ਬੀਜ ਬੀਜਦਾ ਹੈ, (ਕੀਤੇ ਕਰਮਾਂ ਅਨੁਸਾਰ) ਜੇਹੜਾ ਲੇਖ ਉਸਦੇ ਮੱਥੇ ਉੱਤੇ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, ਉਹੋ ਜਿਹਾ ਫਲ ਉਹ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ ।","e":"As you plant, so shall you harvest; your destiny is recorded on your forehead."},{"a":134,"g":"ਰੈਣਿ ਵਿਹਾਣੀ ਪਛੁਤਾਣੀ ਉਠਿ ਚਲੀ ਗਈ ਨਿਰਾਸ ॥","l":"ਰੈਣਿਵਿਹਾਣੀਪਛੁਤਾਣੀਉਠਿਚਲੀਗਈਨਿਰਾਸ॥","p":"(ਜਗਜੀਵਨ ਪੁਰਖ ਨੂੰ ਵਿਸਾਰਨ ਵਾਲੀ ਜੀਵ-ਇਸਤ੍ਰੀ ਦੀ) ਸਾਰੀ ਜ਼ਿੰਦਗੀ ਪਛੁਤਾਵਿਆਂ ਵਿਚ ਹੀ ਗੁਜ਼ਰਦੀ ਹੈ, ਉਹ ਜਗਤ ਤੋਂ ਟੁੱਟੇ ਹੋਏ ਦਿਲ ਨਾਲ ਹੀ ਤੁਰ ਪੈਂਦੀ ਹੈ ।","e":"The life-night passes away, and in the end, one comes to regret and repent, and then depart with no hope at all."},{"a":134,"g":"ਜਿਨ ਕੌ ਸਾਧੂ ਭੇਟੀਐ ਸੋ ਦਰਗਹ ਹੋਇ ਖਲਾਸੁ ॥","l":"ਜਿਨਕੌਸਾਧੂਭੇਟੀਐਸੋਦਰਗਹਹੋਇਖਲਾਸੁ॥","p":"ਜਿਨ੍ਹਾਂ ਬੰਦਿਆਂ ਨੂੰ ਗੁਰੂ ਮਿਲ ਪੈਂਦਾ ਹੈ, ਉਹ ਪਰਮਾਤਮਾ ਦੀ ਹਜ਼ੂਰੀ ਵਿਚ ਸੁਰਖ਼ਰੂ ਹੁੰਦੇ ਹਨ (ਆਦਰ-ਮਾਣ ਪਾਂਦੇ ਹਨ) ।","e":"Those who meet with the Holy Saints are liberated in the Court of the Lord."},{"a":134,"g":"ਕਰਿ ਕਿਰਪਾ ਪ੍ਰਭ ਆਪਣੀ ਤੇਰੇ ਦਰਸਨ ਹੋਇ ਪਿਆਸ ॥","l":"ਕਰਿਕਿਰਪਾਪ੍ਰਭਆਪਣੀਤੇਰੇਦਰਸਨਹੋਇਪਿਆਸ॥","p":"ਹੇ ਪ੍ਰਭੂ ! ਆਪਣੀ ਮਿਹਰ ਕਰ, (ਮੇਰੇ ਮਨ ਵਿਚ) ਤੇਰੇ ਦਰਸ਼ਨ ਦੀ ਤਾਂਘ ਬਣੀ ਰਹੇ।","e":"Show Your Mercy to me, O God; I am thirsty for the Blessed Vision of Your Darshan."},{"a":134,"g":"ਪ੍ਰਭ ਤੁਧੁ ਬਿਨੁ ਦੂਜਾ ਕੋ ਨਹੀ ਨਾਨਕ ਕੀ ਅਰਦਾਸਿ ॥","l":"ਪ੍ਰਭਤੁਧੁਬਿਨੁਦੂਜਾਕੋਨਹੀਨਾਨਕਕੀਅਰਦਾਸਿ॥","p":"ਹੇ ਪ੍ਰਭੂ ! (ਤੇਰੇ ਅੱਗੇ) ਨਾਨਕ ਦੀ ਬੇਨਤੀ ਹੈ—ਆਪਣੀ ਮਿਹਰ ਕਰ, (ਕਿਉਂਕਿ) ਹੇ ਪ੍ਰਭੂ ! ਤੈਥੋਂ ਬਿਨਾ ਮੇਰਾ ਕੋਈ ਹੋਰ ਆਸਰਾ ਪਰਨਾ ਨਹੀਂ ਹੈ ।","e":"Without You, God, there is no other at all. This is Nanak's humble prayer."},{"a":134,"g":"ਆਸਾੜੁ ਸੁਹੰਦਾ ਤਿਸੁ ਲਗੈ ਜਿਸੁ ਮਨਿ ਹਰਿ ਚਰਣ ਨਿਵਾਸ ॥੫॥","l":"ਆਸਾੜੁਸੁਹੰਦਾਤਿਸੁਲਗੈਜਿਸੁਮਨਿਹਰਿਚਰਣਨਿਵਾਸ॥੫॥","p":"ਜਿਸ ਮਨੁੱਖ ਦੇ ਮਨ ਵਿਚ ਪ੍ਰਭੂ ਦੇ ਚਰਨਾਂ ਦਾ ਨਿਵਾਸ ਬਣਿਆ ਰਹੇ, ਉਸ ਨੂੰ (ਤਪਦਾ) ਹਾੜ (ਭੀ) ਸੁਹਾਵਣਾ ਜਾਪਦਾ ਹੈ (ਉਸ ਨੂੰ ਦੁਨੀਆ ਦੇ ਦੁੱਖ-ਕਲੇਸ਼ ਭੀ ਦੁਖੀ ਨਹੀਂ ਕਰ ਸਕਦੇ) ।੫।","e":"The month of Aasaarh is pleasant, when the Feet of the Lord abide in the mind. ||5||"}],[{"a":134,"g":"ਸਾਵਣਿ ਸਰਸੀ ਕਾਮਣੀ ਚਰਨ ਕਮਲ ਸਿਉ ਪਿਆਰੁ ॥","l":"ਸਾਵਣਿਸਰਸੀਕਾਮਣੀਚਰਨਕਮਲਸਿਉਪਿਆਰੁ॥","p":"ਜਿਵੇਂ ਸਾਵਣ ਵਿਚ (ਵਰਖਾ ਨਾਲ ਬਨਸਪਤੀ ਹਰਿਆਵਲੀ ਹੋ ਜਾਂਦੀ ਹੈ, ਤਿਵੇਂ ਉਹ) ਜੀਵ-ਇਸਤ੍ਰੀ ਹਰਿਆਵਲੀ ਹੋ ਜਾਂਦੀ ਹੈ (ਭਾਵ, ਉਸ ਜੀਵ ਦਾ ਹਿਰਦਾ ਖਿੜ ਪੈਂਦਾ ਹੈ) ਜਿਸ ਦਾ ਪਿਆਰ ਪ੍ਰਭੂ ਦੇ ਸੁਹਣੇ ਚਰਨਾਂ ਨਾਲ ਬਣ ਜਾਂਦਾ ਹੈ ।","e":"In the month of Saawan, the soul-bride is happy, if she falls in love with the Lotus Feet of the Lord."},{"a":134,"g":"ਮਨੁ ਤਨੁ ਰਤਾ ਸਚ ਰੰਗਿ ਇਕੋ ਨਾਮੁ ਅਧਾਰੁ ॥","l":"ਮਨੁਤਨੁਰਤਾਸਚਰੰਗਿਇਕੋਨਾਮੁਅਧਾਰੁ॥","p":"ਉਸ ਦਾ ਮਨ ਉਸ ਦਾ ਤਨ ਪਰਮਾਤਮਾ ਦੇ ਪਿਆਰ ਵਿਚ ਰੰਗਿਆ ਜਾਂਦਾ ਹੈ, ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਹੀ (ਉਸ ਦੀ ਜ਼ਿੰਦਗੀ ਦਾ) ਆਸਰਾ ਬਣ ਜਾਂਦਾ ਹੈ,","e":"Her mind and body are imbued with the Love of the True One; His Name is her only Support."},{"a":134,"g":"ਬਿਖਿਆ ਰੰਗ ਕੂੜਾਵਿਆ ਦਿਸਨਿ ਸਭੇ ਛਾਰੁ ॥","l":"ਬਿਖਿਆਰੰਗਕੂੜਾਵਿਆਦਿਸਨਿਸਭੇਛਾਰੁ॥","p":"ਮਾਇਆ ਦੇ ਨਾਸਵੰਤ ਕੌਤਕ ਉਸ ਨੂੰ ਸਾਰੇ ਸੁਆਹ (ਨਿਕੰਮੇ) ਦਿਸਦੇ ਹਨ ।","e":"The pleasures of corruption are false. All that is seen shall turn to ashes."},{"a":134,"g":"ਹਰਿ ਅੰਮ੍ਰਿਤ ਬੂੰਦ ਸੁਹਾਵਣੀ ਮਿਲਿ ਸਾਧੂ ਪੀਵਣਹਾਰੁ ॥","l":"ਹਰਿਅੰਮ੍ਰਿਤਬੂੰਦਸੁਹਾਵਣੀਮਿਲਿਸਾਧੂਪੀਵਣਹਾਰੁ॥","p":"(ਸਾਵਣ ਵਿਚ ਜਿਵੇਂ ਵਰਖਾ ਦੀ ਬੂੰਦ ਸੋਹਣੀ ਲੱਗਦੀ ਹੈ, ਤਿਵੇਂ ਪ੍ਰਭੂ-ਚਰਨਾਂ ਦੇ ਪਿਆਰ ਵਾਲੇ ਬੰਦੇ ਨੂੰ) ਹਰੀ ਦੇ ਨਾਮ ਦੀ ਆਤਮਕ ਜੀਵਨ ਦੇਣ ਵਾਲੀ ਬੂੰਦ ਪਿਆਰੀ ਲੱਗਦੀ ਹੈ, ਗੁਰੂ ਨੂੰ ਮਿਲ ਕੇ ਉਹ ਮਨੁੱਖ ਉਸ ਬੂੰਦ ਨੂੰ ਪੀਣ ਜੋਗਾ ਹੋ ਪੈਂਦਾ ਹੈ (ਪ੍ਰਭੂ ਦੀ ਵਡਿਆਈ ਦੀਆਂ ਨਿੱਕੀਆਂ ਨਿੱਕੀਆਂ ਗੱਲਾਂ ਭੀ ਉਸ ਨੂੰ ਮਿੱਠੀਆਂ ਲੱਗਦੀਆਂ ਹਨ, ਗੁਰੂ ਨੂੰ ਮਿਲ ਕੇ ਬੜੇ ਸ਼ੌਕ ਨਾਲ ਸੁਣਦਾ ਹੈ) ।","e":"The drops of the Lord's Nectar are so beautiful! Meeting the Holy Saint, we drink these in."},{"a":134,"g":"ਵਣੁ ਤਿਣੁ ਪ੍ਰਭ ਸੰਗਿ ਮਉਲਿਆ ਸੰਮ੍ਰਥ ਪੁਰਖ ਅਪਾਰੁ ॥","l":"ਵਣੁਤਿਣੁਪ੍ਰਭਸੰਗਿਮਉਲਿਆਸੰਮ੍ਰਥਪੁਰਖਅਪਾਰੁ॥","p":"ਜਿਸ ਪ੍ਰਭੂ ਦੇ ਮੇਲ ਨਾਲ ਸਾਰਾ ਜਗਤ (ਬਨਸਪਤੀ ਆਦਿਕ) ਹਰਿਆ-ਭਰਿਆ ਹੋਇਆ ਹੈ, ਜੋ ਪ੍ਰਭੂ ਸਭ ਕੁਝ ਕਰਨ ਜੋਗਾ ਹੈ ਵਿਆਪਕ ਹੈ ਤੇ ਬੇਅੰਤ ਹੈ, ","e":"The forests and the meadows are rejuvenated and refreshed with the Love of God, the All-powerful, Infinite Primal Being."},{"a":134,"g":"ਹਰਿ ਮਿਲਣੈ ਨੋ ਮਨੁ ਲੋਚਦਾ ਕਰਮਿ ਮਿਲਾਵਣਹਾਰੁ ॥","l":"ਹਰਿਮਿਲਣੈਨੋਮਨੁਲੋਚਦਾਕਰਮਿਮਿਲਾਵਣਹਾਰੁ॥","p":"ਉਸ ਨੂੰ ਮਿਲਣ ਵਾਸਤੇ ਮੇਰਾ ਮਨ ਭੀ ਤਾਂਘਦਾ ਹੈ, ਪਰ ਉਹ ਪ੍ਰਭੂ ਆਪ ਹੀ ਆਪਣੀ ਮਿਹਰ ਨਾਲ ਮਿਲਾਣ ਦੇ ਸਮਰੱਥ ਹੈ । ","e":"My mind yearns to meet the Lord. If only He would show His Mercy, and unite me with Himself!"},{"a":134,"g":"ਜਿਨੀ ਸਖੀਏ ਪ੍ਰਭੁ ਪਾਇਆ ਹੰਉ ਤਿਨ ਕੈ ਸਦ ਬਲਿਹਾਰ ॥","l":"ਜਿਨੀਸਖੀਏਪ੍ਰਭੁਪਾਇਆਹੰਉਤਿਨਕੈਸਦਬਲਿਹਾਰ॥","p":"ਮੈਂ ਉਹਨਾਂ ਗੁਰਮੁਖ ਸਹੇਲੀਆਂ ਤੋਂ ਸਦਕੇ ਹਾਂ, ਸਦਾ ਕੁਰਬਾਨ ਹਾਂ ਜਿਨ੍ਹਾਂ ਨੇ ਪ੍ਰਭੂ ਦਾ ਮਿਲਾਪ ਹਾਸਲ ਕਰ ਲਿਆ ਹੈ ।","e":"Those brides who have obtained God-I am forever a sacrifice to them."},{"a":134,"g":"ਨਾਨਕ ਹਰਿ ਜੀ ਮਇਆ ਕਰਿ ਸਬਦਿ ਸਵਾਰਣਹਾਰੁ ॥","l":"ਨਾਨਕਹਰਿਜੀਮਇਆਕਰਿਸਬਦਿਸਵਾਰਣਹਾਰੁ॥","p":"ਹੇ ਨਾਨਕ ! (ਬੇਨਤੀ ਕਰ ਤੇ ਆਖ—) ਹੇ ਪ੍ਰਭੂ ! ਮੇਰੇ ਉੱਤੇ ਮਿਹਰ ਕਰ, ਤੂੰ ਆਪ ਹੀ ਗੁਰੂ ਦੇ ਸ਼ਬਦ ਦੀ ਰਾਹੀਂ (ਮੇਰੀ ਜਿੰਦ ਨੂੰ) ਸਵਾਰਨ ਜੋਗਾ ਹੈਂ ।","e":"O Nanak, when the Dear Lord shows kindness, He adorns His bride with the Word of His Shabad."},{"a":134,"g":"ਸਾਵਣੁ ਤਿਨਾ ਸੁਹਾਗਣੀ ਜਿਨ ਰਾਮ ਨਾਮੁ ਉਰਿ ਹਾਰੁ ॥੬॥","l":"ਸਾਵਣੁਤਿਨਾਸੁਹਾਗਣੀਜਿਨਰਾਮਨਾਮੁਉਰਿਹਾਰੁ॥੬॥","p":"ਸਾਵਣ ਦਾ ਮਹੀਨਾ ਉਹਨਾਂ ਭਾਗਾਂ ਵਾਲੀਆਂ (ਜੀਵ-ਇਸਤ੍ਰੀਆਂ) ਵਾਸਤੇ (ਖੇੜਾ ਤੇ ਠੰਡ ਲਿਆਉਣ ਵਾਲਾ) ਹੈ ਜਿਨ੍ਹਾਂ ਨੇ ਆਪਣੇ ਹਿਰਦੇ (ਰੂਪ ਗਲ) ਵਿਚ ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ (-ਰੂਪ) ਹਾਰ ਪਾਇਆ ਹੋਇਆ ਹੈ ।੬।","e":"Saawan is delightful for those happy soul-brides whose hearts are adorned with the Necklace of the Lord's Name. ||6||"}],[{"a":134,"g":"ਭਾਦੁਇ ਭਰਮਿ ਭੁਲਾਣੀਆ ਦੂਜੈ ਲਗਾ ਹੇਤੁ ॥","l":"ਭਾਦੁਇਭਰਮਿਭੁਲਾਣੀਆਦੂਜੈਲਗਾਹੇਤੁ॥","p":"(ਜਿਵੇਂ) ਭਾਦਰੋਂ (ਦੇ ਤ੍ਰਾਟਕੇ ਤੇ ਘੰੁਮੇ) ਵਿਚ (ਮਨੁੱਖ ਬਹੁਤ ਘਬਰਾਂਦਾ ਹੈ, ਤਿਵੇਂ) ਜਿਸ ਜੀਵ-ਇਸਤ੍ਰੀ ਦਾ ਪਿਆਰ ਪ੍ਰਭੂ-ਪਤੀ ਤੋਂ ਬਿਨਾ ਕਿਸੇ ਹੋਰ ਨਾਲ ਲੱਗਦਾ ਹੈ ਉਹ ਭਟਕਣਾ ਦੇ ਕਾਰਨ ਜੀਵਨ ਦੇ ਸਹੀ ਰਸਤੇ ਤੋਂ ਖੁੰਝ ਜਾਂਦੀ ਹੈ,","e":"In the month of Bhaadon, she is deluded by doubt, because of her attachment to duality."},{"a":134,"g":"ਲਖ ਸੀਗਾਰ ਬਣਾਇਆ ਕਾਰਜਿ ਨਾਹੀ ਕੇਤੁ ॥","l":"ਲਖਸੀਗਾਰਬਣਾਇਆਕਾਰਜਿਨਾਹੀਕੇਤੁ॥","p":"ਉਹ ਭਾਵੇਂ ਲੱਖਾਂ ਹਾਰ ਸ਼ਿੰਗਾਰ ਕਰੇ, (ਉਸ ਦੇ) ਕਿਸੇ ਕੰਮ ਨਹੀਂ ਆਉਂਦੇ ।","e":"She may wear thousands of ornaments, but they are of no use at all."},{"a":134,"g":"ਜਿਤੁ ਦਿਨਿ ਦੇਹ ਬਿਨਸਸੀ ਤਿਤੁ ਵੇਲੈ ਕਹਸਨਿ ਪ੍ਰੇਤੁ ॥","l":"ਜਿਤੁਦਿਨਿਦੇਹਬਿਨਸਸੀਤਿਤੁਵੇਲੈਕਹਸਨਿਪ੍ਰੇਤੁ॥","p":"ਜਿਸ ਦਿਨ ਮਨੁੱਖ ਦਾ ਸਰੀਰ ਨਾਸ ਹੋਵੇਗਾ (ਜਦੋਂ ਮਨੁੱਖ ਮਰ ਜਾਇਗਾ) ਉਸ ਵੇਲੇ (ਸਾਰੇ ਸਾਕ-ਅੰਗ) ਆਖਣਗੇ ਕਿ ਇਹ ਹੁਣ ਗੁਜ਼ਰ ਗਿਆ ਹੈ । (ਲੋਥ ਅਪਵਿਤ੍ਰ ਪਈ ਹੈ, ਇਸ ਨੂੰ ਛੇਤੀ ਬਾਹਰ ਲੈ ਚੱਲੋ)","e":"On that day when the body perishes-at that time, she becomes a ghost."},{"a":134,"g":"ਪਕੜਿ ਚਲਾਇਨਿ ਦੂਤ ਜਮ ਕਿਸੈ ਨ ਦੇਨੀ ਭੇਤੁ ॥","l":"ਪਕੜਿਚਲਾਇਨਿਦੂਤਜਮਕਿਸੈਨਦੇਨੀਭੇਤੁ॥","p":"ਜਮਦੂਤ (ਜਿੰਦ ਨੂੰ) ਫੜ ਕੇ ਅੱਗੇ ਲਾ ਲੈਂਦੇ ਹਨ, ਕਿਸੇ ਨੂੰ (ਇਹ) ਭੇਤ ਨਹੀਂ ਦੱਸਦੇ (ਕਿ ਕਿੱਥੇ ਲੈ ਚੱਲੇ ਹਾਂ) ।","e":"The Messenger of Death seizes and holds her, and does not tell anyone his secret."},{"a":134,"g":"ਛਡਿ ਖੜੋਤੇ ਖਿਨੈ ਮਾਹਿ ਜਿਨ ਸਿਉ ਲਗਾ ਹੇਤੁ ॥","l":"ਛਡਿਖੜੋਤੇਖਿਨੈਮਾਹਿਜਿਨਸਿਉਲਗਾਹੇਤੁ॥","p":"(ਜਿਨ੍ਹਾਂ ਸੰਬੰਧੀਆਂ ਨਾਲ (ਸਾਰੀ ਉਮਰ ਬੜਾ) ਪਿਆਰ ਬਣਿਆ ਰਹਿੰਦਾ ਹੈ ਉਹ ਪਲ ਵਿਚ ਹੀ ਸਾਥ ਛੱਡ ਬੈਠਦੇ ਹਨ ।","e":"And her loved ones-in an instant, they move on, leaving her all alone."},{"a":134,"g":"ਹਥ ਮਰੋੜੈ ਤਨੁ ਕਪੇ ਸਿਆਹਹੁ ਹੋਆ ਸੇਤੁ ॥","l":"ਹਥਮਰੋੜੈਤਨੁਕਪੇਸਿਆਹਹੁਹੋਆਸੇਤੁ॥","p":"(ਮੌਤ ਆਈ ਵੇਖ ਕੇ ਮਨੁੱਖ) ਬੜਾ ਪਛੁਤਾਂਦਾ ਹੈ, ਉਸ ਦਾ ਸਰੀਰ ਔਖਾ ਹੁੰਦਾ ਹੈ, ਉਹ ਕਾਲੁ ਤੋਂ ਚਿੱਟਾ ਪਿਆ ਹੁੰਦਾ ਹੈ (ਘਬਰਾਹਟ ਨਾਲ ਇਕ ਰੰਗ ਆਉਂਦਾ ਹੈ ਇਕ ਜਾਂਦਾ ਹੈ) ।","e":"She wrings her hands, her body writhes in pain, and she turns from black to white."},{"a":134,"g":"ਜੇਹਾ ਬੀਜੈ ਸੋ ਲੁਣੈ ਕਰਮਾ ਸੰਦੜਾ ਖੇਤੁ ॥","l":"ਜੇਹਾਬੀਜੈਸੋਲੁਣੈਕਰਮਾਸੰਦੜਾਖੇਤੁ॥","p":"ਇਹ ਸਰੀਰ ਮਨੁੱਖ ਦੇ ਕੀਤੇ ਕਰਮਾਂ ਦਾ ਖੇਤ ਹੈ, ਜੋ ਕੁਝ ਮਨੁੱਖ ਇਸ ਵਿਚ ਬੀਜਦਾ ਹੈ ਉਹੀ ਫ਼ਸਲ ਵੱਢਦਾ ਹੈ (ਜੇਹੇ ਕਰਮ ਕਰਦਾ ਹੈ, ਤੇਹਾ ਫਲ ਪਾਂਦਾ ਹੈ) ।","e":"As she has planted, so does she harvest; such is the field of karma."},{"a":134,"g":"ਨਾਨਕ ਪ੍ਰਭ ਸਰਣਾਗਤੀ ਚਰਣ ਬੋਹਿਥ ਪ੍ਰਭ ਦੇਤੁ ॥","l":"ਨਾਨਕਪ੍ਰਭਸਰਣਾਗਤੀਚਰਣਬੋਹਿਥਪ੍ਰਭਦੇਤੁ॥","p":"ਹੇ ਨਾਨਕ ! (ਗੁਰੂ ਦੀ ਕਿਰਪਾ ਨਾਲ) ਉਹ ਪ੍ਰਭੂ ਦੀ ਸ਼ਰਨ ਵਿਚ ਆ ਜਾਂਦੇ ਹਨ, ਗੁਰੂ ਉਹਨਾਂ ਨੂੰ ਪ੍ਰਭੂ ਦੇ ਚਰਨ-ਰੂਪ ਜਹਾਜ਼ (ਵਿਚ ਚੜ੍ਹਾ) ਦੇਂਦਾ ਹੈ।","e":"Nanak seeks God's Sanctuary; God has given him the Boat of His Feet."},{"a":134,"g":"ਸੇ ਭਾਦੁਇ ਨਰਕਿ ਨ ਪਾਈਅਹਿ ਗੁਰੁ ਰਖਣ ਵਾਲਾ ਹੇਤੁ ॥੭॥","l":"ਸੇਭਾਦੁਇਨਰਕਿਨਪਾਈਅਹਿਗੁਰੁਰਖਣਵਾਲਾਹੇਤੁ॥੭॥","p":"ਜਿਨ੍ਹਾਂ ਦਾ ਰਾਖਾ ਤੇ ਹਿਤੂ ਗੁਰੂ ਬਣਦਾ ਹੈ, ਉਹ ਨਰਕ ਵਿਚ ਨਹੀਂ ਪਾਏ ਜਾਂਦੇ ।।੭।।","e":"Those who love the Guru, the Protector and Savior, in Bhaadon, shall not be thrown down into hell. ||7||"}],[{"a":134,"g":"ਅਸੁਨਿ ਪ੍ਰੇਮ ਉਮਾਹੜਾ ਕਿਉ ਮਿਲੀਐ ਹਰਿ ਜਾਇ ॥","l":"ਅਸੁਨਿਪ੍ਰੇਮਉਮਾਹੜਾਕਿਉਮਿਲੀਐਹਰਿਜਾਇ॥","p":"ਹੇ ਮਾਂ ! (ਭਾਦਰੋਂ ਦੇ ਘੰੁਮੇ ਤੇ ਤ੍ਰਾਟਕੇ ਲੰਘਣ ਪਿੱਛੋਂ) ਅੱਸੂ (ਦੀ ਮਿੱਠੀ ਮਿੱਠੀ ਰੁੱਤ) ਵਿਚ (ਮੇਰੇ ਅੰਦਰ ਪ੍ਰਭੂ-ਪਤੀ ਦੇ) ਪਿਆਰ ਦਾ ਉਛਾਲਾ ਆ ਰਿਹਾ ਹੈ (ਮਨ ਤੜਫਦਾ ਹੈ ਕਿ) ਕਿਸੇ ਨਾ ਕਿਸੇ ਤਰ੍ਹਾਂ ਚੱਲ ਕੇ ਪ੍ਰਭੂ-ਪਤੀ ਨੂੰ ਮਿਲਾਂ ।","e":"In the month of Assu, my love for the Lord overwhelms me. How can I go and meet the Lord?"},{"a":135,"g":"ਮਨਿ ਤਨਿ ਪਿਆਸ ਦਰਸਨ ਘਣੀ ਕੋਈ ਆਣਿ ਮਿਲਾਵੈ ਮਾਇ ॥","l":"ਮਨਿਤਨਿਪਿਆਸਦਰਸਨਘਣੀਕੋਈਆਣਿਮਿਲਾਵੈਮਾਇ॥","p":"ਮੇਰੇ ਮਨ ਵਿਚ ਮੇਰੇ ਤਨ ਵਿਚ ਪ੍ਰਭੂ ਦੇ ਦਰਸ਼ਨ ਦੀ ਬੜੀ ਪਿਆਸ ਲੱਗੀ ਹੋਈ ਹੈ (ਚਿੱਤ ਲੋਚਦਾ ਹੈ ਕਿ) ਕੋਈ (ਉਸ ਪਤੀ ਨੂੰ) ਲਿਆ ਕੇ ਮੇਲ ਕਰਾ ਦੇਵੇ ।","e":"My mind and body are so thirsty for the Blessed Vision of His Darshan. Won't someone please come and lead me to him, O my mother."},{"a":135,"g":"ਸੰਤ ਸਹਾਈ ਪ੍ਰੇਮ ਕੇ ਹਉ ਤਿਨ ਕੈ ਲਾਗਾ ਪਾਇ ॥","l":"ਸੰਤਸਹਾਈਪ੍ਰੇਮਕੇਹਉਤਿਨਕੈਲਾਗਾਪਾਇ॥","p":"(ਇਹ ਸੁਣ ਕੇ ਕਿ) ਸੰਤ ਜਨ ਪ੍ਰੇਮ ਵਧਾਣ ਵਿਚ ਸਹੈਤਾ ਕਰਿਆ ਕਰਦੇ ਹਨ, ਮੈਂ ਉਹਨਾਂ ਦੀ ਚਰਨੀਂ ਲੱਗੀ ਹਾਂ ।","e":"The Saints are the helpers of the Lord's lovers; I fall and touch their feet."},{"a":135,"g":"ਵਿਣੁ ਪ੍ਰਭ ਕਿਉ ਸੁਖੁ ਪਾਈਐ ਦੂਜੀ ਨਾਹੀ ਜਾਇ ॥","l":"ਵਿਣੁਪ੍ਰਭਕਿਉਸੁਖੁਪਾਈਐਦੂਜੀਨਾਹੀਜਾਇ॥","p":"(ਹੇ ਮਾਂ !) ਪ੍ਰਭੂ ਤੋਂ ਬਿਨਾ ਸੁਖ ਆਨੰਦ ਨਹੀਂ ਮਿਲ ਸਕਦਾ (ਕਿਉਂਕਿ ਸੁਖ-ਆਨੰਦ ਦੀ) ਹੋਰ ਕੋਈ ਥਾਂ ਹੀ ਨਹੀਂ ।","e":"Without God, how can I find peace? There is nowhere else to go."},{"a":135,"g":"ਜਿੰਨੑੀ ਚਾਖਿਆ ਪ੍ਰੇਮ ਰਸੁ ਸੇ ਤ੍ਰਿਪਤਿ ਰਹੇ ਆਘਾਇ ॥","l":"ਜਿੰਨੑੀਚਾਖਿਆਪ੍ਰੇਮਰਸੁਸੇਤ੍ਰਿਪਤਿਰਹੇਆਘਾਇ॥","p":"ਜਿਨ੍ਹਾਂ (ਵਡ-ਭਾਗੀਆਂ) ਨੇ ਪ੍ਰਭੂ-ਪਿਆਰ ਦਾ ਸੁਆਦ (ਇਕ ਵਾਰੀ) ਚੱਖ ਲਿਆ ਹੈ (ਉਹਨਾਂ ਨੂੰ ਮਾਇਆ ਦੇ ਸੁਆਦ ਭੁੱਲ ਜਾਂਦੇ ਹਨ,","e":"Those who have tasted the sublime essence of His Love, remain satisfied and fulfilled."},{"a":135,"g":"ਆਪੁ ਤਿਆਗਿ ਬਿਨਤੀ ਕਰਹਿ ਲੇਹੁ ਪ੍ਰਭੂ ਲੜਿ ਲਾਇ ॥","l":"ਆਪੁਤਿਆਗਿਬਿਨਤੀਕਰਹਿਲੇਹੁਪ੍ਰਭੂਲੜਿਲਾਇ॥","p":"ਮਾਇਆ ਵੱਲੋਂ) ਉਹ ਰੱਜ ਜਾਂਦੇ ਹਨ, ਆਪਾ‑ਭਾਵ ਛੱਡ ਕੇ ਉਹ ਸਦਾ ਅਰਦਾਸਾਂ ਕਰਦੇ ਰਹਿੰਦੇ ਹਨ—ਹੇ ਪ੍ਰਭੂ ! ਸਾਨੂੰ ਆਪਣੇ ਲੜ ਲਾਈ ਰੱਖ ।","e":"They renounce their selfishness and conceit, and they pray, \"\"God, please attach me to the hem of Your robe.\"\""},{"a":135,"g":"ਜੋ ਹਰਿ ਕੰਤਿ ਮਿਲਾਈਆ ਸਿ ਵਿਛੁੜਿ ਕਤਹਿ ਨ ਜਾਇ ॥","l":"ਜੋਹਰਿਕੰਤਿਮਿਲਾਈਆਸਿਵਿਛੁੜਿਕਤਹਿਨਜਾਇ॥","p":"ਜਿਸ ਜੀਵ-ਇਸਤ੍ਰੀ ਨੂੰ ਪ੍ਰਭੂ ਖਸਮ ਨੇ ਆਪਣੇ ਨਾਲ ਮਿਲਾ ਲਿਆ ਹੈ, ਉਹ (ਉਸ ਮਿਲਾਪ ਵਿਚੋਂ) ਵਿੱਛੁੜ ਕੇ ਹੋਰ ਕਿਸੇ ਥਾਂ ਨਹੀਂ ਜਾਂਦੀ,","e":"Those whom the Husband Lord has united with Himself, shall not be separated from Him again."},{"a":135,"g":"ਪ੍ਰਭ ਵਿਣੁ ਦੂਜਾ ਕੋ ਨਹੀ ਨਾਨਕ ਹਰਿ ਸਰਣਾਇ ॥","l":"ਪ੍ਰਭਵਿਣੁਦੂਜਾਕੋਨਹੀਨਾਨਕਹਰਿਸਰਣਾਇ॥","p":"(ਕਿਉਂਕਿ) ਹੇ ਨਾਨਕ (ਉਸ ਨੂੰ ਨਿਸਚਾ ਆ ਜਾਂਦਾ ਹੈ ਕਿ ਸਦੀਵੀ ਸੁਖ ਵਾਸਤੇ) ਪ੍ਰਭੂ ਦੀ ਸ਼ਰਨ ਤੋਂ ਬਿਨਾ ਹੋਰ ਕੋਈ ਥਾਂ ਨਹੀਂ ਹੈ । ਉਹ ਸਦਾ ਪ੍ਰਭੂ ਦੀ ਸ਼ਰਨ ਪਈ ਰਹਿੰਦੀ ਹੈ ।","e":"Without God, there is no other at all. Nanak has entered the Sanctuary of the Lord."},{"a":135,"g":"ਅਸੂ ਸੁਖੀ ਵਸੰਦੀਆ ਜਿਨਾ ਮਇਆ ਹਰਿ ਰਾਇ ॥੮॥","l":"ਅਸੂਸੁਖੀਵਸੰਦੀਆਜਿਨਾਮਇਆਹਰਿਰਾਇ॥੮॥","p":"ਅੱਸੂ (ਦੀ ਮਿੱਠੀ ਮਿੱਠੀ ਰੁੱਤ) ਵਿਚ ਉਹ ਜੀਵ-ਇਸਤ੍ਰੀਆਂ ਸੁਖ ਵਿਚ ਵੱਸਦੀਆਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਉੱਤੇ ਪਰਮਾਤਮਾ ਦੀ ਕਿਰਪਾ ਹੁੰਦੀ ਹੈ ।੮।","e":"In Assu, the Lord, the Sovereign King, has granted His Mercy, and they dwell in peace. ||8||"}],[{"a":135,"g":"ਕਤਿਕਿ ਕਰਮ ਕਮਾਵਣੇ ਦੋਸੁ ਨ ਕਾਹੂ ਜੋਗੁ ॥","l":"ਕਤਿਕਿਕਰਮਕਮਾਵਣੇਦੋਸੁਨਕਾਹੂਜੋਗੁ॥","p":"ਕੱਤਕ (ਦੀ ਸੁਹਾਵਣੀ ਰੁੱਤ) ਵਿਚ (ਭੀ ਜੇ ਪ੍ਰਭੂ-ਪਤੀ ਨਾਲੋਂ ਵਿਛੋੜਾ ਰਿਹਾ ਤਾਂ ਇਹ ਆਪਣੇ) ਕੀਤੇ ਕਰਮਾਂ ਦਾ ਸਿੱਟਾ ਹੈ, ਕਿਸੇ ਹੋਰ ਦੇ ਮੱਥੇ ਕੋਈ ਦੋਸ ਨਹੀਂ ਲਾਇਆ ਜਾ ਸਕਦਾ ।","e":"In the month of Katak, do good deeds. Do not try to blame anyone else."},{"a":135,"g":"ਪਰਮੇਸਰ ਤੇ ਭੁਲਿਆਂ ਵਿਆਪਨਿ ਸਭੇ ਰੋਗ ॥","l":"ਪਰਮੇਸਰਤੇਭੁਲਿਆਂਵਿਆਪਨਿਸਭੇਰੋਗ॥","p":"ਪਰਮੇਸ਼ਰ (ਦੀ ਯਾਦ) ਤੋਂ ਖੁੰਝਿਆਂ (ਦੁਨੀਆ ਦੇ) ਸਾਰੇ ਦੁੱਖ-ਕਲੇਸ਼ ਜ਼ੋਰ ਪਾ ਲੈਂਦੇ ਹਨ ।","e":"Forgetting the Transcendent Lord, all sorts of illnesses are contracted."},{"a":135,"g":"ਵੇਮੁਖ ਹੋਏ ਰਾਮ ਤੇ ਲਗਨਿ ਜਨਮ ਵਿਜੋਗ ॥","l":"ਵੇਮੁਖਹੋਏਰਾਮਤੇਲਗਨਿਜਨਮਵਿਜੋਗ॥","p":"ਜਿਨ੍ਹਾਂ ਨੇ (ਇਸ ਜਨਮ ਵਿਚ) ਪਰਮਾਤਮਾ ਦੀ ਯਾਦ ਵੱਲੋਂ ਮੂੰਹ ਮੋੜੀ ਰੱਖਿਆ, ਉਹਨਾਂ ਨੂੰ (ਫਿਰ) ਲੰਮੇ ਵਿਛੋੜੇ ਪੈ ਜਾਂਦੇ ਹਨ ।","e":"Those who turn their backs on the Lord shall be separated from Him and consigned to reincarnation, over and over again."},{"a":135,"g":"ਖਿਨ ਮਹਿ ਕਉੜੇ ਹੋਇ ਗਏ ਜਿਤੜੇ ਮਾਇਆ ਭੋਗ ॥","l":"ਖਿਨਮਹਿਕਉੜੇਹੋਇਗਏਜਿਤੜੇਮਾਇਆਭੋਗ॥","p":"ਜੇਹੜੀਆਂ ਮਾਇਆ ਦੀਆਂ ਮੌਜਾਂ (ਦੀ ਖ਼ਾਤਰ ਪ੍ਰਭੂ ਨੂੰ ਭੁਲਾ ਦਿੱਤਾ ਸੀ, ਉਹ ਭੀ) ਇਕ ਪਲ ਵਿਚ ਦੁਖਦਾਈ ਹੋ ਜਾਂਦੀਆਂ ਹਨ,","e":"In an instant, all of Maya's sensual pleasures turn bitter."},{"a":135,"g":"ਵਿਚੁ ਨ ਕੋਈ ਕਰਿ ਸਕੈ ਕਿਸ ਥੈ ਰੋਵਹਿ ਰੋਜ ॥","l":"ਵਿਚੁਨਕੋਈਕਰਿਸਕੈਕਿਸਥੈਰੋਵਹਿਰੋਜ॥","p":"(ਉਸ ਦੁਖੀ ਹਾਲਤ ਵਿਚ) ਕਿਸੇ ਪਾਸ ਭੀ ਨਿਤ ਰੋਣੇ ਰੋਣ ਦਾ ਕੋਈ ਲਾਭ ਨਹੀਂ ਹੁੰਦਾ, (ਕਿਉਂਕਿ ਦੁੱਖ ਤਾਂ ਹੈ ਵਿਛੋੜੇ ਦੇ ਕਾਰਨ, ਤੇ ਵਿਛੋੜੇ ਨੂੰ ਦੂਰ ਕਰਨ ਲਈ) ਕੋਈ ਵਿਚੋਲਾ-ਪਨ ਨਹੀਂ ਕਰ ਸਕਦਾ ।","e":"No one can then serve as your intermediary. Unto whom can we turn and cry?"},{"a":135,"g":"ਕੀਤਾ ਕਿਛੂ ਨ ਹੋਵਈ ਲਿਖਿਆ ਧੁਰਿ ਸੰਜੋਗ ॥","l":"ਕੀਤਾਕਿਛੂਨਹੋਵਈਲਿਖਿਆਧੁਰਿਸੰਜੋਗ॥","p":"(ਦੁਖੀ ਜੀਵ ਦੀ ਆਪਣੀ) ਕੋਈ ਪੇਸ਼ ਨਹੀਂ ਜਾਂਦੀ, (ਪਿਛਲੇ ਕੀਤੇ ਕਰਮਾਂ ਅਨੁਸਾਰ) ਧੁਰੋਂ ਹੀ ਲਿਖੇ ਲੇਖਾਂ ਦੀ ਬਿਧ ਆ ਬਣਦੀ ਹੈ ।","e":"By one's own actions, nothing can be done; destiny was pre-determined from the very beginning."},{"a":135,"g":"ਵਡਭਾਗੀ ਮੇਰਾ ਪ੍ਰਭੁ ਮਿਲੈ ਤਾਂ ਉਤਰਹਿ ਸਭਿ ਬਿਓਗ ॥","l":"ਵਡਭਾਗੀਮੇਰਾਪ੍ਰਭੁਮਿਲੈਤਾਂਉਤਰਹਿਸਭਿਬਿਓਗ॥","p":"(ਹਾਂ !) ਜੇ ਚੰਗੇ ਭਾਗਾਂ ਨੂੰ ਪ੍ਰਭੂ (ਆਪ) ਆ ਮਿਲੇ, ਤਾਂ ਵਿਛੋੜੇ ਤੋਂ ਪੈਦਾ ਹੋਏ ਸਾਰੇ ਦੁੱਖ ਮਿਟ ਜਾਂਦੇ ਹਨ ।","e":"By great good fortune, I meet my God, and then all pain of separation departs."},{"a":135,"g":"ਨਾਨਕ ਕਉ ਪ੍ਰਭ ਰਾਖਿ ਲੇਹਿ ਮੇਰੇ ਸਾਹਿਬ ਬੰਦੀ ਮੋਚ ॥","l":"ਨਾਨਕਕਉਪ੍ਰਭਰਾਖਿਲੇਹਿਮੇਰੇਸਾਹਿਬਬੰਦੀਮੋਚ॥","p":"(ਨਾਨਕ ਦੀ ਤਾਂ ਇਹੀ ਬੇਨਤੀ ਹੈ—) ਹੇ ਮਾਇਆ ਦੇ ਬੰਧਨਾਂ ਤੋਂ ਛੁਡਾਵਣ ਵਾਲੇ ਮੇਰੇ ਮਾਲਕ ! ਨਾਨਕ ਨੂੰ (ਮਾਇਆ ਦੇ ਮੋਹ ਤੋਂ) ਬਚਾ ਲੈ ।","e":"Please protect Nanak, God; O my Lord and Master, please release me from bondage."},{"a":135,"g":"ਕਤਿਕ ਹੋਵੈ ਸਾਧਸੰਗੁ ਬਿਨਸਹਿ ਸਭੇ ਸੋਚ ॥੯॥","l":"ਕਤਿਕਹੋਵੈਸਾਧਸੰਗੁਬਿਨਸਹਿਸਭੇਸੋਚ॥੯॥","p":"ਕੱਤਕ (ਦੀ ਸੁਆਦਲੀ ਰੁੱਤ) ਵਿਚ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਾਧ ਸੰਗਤਿ ਮਿਲ ਜਾਏ, ਉਹਨਾਂ ਦੇ (ਵਿਛੋੜੇ ਵਾਲੇ) ਸਾਰੇ ਚਿੰਤਾ ਝੋਰੇ ਮੁੱਕ ਜਾਂਦੇ ਹਨ ।੯।","e":"In Katak, in the Company of the Holy, all anxiety vanishes. ||9||"}],[{"a":135,"g":"ਮੰਘਿਰਿ ਮਾਹਿ ਸੋਹੰਦੀਆ ਹਰਿ ਪਿਰ ਸੰਗਿ ਬੈਠੜੀਆਹ ॥","l":"ਮੰਘਿਰਿਮਾਹਿਸੋਹੰਦੀਆਹਰਿਪਿਰਸੰਗਿਬੈਠੜੀਆਹ॥","p":"ਮੱਘਰ (ਦੇ ਠੰਢੇ-ਮਿੱਠੇ) ਮਹੀਨੇ ਵਿਚ ਉਹ ਜੀਵ-ਇਸਤ੍ਰੀਆਂ ਸੋਹਣੀਆਂ ਲੱਗਦੀਆਂ ਹਨ ਜੋ ਹਰੀ-ਪਤੀ ਦੇ ਨਾਲ ਬੈਠੀਆਂ ਹੁੰਦੀਆਂ ਹਨ ।","e":"In the month of Maghar, those who sit with their Beloved Husband Lord are beautiful."},{"a":135,"g":"ਤਿਨ ਕੀ ਸੋਭਾ ਕਿਆ ਗਣੀ ਜਿ ਸਾਹਿਬਿ ਮੇਲੜੀਆਹ ॥","l":"ਤਿਨਕੀਸੋਭਾਕਿਆਗਣੀਜਿਸਾਹਿਬਿਮੇਲੜੀਆਹ॥","p":"ਜਿਨ੍ਹਾਂ ਨੂੰ ਮਾਲਕ-ਪ੍ਰਭੂ ਨੇ ਆਪਣੇ ਨਾਲ ਮਿਲਾ ਲਿਆ, ਉਹਨਾਂ ਦੀ ਸੋਭਾ ਬਿਆਨ ਨਹੀਂ ਹੋ ਸਕਦੀ ।","e":"How can their glory be measured? Their Lord and Master blends them with Himself."},{"a":135,"g":"ਤਨੁ ਮਨੁ ਮਉਲਿਆ ਰਾਮ ਸਿਉ ਸੰਗਿ ਸਾਧ ਸਹੇਲੜੀਆਹ ॥","l":"ਤਨੁਮਨੁਮਉਲਿਆਰਾਮਸਿਉਸੰਗਿਸਾਧਸਹੇਲੜੀਆਹ॥","p":"ਸਤ-ਸੰਗੀ ਸਹੇਲੀਆਂ ਦੀ ਸੰਗਤਿ ਵਿਚ ਪ੍ਰਭੂ ਦੇ ਨਾਲ (ਚਿੱਤ ਜੋੜ ਕੇ) ਉਹਨਾਂ ਦਾ ਸਰੀਰ ਉਹਨਾਂ ਦਾ ਮਨ ਸਦਾ ਖਿੜਿਆ ਰਹਿੰਦਾ ਹੈ ।","e":"Their bodies and minds blossom forth in the Lord; they have the companionship of the Holy Saints."},{"a":135,"g":"ਸਾਧ ਜਨਾ ਤੇ ਬਾਹਰੀ ਸੇ ਰਹਨਿ ਇਕੇਲੜੀਆਹ ॥","l":"ਸਾਧਜਨਾਤੇਬਾਹਰੀਸੇਰਹਨਿਇਕੇਲੜੀਆਹ॥","p":"ਪਰ ਜੇਹੜੀਆਂ ਜੀਵ-ਇਸਤ੍ਰੀਆਂ ਸਤਸੰਗੀਆਂ (ਦੀ ਸੰਗਤਿ) ਤੋਂ ਵਾਂਝੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ, ਉਹ ਇਕੱਲੀਆਂ (ਛੁੱਟੜ) ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ (ਜਿਵੇਂ ਸੜੇ ਹੋਏ ਤਿਲਾਂ ਦਾ ਬੂਟਾ ਪੈਲੀ ਵਿਚ ਨਿਖਸਮਾ ਰਹਿੰਦਾ ਹੈ ।","e":"Those who lack the Company of the Holy, remain all alone."},{"a":135,"g":"ਤਿਨ ਦੁਖੁ ਨ ਕਬਹੂ ਉਤਰੈ ਸੇ ਜਮ ਕੈ ਵਸਿ ਪੜੀਆਹ ॥","l":"ਤਿਨਦੁਖੁਨਕਬਹੂਉਤਰੈਸੇਜਮਕੈਵਸਿਪੜੀਆਹ॥","p":"ਇਕੱਲੀ ਨਿਖਸਮੀ ਜਿੰਦ ਨੂੰ ਵੇਖ ਕੇ ਕਾਮਾਦਿਕ ਕਈ ਵੈਰੀ ਆ ਕੇ ਘੇਰ ਲੈਂਦੇ ਹਨ, ਤੇ) ਉਹਨਾਂ ਦਾ (ਵਿਕਾਰਾਂ ਤੋਂ ਉਪਜਿਆ) ਦੁੱਖ ਕਦੇ ਲਹਿੰਦਾ ਨਹੀਂ, ਉਹ ਜਮਾਂ ਦੇ ਵੱਸ ਪਈਆਂ ਰਹਿੰਦੀਆਂ ਹਨ ।","e":"Their pain never departs, and they fall into the grip of the Messenger of Death."},{"a":135,"g":"ਜਿਨੀ ਰਾਵਿਆ ਪ੍ਰਭੁ ਆਪਣਾ ਸੇ ਦਿਸਨਿ ਨਿਤ ਖੜੀਆਹ ॥","l":"ਜਿਨੀਰਾਵਿਆਪ੍ਰਭੁਆਪਣਾਸੇਦਿਸਨਿਨਿਤਖੜੀਆਹ॥","p":"ਜਿਨ੍ਹਾਂ ਜੀਵ-ਇਸਤ੍ਰੀਆਂ ਨੇ ਪਤੀ-ਪ੍ਰਭੂ ਦਾ ਸਾਥ ਮਾਣਿਆ ਹੈ, ਉਹ (ਵਿਕਾਰਾਂ ਦੇ ਹੱਲੇ ਵਲੋਂ) ਸਦਾ ਸੁਚੇਤ ਦਿੱਸਦੀਆਂ ਹਨ (ਵਿਕਾਰ ਉਹਨਾਂ ਉਤੇ ਚੋਟ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਕਿਉਂਕਿ)","e":"Those who have ravished and enjoyed their God, are seen to be continually exalted and uplifted."},{"a":135,"g":"ਰਤਨ ਜਵੇਹਰ ਲਾਲ ਹਰਿ ਕੰਠਿ ਤਿਨਾ ਜੜੀਆਹ ॥","l":"ਰਤਨਜਵੇਹਰਲਾਲਹਰਿਕੰਠਿਤਿਨਾਜੜੀਆਹ॥","p":"ਪਰਮਾਤਮਾ ਦੇ ਗੁਣਾਨੁਵਾਦ ਉਹਨਾਂ ਦੇ ਹਿਰਦੇ ਵਿਚ ਪ੍ਰੋਤੇ ਰਹਿੰਦੇ ਹਨ, ਜਿਵੇਂ ਹੀਰੇ ਜਵਾਹਰ ਤੇ ਲਾਲਾਂ ਦਾ ਹਾਰ ਗਲ ਵਿਚ ਪਾਇਆ ਹੁੰਦਾ ਹੈ ।","e":"They wear the Necklace of the jewels, emeralds and rubies of the Lord's Name."},{"a":135,"g":"ਨਾਨਕ ਬਾਂਛੈ ਧੂੜਿ ਤਿਨ ਪ੍ਰਭ ਸਰਣੀ ਦਰਿ ਪੜੀਆਹ ॥","l":"ਨਾਨਕਬਾਂਛੈਧੂੜਿਤਿਨਪ੍ਰਭਸਰਣੀਦਰਿਪੜੀਆਹ॥","p":"ਨਾਨਕ ਉਹਨਾਂ ਸਤਸੰਗੀਆਂ ਦੇ ਚਰਨਾਂ ਦੀ ਧੂੜ ਮੰਗਦਾ ਹੈ ਜੋ ਪ੍ਰਭੂ ਦੇ ਦਰ ਤੇ ਪਏ ਰਹਿੰਦੇ ਹਨ ਜੋ ਪ੍ਰਭੂ ਦੀ ਸ਼ਰਨ ਵਿਚ ਰਹਿੰਦੇ ਹਨ ।","e":"Nanak seeks the dust of the feet of those who take to the Sanctuary of the Lord's Door."},{"a":135,"g":"ਮੰਘਿਰਿ ਪ੍ਰਭੁ ਆਰਾਧਣਾ ਬਹੁੜਿ ਨ ਜਨਮੜੀਆਹ ॥੧੦॥","l":"ਮੰਘਿਰਿਪ੍ਰਭੁਆਰਾਧਣਾਬਹੁੜਿਨਜਨਮੜੀਆਹ॥੧੦॥","p":"ਮੱਘਰ ਵਿਚ ਪਰਮਾਤਮਾ ਦਾ ਸਿਮਰਨ ਕੀਤਿਆਂ ਮੁੜ ਜਨਮ ਮਰਨ ਦਾ ਗੇੜ ਨਹੀਂ ਵਾਪਰਦਾ ।੧੦।","e":"Those who worship and adore God in Maghar, do not suffer the cycle of reincarnation ever again. ||10||"}],[{"a":135,"g":"ਪੋਖਿ ਤੁਖਾਰੁ ਨ ਵਿਆਪਈ ਕੰਠਿ ਮਿਲਿਆ ਹਰਿ ਨਾਹੁ ॥","l":"ਪੋਖਿਤੁਖਾਰੁਨਵਿਆਪਈਕੰਠਿਮਿਲਿਆਹਰਿਨਾਹੁ॥","p":"ਪੋਹ ਦੇ ਮਹੀਨੇ ਜਿਸ ਜੀਵ-ਇਸਤ੍ਰੀ ਦੇ ਗਲ ਨਾਲ (ਹਿਰਦੇ ਵਿਚ) ਪ੍ਰਭੂ-ਪਤੀ ਲੱਗਾ ਹੋਇਆ ਹੋਵੇ ਉਸ ਨੂੰ ਕੱਕਰ (ਮਨ ਦੀ ਕਠੋਰਤਾ, ਕੋਰਾਪਨ) ਜ਼ੋਰ ਨਹੀਂ ਪਾ ਸਕਦਾ,","e":"In the month of Poh, the cold does not touch those, whom the Husband Lord hugs close in His Embrace."},{"a":135,"g":"ਮਨੁ ਬੇਧਿਆ ਚਰਨਾਰਬਿੰਦ ਦਰਸਨਿ ਲਗੜਾ ਸਾਹੁ ॥","l":"ਮਨੁਬੇਧਿਆਚਰਨਾਰਬਿੰਦਦਰਸਨਿਲਗੜਾਸਾਹੁ॥","p":"(ਕਿਉਂਕਿ) ਉਸਦੀ ਬ੍ਰਿਤੀ ਪ੍ਰਭੂ ਦੇ ਦੀਦਾਰ ਦੀ ਤਾਂਘ ਵਿਚ ਜੁੜੀ ਰਹਿੰਦੀ ਹੈ, ਉਸ ਦਾ ਮਨ ਪ੍ਰਭੂ ਦੇ ਸੋਹਣੇ ਚਰਨਾਂ ਵਿਚ ਵਿੱਝਾ ਰਹਿੰਦਾ ਹੈ ।","e":"Their minds are transfixed by His Lotus Feet. They are attached to the Blessed Vision of the Lord's Darshan."},{"a":135,"g":"ਓਟ ਗੋਵਿੰਦ ਗੋਪਾਲ ਰਾਇ ਸੇਵਾ ਸੁਆਮੀ ਲਾਹੁ ॥","l":"ਓਟਗੋਵਿੰਦਗੋਪਾਲਰਾਇਸੇਵਾਸੁਆਮੀਲਾਹੁ॥","p":"ਜਿਸ ਜੀਵ-ਇਸਤ੍ਰੀ ਨੇ ਗੋਬਿੰਦ ਗੋਪਾਲ ਦਾ ਆਸਰਾ ਲਿਆ ਹੈ, ਉਸ ਨੇ ਪ੍ਰਭੂ-ਪਤੀ ਦੀ ਸੇਵਾ ਦਾ ਲਾਭ ਖੱਟਿਆ ਹੈ, ","e":"Seek the Protection of the Lord of the Universe; His service is truly profitable."},{"a":135,"g":"ਬਿਖਿਆ ਪੋਹਿ ਨ ਸਕਈ ਮਿਲਿ ਸਾਧੂ ਗੁਣ ਗਾਹੁ ॥","l":"ਬਿਖਿਆਪੋਹਿਨਸਕਈਮਿਲਿਸਾਧੂਗੁਣਗਾਹੁ॥","p":"ਮਾਇਆ ਉਸ ਨੂੰ ਪੋਹ ਨਹੀਂ ਸਕਦੀ, ਗੁਰੂ ਨੂੰ ਮਿਲ ਕੇ ਉਸ ਨੇ ਪ੍ਰਭੂ ਦੀ ਸਿਫ਼ਤਿ-ਸਾਲਾਹ ਵਿਚ ਚੱੁਭੀ ਲਾਈ ਹੈ ।","e":"Corruption shall not touch you, when you join the Holy Saints and sing the Lord's Praises."},{"a":135,"g":"ਜਹ ਤੇ ਉਪਜੀ ਤਹ ਮਿਲੀ ਸਚੀ ਪ੍ਰੀਤਿ ਸਮਾਹੁ ॥","l":"ਜਹਤੇਉਪਜੀਤਹਮਿਲੀਸਚੀਪ੍ਰੀਤਿਸਮਾਹੁ॥","p":"ਜਿਸ ਪਰਮਾਤਮਾ ਤੋਂ ਉਸ ਨੇ ਜਨਮ ਲਿਆ ਹੈ, ਉਸੇ ਵਿਚ ਉਹ ਜੁੜੀ ਰਹਿੰਦੀ ਹੈ, ਉਸ ਦੀ ਲਿਵ ਪ੍ਰਭੂ ਦੀ ਪ੍ਰੀਤ ਵਿਚ ਲੱਗੀ ਰਹਿੰਦੀ ਹੈ ।","e":"From where it originated, there the soul is blended again. It is absorbed in the Love of the True Lord."},{"a":135,"g":"ਕਰੁ ਗਹਿ ਲੀਨੀ ਪਾਰਬ੍ਰਹਮਿ ਬਹੁੜਿ ਨ ਵਿਛੁੜੀਆਹੁ ॥","l":"ਕਰੁਗਹਿਲੀਨੀਪਾਰਬ੍ਰਹਮਿਬਹੁੜਿਨਵਿਛੁੜੀਆਹੁ॥","p":"ਪਾਰਬ੍ਰਹਮ ਨੇ (ਉਸ ਦਾ) ਹੱਥ ਫੜ ਕੇ (ਉਸ ਨੂੰ ਆਪਣੇ ਚਰਨਾਂ ਵਿਚ) ਜੋੜਿਆ ਹੁੰਦਾ ਹੈ, ਉਹ ਮੁੜ (ਉਸ ਦੇ ਚਰਨਾਂ ਤੋਂ) ਵਿੱਛੁੜਦੀ ਨਹੀਂ ।","e":"When the Supreme Lord God grasps someone's hand, he shall never again suffer separation from Him."},{"a":135,"g":"ਬਾਰਿ ਜਾਉ ਲਖ ਬੇਰੀਆ ਹਰਿ ਸਜਣੁ ਅਗਮ ਅਗਾਹੁ ॥","l":"ਬਾਰਿਜਾਉਲਖਬੇਰੀਆਹਰਿਸਜਣੁਅਗਮਅਗਾਹੁ॥","p":"(ਪਰ) ਉਹ ਸੱਜਣ ਪ੍ਰਭੂ ਬੜਾ ਅਪਹੁੰਚ ਹੈ, ਬੜਾ ਡੂੰਘਾ ਹੈ, ਮੈਂ ਉਸ ਤੋਂ ਲਖ ਵਾਰੀ ਕੁਰਬਾਨ ਹਾਂ । ","e":"I am a sacrifice, 100,000 times, to the Lord, my Friend, the Unapproachable and Unfathomable."},{"a":135,"g":"ਸਰਮ ਪਈ ਨਾਰਾਇਣੈ ਨਾਨਕ ਦਰਿ ਪਈਆਹੁ ॥","l":"ਸਰਮਪਈਨਾਰਾਇਣੈਨਾਨਕਦਰਿਪਈਆਹੁ॥","p":"ਹੇ ਨਾਨਕ ! (ਉਹ ਬੜਾ ਦਿਆਲ ਹੈ) ਦਰ ਉੱਤੇ ਡਿੱਗਿਆਂ ਦੀ ਉਸ ਪ੍ਰਭੂ ਨੂੰ ਇੱਜ਼ਤ ਰੱਖਣੀ ਹੀ ਪੈਂਦੀ ਹੈ ।","e":"Please preserve my honor, Lord; Nanak begs at Your Door."},{"a":135,"g":"ਪੋਖੁ ਸੋੁਹੰਦਾ ਸਰਬ ਸੁਖ ਜਿਸੁ ਬਖਸੇ ਵੇਪਰਵਾਹੁ ॥੧੧॥","l":"ਪੋਖੁਸੋੁਹੰਦਾਸਰਬਸੁਖਜਿਸੁਬਖਸੇਵੇਪਰਵਾਹੁ॥੧੧॥","p":"ਜਿਸ ਉੱਤੇ ਉਹ ਬੇ-ਪਰਵਾਹ ਪ੍ਰਭੂ ਮਿਹਰ ਕਰਦਾ ਹੈ, ਉਸ ਨੂੰ ਪੋਹ ਦਾ ਮਹੀਨਾ ਸੁਹਾਵਣਾ ਲੱਗਦਾ ਹੈ ਉਸ ਨੂੰ ਸਾਰੇ ਹੀ ਸੁਖ ਮਿਲ ਜਾਂਦੇ ਹਨ ।੧੧।","e":"Poh is beautiful, and all comforts come to that one, whom the Carefree Lord has forgiven. ||11||"}],[{"a":135,"g":"ਮਾਘਿ ਮਜਨੁ ਸੰਗਿ ਸਾਧੂਆ ਧੂੜੀ ਕਰਿ ਇਸਨਾਨੁ ॥","l":"ਮਾਘਿਮਜਨੁਸੰਗਿਸਾਧੂਆਧੂੜੀਕਰਿਇਸਨਾਨੁ॥","p":"ਮਾਘ ਵਿਚ (ਮਾਘੀ ਵਾਲੇ ਦਿਨ ਲੋਕ ਪ੍ਰਯਾਗ ਆਦਿਕ ਤੀਰਥਾਂ ਤੇ ਇਸ਼ਨਾਨ ਕਰਨਾ ਬੜਾ ਪੁੰਨ ਸਮਝਦੇ ਹਨ,","e":"In the month of Maagh, let your cleansing bath be the dust of the Saadh Sangat, the Company of the Holy."},{"a":135,"g":"ਹਰਿ ਕਾ ਨਾਮੁ ਧਿਆਇ ਸੁਣਿ ਸਭਨਾ ਨੋ ਕਰਿ ਦਾਨੁ ॥","l":"ਹਰਿਕਾਨਾਮੁਧਿਆਇਸੁਣਿਸਭਨਾਨੋਕਰਿਦਾਨੁ॥","p":"ਪਰ ਤੂੰ ਹੇ ਭਾਈ !) ਗੁਰਮੁਖਾਂ ਦੀ ਸੰਗਤਿ ਵਿਚ (ਬੈਠ, ਇਹੀ ਹੈ ਤੀਰਥਾਂ ਦਾ) ਇਸ਼ਨਾਨ, ਉਹਨਾਂ ਦੀ ਚਰਨ ਧੂੜ ਵਿਚ ਇਸ਼ਨਾਨ ਕਰ (ਨਿਮ੍ਰਤਾ-ਭਾਵ ਨਾਲ ਗੁਰਮੁਖਾਂ ਦੀ ਸੰਗਤਿ ਕਰ, ਉਥੇ) ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਜਪ, ਪਰਮਾਤਮਾ ਦੀ ਸਿਫ਼ਤਿ-ਸਾਲਾਹ ਸੁਣ, ਹੋਰ ਸਭਨਾਂ ਨੂੰ ਇਹ ਨਾਮ ਦੀ ਦਾਤਿ ਵੰਡ, ","e":"Meditate and listen to the Name of the Lord, and give it to everyone."},{"a":135,"g":"ਜਨਮ ਕਰਮ ਮਲੁ ਉਤਰੈ ਮਨ ਤੇ ਜਾਇ ਗੁਮਾਨੁ ॥","l":"ਜਨਮਕਰਮਮਲੁਉਤਰੈਮਨਤੇਜਾਇਗੁਮਾਨੁ॥","p":"(ਇਸ ਤਰ੍ਹਾਂ) ਕਈ ਜਨਮਾਂ ਦੇ ਕੀਤੇ ਕਰਮਾਂ ਤੋਂ ਪੈਦਾ ਹੋਈ ਵਿਕਾਰਾਂ ਦੀ ਮੈਲ (ਤੇਰੇ ਮਨ ਤੋਂ) ਲਹਿ ਜਾਇਗੀ, ਤੇਰੇ ਮਨ ਵਿਚੋਂ ਅਹੰਕਾਰ ਦੂਰ ਹੋ ਜਾਇਗਾ ।","e":"In this way, the filth of lifetimes of karma shall be removed, and egotistical pride shall vanish from your mind."},{"a":136,"g":"ਕਾਮਿ ਕਰੋਧਿ ਨ ਮੋਹੀਐ ਬਿਨਸੈ ਲੋਭੁ ਸੁਆਨੁ ॥","l":"ਕਾਮਿਕਰੋਧਿਨਮੋਹੀਐਬਿਨਸੈਲੋਭੁਸੁਆਨੁ॥","p":"(ਸਿਮਰਨ ਦੀ ਬਰਕਤਿ ਨਾਲ) ਕਾਮ ਵਿਚ ਕ੍ਰੋਧ ਵਿਚ ਨਹੀਂ ਫਸੀਦਾ, ਲੋਭ-ਕੁੱਤਾ ਭੀ ਮੁੱਕ ਜਾਂਦਾ ਹੈ (ਲੋਭ, ਜਿਸ ਦੇ ਅਸਰ ਹੇਠ ਮਨੁੱਖ ਕੁੱਤੇ ਵਾਂਗ ਦਰ ਦਰ ਤੇ ਭਟਕਦਾ ਹੈ) ।","e":"Sexual desire and anger shall not seduce you, and the dog of greed shall depart."},{"a":136,"g":"ਸਚੈ ਮਾਰਗਿ ਚਲਦਿਆ ਉਸਤਤਿ ਕਰੇ ਜਹਾਨੁ ॥","l":"ਸਚੈਮਾਰਗਿਚਲਦਿਆਉਸਤਤਿਕਰੇਜਹਾਨੁ॥","p":"ਇਸ ਸੱਚੇ ਰਸਤੇ ਉੱਤੇ ਤੁਰਿਆਂ ਜਗਤ ਉਸ ਦੀ ਸੋਭਾ ਕਰਦਾ ਹੈ ।","e":"Those who walk on the Path of Truth shall be praised throughout the world."},{"a":136,"g":"ਅਠਸਠਿ ਤੀਰਥ ਸਗਲ ਪੁੰਨ ਜੀਅ ਦਇਆ ਪਰਵਾਨੁ ॥","l":"ਅਠਸਠਿਤੀਰਥਸਗਲਪੁੰਨਜੀਅਦਇਆਪਰਵਾਨੁ॥","p":"ਅਠਾਹਠ ਤੀਰਥਾਂ ਦਾ ਇਸ਼ਨਾਨ, ਸਾਰੇ ਪੁੰਨ ਕਰਮ, ਜੀਵਾਂ ਉੱਤੇ ਦਇਆ ਕਰਨੀ ਜੋ ਧਾਰਮਿਕ ਕੰਮ ਮੰਨੀ ਗਈ ਹੈ (ਇਹ ਸਭ ਕੁਝ ਸਿਮਰਨ ਦੇ ਵਿਚ ਹੀ ਆ ਜਾਂਦਾ ਹੈ) ।","e":"Be kind to all beings-this is more meritorious than bathing at the sixty-eight sacred shrines of pilgrimage and the giving of charity."},{"a":136,"g":"ਜਿਸ ਨੋ ਦੇਵੈ ਦਇਆ ਕਰਿ ਸੋਈ ਪੁਰਖੁ ਸੁਜਾਨੁ ॥","l":"ਜਿਸਨੋਦੇਵੈਦਇਆਕਰਿਸੋਈਪੁਰਖੁਸੁਜਾਨੁ॥","p":"ਪਰਮਾਤਮਾ ਕਿਰਪਾ ਕਰ ਕੇ ਜਿਸ ਮਨੁੱਖ ਨੂੰ (ਸਿਮਰਨ ਦੀ ਦਾਤਿ) ਦੇਂਦਾ ਹੈ, ਉਹ ਮਨੁੱਖ (ਜ਼ਿੰਦਗੀ ਦੇ ਸਹੀ ਰਸਤੇ ਦੀ ਪਛਾਣ ਵਾਲਾ) ਸਿਆਣਾ ਹੋ ਜਾਂਦਾ ਹੈ ","e":"That person, upon whom the Lord bestows His Mercy, is a wise person."},{"a":136,"g":"ਜਿਨਾ ਮਿਲਿਆ ਪ੍ਰਭੁ ਆਪਣਾ ਨਾਨਕ ਤਿਨ ਕੁਰਬਾਨੁ ॥","l":"ਜਿਨਾਮਿਲਿਆਪ੍ਰਭੁਆਪਣਾਨਾਨਕਤਿਨਕੁਰਬਾਨੁ॥","p":"ਹੇ ਨਾਨਕ ! (ਆਖ—) ਜਿਨ੍ਹਾਂ ਨੂੰ ਪਿਆਰਾ ਪ੍ਰਭੂ ਮਿਲ ਪਿਆ ਹੈ, ਮੈਂ ਉਹਨਾਂ ਤੋਂ ਸਦਕੇ ਹਾਂ । ","e":"Nanak is a sacrifice to those who have merged with God."},{"a":136,"g":"ਮਾਘਿ ਸੁਚੇ ਸੇ ਕਾਂਢੀਅਹਿ ਜਿਨ ਪੂਰਾ ਗੁਰੁ ਮਿਹਰਵਾਨੁ ॥੧੨॥","l":"ਮਾਘਿਸੁਚੇਸੇਕਾਂਢੀਅਹਿਜਿਨਪੂਰਾਗੁਰੁਮਿਹਰਵਾਨੁ॥੧੨॥","p":"ਮਾਘ ਮਹੀਨੇ ਵਿਚ ਸਿਰਫ਼ ਉਹੀ ਸੱੁਚੇ ਬੰਦੇ ਆਖੇ ਜਾਂਦੇ ਹਨ, ਜਿਨ੍ਹਾਂ ਉੱਤੇ ਪੂਰਾ ਸਤਿਗੁਰੂ ਦਇਆਵਾਨ ਹੁੰਦਾ ਹੈ (ਤੇ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਿਮਰਨ ਦੀ ਦਾਤਿ ਦੇਂਦਾ ਹੈ) ।੧੨।","e":"In Maagh, they alone are known as true, unto whom the Perfect Guru is Merciful. ||12||"}],[{"a":136,"g":"ਫਲਗੁਣਿ ਅਨੰਦ ਉਪਾਰਜਨਾ ਹਰਿ ਸਜਣ ਪ੍ਰਗਟੇ ਆਇ ॥","l":"ਫਲਗੁਣਿਅਨੰਦਉਪਾਰਜਨਾਹਰਿਸਜਣਪ੍ਰਗਟੇਆਇ॥","p":"(ਸਿਆਲੀ ਰੁੱਤ ਦੀ ਕਰੜੀ ਸਰਦੀ ਪਿੱਛੋਂ ਬਹਾਰ ਫਿਰਨ ਤੇ ਫੱਗਣ ਦੇ ਮਹੀਨੇ ਵਿਚ ਲੋਕ ਹੋਲੀਆਂ ਦੇ ਰੰਗ-ਤਮਾਸ਼ਿਆਂ ਦੀ ਰਾਹੀਂ ਖ਼ੁਸ਼ੀਆਂ ਮਨਾਂਦੇ ਹਨ, ਪਰ) ਫੱਗਣ ਵਿਚ (ਉਹਨਾਂ ਜੀਵ-ਇਸਤ੍ਰੀਆਂ ਦੇ ਅੰਦਰ) ਆਤਮਕ ਆਨੰਦ ਪੈਦਾ ਹੁੰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੇ ਹਿਰਦੇ ਵਿਚ ਸੱਜਣ-ਹਰੀ ਪਰਤੱਖ ਆ ਵੱਸਦਾ ਹੈ, ","e":"In the month of Phalgun, bliss comes to those, unto whom the Lord, the Friend, has been revealed."},{"a":136,"g":"ਸੰਤ ਸਹਾਈ ਰਾਮ ਕੇ ਕਰਿ ਕਿਰਪਾ ਦੀਆ ਮਿਲਾਇ ॥","l":"ਸੰਤਸਹਾਈਰਾਮਕੇਕਰਿਕਿਰਪਾਦੀਆਮਿਲਾਇ॥","p":"ਪਰਮਾਤਮਾ ਨਾਲ ਮਿਲਣ ਵਿਚ ਸਹਾਇਤਾ ਕਰਨ ਵਾਲੇ ਸੰਤ ਜਨ ਮਿਹਰ ਕਰ ਕੇ ਉਹਨਾਂ ਨੂੰ ਪ੍ਰਭੂ ਨਾਲ ਜੋੜ ਦੇਂਦੇ ਹਨ,","e":"The Saints, the Lord's helpers, in their mercy, have united me with Him."},{"a":136,"g":"ਸੇਜ ਸੁਹਾਵੀ ਸਰਬ ਸੁਖ ਹੁਣਿ ਦੁਖਾ ਨਾਹੀ ਜਾਇ ॥","l":"ਸੇਜਸੁਹਾਵੀਸਰਬਸੁਖਹੁਣਿਦੁਖਾਨਾਹੀਜਾਇ॥","p":"ਉਹਨਾਂ ਦੀ ਹਿਰਦਾ-ਸੇਜ ਸੁੰਦਰ ਬਣ ਜਾਂਦੀ ਹੈ, ਉਹਨਾਂ ਨੂੰ ਸਾਰੇ ਹੀ ਸੁੱਖ ਪ੍ਰਾਪਤ ਹੋ ਜਾਂਦੇ ਹਨ, ਫਿਰ ਦੁੱਖਾਂ ਲਈ (ਉਹਨਾਂ ਦੇ ਹਿਰਦੇ ਵਿਚ) ਕਿਤੇ ਰਤਾ ਥਾਂ ਨਹੀਂ ਰਹਿ ਜਾਂਦੀ । ","e":"My bed is beautiful, and I have all comforts. I feel no sadness at all."},{"a":136,"g":"ਇਛ ਪੁਨੀ ਵਡਭਾਗਣੀ ਵਰੁ ਪਾਇਆ ਹਰਿ ਰਾਇ ॥","l":"ਇਛਪੁਨੀਵਡਭਾਗਣੀਵਰੁਪਾਇਆਹਰਿਰਾਇ॥","p":"ਉਹਨਾਂ ਵਡ-ਭਾਗਣ ਜੀਵ-ਇਸਤ੍ਰੀਆਂ ਦੀ ਮਨੋ-ਕਾਮਨਾ ਪੂਰੀ ਹੋ ਜਾਂਦੀ ਹੈ, ਉਹਨਾਂ ਨੂੰ ਹਰੀ-ਪ੍ਰਭੂ ਖਸਮ ਮਿਲ ਪੈਂਦਾ ਹੈ,","e":"My desires have been fulfilled-by great good fortune, I have obtained the Sovereign Lord as my Husband."},{"a":136,"g":"ਮਿਲਿ ਸਹੀਆ ਮੰਗਲੁ ਗਾਵਹੀ ਗੀਤ ਗੋਵਿੰਦ ਅਲਾਇ ॥","l":"ਮਿਲਿਸਹੀਆਮੰਗਲੁਗਾਵਹੀਗੀਤਗੋਵਿੰਦਅਲਾਇ॥","p":"ਉਹ ਸਤ-ਸੰਗੀ ਸਹੇਲੀਆਂ ਨਾਲ ਰਲ ਕੇ ਗੋਵਿੰਦ ਦੀ ਸਿਫ਼ਤਿ-ਸਾਲਾਹ ਦੇ ਗੀਤ ਅਲਾਪ ਕੇ ਆਤਮਕ ਆਨੰਦ ਪੈਦਾ ਕਰਨ ਵਾਲੀ ਗੁਰਬਾਣੀ ਗਾਂਦੀਆਂ ਹਨ ।","e":"Join with me, my sisters, and sing the songs of rejoicing and the Hymns of the Lord of the Universe."},{"a":136,"g":"ਹਰਿ ਜੇਹਾ ਅਵਰੁ ਨ ਦਿਸਈ ਕੋਈ ਦੂਜਾ ਲਵੈ ਨ ਲਾਇ ॥","l":"ਹਰਿਜੇਹਾਅਵਰੁਨਦਿਸਈਕੋਈਦੂਜਾਲਵੈਨਲਾਇ॥","p":"ਪਰਮਾਤਮਾ ਵਰਗਾ ਕੋਈ ਹੋਰ, ਉਸ ਦੀ ਬਰਾਬਰੀ ਕਰ ਸਕਣ ਵਾਲਾ ਕੋਈ ਦੂਜਾ ਉਹਨਾਂ ਨੂੰ ਕਿਤੇ ਦਿੱਸਦਾ ਹੀ ਨਹੀਂ ।","e":"There is no other like the Lord-there is no equal to Him."},{"a":136,"g":"ਹਲਤੁ ਪਲਤੁ ਸਵਾਰਿਓਨੁ ਨਿਹਚਲ ਦਿਤੀਅਨੁ ਜਾਇ ॥","l":"ਹਲਤੁਪਲਤੁਸਵਾਰਿਓਨੁਨਿਹਚਲਦਿਤੀਅਨੁਜਾਇ॥","p":"ਉਸ ਪਰਮਾਤਮਾ ਨੇ (ਉਹਨਾਂ ਸਤ-ਸੰਗੀਆਂ ਦਾ) ਲੋਕ ਪਰਲੋਕ ਸਵਾਰ ਦਿੱਤਾ ਹੈ, ਉਹਨਾਂ ਨੂੰ (ਆਪਣੇ ਚਰਨਾਂ ਵਿਚ ਲਿਵ-ਲੀਨਤਾ ਵਾਲੀ) ਐਸੀ ਥਾਂ ਬਖ਼ਸ਼ੀ ਹੈ ਜੋ ਕਦੇ ਡੋਲਦੀ ਹੀ ਨਹੀਂ । ","e":"He embellishes this world and the world hereafter, and He gives us our permanent home there."},{"a":136,"g":"ਸੰਸਾਰ ਸਾਗਰ ਤੇ ਰਖਿਅਨੁ ਬਹੁੜਿ ਨ ਜਨਮੈ ਧਾਇ ॥","l":"ਸੰਸਾਰਸਾਗਰਤੇਰਖਿਅਨੁਬਹੁੜਿਨਜਨਮੈਧਾਇ॥","p":"ਪ੍ਰਭੂ ਨੇ ਸੰਸਾਰ-ਸਮੁੰਦਰ ਤੋਂ ਉਹਨਾਂ ਨੂੰ (ਹੱਥ ਦੇ ਕੇ) ਰੱਖ ਲਿਆ ਹੈ, ਜਨਮਾਂ ਦੇ ਗੇੜ ਵਿਚ ਮੁੜ ਉਹਨਾਂ ਦੀ ਦੌੜ ਭੱਜ ਨਹੀਂ ਹੁੰਦੀ ।","e":"He rescues us from the world-ocean; never again do we have to run the cycle of reincarnation."},{"a":136,"g":"ਜਿਹਵਾ ਏਕ ਅਨੇਕ ਗੁਣ ਤਰੇ ਨਾਨਕ ਚਰਣੀ ਪਾਇ ॥","l":"ਜਿਹਵਾਏਕਅਨੇਕਗੁਣਤਰੇਨਾਨਕਚਰਣੀਪਾਇ॥","p":"ਹੇ ਨਾਨਕ ! (ਆਖ—) ਸਾਡੀ ਇਕ ਜੀਭ ਹੈ, ਪ੍ਰਭੂ ਦੇ ਅਨੇਕਾਂ ਹੀ ਗੁਣ ਹਨ (ਅਸੀ ਉਹਨਾਂ ਨੂੰ ਬਿਆਨ ਕਰਨ ਜੋਗੇ ਨਹੀਂ ਹਾਂ, ਪਰ) ਜੇਹੜੇ ਜੀਵ ਉਸ ਦੀ ਚਰਨੀਂ ਪੈਂਦੇ ਹਨ (ਉਸ ਦਾ ਆਸਰਾ ਤੱਕਦੇ ਹਨ) ਉਹ (ਸੰਸਾਰ-ਸਮੁੰਦਰ ਤੋਂ) ਤਰ ਜਾਂਦੇ ਹਨ ।","e":"I have only one tongue, but Your Glorious Virtues are beyond counting. Nanak is saved, falling at Your Feet."},{"a":136,"g":"ਫਲਗੁਣਿ ਨਿਤ ਸਲਾਹੀਐ ਜਿਸ ਨੋ ਤਿਲੁ ਨ ਤਮਾਇ ॥੧੩॥","l":"ਫਲਗੁਣਿਨਿਤਸਲਾਹੀਐਜਿਸਨੋਤਿਲੁਨਤਮਾਇ॥੧੩॥","p":"ਫੱਗਣ ਦੇ ਮਹੀਨੇ ਵਿਚ (ਹੋਲੀਆਂ ਆਦਿਕ ਵਿਚੋਂ ਅਨੰਦ ਲੱਭਣ ਦੇ ਥਾਂ) ਸਦਾ ਉਸ ਪਰਮਾਤਮਾ ਦੀ ਸਿਫ਼ਤਿ-ਸਾਲਾਹ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ, ਜਿਸ ਨੂੰ (ਆਪਣੀ ਵਡਿਆਈ ਕਰਾਣ ਦਾ) ਰਤਾ ਭਰ ਭੀ ਲਾਲਚ ਨਹੀਂ ਹੈ (ਇਸ ਵਿਚ ਸਾਡਾ ਹੀ ਭਲਾ ਹੈ) ।੧੩","e":"In Phalgun, praise Him continually; He has not even an iota of greed. ||13||"}],[{"a":136,"g":"ਜਿਨਿ ਜਿਨਿ ਨਾਮੁ ਧਿਆਇਆ ਤਿਨ ਕੇ ਕਾਜ ਸਰੇ ॥","l":"ਜਿਨਿਜਿਨਿਨਾਮੁਧਿਆਇਆਤਿਨਕੇਕਾਜਸਰੇ॥","p":"ਜਿਸ ਜਿਸ ਮਨੁੱਖ ਨੇ ਪਰਮਾਤਮਾ ਦਾ ਨਾਮ ਜਪਿਆ ਹੈ, ਉਹਨਾਂ ਦੇ ਸਾਰੇ ਕਾਰਜ ਸਫਲ ਹੋ ਜਾਂਦੇ ਹਨ,","e":"Those who meditate on the Naam, the Name of the Lord-their affairs are all resolved."},{"a":136,"g":"ਹਰਿ ਗੁਰੁ ਪੂਰਾ ਆਰਾਧਿਆ ਦਰਗਹ ਸਚਿ ਖਰੇ ॥","l":"ਹਰਿਗੁਰੁਪੂਰਾਆਰਾਧਿਆਦਰਗਹਸਚਿਖਰੇ॥","p":"ਜਿਨ੍ਹਾਂ ਨੇ ਪ੍ਰਭੂ ਨੂੰ ਪੂਰੇ ਗੁਰੂ ਨੂੰ ਆਰਾਧਿਆ ਹੈ, ਉਹ ਸਦਾ-ਥਿਰ ਰਹਿਣ ਵਾਲੇ ਪ੍ਰਭੂ ਦੀ ਹਜ਼ੂਰੀ ਵਿਚ ਸੁਰਖ਼ਰੂ ਹੁੰਦੇ ਹਨ ।","e":"Those who meditate on the Perfect Guru, the Lord-Incarnate-they are judged true in the Court of the Lord."},{"a":136,"g":"ਸਰਬ ਸੁਖਾ ਨਿਧਿ ਚਰਣ ਹਰਿ ਭਉਜਲੁ ਬਿਖਮੁ ਤਰੇ ॥","l":"ਸਰਬਸੁਖਾਨਿਧਿਚਰਣਹਰਿਭਉਜਲੁਬਿਖਮੁਤਰੇ॥","p":"ਪ੍ਰਭੂ ਦੇ ਚਰਨ ਹੀ ਸਾਰੇ ਸੁੱਖਾਂ ਦਾ ਖ਼ਜ਼ਾਨਾ ਹਨ, (ਜਿਹੜੇ ਜੀਵ ਚਰਨੀਂ ਲੱਗਦੇ ਹਨ, ਉਹ) ਔਖੇ ਸੰਸਾਰ-ਸਮੁੰਦਰ ਵਿਚੋਂ (ਸਹੀ-ਸਲਾਮਤ) ਪਾਰ ਲੰਘ ਜਾਂਦੇ ਹਨ,","e":"The Lord's Feet are the Treasure of all peace and comfort for them; they cross over the terrifying and treacherous world-ocean."},{"a":136,"g":"ਪ੍ਰੇਮ ਭਗਤਿ ਤਿਨ ਪਾਈਆ ਬਿਖਿਆ ਨਾਹਿ ਜਰੇ ॥","l":"ਪ੍ਰੇਮਭਗਤਿਤਿਨਪਾਈਆਬਿਖਿਆਨਾਹਿਜਰੇ॥","p":"ਉਹਨਾਂ ਨੂੰ ਪ੍ਰਭੂ ਦਾ ਪਿਆਰ ਪ੍ਰਭੂ ਦੀ ਭਗਤੀ ਪ੍ਰਾਪਤ ਹੁੰਦੀ ਹੈ, ਮਾਇਆ ਦੀ ਤ੍ਰਿਸ਼ਨਾ-ਅੱਗ ਵਿਚ ਉਹ ਨਹੀਂ ਸੜਦੇ ।","e":"They obtain love and devotion, and they do not burn in corruption."},{"a":136,"g":"ਕੂੜ ਗਏ ਦੁਬਿਧਾ ਨਸੀ ਪੂਰਨ ਸਚਿ ਭਰੇ ॥","l":"ਕੂੜਗਏਦੁਬਿਧਾਨਸੀਪੂਰਨਸਚਿਭਰੇ॥","p":"ਉਹਨਾਂ ਦੇ ਵਿਅਰਥ ਝੂਠੇ ਲਾਲਚ ਖ਼ਤਮ ਹੋ ਜਾਂਦੇ ਹਨ, ਉਹਨਾਂ ਦੇ ਮਨ ਦੀ ਭਟਕਣਾ ਦੂਰ ਹੋ ਜਾਂਦੀ ਹੈ,","e":"Falsehood has vanished, duality has been erased, and they are totally overflowing with Truth."},{"a":136,"g":"ਪਾਰਬ੍ਰਹਮੁ ਪ੍ਰਭੁ ਸੇਵਦੇ ਮਨ ਅੰਦਰਿ ਏਕੁ ਧਰੇ ॥","l":"ਪਾਰਬ੍ਰਹਮੁਪ੍ਰਭੁਸੇਵਦੇਮਨਅੰਦਰਿਏਕੁਧਰੇ॥","p":"ਉਹ ਮੁਕੰਮਲ ਤੌਰ ਤੇ ਸਦਾ-ਥਿਰ ਹਰੀ ਵਿਚ ਟਿਕੇ ਰਹਿੰਦੇ ਹਨ, ਉਹ ਆਪਣੇ ਮਨ ਵਿਚ ਇਕੋ ਪਰਮ ਜੋਤਿ ਪਰਮਾਤਮਾ ਨੂੰ ਵਸਾ ਕੇ ਸਦਾ ਉਸ ਨੂੰ ਸਿਮਰਦੇ ਹਨ ।","e":"They serve the Supreme Lord God, and enshrine the One Lord within their minds."},{"a":136,"g":"ਮਾਹ ਦਿਵਸ ਮੂਰਤ ਭਲੇ ਜਿਸ ਕਉ ਨਦਰਿ ਕਰੇ ॥","l":"ਮਾਹਦਿਵਸਮੂਰਤਭਲੇਜਿਸਕਉਨਦਰਿਕਰੇ॥","p":"ਜਿਨ੍ਹਾਂ ਉੱਤੇ ਪ੍ਰਭੂ ਮਿਹਰ ਦੀ ਨਜ਼ਰ ਕਰਦਾ ਹੈ (ਆਪਣੇ ਨਾਮ ਦੀ ਦਾਤਿ ਦੇਂਦਾ ਹੈ) ਉਹਨਾਂ ਵਾਸਤੇ ਸਾਰੇ ਮਹੀਨੇ ਸਾਰੇ ਦਿਹਾੜੇ ਸਾਰੇ ਹੀ ਮੁਹੂਰਤ ਸੁਲੱਖਣੇ ਹਨ (ਸੰਗ੍ਰਾਂਦ ਆਦਿਕ ਦੀ ਪਵਿਤ੍ਰਤਾ ਦੇ ਭਰਮ-ਭੁਲੇਖੇ ਉਹਨਾਂ ਨੂੰ ਨਹੀਂ ਪੈਂਦੇ) । ","e":"The months, the days, and the moments are auspicious, for those upon whom the Lord casts His Glance of Grace."},{"a":136,"g":"ਨਾਨਕੁ ਮੰਗੈ ਦਰਸ ਦਾਨੁ ਕਿਰਪਾ ਕਰਹੁ ਹਰੇ ॥੧੪॥੧॥","l":"ਨਾਨਕੁਮੰਗੈਦਰਸਦਾਨੁਕਿਰਪਾਕਰਹੁਹਰੇ॥੧੪॥੧॥","p":"ਹੇ ਹਰੀ ! (ਮੇਰੇ ਉੱਤੇ) ਮਿਹਰ ਕਰ, ਮੈਂ ਨਾਨਕ (ਤੇਰੇ ਦਰ ਤੋਂ ਤੇਰੇ) ਦੀਦਾਰ ਦੀ ਦਾਤਿ ਮੰਗਦਾ ਹਾਂ ।੧੪।","e":"Nanak begs for the blessing of Your Vision, O Lord. Please, shower Your Mercy upon me! ||14||1||"}]];
+
+  let bmSelectedIdx = todayNS.nsMonthIdx + 1; // 0 = Prologue, 1..12 = Chet..Phagan, 13 = Epilogue, -1 = All 14 Pauris
+  function bmPauriLabel(idx) {
+    if (idx === -1) return t("ਪੂਰਾ ਪਾਠ (14)", "Full Path (14)");
+    if (idx === 0) return t("ਆਰੰਭ (੧)", "Prologue (1)");
+    if (idx === 13) return t("ਸਮਾਪਤੀ (੧੪)", "Epilogue (14)");
+    const dm = DESI_MONTHS[idx - 1];
+    return (state.lang !== "en") ? dm.pa : dm.en;
+  }
+  function openBarahMahaMonth(nsMonthIdx) {
+    if (typeof nsMonthIdx === "number" && nsMonthIdx >= 0 && nsMonthIdx < 12) bmSelectedIdx = nsMonthIdx + 1;
+    switchTab("bm", renderBarahMahaPage);
+  }
+  function renderGurbaniVersesHtml(verses) {
+    const langAttr = (state.lang === "en" || state.lang === "pa") ? ' lang="pa"' : "";
+    return verses.map(v => {
+      const isRahao = /ਰਹਾਉ/.test(v.g);
+      const tuk = gbPrefs.larivaar ? (v.l || v.g.replace(/\s+/g, "")) : keepDanda(v.g);
+      return `<div class="gb-verse${isRahao ? " is-rahao" : ""}">
+        <p class="gb-tuk${gbPrefs.larivaar ? " larivaar" : ""}" data-gurbani${langAttr} dir="auto">${escapeHtml(tuk)}</p>
+        ${(gbPrefs.arthPa && v.p) ? `<div class="gb-arth-pa">${escapeHtml(v.p)}</div>` : ""}
+        ${(gbPrefs.arthEn && v.e) ? `<div class="gb-arth-en" data-noconv>${escapeHtml(v.e)}</div>` : ""}
+      </div>`;
+    }).join("");
+  }
+  function renderGbToggleChipsHtml(prefix) {
+    return `<div class="gb-toggles">
+      <button class="chip${gbPrefs.larivaar ? " active" : ""}" id="${prefix}-tg-lari">${t("ਲੜੀਵਾਰ", "Larivaar")}</button>
+      <button class="chip${gbPrefs.arthPa ? " active" : ""}" id="${prefix}-tg-pa">${t("ਪੰਜਾਬੀ ਅਰਥ", "Punjabi Meaning")}</button>
+      <button class="chip${gbPrefs.arthEn ? " active" : ""}" id="${prefix}-tg-en">${t("English Meaning", "English Meaning")}</button>
+    </div>`;
+  }
+  function bindGbToggleChips(prefix, rerender) {
+    $(`${prefix}-tg-lari`).addEventListener("click", () => { gbPrefs.larivaar = !gbPrefs.larivaar; saveGbPrefs(); rerender(); });
+    $(`${prefix}-tg-pa`).addEventListener("click", () => { gbPrefs.arthPa = !gbPrefs.arthPa; saveGbPrefs(); rerender(); });
+    $(`${prefix}-tg-en`).addEventListener("click", () => { gbPrefs.arthEn = !gbPrefs.arthEn; saveGbPrefs(); rerender(); });
+  }
+
+  function renderBarahMahaPage() {
+    const el = $("ui-bm-content");
+    if (!el) return;
+    const indices = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+    const shownPauris = bmSelectedIdx === -1
+      ? BARAH_MAHA_FULL.map((verses, i) => ({ i, verses }))
+      : [{ i: bmSelectedIdx, verses: BARAH_MAHA_FULL[bmSelectedIdx] || BARAH_MAHA_FULL[1] }];
+    const angSet = [...new Set(shownPauris.flatMap(p => p.verses.map(v => v.a)))];
+    const angTxt = angSet.length > 1 ? `${angSet[0]}–${angSet[angSet.length - 1]}` : `${angSet[0] || 133}`;
+    const isMonth = bmSelectedIdx >= 1 && bmSelectedIdx <= 12;
+    const dm = isMonth ? DESI_MONTHS[bmSelectedIdx - 1] : null;
+    const subTitle = dm
+      ? t(`ਦੇਸੀ ਮਹੀਨਾ: ${dm.pa} · ${dm.ruttPa}`, `Desi Month: ${dm.en} · ${dm.ruttEn}`)
+      : t("ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ · ਚੇਤ ਤੋਂ ਫੱਗਣ (14 ਪਉੜੀਆਂ)", "Sri Guru Arjan Dev Ji · Chet to Phagan (14 Pauris)");
+
+    el.innerHTML = `
+      <div class="gb-hero">
+        <div class="gb-eyebrow">ੴ ${t("ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ", "Sri Guru Granth Sahib Ji")}</div>
+        <div class="gb-title">${t("ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ ਮਹਲਾ ੫", "Barah Maha · Raag Majh Mahalla 5")}</div>
+        <div class="gb-sub">${subTitle}</div>
+        <div class="gb-meta-row">
+          <div class="gb-pills">
+            <span class="gb-pill gold">${t(`ਅੰਗ ${angTxt}`, `Ang ${angTxt}`)}</span>
+            <span class="gb-pill">${t("100% ਆਫ਼ਲਾਈਨ", "100% Offline")}</span>
+          </div>
+          ${bmSelectedIdx >= 0 ? `<div class="year-stepper">
+            <button class="mini-btn" id="bm-prev" aria-label="Previous">‹</button>
+            <span style="font-size:calc(12.5px * var(--fs,1));font-weight:700;padding:0 6px;">${bmPauriLabel(bmSelectedIdx)}</span>
+            <button class="mini-btn" id="bm-next" aria-label="Next">›</button>
+          </div>` : ""}
+        </div>
+      </div>
+      <div class="fest-months" id="bm-strip" style="margin-bottom:10px;">
+        ${indices.map(idx => `<button class="fm-pill${bmSelectedIdx === idx ? " active" : ""}${idx === todayNS.nsMonthIdx + 1 ? " now" : ""}" data-bmi="${idx}"><span class="fm-name">${bmPauriLabel(idx)}</span></button>`).join("")}
+      </div>
+      ${renderGbToggleChipsHtml("bm")}
+      <div class="gb-verses">
+        ${shownPauris.map(p => (bmSelectedIdx === -1 ? `<div class="fest-mhead">${bmPauriLabel(p.i)} · ${t(`ਅੰਗ ${p.verses[0].a}`, `Ang ${p.verses[0].a}`)}</div>` : "") + renderGurbaniVersesHtml(p.verses)).join("")}
+      </div>
+      <div class="gb-actions">
+        <button class="btn-primary" id="bm-share-btn">${t("WhatsApp ਪੋਸਟਰ ਸ਼ੇਅਰ", "Share WhatsApp Poster")}</button>
+        <button class="btn-navy" id="bm-copy-btn">${t("ਪਾਠ ਤੇ ਅਰਥ ਕਾਪੀ", "Copy Verse & Meaning")}</button>
+      </div>
+    `;
+
+    bindGbToggleChips("bm", renderBarahMahaPage);
+    el.querySelectorAll("[data-bmi]").forEach(b => b.addEventListener("click", () => {
+      bmSelectedIdx = Number(b.dataset.bmi);
+      renderBarahMahaPage();
+    }));
+    const actPill = el.querySelector("#bm-strip .fm-pill.active");
+    if (actPill) requestAnimationFrame(() => actPill.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" }));
+    if ($("bm-prev")) $("bm-prev").addEventListener("click", () => { bmSelectedIdx = (bmSelectedIdx + 13) % 14; renderBarahMahaPage(); });
+    if ($("bm-next")) $("bm-next").addEventListener("click", () => { bmSelectedIdx = (bmSelectedIdx + 1) % 14; renderBarahMahaPage(); });
+
+    $("bm-copy-btn").addEventListener("click", () => {
+      const lines = [`ੴ ${L(t("ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ ਮਹਲਾ ੫", "Barah Maha Majh Mahalla 5"))} (${L(bmPauriLabel(bmSelectedIdx))} · ${L(t(`ਅੰਗ ${angTxt}`, `Ang ${angTxt}`))})`, ""];
+      shownPauris.forEach(p => p.verses.forEach(v => {
+        lines.push(isScriptLang() ? convScript(v.g, state.lang, true) : v.g);
+        if (gbPrefs.arthPa && v.p) lines.push("ਅਰਥ: " + L(v.p));
+        if (gbPrefs.arthEn && v.e) lines.push(v.e);
+        lines.push("");
+      }));
+      copyText(lines.join("\n").trim(), t("ਬਾਰਹ ਮਾਹਾ ਪਾਠ ਕਾਪੀ ਹੋ ਗਿਆ!", "Barah Maha copied!"));
+    });
+    $("bm-share-btn").addEventListener("click", () => {
+      const mIdx = (bmSelectedIdx >= 1 && bmSelectedIdx <= 12) ? (bmSelectedIdx - 1) : todayNS.nsMonthIdx;
+      const sangDt = nanakshahiToGregorian(todayNS.nsYear, mIdx, 1);
+      const bm = BARAH_MAHA[mIdx];
+      openShareModal(sangDt.getFullYear(), sangDt.getMonth(), sangDt.getDate(), {
+        quote: { pa: `${bm.l1} ${bm.l2}`, en: bm.en },
+        wish: L(t(`ਬਾਰਹ ਮਾਹਾ · ਮਹੀਨਾ ${DESI_MONTHS[mIdx].pa} (ਅੰਗ ${bm.ang})`, `Barah Maha · Month of ${DESI_MONTHS[mIdx].en} (Ang ${bm.ang})`)),
+        theme: "royal"
+      });
+    });
+  }
+
+  // In-App Live Daily Hukamnama Sahib (Sri Harmandir Sahib, Amritsar)
+  let hukamState = { loading: false, error: false, data: null, fromCache: false };
+  function parseHukamnamaJson(rawStr) {
+    if (!rawStr) return null;
+    let obj;
+    try { obj = typeof rawStr === "string" ? JSON.parse(rawStr) : rawStr; } catch { return null; }
+    if (!obj || typeof obj !== "object") return null;
+
+    // BaniDB schema
+    if (Array.isArray(obj.shabads) && obj.shabads.length) {
+      const g = (obj.date && obj.date.gregorian) || {};
+      const y = Number(g.year) || todayY, m = (Number(g.month) || (todayM + 1)) - 1, d = Number(g.date) || todayD;
+      const info = obj.shabads[0].shabadInfo || {};
+      const verses = [];
+      for (const sh of obj.shabads) {
+        for (const v of (sh.verses || [])) {
+          const gu = v.verse && v.verse.unicode;
+          if (!gu) continue;
+          const lv = (v.larivaar && v.larivaar.unicode) || gu.replace(/\s+/g, "");
+          const pu = (v.translation && v.translation.pu && ((v.translation.pu.ss && v.translation.pu.ss.unicode) || (v.translation.pu.bdb && v.translation.pu.bdb.unicode))) || "";
+          const en = (v.translation && v.translation.en && (v.translation.en.bdb || v.translation.en.ssk || v.translation.en.ms)) || "";
+          verses.push({ g: gu, l: lv, p: pu, e: en });
+        }
+      }
+      if (!verses.length) return null;
+      return {
+        y, m, d,
+        ang: info.pageNo || 1,
+        raagPa: (info.raag && info.raag.unicode) || "ਗੁਰਬਾਣੀ",
+        raagEn: (info.raag && info.raag.english) || "Gurbani",
+        verses
+      };
+    }
+
+    // GurbaniNow fallback schema
+    if (Array.isArray(obj.hukamnama) && obj.hukamnama.length) {
+      const g = (obj.date && obj.date.gregorian) || {};
+      const mIdx = typeof g.monthno === "number" ? g.monthno - 1 : todayM;
+      const y = Number(g.year) || todayY, d = Number(g.date) || todayD;
+      const info = obj.hukamnamainfo || {};
+      const verses = [];
+      for (const row of obj.hukamnama) {
+        const ln = row && row.line;
+        const gu = ln && ln.gurmukhi && ln.gurmukhi.unicode;
+        if (!gu) continue;
+        const lv = ((ln.larivaar && ln.larivaar.unicode) || gu).replace(/[\s\u200B]+/g, "");
+        const pu = (ln.translation && ln.translation.punjabi && ln.translation.punjabi.default && ln.translation.punjabi.default.unicode) || "";
+        const en = (ln.translation && ln.translation.english && ln.translation.english.default) || "";
+        verses.push({ g: gu, l: lv, p: pu, e: en });
+      }
+      if (!verses.length) return null;
+      return {
+        y, m: mIdx, d,
+        ang: info.pageno || 1,
+        raagPa: (info.raag && info.raag.unicode) || "ਗੁਰਬਾਣੀ",
+        raagEn: (info.raag && info.raag.english) || "Gurbani",
+        verses
+      };
+    }
+    return null;
+  }
+
+  function loadCachedHukamnama() {
+    try {
+      if (nativeHas("getCachedHukamnama")) {
+        const wrapStr = nativeCall("getCachedHukamnama");
+        if (wrapStr) {
+          const wrap = JSON.parse(wrapStr);
+          const parsed = parseHukamnamaJson(wrap.raw);
+          if (parsed) return parsed;
+        }
+      }
+      const localRaw = safeGet(HUKAM_CACHE_KEY);
+      if (localRaw) return parseHukamnamaJson(localRaw);
+    } catch {}
+    return null;
+  }
+
+  window.__onNativeHukamnama = (rawJson) => {
+    hukamState.loading = false;
+    const parsed = parseHukamnamaJson(rawJson);
+    if (parsed) {
+      hukamState.data = parsed;
+      hukamState.error = false;
+      hukamState.fromCache = false;
+      safeSet(HUKAM_CACHE_KEY, typeof rawJson === "string" ? rawJson : JSON.stringify(rawJson));
+    } else {
+      hukamState.error = !hukamState.data;
+      if (hukamState.data) {
+        hukamState.fromCache = true;
+        showToast(t("ਇੰਟਰਨੈੱਟ ਨਹੀਂ ਮਿਲਿਆ — ਸੇਵ ਕੀਤਾ ਹੁਕਮਨਾਮਾ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ", "Offline — showing last saved Hukamnama"));
+      }
+    }
+    if (state.tab === "hukam") renderHukamnamaPage();
+  };
+
+  async function requestDailyHukamnama(force = false) {
+    if (!hukamState.data) {
+      const cached = loadCachedHukamnama();
+      if (cached) { hukamState.data = cached; hukamState.fromCache = true; }
+    }
+    if (!force && hukamState.data && hukamState.data.y === todayY && hukamState.data.m === todayM && hukamState.data.d === todayD && !hukamState.fromCache) {
+      renderHukamnamaPage();
+      return;
+    }
+    hukamState.loading = true;
+    hukamState.error = false;
+    if (state.tab === "hukam") renderHukamnamaPage();
+
+    if (nativeHas("fetchDailyHukamnama")) {
+      nativeCall("fetchDailyHukamnama", Boolean(force));
+      return;
+    }
+    // Browser / PWA fetch with dual-API fallback
+    for (const url of ["https://api.banidb.com/v2/hukamnamas/today", "https://api.gurbaninow.com/v2/hukamnama/today"]) {
+      try {
+        const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const txt = await res.text();
+          if (parseHukamnamaJson(txt)) { window.__onNativeHukamnama(txt); return; }
+        }
+      } catch {}
+    }
+    window.__onNativeHukamnama(null);
+  }
+
+  function openHukamnamaTab(force = false) {
+    switchTab("hukam", () => {
+      renderHukamnamaPage();
+      requestDailyHukamnama(force);
+    });
+  }
+
+  function pickHukamMainQuote(hk) {
+    // Prefer Rahao line for the poster quote; otherwise the first substantive Gurbani line after Manglacharan/header
+    const rahao = hk.verses.find(v => /ਰਹਾਉ/.test(v.g));
+    if (rahao) return { pa: rahao.g.replace(/॥\s*੧?\s*॥\s*ਰਹਾਉ\s*॥.*$/, "॥"), en: rahao.e || rahao.p || "" };
+    const body = hk.verses.find(v => v.g.length > 22 && !/ਮਹਲਾ|ਪ੍ਰਸਾਦਿ|ਸਲੋਕ/.test(v.g)) || hk.verses[0];
+    return { pa: body.g, en: body.e || body.p || "" };
+  }
+
+  function renderHukamnamaPage() {
+    const el = $("ui-hukam-content");
+    if (!el) return;
+    const hk = hukamState.data;
+    const pa = state.lang !== "en";
+    let dateLine = t("ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Sachkhand Sri Harmandir Sahib, Sri Amritsar");
+    if (hk) {
+      const ns = gregorianToNanakshahi(hk.y, hk.m, hk.d);
+      const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[hk.m];
+      dateLine = pa
+        ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ · ${hk.d} ${gm.pa} ${hk.y}`
+        : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${hk.d} ${gm.en} ${hk.y}`;
+    }
+
+    el.innerHTML = `
+      <div class="gb-hero">
+        <div class="gb-eyebrow">ੴ ${t("ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Sachkhand Sri Harmandir Sahib, Sri Amritsar")}</div>
+        <div class="gb-title">${t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib")}</div>
+        <div class="gb-sub">${dateLine}</div>
+        <div class="gb-meta-row">
+          <div class="gb-pills">
+            ${hk ? `<span class="gb-pill gold">${pa ? hk.raagPa : hk.raagEn} · ${t(`ਅੰਗ ${hk.ang}`, `Ang ${hk.ang}`)}</span>` : ""}
+            ${hukamState.loading ? `<span class="gb-pill">${t("ਤਾਜ਼ਾ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", "Refreshing…")}</span>` : (hk && hukamState.fromCache ? `<span class="gb-pill">${t("ਆਫ਼ਲਾਈਨ ਸੇਵ", "Saved copy")}</span>` : "")}
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn${hukamState.loading ? " gb-spinning" : ""}" id="hk-refresh-btn" title="${t("ਤਾਜ਼ਾ ਕਰੋ", "Refresh")}" aria-label="${t("ਤਾਜ਼ਾ ਕਰੋ", "Refresh")}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"></path><path d="M21 3v5h-5"></path></svg>
+            </button>
+            <button class="mini-btn" id="hk-sgpc-btn" title="SGPC Website">SGPC ↗</button>
+          </div>
+        </div>
+      </div>
+      ${hk ? `
+        ${renderGbToggleChipsHtml("hk")}
+        <div class="gb-verses">${renderGurbaniVersesHtml(hk.verses)}</div>
+        <div class="gb-actions">
+          <button class="btn-primary" id="hk-share-btn">${t("WhatsApp ਪੋਸਟਰ ਸ਼ੇਅਰ", "Share WhatsApp Poster")}</button>
+          <button class="btn-navy" id="hk-copy-btn">${t("ਹੁਕਮਨਾਮਾ ਕਾਪੀ ਕਰੋ", "Copy Hukamnama")}</button>
+        </div>
+      ` : (hukamState.loading ? `
+        <div class="gb-status-box">${t("ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਤੋਂ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…", "Loading today's Hukamnama Sahib from Sri Harmandir Sahib…")}</div>
+      ` : `
+        <div class="gb-status-box">
+          <p style="margin:0 0 12px;">${t("ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਲੋਡ ਕਰਨ ਲਈ ਇੰਟਰਨੈੱਟ ਚਾਲੂ ਕਰੋ (ਇੱਕ ਵਾਰ ਲੋਡ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਫ਼ਲਾਈਨ ਵੀ ਦਿਖੇਗਾ)।", "Turn on the internet once to load today's Hukamnama Sahib (it stays saved offline afterwards).")}</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn-primary" id="hk-retry-btn">${t("ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ", "Try Again")}</button>
+            <button class="btn-navy" id="hk-sgpc-fallback">SGPC ਵੈੱਬਸਾਈਟ ↗</button>
+          </div>
+        </div>
+      `)}
+    `;
+
+    $("hk-refresh-btn").addEventListener("click", () => requestDailyHukamnama(true));
+    $("hk-sgpc-btn").addEventListener("click", () => openExternal(HUKAMNAMA_URL));
+    if ($("hk-retry-btn")) $("hk-retry-btn").addEventListener("click", () => requestDailyHukamnama(true));
+    if ($("hk-sgpc-fallback")) $("hk-sgpc-fallback").addEventListener("click", () => openExternal(HUKAMNAMA_URL));
+    if (hk) {
+      bindGbToggleChips("hk", renderHukamnamaPage);
+      $("hk-copy-btn").addEventListener("click", () => {
+        const head = `ੴ ${L(t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Today's Hukamnama Sahib · Sri Harmandir Sahib, Amritsar"))}\n${L(dateLine)} · ${L(pa ? hk.raagPa : hk.raagEn)} (${L(t(`ਅੰਗ ${hk.ang}`, `Ang ${hk.ang}`))})`;
+        const body = hk.verses.map(v => {
+          const out = [isScriptLang() ? convScript(v.g, state.lang, true) : v.g];
+          if (gbPrefs.arthPa && v.p) out.push("ਅਰਥ: " + L(v.p));
+          if (gbPrefs.arthEn && v.e) out.push(v.e);
+          return out.join("\n");
+        }).join("\n\n");
+        copyText(`${head}\n\n${body}`, t("ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਕਾਪੀ ਹੋ ਗਿਆ!", "Hukamnama Sahib copied!"));
+      });
+      $("hk-share-btn").addEventListener("click", () => {
+        openShareModal(hk.y, hk.m, hk.d, {
+          quote: pickHukamMainQuote(hk),
+          wish: L(t(`ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ (ਅੰਗ ${hk.ang})`, `Today's Hukamnama Sahib · Sri Harmandir Sahib (Ang ${hk.ang})`)),
+          theme: "royal"
+        });
+      });
+    }
+  }
+
+  $("btn-hukamnama").addEventListener("click", () => openHukamnamaTab(false));
   $("btn-jantri").addEventListener("click", () => printJantri(state.festYear));
   $("btn-jantri-home").addEventListener("click", () => printJantri(homeJantriYear()));
 
@@ -7685,7 +9116,7 @@
     const layer = document.getElementById("tap-layer");
     if (!layer) return;
     const SEL = "button, .day-cell:not(.empty), .qa-btn, .up-card, .event-pill.clickable, .event-row, .drawer-item, " +
-      ".theme-pick-card, .chip, .mode-btn, .nav-arrow, .today-btn, .set-choice, .share-opt-btn, .toggle-card, .lang-opt, .upnext-all";
+      ".theme-pick-card, .th-card, .chip, .mode-btn, .nav-arrow, .today-btn, .set-choice, .share-opt-btn, .toggle-card, .lang-opt, .upnext-all";
     const reduce = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
     let live = null;
     const release = () => {

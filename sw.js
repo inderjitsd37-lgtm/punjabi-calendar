@@ -1,4 +1,4 @@
-const CACHE_NAME = "punjabi-calendar-v21-fest";
+const CACHE_NAME = "punjabi-calendar-v24-release-1.7.0";
 const ASSETS = [
   "./",
   "./index.html",

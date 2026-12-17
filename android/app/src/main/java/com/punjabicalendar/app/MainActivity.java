@@ -60,7 +60,11 @@ public class MainActivity extends Activity {
     private WebView webView;
     private static final String VERSION_JSON_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/version.json";
     private static final String GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
+    private static final String HUKAM_BANIDB_URL = "https://api.banidb.com/v2/hukamnamas/today";
+    private static final String HUKAM_FALLBACK_URL = "https://api.gurbaninow.com/v2/hukamnama/today";
     private static final int MAX_HTTP_CHARS = 65536;
+    private static final int MAX_HUKAM_CHARS = 320 * 1024;
+    private final AtomicBoolean hukamRunning = new AtomicBoolean(false);
     private static final int MAX_IMAGE_BYTES = 10 * 1024 * 1024;
     private static final byte[] PNG_MAGIC = new byte[]{(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
     private static final int REQ_WRITE_STORAGE = 4201;
@@ -495,6 +499,10 @@ public class MainActivity extends Activity {
 
     private SharedPreferences livePrefs() {
         return getSharedPreferences("pc_live", Context.MODE_PRIVATE);
+    }
+
+    private SharedPreferences hukamPrefs() {
+        return getSharedPreferences("pc_hukam", Context.MODE_PRIVATE);
     }
 
     private static int matchInt(Pattern p, String text) {
@@ -1159,6 +1167,65 @@ public class MainActivity extends Activity {
             boolean available = p.getBoolean("live_enabled", true) && p.getInt("live_build", 0) > runningWebBuild && liveFile().isFile();
             if (available) runOnUiThread(MainActivity.this::loadAppPage);
             return available;
+        }
+
+        // ---- Daily Hukamnama Sahib (read-only hardcoded endpoints, cached offline) ----
+
+        @JavascriptInterface
+        public String getCachedHukamnama() {
+            return hukamPrefs().getString("payload", "");
+        }
+
+        @JavascriptInterface
+        public void fetchDailyHukamnama(final boolean force) {
+            if (!hukamRunning.compareAndSet(false, true)) return;
+            new Thread(() -> {
+                String raw = null;
+                String source = "banidb";
+                try {
+                    SharedPreferences hp = hukamPrefs();
+                    long fetchedAt = hp.getLong("fetched_at", 0L);
+                    if (!force && System.currentTimeMillis() - fetchedAt < 20L * 60L * 1000L) {
+                        String cached = hp.getString("raw", null);
+                        String cachedSrc = hp.getString("source", "banidb");
+                        if (cached != null && !cached.isEmpty()) {
+                            raw = cached;
+                            source = cachedSrc;
+                        }
+                    }
+                    if (raw == null) {
+                        raw = httpGetLimited(HUKAM_BANIDB_URL, MAX_HUKAM_CHARS, "application/json");
+                        source = "banidb";
+                        if (raw == null) {
+                            raw = httpGetLimited(HUKAM_FALLBACK_URL, MAX_HUKAM_CHARS, "application/json");
+                            source = "gurbaninow";
+                        }
+                        if (raw != null && raw.trim().startsWith("{")) {
+                            JSONObject wrap = new JSONObject();
+                            wrap.put("source", source);
+                            wrap.put("fetchedAt", System.currentTimeMillis());
+                            wrap.put("raw", raw);
+                            hp.edit()
+                                    .putString("raw", raw)
+                                    .putString("source", source)
+                                    .putLong("fetched_at", System.currentTimeMillis())
+                                    .putString("payload", wrap.toString())
+                                    .apply();
+                        } else {
+                            raw = null;
+                        }
+                    }
+                } catch (Exception ignored) {
+                    raw = null;
+                } finally {
+                    hukamRunning.set(false);
+                }
+                final String outRaw = raw;
+                final String outSrc = source;
+                jsCall("window.__onNativeHukamnama && window.__onNativeHukamnama("
+                        + (outRaw == null ? "null" : JSONObject.quote(outRaw)) + ", "
+                        + JSONObject.quote(outSrc) + ");");
+            }).start();
         }
     }
 
