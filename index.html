@@ -8754,14 +8754,18 @@
     switchTab("bm", renderBarahMahaPage);
   }
   function renderGurbaniVersesHtml(verses) {
+    if (!Array.isArray(verses)) return "";
     const langAttr = (state.lang === "en" || state.lang === "pa") ? ' lang="pa"' : "";
-    return verses.map(v => {
+    return verses.filter(v => v && typeof v.g === "string" && v.g).map(v => {
       const isRahao = /ਰਹਾਉ/.test(v.g);
-      const tuk = gbPrefs.larivaar ? (v.l || v.g.replace(/\s+/g, "")) : keepDanda(v.g);
+      const lvStr = typeof v.l === "string" && v.l ? v.l : v.g.replace(/\s+/g, "");
+      const tuk = gbPrefs.larivaar ? lvStr : keepDanda(v.g);
+      const puStr = typeof v.p === "string" ? v.p : "";
+      const enStr = typeof v.e === "string" ? v.e : "";
       return `<div class="gb-verse${isRahao ? " is-rahao" : ""}">
         <p class="gb-tuk${gbPrefs.larivaar ? " larivaar" : ""}" data-gurbani${langAttr} dir="auto">${escapeHtml(tuk)}</p>
-        ${(gbPrefs.arthPa && v.p) ? `<div class="gb-arth-pa">${escapeHtml(v.p)}</div>` : ""}
-        ${(gbPrefs.arthEn && v.e) ? `<div class="gb-arth-en" data-noconv>${escapeHtml(v.e)}</div>` : ""}
+        ${(gbPrefs.arthPa && puStr) ? `<div class="gb-arth-pa">${escapeHtml(puStr)}</div>` : ""}
+        ${(gbPrefs.arthEn && enStr) ? `<div class="gb-arth-en" data-noconv>${escapeHtml(enStr)}</div>` : ""}
       </div>`;
     }).join("");
   }
@@ -8861,56 +8865,95 @@
     if (!rawStr) return null;
     let obj;
     try { obj = typeof rawStr === "string" ? JSON.parse(rawStr) : rawStr; } catch { return null; }
-    if (!obj || typeof obj !== "object") return null;
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+
+    const toStrictInt = (val) => {
+      if (typeof val === "number") return Number.isInteger(val) ? val : NaN;
+      if (typeof val === "string" && /^\s*\d+\s*$/.test(val)) return Number(val.trim());
+      return NaN;
+    };
+    const normAng = (val) => {
+      const n = toStrictInt(val);
+      return (Number.isInteger(n) && n >= 1 && n <= 1430) ? n : 1;
+    };
+    const normDate = (rawY, rawM1, rawD) => {
+      const y = toStrictInt(rawY), m1 = toStrictInt(rawM1), d = toStrictInt(rawD);
+      if (Number.isInteger(y) && Number.isInteger(m1) && Number.isInteger(d) && m1 >= 1 && m1 <= 12 && d >= 1 && d <= 31) {
+        const key = dateKey(y, m1 - 1, d);
+        if (isValidDateKey(key)) return { y, m: m1 - 1, d };
+      }
+      return { y: todayY, m: todayM, d: todayD };
+    };
+    const normStr = (val, maxLen, fallback = "") => {
+      if (typeof val !== "string") return fallback;
+      const s = val.trim();
+      return s ? s.slice(0, maxLen) : fallback;
+    };
 
     // BaniDB schema
     if (Array.isArray(obj.shabads) && obj.shabads.length) {
-      const g = (obj.date && obj.date.gregorian) || {};
-      const y = Number(g.year) || todayY, m = (Number(g.month) || (todayM + 1)) - 1, d = Number(g.date) || todayD;
-      const info = obj.shabads[0].shabadInfo || {};
+      const g = (obj.date && typeof obj.date === "object" && obj.date.gregorian && typeof obj.date.gregorian === "object") ? obj.date.gregorian : {};
+      const dt = normDate(g.year, g.month, g.date);
+      const firstShabad = obj.shabads.find(s => s && typeof s === "object");
+      if (!firstShabad) return null;
+      const info = (firstShabad.shabadInfo && typeof firstShabad.shabadInfo === "object") ? firstShabad.shabadInfo : {};
+      const raagObj = (info.raag && typeof info.raag === "object") ? info.raag : {};
       const verses = [];
       for (const sh of obj.shabads) {
-        for (const v of (sh.verses || [])) {
-          const gu = v.verse && v.verse.unicode;
+        if (!sh || typeof sh !== "object" || !Array.isArray(sh.verses)) continue;
+        for (const v of sh.verses) {
+          if (!v || typeof v !== "object") continue;
+          const gu = normStr(v.verse && typeof v.verse === "object" ? v.verse.unicode : "", 2000, "");
           if (!gu) continue;
-          const lv = (v.larivaar && v.larivaar.unicode) || gu.replace(/\s+/g, "");
-          const pu = (v.translation && v.translation.pu && ((v.translation.pu.ss && v.translation.pu.ss.unicode) || (v.translation.pu.bdb && v.translation.pu.bdb.unicode))) || "";
-          const en = (v.translation && v.translation.en && (v.translation.en.bdb || v.translation.en.ssk || v.translation.en.ms)) || "";
-          verses.push({ g: gu, l: lv, p: pu, e: en });
+          const lvRaw = normStr(v.larivaar && typeof v.larivaar === "object" ? v.larivaar.unicode : "", 2000, "");
+          const lv = (lvRaw || gu).replace(/[\s\u200B]+/g, "").slice(0, 2000);
+          const tr = (v.translation && typeof v.translation === "object") ? v.translation : {};
+          const trPu = (tr.pu && typeof tr.pu === "object") ? tr.pu : {};
+          const trEn = (tr.en && typeof tr.en === "object") ? tr.en : {};
+          const puRaw = (trPu.ss && typeof trPu.ss === "object" && typeof trPu.ss.unicode === "string" && trPu.ss.unicode.trim())
+            ? trPu.ss.unicode
+            : ((trPu.bdb && typeof trPu.bdb === "object" && typeof trPu.bdb.unicode === "string") ? trPu.bdb.unicode : "");
+          const enRaw = typeof trEn.bdb === "string" && trEn.bdb.trim() ? trEn.bdb
+            : (typeof trEn.ssk === "string" && trEn.ssk.trim() ? trEn.ssk : (typeof trEn.ms === "string" ? trEn.ms : ""));
+          verses.push({ g: gu, l: lv, p: normStr(puRaw, 4000, ""), e: normStr(enRaw, 4000, "") });
         }
       }
       if (!verses.length) return null;
       return {
-        y, m, d,
-        ang: info.pageNo || 1,
-        raagPa: (info.raag && info.raag.unicode) || "ਗੁਰਬਾਣੀ",
-        raagEn: (info.raag && info.raag.english) || "Gurbani",
+        y: dt.y, m: dt.m, d: dt.d,
+        ang: normAng(info.pageNo),
+        raagPa: normStr(raagObj.unicode, 120, "ਗੁਰਬਾਣੀ"),
+        raagEn: normStr(raagObj.english, 120, "Gurbani"),
         verses
       };
     }
 
     // GurbaniNow fallback schema
     if (Array.isArray(obj.hukamnama) && obj.hukamnama.length) {
-      const g = (obj.date && obj.date.gregorian) || {};
-      const mIdx = typeof g.monthno === "number" ? g.monthno - 1 : todayM;
-      const y = Number(g.year) || todayY, d = Number(g.date) || todayD;
-      const info = obj.hukamnamainfo || {};
+      const g = (obj.date && typeof obj.date === "object" && obj.date.gregorian && typeof obj.date.gregorian === "object") ? obj.date.gregorian : {};
+      const dt = normDate(g.year, g.monthno, g.date);
+      const info = (obj.hukamnamainfo && typeof obj.hukamnamainfo === "object") ? obj.hukamnamainfo : {};
+      const raagObj = (info.raag && typeof info.raag === "object") ? info.raag : {};
       const verses = [];
       for (const row of obj.hukamnama) {
-        const ln = row && row.line;
-        const gu = ln && ln.gurmukhi && ln.gurmukhi.unicode;
+        const ln = (row && typeof row === "object" && row.line && typeof row.line === "object") ? row.line : null;
+        if (!ln) continue;
+        const gu = normStr(ln.gurmukhi && typeof ln.gurmukhi === "object" ? ln.gurmukhi.unicode : "", 2000, "");
         if (!gu) continue;
-        const lv = ((ln.larivaar && ln.larivaar.unicode) || gu).replace(/[\s\u200B]+/g, "");
-        const pu = (ln.translation && ln.translation.punjabi && ln.translation.punjabi.default && ln.translation.punjabi.default.unicode) || "";
-        const en = (ln.translation && ln.translation.english && ln.translation.english.default) || "";
-        verses.push({ g: gu, l: lv, p: pu, e: en });
+        const lvRaw = normStr(ln.larivaar && typeof ln.larivaar === "object" ? ln.larivaar.unicode : "", 2000, "");
+        const lv = (lvRaw || gu).replace(/[\s\u200B]+/g, "").slice(0, 2000);
+        const tr = (ln.translation && typeof ln.translation === "object") ? ln.translation : {};
+        const puRaw = (tr.punjabi && typeof tr.punjabi === "object" && tr.punjabi.default && typeof tr.punjabi.default === "object")
+          ? tr.punjabi.default.unicode : "";
+        const enRaw = (tr.english && typeof tr.english === "object") ? tr.english.default : "";
+        verses.push({ g: gu, l: lv, p: normStr(puRaw, 4000, ""), e: normStr(enRaw, 4000, "") });
       }
       if (!verses.length) return null;
       return {
-        y, m: mIdx, d,
-        ang: info.pageno || 1,
-        raagPa: (info.raag && info.raag.unicode) || "ਗੁਰਬਾਣੀ",
-        raagEn: (info.raag && info.raag.english) || "Gurbani",
+        y: dt.y, m: dt.m, d: dt.d,
+        ang: normAng(info.pageno),
+        raagPa: normStr(raagObj.unicode, 120, "ਗੁਰਬਾਣੀ"),
+        raagEn: normStr(raagObj.english, 120, "Gurbani"),
         verses
       };
     }
@@ -8989,35 +9032,46 @@
   }
 
   function pickHukamMainQuote(hk) {
+    if (!hk || !Array.isArray(hk.verses) || !hk.verses.length) return { pa: "", en: "" };
     // Prefer Rahao line for the poster quote; otherwise the first substantive Gurbani line after Manglacharan/header
-    const rahao = hk.verses.find(v => /ਰਹਾਉ/.test(v.g));
-    if (rahao) return { pa: rahao.g.replace(/॥\s*੧?\s*॥\s*ਰਹਾਉ\s*॥.*$/, "॥"), en: rahao.e || rahao.p || "" };
-    const body = hk.verses.find(v => v.g.length > 22 && !/ਮਹਲਾ|ਪ੍ਰਸਾਦਿ|ਸਲੋਕ/.test(v.g)) || hk.verses[0];
-    return { pa: body.g, en: body.e || body.p || "" };
+    const valid = hk.verses.filter(v => v && typeof v.g === "string" && v.g);
+    if (!valid.length) return { pa: "", en: "" };
+    const rahao = valid.find(v => /ਰਹਾਉ/.test(v.g));
+    if (rahao) return { pa: rahao.g.replace(/॥\s*੧?\s*॥\s*ਰਹਾਉ\s*॥.*$/, "॥"), en: String(rahao.e || rahao.p || "") };
+    const body = valid.find(v => v.g.length > 22 && !/ਮਹਲਾ|ਪ੍ਰਸਾਦਿ|ਸਲੋਕ/.test(v.g)) || valid[0];
+    return { pa: body.g, en: String(body.e || body.p || "") };
   }
 
   function renderHukamnamaPage() {
     const el = $("ui-hukam-content");
     if (!el) return;
-    const hk = hukamState.data;
+    const hk = (hukamState.data && typeof hukamState.data === "object" && Array.isArray(hukamState.data.verses)) ? hukamState.data : null;
     const pa = state.lang !== "en";
     let dateLine = t("ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Sachkhand Sri Harmandir Sahib, Sri Amritsar");
+    let vDt = { y: todayY, m: todayM, d: todayD };
+    let safeAng = 1;
+    let safeRaag = "";
     if (hk) {
-      const ns = gregorianToNanakshahi(hk.y, hk.m, hk.d);
-      const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[hk.m];
+      const candKey = (Number.isInteger(hk.y) && Number.isInteger(hk.m) && Number.isInteger(hk.d)) ? dateKey(hk.y, hk.m, hk.d) : "";
+      if (isValidDateKey(candKey)) vDt = { y: hk.y, m: hk.m, d: hk.d };
+      const ns = gregorianToNanakshahi(vDt.y, vDt.m, vDt.d);
+      const dm = DESI_MONTHS[ns.nsMonthIdx] || DESI_MONTHS[0], gm = GREG_MONTHS[vDt.m] || GREG_MONTHS[0];
       dateLine = pa
-        ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ · ${hk.d} ${gm.pa} ${hk.y}`
-        : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${hk.d} ${gm.en} ${hk.y}`;
+        ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ · ${vDt.d} ${gm.pa} ${vDt.y}`
+        : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${vDt.d} ${gm.en} ${vDt.y}`;
+      safeAng = (Number.isInteger(hk.ang) && hk.ang >= 1 && hk.ang <= 1430) ? hk.ang : 1;
+      const rawRaag = pa ? hk.raagPa : hk.raagEn;
+      safeRaag = (typeof rawRaag === "string" && rawRaag.trim()) ? rawRaag.trim().slice(0, 120) : (pa ? "ਗੁਰਬਾਣੀ" : "Gurbani");
     }
 
     el.innerHTML = `
       <div class="gb-hero">
         <div class="gb-eyebrow">ੴ ${t("ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Sachkhand Sri Harmandir Sahib, Sri Amritsar")}</div>
         <div class="gb-title">${t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib")}</div>
-        <div class="gb-sub">${dateLine}</div>
+        <div class="gb-sub">${escapeHtml(dateLine)}</div>
         <div class="gb-meta-row">
           <div class="gb-pills">
-            ${hk ? `<span class="gb-pill gold">${pa ? hk.raagPa : hk.raagEn} · ${t(`ਅੰਗ ${hk.ang}`, `Ang ${hk.ang}`)}</span>` : ""}
+            ${hk ? `<span class="gb-pill gold">${escapeHtml(safeRaag)} · ${escapeHtml(t(`ਅੰਗ ${safeAng}`, `Ang ${safeAng}`))}</span>` : ""}
             ${hukamState.loading ? `<span class="gb-pill">${t("ਤਾਜ਼ਾ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", "Refreshing…")}</span>` : (hk && hukamState.fromCache ? `<span class="gb-pill">${t("ਆਫ਼ਲਾਈਨ ਸੇਵ", "Saved copy")}</span>` : "")}
           </div>
           <div style="display:flex;gap:6px;">
@@ -9055,19 +9109,19 @@
     if (hk) {
       bindGbToggleChips("hk", renderHukamnamaPage);
       $("hk-copy-btn").addEventListener("click", () => {
-        const head = `ੴ ${L(t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Today's Hukamnama Sahib · Sri Harmandir Sahib, Amritsar"))}\n${L(dateLine)} · ${L(pa ? hk.raagPa : hk.raagEn)} (${L(t(`ਅੰਗ ${hk.ang}`, `Ang ${hk.ang}`))})`;
-        const body = hk.verses.map(v => {
+        const head = `ੴ ${L(t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Today's Hukamnama Sahib · Sri Harmandir Sahib, Amritsar"))}\n${L(dateLine)} · ${L(safeRaag)} (${L(t(`ਅੰਗ ${safeAng}`, `Ang ${safeAng}`))})`;
+        const body = hk.verses.filter(v => v && typeof v.g === "string" && v.g).map(v => {
           const out = [isScriptLang() ? convScript(v.g, state.lang, true) : v.g];
-          if (gbPrefs.arthPa && v.p) out.push("ਅਰਥ: " + L(v.p));
-          if (gbPrefs.arthEn && v.e) out.push(v.e);
+          if (gbPrefs.arthPa && typeof v.p === "string" && v.p) out.push("ਅਰਥ: " + L(v.p));
+          if (gbPrefs.arthEn && typeof v.e === "string" && v.e) out.push(v.e);
           return out.join("\n");
         }).join("\n\n");
         copyText(`${head}\n\n${body}`, t("ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਕਾਪੀ ਹੋ ਗਿਆ!", "Hukamnama Sahib copied!"));
       });
       $("hk-share-btn").addEventListener("click", () => {
-        openShareModal(hk.y, hk.m, hk.d, {
+        openShareModal(vDt.y, vDt.m, vDt.d, {
           quote: pickHukamMainQuote(hk),
-          wish: L(t(`ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ (ਅੰਗ ${hk.ang})`, `Today's Hukamnama Sahib · Sri Harmandir Sahib (Ang ${hk.ang})`)),
+          wish: L(t(`ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ (ਅੰਗ ${safeAng})`, `Today's Hukamnama Sahib · Sri Harmandir Sahib (Ang ${safeAng})`)),
           theme: "royal"
         });
       });
