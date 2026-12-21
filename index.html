@@ -8654,6 +8654,10 @@
   const SUN_CITY_KEY = "punjabi_calendar_sun_city_v1";
   const GB_PREFS_KEY = "punjabi_calendar_gb_prefs_v1";
   const HUKAM_CACHE_KEY = "punjabi_calendar_hukam_cache_v1";
+  const HUKAM_MAX_RAW_CHARS = 320 * 1024;
+  const HUKAM_MAX_RAW_BYTES = 512 * 1024;
+  const HUKAM_MAX_VERSES = 200;
+  const HUKAM_MAX_SCAN_ITEMS = 2000;
 
   let pbGovHolidaysOn = safeGet(PBGOV_KEY) !== "off";
   window.__pbGovOn = pbGovHolidaysOn;
@@ -8756,7 +8760,12 @@
   function renderGurbaniVersesHtml(verses) {
     if (!Array.isArray(verses)) return "";
     const langAttr = (state.lang === "en" || state.lang === "pa") ? ' lang="pa"' : "";
-    return verses.filter(v => v && typeof v.g === "string" && v.g).map(v => {
+    const bounded = [];
+    for (let i = 0; i < verses.length && i < HUKAM_MAX_SCAN_ITEMS && bounded.length < HUKAM_MAX_VERSES; i++) {
+      const v = verses[i];
+      if (v && typeof v === "object" && !Array.isArray(v) && typeof v.g === "string" && v.g) bounded.push(v);
+    }
+    return bounded.map(v => {
       const isRahao = /ਰਹਾਉ/.test(v.g);
       const lvStr = typeof v.l === "string" && v.l ? v.l : v.g.replace(/\s+/g, "");
       const tuk = gbPrefs.larivaar ? lvStr : keepDanda(v.g);
@@ -8863,9 +8872,11 @@
   let hukamState = { loading: false, error: false, data: null, fromCache: false };
   function parseHukamnamaJson(rawStr) {
     if (!rawStr) return null;
+    if (typeof rawStr === "string" && rawStr.length > HUKAM_MAX_RAW_CHARS) return null;
+    const isPlainObj = (x) => Boolean(x && typeof x === "object" && !Array.isArray(x));
     let obj;
     try { obj = typeof rawStr === "string" ? JSON.parse(rawStr) : rawStr; } catch { return null; }
-    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+    if (!isPlainObj(obj)) return null;
 
     const toStrictInt = (val) => {
       if (typeof val === "number") return Number.isInteger(val) ? val : NaN;
@@ -8892,33 +8903,42 @@
 
     // BaniDB schema
     if (Array.isArray(obj.shabads) && obj.shabads.length) {
-      const g = (obj.date && typeof obj.date === "object" && obj.date.gregorian && typeof obj.date.gregorian === "object") ? obj.date.gregorian : {};
+      const g = (isPlainObj(obj.date) && isPlainObj(obj.date.gregorian)) ? obj.date.gregorian : {};
       const dt = normDate(g.year, g.month, g.date);
-      const firstShabad = obj.shabads.find(s => s && typeof s === "object");
-      if (!firstShabad) return null;
-      const info = (firstShabad.shabadInfo && typeof firstShabad.shabadInfo === "object") ? firstShabad.shabadInfo : {};
-      const raagObj = (info.raag && typeof info.raag === "object") ? info.raag : {};
+      let firstInfo = null;
+      let fallbackInfo = null;
+      let acceptedShabad = false;
+      let scanned = 0;
       const verses = [];
       for (const sh of obj.shabads) {
-        if (!sh || typeof sh !== "object" || !Array.isArray(sh.verses)) continue;
+        if (++scanned > HUKAM_MAX_SCAN_ITEMS) break;
+        if (!isPlainObj(sh) || !Array.isArray(sh.verses)) continue;
+        acceptedShabad = true;
+        if (!fallbackInfo && isPlainObj(sh.shabadInfo)) fallbackInfo = sh.shabadInfo;
+        const beforeCount = verses.length;
         for (const v of sh.verses) {
-          if (!v || typeof v !== "object") continue;
-          const gu = normStr(v.verse && typeof v.verse === "object" ? v.verse.unicode : "", 2000, "");
+          if (verses.length >= HUKAM_MAX_VERSES || ++scanned > HUKAM_MAX_SCAN_ITEMS) break;
+          if (!isPlainObj(v)) continue;
+          const gu = normStr(isPlainObj(v.verse) ? v.verse.unicode : "", 2000, "");
           if (!gu) continue;
-          const lvRaw = normStr(v.larivaar && typeof v.larivaar === "object" ? v.larivaar.unicode : "", 2000, "");
+          const lvRaw = normStr(isPlainObj(v.larivaar) ? v.larivaar.unicode : "", 2000, "");
           const lv = (lvRaw || gu).replace(/[\s\u200B]+/g, "").slice(0, 2000);
-          const tr = (v.translation && typeof v.translation === "object") ? v.translation : {};
-          const trPu = (tr.pu && typeof tr.pu === "object") ? tr.pu : {};
-          const trEn = (tr.en && typeof tr.en === "object") ? tr.en : {};
-          const puRaw = (trPu.ss && typeof trPu.ss === "object" && typeof trPu.ss.unicode === "string" && trPu.ss.unicode.trim())
+          const tr = isPlainObj(v.translation) ? v.translation : {};
+          const trPu = isPlainObj(tr.pu) ? tr.pu : {};
+          const trEn = isPlainObj(tr.en) ? tr.en : {};
+          const puRaw = (isPlainObj(trPu.ss) && typeof trPu.ss.unicode === "string" && trPu.ss.unicode.trim())
             ? trPu.ss.unicode
-            : ((trPu.bdb && typeof trPu.bdb === "object" && typeof trPu.bdb.unicode === "string") ? trPu.bdb.unicode : "");
+            : ((isPlainObj(trPu.bdb) && typeof trPu.bdb.unicode === "string") ? trPu.bdb.unicode : "");
           const enRaw = typeof trEn.bdb === "string" && trEn.bdb.trim() ? trEn.bdb
             : (typeof trEn.ssk === "string" && trEn.ssk.trim() ? trEn.ssk : (typeof trEn.ms === "string" ? trEn.ms : ""));
           verses.push({ g: gu, l: lv, p: normStr(puRaw, 4000, ""), e: normStr(enRaw, 4000, "") });
         }
+        if (!firstInfo && verses.length > beforeCount && isPlainObj(sh.shabadInfo)) firstInfo = sh.shabadInfo;
+        if (verses.length >= HUKAM_MAX_VERSES || scanned > HUKAM_MAX_SCAN_ITEMS) break;
       }
-      if (!verses.length) return null;
+      if (!acceptedShabad || !verses.length) return null;
+      const info = firstInfo || fallbackInfo || {};
+      const raagObj = isPlainObj(info.raag) ? info.raag : {};
       return {
         y: dt.y, m: dt.m, d: dt.d,
         ang: normAng(info.pageNo),
@@ -8930,22 +8950,24 @@
 
     // GurbaniNow fallback schema
     if (Array.isArray(obj.hukamnama) && obj.hukamnama.length) {
-      const g = (obj.date && typeof obj.date === "object" && obj.date.gregorian && typeof obj.date.gregorian === "object") ? obj.date.gregorian : {};
+      const g = (isPlainObj(obj.date) && isPlainObj(obj.date.gregorian)) ? obj.date.gregorian : {};
       const dt = normDate(g.year, g.monthno, g.date);
-      const info = (obj.hukamnamainfo && typeof obj.hukamnamainfo === "object") ? obj.hukamnamainfo : {};
-      const raagObj = (info.raag && typeof info.raag === "object") ? info.raag : {};
+      const info = isPlainObj(obj.hukamnamainfo) ? obj.hukamnamainfo : {};
+      const raagObj = isPlainObj(info.raag) ? info.raag : {};
+      let scanned = 0;
       const verses = [];
       for (const row of obj.hukamnama) {
-        const ln = (row && typeof row === "object" && row.line && typeof row.line === "object") ? row.line : null;
+        if (verses.length >= HUKAM_MAX_VERSES || ++scanned > HUKAM_MAX_SCAN_ITEMS) break;
+        const ln = (isPlainObj(row) && isPlainObj(row.line)) ? row.line : null;
         if (!ln) continue;
-        const gu = normStr(ln.gurmukhi && typeof ln.gurmukhi === "object" ? ln.gurmukhi.unicode : "", 2000, "");
+        const gu = normStr(isPlainObj(ln.gurmukhi) ? ln.gurmukhi.unicode : "", 2000, "");
         if (!gu) continue;
-        const lvRaw = normStr(ln.larivaar && typeof ln.larivaar === "object" ? ln.larivaar.unicode : "", 2000, "");
+        const lvRaw = normStr(isPlainObj(ln.larivaar) ? ln.larivaar.unicode : "", 2000, "");
         const lv = (lvRaw || gu).replace(/[\s\u200B]+/g, "").slice(0, 2000);
-        const tr = (ln.translation && typeof ln.translation === "object") ? ln.translation : {};
-        const puRaw = (tr.punjabi && typeof tr.punjabi === "object" && tr.punjabi.default && typeof tr.punjabi.default === "object")
+        const tr = isPlainObj(ln.translation) ? ln.translation : {};
+        const puRaw = (isPlainObj(tr.punjabi) && isPlainObj(tr.punjabi.default))
           ? tr.punjabi.default.unicode : "";
-        const enRaw = (tr.english && typeof tr.english === "object") ? tr.english.default : "";
+        const enRaw = isPlainObj(tr.english) ? tr.english.default : "";
         verses.push({ g: gu, l: lv, p: normStr(puRaw, 4000, ""), e: normStr(enRaw, 4000, "") });
       }
       if (!verses.length) return null;
@@ -8964,16 +8986,68 @@
     try {
       if (nativeHas("getCachedHukamnama")) {
         const wrapStr = nativeCall("getCachedHukamnama");
-        if (wrapStr) {
+        if (wrapStr && typeof wrapStr === "string" && wrapStr.length <= HUKAM_MAX_RAW_CHARS + 4096) {
           const wrap = JSON.parse(wrapStr);
-          const parsed = parseHukamnamaJson(wrap.raw);
-          if (parsed) return parsed;
+          if (wrap && typeof wrap === "object" && !Array.isArray(wrap)) {
+            const parsed = parseHukamnamaJson(wrap.raw);
+            if (parsed) return parsed;
+          }
         }
       }
       const localRaw = safeGet(HUKAM_CACHE_KEY);
-      if (localRaw) return parseHukamnamaJson(localRaw);
+      if (localRaw && typeof localRaw === "string" && localRaw.length <= HUKAM_MAX_RAW_CHARS) {
+        return parseHukamnamaJson(localRaw);
+      }
     } catch {}
     return null;
+  }
+
+  async function readHukamResponseText(res) {
+    if (!res || !res.ok) return null;
+    const clHeader = (res.headers && typeof res.headers.get === "function") ? res.headers.get("content-length") : null;
+    if (clHeader != null && String(clHeader).trim() !== "") {
+      const cl = Number(clHeader);
+      if (!Number.isFinite(cl) || cl < 0 || cl > HUKAM_MAX_RAW_BYTES) {
+        if (res.body && typeof res.body.cancel === "function") { try { await res.body.cancel(); } catch {} }
+        return null;
+      }
+    }
+    if (res.body && typeof res.body.getReader === "function" && typeof TextDecoder !== "undefined") {
+      const reader = res.body.getReader();
+      const dec = new TextDecoder("utf-8");
+      let totalBytes = 0;
+      let out = "";
+      try {
+        while (true) {
+          const step = await reader.read();
+          if (!step || step.done) break;
+          const val = step.value;
+          if (val != null) {
+            const chunkBytes = typeof val === "string"
+              ? val.length
+              : (typeof val.byteLength === "number" ? val.byteLength : (val.length || 0));
+            totalBytes += chunkBytes;
+            if (totalBytes > HUKAM_MAX_RAW_BYTES) {
+              try { await reader.cancel(); } catch {}
+              return null;
+            }
+            out += typeof val === "string" ? val : dec.decode(val, { stream: true });
+            if (out.length > HUKAM_MAX_RAW_CHARS) {
+              try { await reader.cancel(); } catch {}
+              return null;
+            }
+          }
+        }
+        out += dec.decode();
+      } catch {
+        try { await reader.cancel(); } catch {}
+        return null;
+      }
+      return out.length <= HUKAM_MAX_RAW_CHARS ? out : null;
+    }
+    if (typeof res.text !== "function") return null;
+    const txt = await res.text();
+    return (typeof txt === "string" && txt.length <= HUKAM_MAX_RAW_CHARS) ? txt : null;
   }
 
   window.__onNativeHukamnama = (rawJson) => {
@@ -8983,7 +9057,12 @@
       hukamState.data = parsed;
       hukamState.error = false;
       hukamState.fromCache = false;
-      safeSet(HUKAM_CACHE_KEY, typeof rawJson === "string" ? rawJson : JSON.stringify(rawJson));
+      try {
+        const rawToCache = typeof rawJson === "string" ? rawJson : JSON.stringify(rawJson);
+        if (typeof rawToCache === "string" && rawToCache.length <= HUKAM_MAX_RAW_CHARS) {
+          safeSet(HUKAM_CACHE_KEY, rawToCache);
+        }
+      } catch {}
     } else {
       hukamState.error = !hukamState.data;
       if (hukamState.data) {
@@ -9011,13 +9090,13 @@
       nativeCall("fetchDailyHukamnama", Boolean(force));
       return;
     }
-    // Browser / PWA fetch with dual-API fallback
+    // Browser / PWA fetch with size limits and dual-API fallback
     for (const url of ["https://api.banidb.com/v2/hukamnamas/today", "https://api.gurbaninow.com/v2/hukamnama/today"]) {
       try {
         const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const txt = await res.text();
-          if (parseHukamnamaJson(txt)) { window.__onNativeHukamnama(txt); return; }
+        if (res && res.ok) {
+          const txt = await readHukamResponseText(res);
+          if (txt && parseHukamnamaJson(txt)) { window.__onNativeHukamnama(txt); return; }
         }
       } catch {}
     }
@@ -9034,7 +9113,11 @@
   function pickHukamMainQuote(hk) {
     if (!hk || !Array.isArray(hk.verses) || !hk.verses.length) return { pa: "", en: "" };
     // Prefer Rahao line for the poster quote; otherwise the first substantive Gurbani line after Manglacharan/header
-    const valid = hk.verses.filter(v => v && typeof v.g === "string" && v.g);
+    const valid = [];
+    for (let i = 0; i < hk.verses.length && i < HUKAM_MAX_SCAN_ITEMS && valid.length < HUKAM_MAX_VERSES; i++) {
+      const v = hk.verses[i];
+      if (v && typeof v === "object" && !Array.isArray(v) && typeof v.g === "string" && v.g) valid.push(v);
+    }
     if (!valid.length) return { pa: "", en: "" };
     const rahao = valid.find(v => /ਰਹਾਉ/.test(v.g));
     if (rahao) return { pa: rahao.g.replace(/॥\s*੧?\s*॥\s*ਰਹਾਉ\s*॥.*$/, "॥"), en: String(rahao.e || rahao.p || "") };
@@ -9110,7 +9193,12 @@
       bindGbToggleChips("hk", renderHukamnamaPage);
       $("hk-copy-btn").addEventListener("click", () => {
         const head = `ੴ ${L(t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Today's Hukamnama Sahib · Sri Harmandir Sahib, Amritsar"))}\n${L(dateLine)} · ${L(safeRaag)} (${L(t(`ਅੰਗ ${safeAng}`, `Ang ${safeAng}`))})`;
-        const body = hk.verses.filter(v => v && typeof v.g === "string" && v.g).map(v => {
+        const bounded = [];
+        for (let i = 0; i < hk.verses.length && i < HUKAM_MAX_SCAN_ITEMS && bounded.length < HUKAM_MAX_VERSES; i++) {
+          const v = hk.verses[i];
+          if (v && typeof v === "object" && !Array.isArray(v) && typeof v.g === "string" && v.g) bounded.push(v);
+        }
+        const body = bounded.map(v => {
           const out = [isScriptLang() ? convScript(v.g, state.lang, true) : v.g];
           if (gbPrefs.arthPa && typeof v.p === "string" && v.p) out.push("ਅਰਥ: " + L(v.p));
           if (gbPrefs.arthEn && typeof v.e === "string" && v.e) out.push(v.e);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Security regression tests for Hukamnama API parsing, caching, and DOM rendering (Task 1: DOM XSS fix).
+// Security regression tests for Hukamnama API parsing, input hardening, caching, fetch limits, and DOM rendering.
 // Usage: node tools/test-hukamnama-security.js
 "use strict";
 
@@ -76,7 +76,6 @@ function createHarness(opts = {}) {
     return elements.get(id);
   };
 
-  let nativeCachedPayload = opts.nativeCachedPayload || "";
   const sandbox = {
     console,
     Date,
@@ -91,6 +90,9 @@ function createHarness(opts = {}) {
     RegExp,
     JSON,
     Intl,
+    Uint8Array,
+    TextDecoder,
+    TextEncoder,
     parseInt,
     isFinite,
     NaN,
@@ -114,8 +116,7 @@ function createHarness(opts = {}) {
     switchTab: (tabId, afterFn) => { sandbox.state.tab = tabId; if (afterFn) afterFn(); },
     openExternal: () => {},
     openShareModal: (...args) => { sandbox.__lastShareArgs = args; },
-    copyText: (txt) => { sandbox.__lastCopied = txt; },
-    showToast: (msg) => { sandbox.__lastToast = msg; }
+    copyText: (txt) => { sandbox.__lastCopied = txt; }
   };
   sandbox.window = {
     __pbGovOn: true,
@@ -133,10 +134,16 @@ function createHarness(opts = {}) {
   vm.createContext(sandbox);
   vm.runInContext(
     `${dataAndAstroSlice}\n${langSlice}\n${v17Slice}\n` +
-    `this.__api = { escapeHtml, convScript, parseHukamnamaJson, loadCachedHukamnama, requestDailyHukamnama, renderHukamnamaPage, renderGurbaniVersesHtml, pickHukamMainQuote, getHukamState: () => hukamState, setHukamData: (d) => { hukamState.data = d; } };`,
+    `this.__api = {\n` +
+    `  escapeHtml, convScript, parseHukamnamaJson, loadCachedHukamnama, readHukamResponseText,\n` +
+    `  requestDailyHukamnama, renderHukamnamaPage, renderGurbaniVersesHtml, pickHukamMainQuote,\n` +
+    `  HUKAM_MAX_RAW_CHARS, HUKAM_MAX_RAW_BYTES, HUKAM_MAX_VERSES,\n` +
+    `  getHukamState: () => hukamState,\n` +
+    `  setHukamData: (d) => { hukamState.data = d; }\n` +
+    `};`,
     sandbox
   );
-  return { sandbox, api: sandbox.__api, getEl, storage, setNativeCache: (v) => { nativeCachedPayload = v; }, getNativeCache: () => nativeCachedPayload };
+  return { sandbox, api: sandbox.__api, getEl, storage };
 }
 
 // Helper: parse every real HTML tag <...> in renderedHtml and verify:
@@ -174,21 +181,49 @@ function assertNoInjectedMarkup(renderedHtml, contextLabel) {
   );
 }
 
-const results = [];
-function runTest(name, fn) {
-  try {
-    fn();
-    results.push({ name, status: "PASS" });
-    console.log(`PASS: ${name}`);
-  } catch (err) {
-    results.push({ name, status: "FAIL", error: err.message });
-    console.error(`FAIL: ${name}\n  ${err.stack || err.message}`);
-    process.exitCode = 1;
-  }
+// Simulates index.html's MutationObserver text-node script transliteration (convertTextNode):
+// decodes HTML entities in text segments, runs convScript(text, lang, isGurbani), and re-encodes as text nodes,
+// skipping [data-noconv] elements (such as .gb-arth-en).
+function simulateDomScriptConversion(renderedHtml, api, lang) {
+  if (lang !== "hi" && lang !== "ur") return renderedHtml;
+  const decodeEntities = (s) => s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+  const stack = [];
+  return renderedHtml.replace(/(<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>)|([^<]+)/g, (full, tag, tagName, attrs, text) => {
+    if (tag) {
+      const lower = tagName.toLowerCase();
+      if (tag.startsWith("</")) {
+        if (stack.length && stack[stack.length - 1].tag === lower) stack.pop();
+      } else if (!tag.endsWith("/>")) {
+        const prev = stack[stack.length - 1] || { noconv: false, gurbani: false };
+        stack.push({
+          tag: lower,
+          noconv: prev.noconv || /\bdata-noconv\b/.test(attrs || ""),
+          gurbani: prev.gurbani || /\bdata-gurbani\b/.test(attrs || "")
+        });
+      }
+      return tag;
+    }
+    const top = stack[stack.length - 1] || { noconv: false, gurbani: false };
+    if (top.noconv) return text;
+    const decoded = decodeEntities(text);
+    const converted = api.convScript(decoded, lang, top.gurbani);
+    return api.escapeHtml(converted);
+  });
 }
 
-// Test 1: HTML injection attempts in BaniDB response format (raagPa, raagEn, pageNo, and all verse fields) across all 4 languages
-runTest("HTML injection neutralized in BaniDB format across pa, en, hi, ur", () => {
+const queue = [];
+const results = [];
+function runTest(name, fn) {
+  queue.push({ name, fn });
+}
+
+// Test 1: HTML injection attempts in BaniDB format across both Padchhed & Larivaar modes and all 4 languages
+runTest("HTML injection neutralized in BaniDB format (Padchhed & Larivaar, across pa, en, hi, ur)", () => {
   const maliciousBaniDb = {
     date: { gregorian: { year: 2026, month: 12, date: 22 } },
     shabads: [{
@@ -200,7 +235,7 @@ runTest("HTML injection neutralized in BaniDB format across pa, en, hi, ur", () 
         }
       },
       verses: [{
-        verse: { unicode: "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥ <img src=x onerror=alert(2)>" },
+        verse: { unicode: "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥ <img src=padchhed onerror=alert(2)>" },
         larivaar: { unicode: "ਸੋਰਠਿਮਹਲਾ੫॥<iframe src=javascript:alert(3)>" },
         translation: {
           pu: { ss: { unicode: "ਪੰਜਾਬੀ ਅਰਥ <script>alert(4)</script> & \"quote\"" } },
@@ -210,18 +245,29 @@ runTest("HTML injection neutralized in BaniDB format across pa, en, hi, ur", () 
     }]
   };
 
-  for (const lang of ["pa", "en", "hi", "ur"]) {
-    const { sandbox, api, getEl } = createHarness({ lang });
-    sandbox.window.__onNativeHukamnama(JSON.stringify(maliciousBaniDb));
-    const outHtml = getEl("ui-hukam-content").innerHTML;
-    assertNoInjectedMarkup(outHtml, `BaniDB-${lang}`);
-    assert.strictEqual(api.getHukamState().data.ang, 1, "Tainted string pageNo must normalize to fallback Ang 1");
-    assert.ok(outHtml.includes("&lt;img"), `[${lang}] Expected &lt;img entity in escaped HTML`);
-    assert.ok(outHtml.includes("&amp; &quot;Test&quot; &#39;Quote&#39;"), `[${lang}] Expected escaped &, ", ' in pill`);
+  for (const larivaar of [false, true]) {
+    for (const lang of ["pa", "en", "hi", "ur"]) {
+      const { sandbox, api, getEl } = createHarness({
+        lang,
+        initialStorage: { punjabi_calendar_gb_prefs_v1: JSON.stringify({ larivaar, arthPa: true, arthEn: true }) }
+      });
+      sandbox.window.__onNativeHukamnama(JSON.stringify(maliciousBaniDb));
+      const rawHtml = getEl("ui-hukam-content").innerHTML;
+      const outHtml = simulateDomScriptConversion(rawHtml, api, lang);
+      assertNoInjectedMarkup(outHtml, `BaniDB-${lang}-larivaar:${larivaar}`);
+      assert.strictEqual(api.getHukamState().data.ang, 1, "Tainted string pageNo must normalize to fallback Ang 1");
+      if (larivaar) {
+        assert.ok(outHtml.includes("&lt;iframe"), `[${lang}] Larivaar mode must escape <iframe> payload`);
+        assert.ok(outHtml.includes('class="gb-tuk larivaar"'), `[${lang}] Larivaar CSS class must be applied`);
+      } else {
+        assert.ok(outHtml.includes("&lt;img src=padchhed"), `[${lang}] Padchhed mode must escape <img> payload`);
+      }
+      assert.ok(outHtml.includes("&amp; &quot;Test&quot; &#39;Quote&#39;"), `[${lang}] Expected escaped &, ", ' in pill`);
+    }
   }
 });
 
-// Test 2: HTML injection attempts in GurbaniNow fallback response format (raagPa, raagEn, pageno, verses, larivaar mode)
+// Test 2: HTML injection attempts in GurbaniNow fallback format across BOTH Padchhed & Larivaar modes
 runTest("HTML injection neutralized in GurbaniNow fallback format (Padchhed & Larivaar)", () => {
   const maliciousGurbaniNow = {
     date: { gregorian: { year: 2026, monthno: 12, date: 22 } },
@@ -234,8 +280,8 @@ runTest("HTML injection neutralized in GurbaniNow fallback format (Padchhed & La
     },
     hukamnama: [{
       line: {
-        gurmukhi: { unicode: "ਧਨਾਸਰੀ ਮਹਲਾ ੫ ॥ <img src=1 onerror=alert(2)>" },
-        larivaar: { unicode: "ਧਨਾਸਰੀਮਹਲਾ੫॥<img/onerror=alert(3)/src=x>" },
+        gurmukhi: { unicode: "ਧਨਾਸਰੀ ਮਹਲਾ ੫ ॥ <img src=gnpad onerror=alert(2)>" },
+        larivaar: { unicode: "ਧਨਾਸਰੀਮਹਲਾ੫॥<img/onerror=alert(3)/src=gnlari>" },
         translation: {
           punjabi: { default: { unicode: "ਅਰਥ <details ontoggle=alert(4)>" } },
           english: { default: "Meaning <object data=javascript:alert(5)>" }
@@ -244,13 +290,23 @@ runTest("HTML injection neutralized in GurbaniNow fallback format (Padchhed & La
     }]
   };
 
-  for (const lang of ["pa", "en"]) {
-    const { sandbox, api, getEl } = createHarness({ lang, initialStorage: { punjabi_calendar_gb_prefs_v1: JSON.stringify({ larivaar: true, arthPa: true, arthEn: true }) } });
-    sandbox.window.__onNativeHukamnama(JSON.stringify(maliciousGurbaniNow));
-    const outHtml = getEl("ui-hukam-content").innerHTML;
-    assertNoInjectedMarkup(outHtml, `GurbaniNow-${lang}`);
-    assert.strictEqual(api.getHukamState().data.ang, 1, "Non-integer pageno must normalize to 1");
-    assert.ok(outHtml.includes("&lt;marquee") || outHtml.includes("&lt;iframe"), "Raag HTML tags must be entity-escaped");
+  for (const larivaar of [false, true]) {
+    for (const lang of ["pa", "en", "hi", "ur"]) {
+      const { sandbox, api, getEl } = createHarness({
+        lang,
+        initialStorage: { punjabi_calendar_gb_prefs_v1: JSON.stringify({ larivaar, arthPa: true, arthEn: true }) }
+      });
+      sandbox.window.__onNativeHukamnama(JSON.stringify(maliciousGurbaniNow));
+      const outHtml = simulateDomScriptConversion(getEl("ui-hukam-content").innerHTML, api, lang);
+      assertNoInjectedMarkup(outHtml, `GurbaniNow-${lang}-larivaar:${larivaar}`);
+      assert.strictEqual(api.getHukamState().data.ang, 1, "Non-integer pageno must normalize to 1");
+      assert.ok(outHtml.includes("&lt;marquee") || outHtml.includes("&lt;iframe"), "Raag HTML tags must be entity-escaped");
+      if (larivaar) {
+        assert.ok(outHtml.includes("src=gnlari&gt;"), `[${lang}] GurbaniNow Larivaar payload must be rendered & escaped`);
+      } else {
+        assert.ok(outHtml.includes("&lt;img src=gnpad"), `[${lang}] GurbaniNow Padchhed payload must be rendered & escaped`);
+      }
+    }
   }
 });
 
@@ -297,53 +353,99 @@ runTest("Cached malicious responses in localStorage and Android native cache are
   assert.ok(apkHtml.includes("Tilang &lt;img src=x onerror=alert(1)&gt;"), "Android cached Raag must be HTML-escaped");
 });
 
-// Test 4: Strict Ang / page number validation & normalization
-runTest("Invalid and boundary Ang/page numbers normalize strictly to 1..1430 integers", () => {
+// Test 4: Strict Ang / page number validation & normalization for BOTH BaniDB (pageNo) and GurbaniNow (pageno)
+runTest("Invalid and boundary Ang/page numbers normalize strictly to 1..1430 in BaniDB & GurbaniNow", () => {
   const { api } = createHarness();
-  const makePayload = (pageNo) => ({
+  const makeBaniDb = (pageNo) => ({
     date: { gregorian: { year: 2026, month: 12, date: 22 } },
     shabads: [{ shabadInfo: { pageNo }, verses: [{ verse: { unicode: "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥" } }] }]
   });
+  const makeGurbaniNow = (pageno) => ({
+    date: { gregorian: { year: 2026, monthno: 12, date: 22 } },
+    hukamnamainfo: { pageno },
+    hukamnama: [{ line: { gurmukhi: { unicode: "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥" } } }]
+  });
 
-  assert.strictEqual(api.parseHukamnamaJson(makePayload(608)).ang, 608);
-  assert.strictEqual(api.parseHukamnamaJson(makePayload("608")).ang, 608);
-  assert.strictEqual(api.parseHukamnamaJson(makePayload(1)).ang, 1);
-  assert.strictEqual(api.parseHukamnamaJson(makePayload(1430)).ang, 1430);
+  for (const [label, make] of [["BaniDB", makeBaniDb], ["GurbaniNow", makeGurbaniNow]]) {
+    assert.strictEqual(api.parseHukamnamaJson(make(608)).ang, 608, `${label} valid int 608`);
+    assert.strictEqual(api.parseHukamnamaJson(make("608")).ang, 608, `${label} valid numeric string "608"`);
+    assert.strictEqual(api.parseHukamnamaJson(make(1)).ang, 1, `${label} min boundary 1`);
+    assert.strictEqual(api.parseHukamnamaJson(make(1430)).ang, 1430, `${label} max boundary 1430`);
 
-  for (const badAng of [0, -1, -608, 1431, 99999, 12.5, "12.5", "608px", "608<b>", "Infinity", "-5", "", null, undefined, {}, [608], true]) {
-    const parsed = api.parseHukamnamaJson(makePayload(badAng));
-    assert.strictEqual(parsed.ang, 1, `Expected bad pageNo ${JSON.stringify(badAng)} to normalize to 1, got ${parsed.ang}`);
+    for (const badAng of [0, -1, -608, 1431, 99999, 12.5, "12.5", "608px", "608<b>", "Infinity", "-5", "", null, undefined, {}, [608], true]) {
+      const parsed = api.parseHukamnamaJson(make(badAng));
+      assert.strictEqual(parsed.ang, 1, `[${label}] Expected bad page ${JSON.stringify(badAng)} to normalize to 1, got ${parsed.ang}`);
+    }
   }
 });
 
-// Test 5: Invalid dates validation (prevents GREG_MONTHS[hk.m] undefined TypeError crash)
-runTest("Invalid dates fall back safely to today without crashing renderHukamnamaPage", () => {
-  const badDates = [
+// Test 5: Invalid dates validation for BOTH BaniDB (month) and GurbaniNow (monthno)
+runTest("Invalid dates fall back safely to today in both BaniDB (month) and GurbaniNow (monthno)", () => {
+  const badBaniDates = [
     { year: 2026, month: 99, date: 10 },
     { year: 2026, month: 0, date: 10 },
     { year: 2026, month: -3, date: 10 },
-    { year: 2026, month: 2, date: 31 }, // non-existent Feb 31
+    { year: 2026, month: 2, date: 31 },
     { year: "Infinity", month: 12, date: 22 },
     { year: 99999, month: 12, date: 22 },
     { year: 1500, month: 5, date: 10 },
     { year: {}, month: [], date: "bad<img onerror=1>" },
+    [],
     null
   ];
 
-  for (const g of badDates) {
+  for (const g of badBaniDates) {
     const { sandbox, api, getEl } = createHarness({ lang: "pa" });
     sandbox.window.__onNativeHukamnama(JSON.stringify({
       date: { gregorian: g },
       shabads: [{ shabadInfo: { pageNo: 608 }, verses: [{ verse: { unicode: "ਸਤਿਨਾਮੁ ਵਾਹਿਗੁਰੂ ॥" } }] }]
     }));
     const hk = api.getHukamState().data;
-    assert.deepStrictEqual({ y: hk.y, m: hk.m, d: hk.d }, { y: 2026, m: 11, d: 22 }, `Expected fallback to today for ${JSON.stringify(g)}`);
+    assert.deepStrictEqual({ y: hk.y, m: hk.m, d: hk.d }, { y: 2026, m: 11, d: 22 }, `BaniDB fallback failed for ${JSON.stringify(g)}`);
     const outHtml = getEl("ui-hukam-content").innerHTML;
-    assert.ok(outHtml.includes("ਦਸੰਬਰ 2026"), "Rendered subtitle must display valid fallback date without crashing");
-    assertNoInjectedMarkup(outHtml, "InvalidDate");
+    assert.ok(outHtml.includes("ਦਸੰਬਰ 2026"), "BaniDB rendered subtitle must display valid fallback date");
+    assertNoInjectedMarkup(outHtml, "InvalidDate-BaniDB");
   }
 
-  // Also test corrupted in-memory hukamState.data directly passed to renderHukamnamaPage()
+  const badGurbaniNowDates = [
+    { year: 2026, monthno: 0, date: 10 },
+    { year: 2026, monthno: 13, date: 10 },
+    { year: 2026, monthno: -1, date: 10 },
+    { year: 2026, monthno: 99, date: 10 },
+    { year: 2026, monthno: 2, date: 29 }, // 2026 is not a leap year
+    { year: 2026, monthno: 4, date: 31 }, // April 31 does not exist
+    { year: 2026, monthno: "12<script>", date: 22 },
+    { year: 2105, monthno: 12, date: 22 },
+    { year: 1850, monthno: 12, date: 22 },
+    { year: [2026], monthno: [12], date: [22] },
+    [],
+    null
+  ];
+
+  for (const g of badGurbaniNowDates) {
+    const { sandbox, api, getEl } = createHarness({ lang: "pa" });
+    sandbox.window.__onNativeHukamnama(JSON.stringify({
+      date: { gregorian: g },
+      hukamnamainfo: { pageno: 608 },
+      hukamnama: [{ line: { gurmukhi: { unicode: "ਸਤਿਨਾਮੁ ਵਾਹਿਗੁਰੂ ॥" } } }]
+    }));
+    const hk = api.getHukamState().data;
+    assert.deepStrictEqual({ y: hk.y, m: hk.m, d: hk.d }, { y: 2026, m: 11, d: 22 }, `GurbaniNow fallback failed for ${JSON.stringify(g)}`);
+    const outHtml = getEl("ui-hukam-content").innerHTML;
+    assert.ok(outHtml.includes("ਦਸੰਬਰ 2026"), "GurbaniNow rendered subtitle must display valid fallback date");
+    assertNoInjectedMarkup(outHtml, "InvalidDate-GurbaniNow");
+  }
+
+  // Valid string monthno in GurbaniNow should parse properly
+  const { api: apiValidGn } = createHarness();
+  const parsedGn = apiValidGn.parseHukamnamaJson({
+    date: { gregorian: { year: "2026", monthno: "12", date: "16" } },
+    hukamnamainfo: { pageno: "608" },
+    hukamnama: [{ line: { gurmukhi: { unicode: "ੴ" } } }]
+  });
+  assert.deepStrictEqual({ y: parsedGn.y, m: parsedGn.m, d: parsedGn.d, ang: parsedGn.ang }, { y: 2026, m: 11, d: 16, ang: 608 });
+
+  // Corrupted in-memory hukamState.data directly passed to renderHukamnamaPage()
   const { api, getEl } = createHarness({ lang: "en" });
   api.setHukamData({ y: 2026, m: 999, d: -5, ang: "bad", raagEn: "<b>Sorath</b>", verses: [{ g: "ੴ" }] });
   api.renderHukamnamaPage();
@@ -352,35 +454,50 @@ runTest("Invalid dates fall back safely to today without crashing renderHukamnam
   assert.ok(directHtml.includes("&lt;b&gt;Sorath&lt;/b&gt; · Ang 1"));
 });
 
-// Test 6: Non-string API fields & malformed structures do not crash parser, renderer, copy, or share
-runTest("Non-string API fields and malformed structures are safely handled without crashing", () => {
+// Test 6: Non-string API fields, array-vs-object shabads lookup hardening, and malformed structures
+runTest("BaniDB shabads rejects array entries and handles malformed structures without crashing", () => {
   const { api, getEl, sandbox } = createHarness({ lang: "pa" });
 
-  // Top-level malformed inputs
-  for (const topBad of [null, undefined, "", "not json", "[]", [], 42, true, { shabads: [null, 123, {}] }, { hukamnama: [null, {}] }]) {
-    assert.strictEqual(api.parseHukamnamaJson(topBad), null);
+  // Top-level and nested array-disguised-as-object malformed inputs
+  const fakeArrayShabad = [];
+  fakeArrayShabad.verses = [{ verse: { unicode: "Fake array shabad must be rejected" } }];
+  fakeArrayShabad.shabadInfo = { pageNo: 777 };
+
+  for (const topBad of [
+    null, undefined, "", "not json", "[]", [], 42, true,
+    { shabads: [null, 123, {}, [], ["nested"]] },
+    { shabads: [fakeArrayShabad] },
+    { hukamnama: [null, {}, [], [["nested"]]] }
+  ]) {
+    assert.strictEqual(api.parseHukamnamaJson(topBad), null, "Array or non-object shabad/row entries must be rejected");
   }
 
-  // Object with non-string metadata and mixed invalid/valid verses
-  const nonStringBaniDb = {
-    date: { gregorian: "not-an-object" },
+  // Leading array entries & empty objects before a legitimate shabad object must NOT shadow real shabadInfo!
+  const mixedShabadsBaniDb = {
+    date: { gregorian: ["array-not-object"] },
     shabads: [
       null,
+      [],
+      [{ shabadInfo: { pageNo: 999 }, verses: [{ verse: { unicode: "Nested array element" } }] }],
+      fakeArrayShabad,
+      { shabadInfo: { pageNo: 999 }, verses: [] }, // empty shabad with 0 valid verses
       {
         shabadInfo: {
-          pageNo: { bad: true },
-          raag: { unicode: { obj: 1 }, english: [1, 2, 3] }
+          pageNo: 608,
+          raag: { unicode: "ਰਾਗੁ ਸੋਰਠਿ", english: "Raag Sorath" }
         },
         verses: [
           null,
           42,
+          ["array-verse-must-be-ignored"],
+          { verse: ["array-not-plain-object"] },
           { verse: { unicode: { notString: true } } },
           {
             verse: { unicode: "ਕਿਸ ਹਉ ਜਾਚੀ ਕਿਸ ਆਰਾਧੀ ਜਾ ਸਭੁ ਕੋ ਕੀਤਾ ਹੋਸੀ ॥੧॥ ਰਹਾਉ ॥" },
-            larivaar: { unicode: 99999 },
+            larivaar: ["array-larivaar"],
             translation: {
-              pu: { ss: { unicode: ["array-not-string"] }, bdb: { unicode: 12345 } },
-              en: { bdb: { bad: "obj" }, ssk: false }
+              pu: { ss: ["array-ss"], bdb: { unicode: 12345 } },
+              en: ["array-en"]
             }
           }
         ]
@@ -388,19 +505,19 @@ runTest("Non-string API fields and malformed structures are safely handled witho
     ]
   };
 
-  sandbox.window.__onNativeHukamnama(JSON.stringify(nonStringBaniDb));
+  sandbox.window.__onNativeHukamnama(JSON.stringify(mixedShabadsBaniDb));
   const hk = api.getHukamState().data;
-  assert.ok(hk, "Valid verse inside partially malformed payload should still parse");
-  assert.strictEqual(hk.ang, 1);
-  assert.strictEqual(hk.raagPa, "ਗੁਰਬਾਣੀ");
-  assert.strictEqual(hk.raagEn, "Gurbani");
+  assert.ok(hk, "Legitimate non-array shabad after malformed array entries must parse");
+  assert.strictEqual(hk.ang, 608, "shabadInfo from real shabad with valid verses must be preserved (not shadowed by leading [] or empty shabad)");
+  assert.strictEqual(hk.raagPa, "ਰਾਗੁ ਸੋਰਠਿ");
+  assert.strictEqual(hk.raagEn, "Raag Sorath");
   assert.strictEqual(hk.verses.length, 1);
   assert.strictEqual(hk.verses[0].p, "");
   assert.strictEqual(hk.verses[0].e, "");
 
   const outHtml = getEl("ui-hukam-content").innerHTML;
   assert.ok(outHtml.includes("ਕਿਸ ਹਉ ਜਾਚੀ"));
-  assertNoInjectedMarkup(outHtml, "NonStringFields");
+  assertNoInjectedMarkup(outHtml, "ArrayHardening");
 
   // Trigger copy & share handlers to ensure no crash
   getEl("hk-copy-btn").listeners.click();
@@ -409,8 +526,203 @@ runTest("Non-string API fields and malformed structures are safely handled witho
   assert.ok(Array.isArray(sandbox.__lastShareArgs), "Share handler must succeed");
 });
 
-// Test 7: Preserve valid Gurbani text, Punjabi/English translations, and 4-language rendering
-runTest("Valid Gurbani Hukamnama text and language switching preserved intact", () => {
+// Test 7: Browser/PWA fetch success, BaniDB -> GurbaniNow fallback, and dual-failure handling
+runTest("Browser/PWA fetch primary success, GurbaniNow fallback, and dual-failure paths work safely", async () => {
+  const validBaniJson = JSON.stringify({
+    date: { gregorian: { year: 2026, month: 12, date: 22 } },
+    shabads: [{
+      shabadInfo: { pageNo: 608, raag: { unicode: "ਰਾਗੁ ਸੋਰਠਿ", english: "Raag Sorath <img src=x onerror=1>" } },
+      verses: [{ verse: { unicode: "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥" } }]
+    }]
+  });
+  const validGnJson = JSON.stringify({
+    date: { gregorian: { year: 2026, monthno: 12, date: 22 } },
+    hukamnamainfo: { pageno: 617, raag: { unicode: "ਰਾਗੁ ਸੋਰਠਿ", english: "Raag Sorath (Fallback) <b>tag</b>" } },
+    hukamnama: [{ line: { gurmukhi: { unicode: "ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੨ ॥" } } }]
+  });
+
+  // 7A: Primary BaniDB succeeds -> GurbaniNow never called
+  const callsA = [];
+  const hA = createHarness({
+    lang: "en",
+    fetch: async (url) => {
+      callsA.push(url);
+      return { ok: true, headers: { get: () => String(Buffer.byteLength(validBaniJson)) }, text: async () => validBaniJson };
+    }
+  });
+  await hA.api.requestDailyHukamnama(true);
+  assert.strictEqual(callsA.length, 1, "Only BaniDB should be called when primary succeeds");
+  assert.ok(callsA[0].startsWith("https://api.banidb.com/v2/hukamnamas/today?t="));
+  assert.strictEqual(hA.api.getHukamState().data.ang, 608);
+  assert.strictEqual(hA.api.getHukamState().loading, false);
+  assert.strictEqual(hA.api.getHukamState().error, false);
+  assertNoInjectedMarkup(hA.getEl("ui-hukam-content").innerHTML, "FetchPrimary");
+  assert.ok(hA.getEl("ui-hukam-content").innerHTML.includes("&lt;img src=x onerror=1&gt;"));
+
+  // 7B: Primary BaniDB fails (network error or malformed JSON) -> GurbaniNow fallback succeeds
+  const callsB = [];
+  const hB = createHarness({
+    lang: "en",
+    fetch: async (url) => {
+      callsB.push(url);
+      if (url.includes("banidb.com")) return { ok: true, text: async () => "{\"malformed\":[]" };
+      return { ok: true, text: async () => validGnJson };
+    }
+  });
+  await hB.api.requestDailyHukamnama(true);
+  assert.strictEqual(callsB.length, 2, "Must fall back to GurbaniNow when BaniDB payload is invalid");
+  assert.ok(callsB[1].startsWith("https://api.gurbaninow.com/v2/hukamnama/today?t="));
+  assert.strictEqual(hB.api.getHukamState().data.ang, 617);
+  assertNoInjectedMarkup(hB.getEl("ui-hukam-content").innerHTML, "FetchFallback");
+  assert.ok(hB.getEl("ui-hukam-content").innerHTML.includes("&lt;b&gt;tag&lt;/b&gt;"));
+
+  // 7C: Both endpoints fail -> graceful error state (no crash), and cached copy preserved if present
+  const hC = createHarness({
+    lang: "pa",
+    fetch: async () => { throw new Error("Network down"); }
+  });
+  await hC.api.requestDailyHukamnama(true);
+  assert.strictEqual(hC.api.getHukamState().loading, false);
+  assert.strictEqual(hC.api.getHukamState().error, true);
+  assert.strictEqual(hC.api.getHukamState().data, null);
+  assert.ok(hC.getEl("ui-hukam-content").innerHTML.includes("hk-retry-btn"), "Retry button UI must render cleanly");
+
+  const hCachedOffline = createHarness({
+    lang: "en",
+    initialStorage: { punjabi_calendar_hukam_cache_v1: validBaniJson },
+    fetch: async () => ({ ok: false })
+  });
+  await hCachedOffline.api.requestDailyHukamnama(true);
+  assert.strictEqual(hCachedOffline.api.getHukamState().data.ang, 608, "Cached Hukamnama preserved when offline");
+  assert.strictEqual(hCachedOffline.api.getHukamState().fromCache, true);
+  assert.ok(hCachedOffline.getEl("ui-toast").textContent.includes("Offline"), "Offline toast displayed in #ui-toast");
+});
+
+// Test 8: Browser/PWA oversized response handling (Content-Length header, streaming chunks, text() fallback, and direct parser call)
+runTest("Oversized responses in browser/PWA fetch and parser are safely rejected without crashing", async () => {
+  const validFallbackJson = JSON.stringify({
+    date: { gregorian: { year: 2026, monthno: 12, date: 22 } },
+    hukamnamainfo: { pageno: 500, raag: { unicode: "ਗੂਜਰੀ", english: "Goojaree" } },
+    hukamnama: [{ line: { gurmukhi: { unicode: "ਗੂਜਰੀ ਮਹਲਾ ੫ ॥" } } }]
+  });
+
+  // 8A: Oversized Content-Length header on primary API cancels body immediately and falls back to secondary API
+  let bodyCancelCalled = false;
+  let textReadCalled = false;
+  const hCL = createHarness({
+    lang: "en",
+    fetch: async (url) => {
+      if (url.includes("banidb.com")) {
+        return {
+          ok: true,
+          headers: { get: (k) => (k.toLowerCase() === "content-length" ? String(2 * 1024 * 1024) : null) },
+          body: { cancel: async () => { bodyCancelCalled = true; } },
+          text: async () => { textReadCalled = true; return "should-not-be-read"; }
+        };
+      }
+      return { ok: true, text: async () => validFallbackJson };
+    }
+  });
+  await hCL.api.requestDailyHukamnama(true);
+  assert.strictEqual(bodyCancelCalled, true, "Oversized Content-Length must cancel response body");
+  assert.strictEqual(textReadCalled, false, "Oversized Content-Length must not buffer res.text()");
+  assert.strictEqual(hCL.api.getHukamState().data.ang, 500, "Must fall back cleanly to secondary API");
+
+  // 8B: Streaming ReadableStream without Content-Length exceeding HUKAM_MAX_RAW_BYTES cancels stream mid-flight
+  let streamCancelled = false;
+  let chunksRead = 0;
+  const enc = new TextEncoder();
+  const bigChunk = enc.encode("A".repeat(128 * 1024)); // 128 KB per chunk
+  const hStream = createHarness({
+    lang: "en",
+    fetch: async (url) => {
+      if (url.includes("banidb.com")) {
+        return {
+          ok: true,
+          headers: { get: () => null },
+          body: {
+            getReader() {
+              return {
+                async read() {
+                  chunksRead++;
+                  if (chunksRead > 20) return { done: true };
+                  return { done: false, value: bigChunk };
+                },
+                async cancel() { streamCancelled = true; }
+              };
+            }
+          }
+        };
+      }
+      return { ok: false };
+    }
+  });
+  await hStream.api.requestDailyHukamnama(true);
+  assert.strictEqual(streamCancelled, true, "Streaming reader must be cancelled once HUKAM_MAX_RAW_BYTES is exceeded");
+  assert.ok(chunksRead <= 6, `Stream should abort right after exceeding 512 KB (read ${chunksRead} chunks of 128 KB)`);
+  assert.strictEqual(hStream.api.getHukamState().error, true);
+  assert.strictEqual(hStream.api.getHukamState().data, null);
+
+  // 8C: Non-streaming res.text() oversized payload & direct parseHukamnamaJson / localStorage cache oversized string
+  const hugeJson = `{"date":{"gregorian":{"year":2026,"month":12,"date":22}},"shabads":[{"shabadInfo":{"pageNo":1},"verses":[{"verse":{"unicode":"${"ੴ".repeat(340 * 1024)}"}}]}]}`;
+  assert.ok(hugeJson.length > hStream.api.HUKAM_MAX_RAW_CHARS);
+  assert.strictEqual(hStream.api.parseHukamnamaJson(hugeJson), null, "parseHukamnamaJson must reject strings > HUKAM_MAX_RAW_CHARS");
+
+  const hHugeFetch = createHarness({
+    lang: "pa",
+    initialStorage: { punjabi_calendar_hukam_cache_v1: hugeJson },
+    fetch: async () => ({ ok: true, text: async () => hugeJson })
+  });
+  assert.strictEqual(hHugeFetch.api.loadCachedHukamnama(), null, "Oversized cached string must be ignored safely");
+  await hHugeFetch.api.requestDailyHukamnama(true);
+  assert.strictEqual(hHugeFetch.api.getHukamState().data, null);
+  assert.strictEqual(hHugeFetch.api.getHukamState().error, true);
+});
+
+// Test 9: Maximum verses count handling (caps excessive verse arrays safely without crashing or truncating normal Hukamnamas)
+runTest("Maximum verses count caps excessive payloads safely while preserving normal Hukamnamas", () => {
+  const { api, getEl } = createHarness({ lang: "pa" });
+  const maxV = api.HUKAM_MAX_VERSES;
+  assert.ok(Number.isInteger(maxV) && maxV >= 100 && maxV <= 500, `Expected reasonable HUKAM_MAX_VERSES, got ${maxV}`);
+
+  // 9A: BaniDB payload with maxV + 150 verses is safely capped to maxV
+  const manyBaniVerses = Array.from({ length: maxV + 150 }, (_, i) => ({
+    verse: { unicode: `ਸਤਿਨਾਮੁ ਪੰਗਤੀ ${i + 1} ॥` },
+    translation: { pu: { ss: { unicode: `ਅਰਥ ${i + 1}` } }, en: { bdb: `Meaning ${i + 1}` } }
+  }));
+  const parsedBani = api.parseHukamnamaJson({
+    date: { gregorian: { year: 2026, month: 12, date: 22 } },
+    shabads: [{ shabadInfo: { pageNo: 608 }, verses: manyBaniVerses }]
+  });
+  assert.ok(parsedBani, "Payload with > HUKAM_MAX_VERSES must still parse cleanly without crashing");
+  assert.strictEqual(parsedBani.verses.length, maxV, `BaniDB verses must cap at ${maxV}`);
+  assert.strictEqual(parsedBani.verses[0].g, "ਸਤਿਨਾਮੁ ਪੰਗਤੀ 1 ॥");
+  assert.strictEqual(parsedBani.verses[maxV - 1].g, `ਸਤਿਨਾਮੁ ਪੰਗਤੀ ${maxV} ॥`);
+
+  // 9B: GurbaniNow payload with maxV + 120 lines is safely capped to maxV
+  const manyGnRows = Array.from({ length: maxV + 120 }, (_, i) => ({
+    line: { gurmukhi: { unicode: `ਗੁਰਬਾਣੀ ਪੰਗਤੀ ${i + 1} ॥` } }
+  }));
+  const parsedGn = api.parseHukamnamaJson({
+    date: { gregorian: { year: 2026, monthno: 12, date: 22 } },
+    hukamnamainfo: { pageno: 608 },
+    hukamnama: manyGnRows
+  });
+  assert.ok(parsedGn);
+  assert.strictEqual(parsedGn.verses.length, maxV, `GurbaniNow verses must cap at ${maxV}`);
+
+  // 9C: Defense-in-depth cap in renderGurbaniVersesHtml / renderHukamnamaPage if in-memory state has > maxV items
+  const inMemoryMany = Array.from({ length: maxV + 100 }, (_, i) => ({ g: `ਪੰਗਤੀ ${i + 1} ॥`, p: "", e: "" }));
+  api.setHukamData({ y: 2026, m: 11, d: 22, ang: 608, raagPa: "ਸੋਰਠਿ", raagEn: "Sorath", verses: inMemoryMany });
+  api.renderHukamnamaPage();
+  const renderedHtml = getEl("ui-hukam-content").innerHTML;
+  const renderedVerseCount = (renderedHtml.match(/class="gb-verse\b/g) || []).length;
+  assert.strictEqual(renderedVerseCount, maxV, `DOM renderer must cap rendered .gb-verse blocks at ${maxV}`);
+  assertNoInjectedMarkup(renderedHtml, "MaxVersesRender");
+});
+
+// Test 10: Preserve valid Gurbani text, Punjabi/English translations, and 4-language (pa, en, hi, ur) script conversion
+runTest("Valid Gurbani Hukamnama text and 4-language (pa, en, hi, ur) rendering & conversion preserved", () => {
   const validPayload = {
     date: { gregorian: { year: 2026, month: 12, date: 16 } },
     shabads: [{
@@ -419,8 +731,8 @@ runTest("Valid Gurbani Hukamnama text and language switching preserved intact", 
         raag: { unicode: "ਰਾਗੁ ਸੋਰਠਿ", english: "Raag Sorath" }
       },
       verses: [{
-        verse: { unicode: "ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧ ਤਿਤੁਕੇ" },
-        larivaar: { unicode: "ਸੋਰਠਿਮਹਲਾ੫ਘਰੁ੧ਤਿਤੁਕੇ" },
+        verse: { unicode: "ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧ ਤਿਤੁਕੇ ॥" },
+        larivaar: { unicode: "ਸੋਰਠਿਮਹਲਾ੫ਘਰੁ੧ਤਿਤੁਕੇ॥" },
         translation: {
           pu: { ss: { unicode: "ਹੇ ਭਾਈ! ਹਰੇਕ ਜੀਵ ਪਰਮਾਤਮਾ ਦਾ ਪੈਦਾ ਕੀਤਾ ਹੋਇਆ ਹੈ।" } },
           en: { bdb: "Sorat'h, Fifth Mehla, First House, Thi-Thukay:" }
@@ -429,18 +741,54 @@ runTest("Valid Gurbani Hukamnama text and language switching preserved intact", 
     }]
   };
 
+  // Punjabi (Gurmukhi)
   const hPa = createHarness({ lang: "pa" });
   hPa.sandbox.window.__onNativeHukamnama(JSON.stringify(validPayload));
   const htmlPa = hPa.getEl("ui-hukam-content").innerHTML;
   assert.ok(htmlPa.includes("ਰਾਗੁ ਸੋਰਠਿ · ਅੰਗ 608"), "Punjabi pill preserved");
-  assert.ok(htmlPa.includes("ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧ ਤਿਤੁਕੇ"), "Gurbani tuk preserved");
+  assert.ok(htmlPa.includes("ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧ ਤਿਤੁਕੇ\u00A0॥"), "Gurbani tuk & non-breaking danda preserved");
   assert.ok(htmlPa.includes("ਹੇ ਭਾਈ! ਹਰੇਕ ਜੀਵ ਪਰਮਾਤਮਾ ਦਾ ਪੈਦਾ ਕੀਤਾ ਹੋਇਆ ਹੈ।"), "Punjabi Viakhia preserved");
 
+  // English
   const hEn = createHarness({ lang: "en" });
   hEn.sandbox.window.__onNativeHukamnama(JSON.stringify(validPayload));
   const htmlEn = hEn.getEl("ui-hukam-content").innerHTML;
   assert.ok(htmlEn.includes("Raag Sorath · Ang 608"), "English pill preserved");
-  assert.ok(htmlEn.includes("Sorat&#39;h, Fifth Mehla, First House, Thi-Thukay:"), "English translation preserved & apostrophe safely escaped");
+  assert.ok(htmlEn.includes("Sorat&#39;h, Fifth Mehla, First House, Thi-Thukay:"), "English translation preserved & apostrophe escaped");
+
+  // Hindi (Devanagari script conversion)
+  const hHi = createHarness({ lang: "hi" });
+  hHi.sandbox.window.__onNativeHukamnama(JSON.stringify(validPayload));
+  const htmlHi = simulateDomScriptConversion(hHi.getEl("ui-hukam-content").innerHTML, hHi.api, "hi");
+  assertNoInjectedMarkup(htmlHi, "Valid-hi");
+  assert.ok(/[\u0900-\u097F]/.test(htmlHi), "Hindi rendering must transliterate Gurmukhi into Devanagari");
+  assert.ok(htmlHi.includes("सोरठि महला ५"), "Gurbani tuk transliterated accurately into Devanagari (pure mode)");
+  assert.ok(htmlHi.includes("Sorat&#39;h, Fifth Mehla, First House, Thi-Thukay:"), "English [data-noconv] translation untouched in Hindi mode");
+  hHi.getEl("hk-copy-btn").listeners.click();
+  assert.ok(hHi.sandbox.__lastCopied.includes("सोरठि महला ५"), "Hindi copy output converts Gurbani tuk to Devanagari");
+
+  // Shahmukhi / Urdu (Perso-Arabic script conversion)
+  const hUr = createHarness({ lang: "ur" });
+  hUr.sandbox.window.__onNativeHukamnama(JSON.stringify(validPayload));
+  const htmlUr = simulateDomScriptConversion(hUr.getEl("ui-hukam-content").innerHTML, hUr.api, "ur");
+  assertNoInjectedMarkup(htmlUr, "Valid-ur");
+  assert.ok(/[\u0600-\u06FF]/.test(htmlUr), "Shahmukhi/Urdu rendering must transliterate Gurmukhi into Perso-Arabic script");
+  assert.ok(htmlUr.includes("Sorat&#39;h, Fifth Mehla, First House, Thi-Thukay:"), "English [data-noconv] translation untouched in Urdu mode");
+  hUr.getEl("hk-copy-btn").listeners.click();
+  assert.ok(/[\u0600-\u06FF]/.test(hUr.sandbox.__lastCopied), "Shahmukhi/Urdu copy output converts Gurmukhi to Perso-Arabic script");
 });
 
-console.log(`\nSecurity Regression Summary: ${results.filter(r => r.status === "PASS").length}/${results.length} PASSED`);
+(async () => {
+  for (const { name, fn } of queue) {
+    try {
+      await fn();
+      results.push({ name, status: "PASS" });
+      console.log(`PASS: ${name}`);
+    } catch (err) {
+      results.push({ name, status: "FAIL", error: err.message });
+      console.error(`FAIL: ${name}\n  ${err.stack || err.message}`);
+      process.exitCode = 1;
+    }
+  }
+  console.log(`\nSecurity Regression Summary: ${results.filter(r => r.status === "PASS").length}/${results.length} PASSED`);
+})();
