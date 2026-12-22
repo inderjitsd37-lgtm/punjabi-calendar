@@ -10,5 +10,6 @@
 -keep public class com.punjabicalendar.app.MainActivity
 -keep public class com.punjabicalendar.app.ShareImageProvider
 -keep public class com.punjabicalendar.app.UpdateApkProvider
+-keep public class com.punjabicalendar.app.UpdateInstallReceiver
 -keep public class com.punjabicalendar.app.ReminderReceiver
 -keep public class com.punjabicalendar.app.TodayWidget
