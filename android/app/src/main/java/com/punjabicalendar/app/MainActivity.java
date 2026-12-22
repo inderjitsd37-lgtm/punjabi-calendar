@@ -603,6 +603,18 @@ public class MainActivity extends Activity {
             return new ApkUpdateValidator.InstalledAppIdentity(pkg, pi.versionCode, signers);
         }
 
+        /** API 21-23: GET_SIGNATURES makes the platform verify v1 with the same parser its installer uses. */
+        @SuppressWarnings("deprecation")
+        @Override
+        public List<byte[]> readArchiveV1Signers(File apkFile) {
+            PackageInfo info = getPackageManager().getPackageArchiveInfo(
+                    apkFile.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+            if (info == null || !getPackageName().equals(info.packageName)) {
+                return null;
+            }
+            return ApkUpdateValidator.extractInstalledSignerBytesLegacy(signaturesToRawBytes(info.signatures));
+        }
+
         @Override
         public boolean canRequestPackageInstalls() {
             return Build.VERSION.SDK_INT < Build.VERSION_CODES.O

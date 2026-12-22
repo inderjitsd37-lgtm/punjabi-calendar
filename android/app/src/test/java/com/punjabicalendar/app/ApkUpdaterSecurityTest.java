@@ -41,6 +41,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 import org.junit.BeforeClass;
@@ -220,6 +222,7 @@ public class ApkUpdaterSecurityTest {
         assertNotNull(harness.coordinator.currentPendingApk());
         assertTrue(harness.expectedTargetApk().isFile());
         assertEquals(0, harness.uiLaunchCount.get());
+        harness.awaitIdle();
 
         // 2. Simulate unexpected file replacement while app was paused in Settings
         //    (even replaced with a different validly-signed APK whose SHA-256 differs from the pinned SHA-256!)
@@ -265,6 +268,7 @@ public class ApkUpdaterSecurityTest {
         assertEquals(1, harness.settingsOpenCount.get());
         assertNotNull(harness.coordinator.currentPendingApk());
         assertFalse("Verification must never run on UI thread", harness.verifiedOnUiThread.get());
+        harness.awaitIdle();
 
         // Step 2: Retry while permission is STILL denied -> revalidates existing pending file without re-downloading
         harness.runDownloadAndAwait(url);
@@ -272,6 +276,7 @@ public class ApkUpdaterSecurityTest {
         assertEquals(1, harness.downloadCount.get());
         assertEquals(2, harness.settingsOpenCount.get());
         assertNotNull(harness.coordinator.currentPendingApk());
+        harness.awaitIdle();
 
         // Step 3: User grants permission and returns -> onResume() revalidates off UI thread, launches installer, clears pending state
         harness.allowInstalls.set(true);
@@ -315,16 +320,24 @@ public class ApkUpdaterSecurityTest {
 
         harness.runDownloadAndAwait(url);
         assertNotNull(harness.coordinator.currentPendingApk());
+        harness.awaitIdle();
 
-        // Add artificial delay inside archive inspection and fire onResume + retry simultaneously
+        // Hold onResume inside archive inspection, so the retry certainly arrives while it is running
         harness.allowInstalls.set(true);
-        harness.inspectDelayMs = 60L;
+        CountDownLatch releaseInspection = new CountDownLatch(1);
+        harness.inspectionGate = releaseInspection;
         harness.expectStatusLatch = new CountDownLatch(1);
         harness.coordinator.onResumeIfPermitted();
+        assertTrue("onResume must reach inspection", harness.inspectionEntered.await(5, TimeUnit.SECONDS));
+        assertTrue(harness.coordinator.isRunning());
         harness.coordinator.startDownloadOrRetry(url);
+        releaseInspection.countDown();
         assertTrue(harness.expectStatusLatch.await(5, TimeUnit.SECONDS));
+        harness.awaitQueuedWork();
+        harness.awaitIdle();
 
         assertEquals("Concurrent resume + retry must launch installer only once", 1, harness.uiLaunchCount.get());
+        assertEquals("Concurrent retry must not download again", 1, harness.downloadCount.get());
         assertNull(harness.coordinator.currentPendingApk());
     }
 
@@ -410,7 +423,244 @@ public class ApkUpdaterSecurityTest {
         assertTrue((cleanFlags & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
     }
 
+    @Test
+    public void api21To23AcceptsMatchingSignersAndStillBlocksOldVersions() throws Exception {
+        File apk = buildSignedTestApk("v1-v2-v3.apk", "payload", Collections.singletonList(legitimateSignerA));
+        for (int sdk : new int[]{21, 22, 23}) {
+            FakeInspector inspector = defaultSingleSignerInspector();
+            inspector.putArchive(apk, APP_PKG, INSTALLED_VC + 1);
+            assertNull("API " + sdk, ApkUpdateValidator.verifyApkArchive(apk, sdk, MAX_BYTES, inspector));
+
+            for (long oldVc : new long[]{INSTALLED_VC, INSTALLED_VC - 1}) {
+                inspector.putArchive(apk, APP_PKG, oldVc);
+                assertEquals(
+                        ApkUpdateValidator.STATUS_NOT_NEWER,
+                        ApkUpdateValidator.verifyApkArchive(apk, sdk, MAX_BYTES, inspector));
+            }
+        }
+    }
+
+    @Test
+    public void v1OnlyApkIsRejectedOnEveryApiLevel() throws Exception {
+        File unsigned = buildUnsignedZip("unsigned-v1-only.apk", "payload");
+        File v1Only = tempFolder.newFile("v1-only.apk");
+        signApk(unsigned, v1Only, Collections.singletonList(legitimateSignerA), true, false, false, false);
+        FakeInspector inspector = defaultSingleSignerInspector();
+        inspector.putArchive(v1Only, APP_PKG, 20L);
+        // The v1 signature itself is valid and by the right signer: only the missing v2/v3 is wrong
+        assertArrayEquals(legitimateSignerA.encodedCert, inspector.readArchiveV1Signers(v1Only).get(0));
+
+        for (int sdk : new int[]{21, 23, 24, 28, 34}) {
+            assertEquals(
+                    "API " + sdk,
+                    ApkUpdateValidator.STATUS_BAD_APK,
+                    ApkUpdateValidator.verifyApkArchive(v1Only, sdk, MAX_BYTES, inspector));
+        }
+    }
+
+    @Test
+    public void v1SignerDifferentFromV2SignerIsRejectedOnApi21To23() throws Exception {
+        File unsigned = buildUnsignedZip("unsigned-mixed.apk", "payload");
+        File v1ByB = tempFolder.newFile("v1-by-b.apk");
+        signApk(unsigned, v1ByB, Collections.singletonList(attackerSignerB), true, false, false, false);
+        File mixed = tempFolder.newFile("v1-b-v2-a.apk");
+        signApk(v1ByB, mixed, Collections.singletonList(legitimateSignerA), false, true, false, true);
+        FakeInspector inspector = defaultSingleSignerInspector();
+        inspector.putArchive(mixed, APP_PKG, 20L);
+        assertArrayEquals(attackerSignerB.encodedCert, inspector.readArchiveV1Signers(mixed).get(0));
+
+        for (int sdk : new int[]{21, 23}) {
+            assertEquals(
+                    "API " + sdk,
+                    ApkUpdateValidator.STATUS_BAD_APK,
+                    ApkUpdateValidator.verifyApkArchive(mixed, sdk, MAX_BYTES, inspector));
+        }
+        // API 24+ installs by the v2 signer, so this proves the rejection above came from the v1 check
+        assertNull(ApkUpdateValidator.verifyApkArchive(mixed, 24, MAX_BYTES, inspector));
+    }
+
+    @Test
+    public void missingOrUnexpectedV1SignerResultIsRejectedOnApi21To23() throws Exception {
+        File valid = buildSignedTestApk("valid-v1-result.apk", "payload", Collections.singletonList(legitimateSignerA));
+        byte[] a = legitimateSignerA.encodedCert;
+        byte[] b = attackerSignerB.encodedCert;
+        List<List<byte[]>> badResults = Arrays.asList(
+                null,
+                Collections.<byte[]>emptyList(),
+                Collections.<byte[]>singletonList(null),
+                Collections.singletonList(new byte[0]),
+                Collections.singletonList(b),
+                Arrays.asList(a, b),
+                Arrays.asList(a, a));
+        for (int sdk : new int[]{21, 23}) {
+            for (int i = 0; i < badResults.size(); i++) {
+                final List<byte[]> result = badResults.get(i);
+                FakeInspector inspector = new FakeInspector(APP_PKG, INSTALLED_VC, Collections.singletonList(a)) {
+                    @Override
+                    public List<byte[]> readArchiveV1Signers(File apkFile) {
+                        return result;
+                    }
+                };
+                inspector.putArchive(valid, APP_PKG, 20L);
+                assertEquals(
+                        "API " + sdk + " case " + i,
+                        ApkUpdateValidator.STATUS_BAD_APK,
+                        ApkUpdateValidator.verifyApkArchive(valid, sdk, MAX_BYTES, inspector));
+            }
+
+            FakeInspector throwing = new FakeInspector(APP_PKG, INSTALLED_VC, Collections.singletonList(a)) {
+                @Override
+                public List<byte[]> readArchiveV1Signers(File apkFile) {
+                    throw new IllegalStateException("platform parser failed");
+                }
+            };
+            throwing.putArchive(valid, APP_PKG, 20L);
+            assertEquals(
+                    ApkUpdateValidator.STATUS_BAD_APK,
+                    ApkUpdateValidator.verifyApkArchive(valid, sdk, MAX_BYTES, throwing));
+        }
+
+        // A real APK with v2+v3 but no v1 signature cannot be installed by API 21-23
+        File noV1 = tempFolder.newFile("no-v1.apk");
+        signApk(buildUnsignedZip("unsigned-no-v1.apk", "payload"), noV1,
+                Collections.singletonList(legitimateSignerA), false, true, true, false);
+        FakeInspector inspector = defaultSingleSignerInspector();
+        inspector.putArchive(noV1, APP_PKG, 20L);
+        assertEquals(
+                ApkUpdateValidator.STATUS_BAD_APK,
+                ApkUpdateValidator.verifyApkArchive(noV1, 23, MAX_BYTES, inspector));
+        assertNull(ApkUpdateValidator.verifyApkArchive(noV1, 24, MAX_BYTES, inspector));
+    }
+
+    @Test
+    public void minCheckedPlatformNeverFallsBelowApi24() {
+        assertEquals(24, ApkUpdateValidator.minCheckedPlatform(21));
+        assertEquals(24, ApkUpdateValidator.minCheckedPlatform(23));
+        assertEquals(24, ApkUpdateValidator.minCheckedPlatform(24));
+        assertEquals(28, ApkUpdateValidator.minCheckedPlatform(28));
+        assertEquals(34, ApkUpdateValidator.minCheckedPlatform(34));
+    }
+
+    /**
+     * Guards the production call, not just the calculation. Below 24 apksig demands a v1 signature (and
+     * on API 21-23 crashes parsing it), so an APK without v1 only passes apksig if 24 is really used.
+     * The v1 signer result is supplied here to get past the separate platform check.
+     */
+    @Test
+    public void productionVerificationNeverAsksApksigToCheckBelowApi24() throws Exception {
+        File noV1 = tempFolder.newFile("no-v1-min-platform.apk");
+        signApk(buildUnsignedZip("unsigned-no-v1-min-platform.apk", "payload"), noV1,
+                Collections.singletonList(legitimateSignerA), false, true, true, false);
+        List<byte[]> signerA = Collections.singletonList(legitimateSignerA.encodedCert);
+        FakeInspector inspector = new FakeInspector(APP_PKG, INSTALLED_VC, signerA) {
+            @Override
+            public List<byte[]> readArchiveV1Signers(File apkFile) {
+                return signerA;
+            }
+        };
+        inspector.putArchive(noV1, APP_PKG, 20L);
+
+        for (int sdk : new int[]{21, 22, 23}) {
+            assertNull("API " + sdk, ApkUpdateValidator.verifyApkArchive(noV1, sdk, MAX_BYTES, inspector));
+        }
+    }
+
+    @Test
+    public void linkageErrorInsideApksigIsReportedAsBadApk() throws Exception {
+        File valid = buildSignedTestApk("valid-linkage.apk", "payload", Collections.singletonList(legitimateSignerA));
+        FakeInspector inspector = defaultSingleSignerInspector();
+        inspector.putArchive(valid, APP_PKG, 20L);
+        for (LinkageError error : new LinkageError[]{
+                new NoSuchMethodError("getDeclaredAnnotation"),
+                new NoClassDefFoundError("missing"),
+                new ExceptionInInitializerError("init")}) {
+            for (int sdk : new int[]{21, 23, 34}) {
+                assertEquals(
+                        ApkUpdateValidator.STATUS_BAD_APK,
+                        ApkUpdateValidator.verifyApkArchive(valid, sdk, MAX_BYTES, inspector, (apk, api) -> {
+                            throw error;
+                        }));
+            }
+        }
+    }
+
+    @Test
+    public void lockIsReleasedAfterVerificationFailure() throws Exception {
+        String url = "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/download/v1.8.4/app.apk";
+        File validApk = buildSignedTestApk("release-lock.apk", "lock", Collections.singletonList(legitimateSignerA));
+        File tampered = buildSignedTestApk("tampered-lock.apk", "LOCK_MARKER", Collections.singletonList(legitimateSignerA));
+        byte[] raw = Files.readAllBytes(tampered.toPath());
+        raw[indexOf(raw, "LOCK_MARKER".getBytes(StandardCharsets.UTF_8))] ^= 0x01;
+        Files.write(tampered.toPath(), raw);
+
+        for (int sdk : new int[]{22, 30}) {
+            AtomicBoolean linkageBroken = new AtomicBoolean(false);
+            Harness harness = new Harness(tempFolder.newFolder("cache-lock-" + sdk), sdk, sdk >= 24, linkageBroken);
+            harness.registerArchive(APP_PKG, 24L);
+
+            // 1. Tampered download
+            harness.nextDownloadSource.set(tampered);
+            harness.runDownloadAndAwait(url);
+            harness.assertFailedAndIdle();
+
+            // 2. LinkageError during the first check of a fresh download
+            harness.nextDownloadSource.set(validApk);
+            linkageBroken.set(true);
+            harness.runDownloadAndAwait(url);
+            harness.assertFailedAndIdle();
+
+            // 3. LinkageError while revalidating a pending APK in onResume()
+            linkageBroken.set(false);
+            harness.allowInstalls.set(false);
+            harness.runDownloadAndAwait(url);
+            assertEquals(ApkUpdateValidator.STATUS_PERMISSION, harness.lastStatus.get());
+            harness.awaitIdle();
+            harness.allowInstalls.set(true);
+            linkageBroken.set(true);
+            harness.runResumeAndAwait();
+            harness.assertFailedAndIdle();
+
+            // 4. The lock is free: a good update still goes through
+            linkageBroken.set(false);
+            harness.runDownloadAndAwait(url);
+            assertEquals(ApkUpdateValidator.STATUS_INSTALLING, harness.lastStatus.get());
+            assertEquals(1, harness.uiLaunchCount.get() + harness.workerSessionLaunchCount.get());
+        }
+    }
+
     // ---- Test Helpers ----
+
+    /**
+     * Stands in for API 21-23 getPackageArchiveInfo(GET_SIGNATURES): really verifies v1 on every entry
+     * outside META-INF and requires the same signers throughout. Null when v1 is missing or invalid.
+     */
+    private static List<byte[]> readV1SignersLikeOldPlatform(File apk) {
+        List<byte[]> signers = null;
+        try (JarFile jar = new JarFile(apk, true)) {
+            byte[] buf = new byte[8192];
+            for (JarEntry entry : Collections.list(jar.entries())) {
+                if (entry.isDirectory() || entry.getName().startsWith("META-INF/")) continue;
+                try (java.io.InputStream in = jar.getInputStream(entry)) {
+                    while (in.read(buf) != -1) {
+                        // Reading the whole entry is what verifies it
+                    }
+                }
+                if (entry.getCodeSigners() == null) return null;
+                List<byte[]> current = new ArrayList<>();
+                for (java.security.CodeSigner signer : entry.getCodeSigners()) {
+                    current.add(signer.getSignerCertPath().getCertificates().get(0).getEncoded());
+                }
+                if (signers == null) {
+                    signers = current;
+                } else if (!Arrays.deepEquals(signers.toArray(), current.toArray())) {
+                    return null;
+                }
+            }
+        } catch (Exception e) {
+            return null;
+        }
+        return signers;
+    }
 
     private FakeInspector defaultSingleSignerInspector() {
         return new FakeInspector(
@@ -419,7 +669,7 @@ public class ApkUpdaterSecurityTest {
                 ApkUpdateValidator.extractInstalledSignerBytesApi28(false, new byte[][]{legitimateSignerA.encodedCert}));
     }
 
-    private static final class FakeInspector implements ApkUpdateValidator.PackageInspector {
+    private static class FakeInspector implements ApkUpdateValidator.PackageInspector {
         private final ApkUpdateValidator.InstalledAppIdentity installed;
         private final Map<String, ApkUpdateValidator.ArchiveMetadata> archives = new HashMap<>();
 
@@ -443,6 +693,11 @@ public class ApkUpdaterSecurityTest {
         @Override
         public ApkUpdateValidator.InstalledAppIdentity readInstalledIdentity() {
             return installed;
+        }
+
+        @Override
+        public List<byte[]> readArchiveV1Signers(File apkFile) {
+            return readV1SignersLikeOldPlatform(apkFile);
         }
     }
 
@@ -468,13 +723,20 @@ public class ApkUpdaterSecurityTest {
         final AtomicBoolean verifiedOnUiThread = new AtomicBoolean(false);
         volatile String archivePkg = APP_PKG;
         volatile long archiveVc = 20L;
-        volatile long inspectDelayMs = 0L;
+        /** When set, archive inspection signals inspectionEntered and then waits for this latch. */
+        volatile CountDownLatch inspectionGate;
+        final CountDownLatch inspectionEntered = new CountDownLatch(1);
         volatile CountDownLatch expectStatusLatch;
 
         final ApkUpdateValidator.PlatformAdapter adapter;
         final ApkUpdateValidator.Coordinator coordinator;
 
         Harness(File cacheDir, int sdkInt, boolean uiInstaller) {
+            this(cacheDir, sdkInt, uiInstaller, null);
+        }
+
+        /** linkageBroken: while true, the signature check fails like apksig on an Android missing an API. */
+        Harness(File cacheDir, int sdkInt, boolean uiInstaller, AtomicBoolean linkageBroken) {
             this.cacheDir = cacheDir;
             this.sdkInt = sdkInt;
             this.uiInstaller = uiInstaller;
@@ -561,10 +823,13 @@ public class ApkUpdaterSecurityTest {
                     if (Thread.currentThread().getId() == uiThreadId) {
                         verifiedOnUiThread.set(true);
                     }
-                    if (inspectDelayMs > 0L) {
+                    CountDownLatch gate = inspectionGate;
+                    if (gate != null) {
+                        inspectionEntered.countDown();
                         try {
-                            Thread.sleep(inspectDelayMs);
-                        } catch (InterruptedException ignored) {
+                            if (!gate.await(5, TimeUnit.SECONDS)) return null;
+                        } catch (InterruptedException e) {
+                            return null;
                         }
                     }
                     return new ApkUpdateValidator.ArchiveMetadata(archivePkg, archiveVc);
@@ -580,8 +845,39 @@ public class ApkUpdaterSecurityTest {
                             INSTALLED_VC,
                             Collections.singletonList(legitimateSignerA.encodedCert));
                 }
+
+                @Override
+                public List<byte[]> readArchiveV1Signers(File apkFile) {
+                    return readV1SignersLikeOldPlatform(apkFile);
+                }
             };
-            this.coordinator = new ApkUpdateValidator.Coordinator(adapter, workerPool);
+            this.coordinator = linkageBroken == null
+                    ? new ApkUpdateValidator.Coordinator(adapter, workerPool)
+                    : new ApkUpdateValidator.Coordinator(adapter, workerPool, (apk, api) -> {
+                        if (linkageBroken.get()) throw new NoSuchMethodError("simulated missing API");
+                        return Collections.singletonList(verifiedV2Signer(apk));
+                    });
+        }
+
+        /** The status arrives just before the lock is released, so wait briefly for the release. */
+        void awaitIdle() throws InterruptedException {
+            for (int i = 0; i < 500 && coordinator.isRunning(); i++) {
+                Thread.sleep(10L);
+            }
+            assertFalse("Update lock must be released", coordinator.isRunning());
+        }
+
+        /** The worker is a single FIFO thread: once this returns, everything queued earlier has finished. */
+        void awaitQueuedWork() throws Exception {
+            workerPool.submit(() -> { }).get(5, TimeUnit.SECONDS);
+        }
+
+        void assertFailedAndIdle() throws InterruptedException {
+            assertEquals(ApkUpdateValidator.STATUS_BAD_APK, lastStatus.get());
+            awaitIdle();
+            assertNull(coordinator.currentPendingApk());
+            assertFalse(expectedTargetApk().exists());
+            assertEquals(0, uiLaunchCount.get() + workerSessionLaunchCount.get());
         }
 
         File expectedTargetApk() {
@@ -622,6 +918,20 @@ public class ApkUpdaterSecurityTest {
     private File buildSignedTestApk(String fileName, String webContent, List<TestKeyAndCert> signers) throws Exception {
         File unsigned = buildUnsignedZip("unsigned-" + fileName, webContent);
         File signed = tempFolder.newFile(fileName);
+        // APK Sig Scheme v3 supports a single signer
+        signApk(unsigned, signed, signers, true, true, signers.size() == 1, false);
+        return signed;
+    }
+
+    private static byte[] verifiedV2Signer(File apk) throws Exception {
+        com.android.apksig.ApkVerifier.Result result = new com.android.apksig.ApkVerifier.Builder(apk)
+                .setMinCheckedPlatformVersion(24).build().verify();
+        if (!result.isVerified()) throw new SecurityException("not verified");
+        return result.getSignerCertificates().get(0).getEncoded();
+    }
+
+    private static void signApk(File input, File output, List<TestKeyAndCert> signers,
+                                boolean v1, boolean v2, boolean v3, boolean keepOtherSignatures) throws Exception {
         List<ApkSigner.SignerConfig> configs = new ArrayList<>(signers.size());
         for (int i = 0; i < signers.size(); i++) {
             TestKeyAndCert s = signers.get(i);
@@ -632,15 +942,15 @@ public class ApkUpdaterSecurityTest {
                     .build());
         }
         ApkSigner apkSigner = new ApkSigner.Builder(configs)
-                .setInputApk(unsigned)
-                .setOutputApk(signed)
+                .setInputApk(input)
+                .setOutputApk(output)
                 .setMinSdkVersion(21)
-                .setV1SigningEnabled(true)
-                .setV2SigningEnabled(true)
-                .setV3SigningEnabled(signers.size() == 1) // APK Sig Scheme v3 supports a single signer
+                .setV1SigningEnabled(v1)
+                .setV2SigningEnabled(v2)
+                .setV3SigningEnabled(v3)
+                .setOtherSignersSignaturesPreserved(keepOtherSignatures)
                 .build();
         apkSigner.sign();
-        return signed;
     }
 
     private static void writeStoredEntry(ZipOutputStream zos, String name, byte[] data) throws IOException {
