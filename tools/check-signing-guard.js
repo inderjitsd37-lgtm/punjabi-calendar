@@ -57,7 +57,7 @@ const VERIFY_AND_UPLOAD = String.raw`
             fi
           done
       - name: Upload APK Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: PunjabiCalendar-APK
           path: PunjabiCalendar.apk`.split("\n").slice(1).join("\n");
