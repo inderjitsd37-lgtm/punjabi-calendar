@@ -13,3 +13,6 @@
 -keep public class com.punjabicalendar.app.UpdateInstallReceiver
 -keep public class com.punjabicalendar.app.ReminderReceiver
 -keep public class com.punjabicalendar.app.TodayWidget
+-keepattributes Signature
+-keep class com.android.apksig.internal.asn1.Asn1* { *; }
+-keep @com.android.apksig.internal.asn1.Asn1Class class * { *; }
