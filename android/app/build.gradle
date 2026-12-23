@@ -10,8 +10,8 @@ android {
         applicationId "com.punjabicalendar.app"
         minSdk 21
         targetSdk 34
-        versionCode 19
-        versionName "1.7.0"
+        versionCode 20
+        versionName "1.7.1"
     }
 
     signingConfigs {
@@ -44,10 +44,16 @@ android {
     }
 
     compileOptions {
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
 
 dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    implementation 'com.android.tools.build:apksig:8.5.2'
+    testImplementation 'junit:junit:4.13.2'
+    // Unit tests only: Android's own org.json classes do not work outside a phone
+    testImplementation 'org.json:json:20240303'
 }

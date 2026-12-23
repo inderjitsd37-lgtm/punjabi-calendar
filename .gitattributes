@@ -1,0 +1,3 @@
+# The page signature covers the exact bytes of index.html, so its line endings must never change
+index.html text eol=lf
+*.sh text eol=lf

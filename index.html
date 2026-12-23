@@ -4796,7 +4796,9 @@
     "ਪਤੰਗਬਾਜ਼ੀ": "पतंगबाज़ी",
     "ਮਹੀਨਿਆਂ": "महीनों",
     "ਛੋੜ": "छोड़",
-    "ਬੰਦੀ": "बंदी"
+    "ਬੰਦੀ": "बंदी",
+    "ਸੁਰੱਖਿਆ": "सुरक्षा", "ਪੰਨੇ": "पन्ने", "ਲਿਆਉਣਾ": "लाना", "ਵੱਧ": "ज़्यादा", "ਜ਼ਿਆਦਾ": "ज़्यादा",
+    "ਹੋਵੇ": "हो", "ਦਿਸਦਾ": "दिखता", "ਹੱਦ": "सीमा", "ਬਦਲਿਆ": "बदला"
   };
   // Shahmukhi spellings that differ from letter-by-letter conversion
   const UR_LEX_SRC = {
@@ -4809,7 +4811,8 @@
     "ਮਹੀਨਾ": "مہینہ", "ਸਾਲ": "سال", "ਐਪ": "ایپ", "ਜੀ": "جی", "ਰੁੱਤ": "رت", "ਸ਼ਾਮਲ": "شامل",
     "ਅੰਮ੍ਰਿਤਸਰ": "امرتسر", "ਲਾਹੌਰ": "لاہور", "ਦਿੱਲੀ": "دلی", "ਪਾਕਿਸਤਾਨ": "پاکستان", "ਸ੍ਰੀ": "سری",
     "ਮਹਾਰਾਜਾ": "مہاراجہ", "ਨਨਕਾਣਾ": "ننکانہ", "ਮਸਜਿਦ": "مسجد", "ਇਜਾਜ਼ਤ": "اجازت", "ਜਾਣਕਾਰੀ": "جانکاری",
-    "ਹਿੰਦ": "ہند", "ਹਿੰਦੀ": "ہندی", "ਅੰਗਰੇਜ਼ੀ": "انگریزی", "ਜ਼ਰੂਰ": "ضرور", "ਮੁਬਾਰਕਾਂ": "مبارکاں", "ਮੁਕਤਸਰ": "مکتسر"
+    "ਹਿੰਦ": "ہند", "ਹਿੰਦੀ": "ہندی", "ਅੰਗਰੇਜ਼ੀ": "انگریزی", "ਜ਼ਰੂਰ": "ضرور", "ਮੁਬਾਰਕਾਂ": "مبارکاں", "ਮੁਕਤਸਰ": "مکتسر",
+    "ਸਾਫ਼": "صاف", "ਮਜ਼ਬੂਤ": "مضبوط", "ਜ਼ਿਆਦਾ": "زیادہ", "ਹੱਦ": "حد", "ਬਾਅਦ": "بعد", "ਦੁਬਾਰਾ": "دوبارہ", "ਸੁਰੱਖਿਅਤ": "محفوظ", "ਹੋਇਆ": "ہویا"
   };
   const HI_LEX = new Map(Object.entries(HI_LEX_SRC).map(([k, v]) => [k.normalize("NFC"), v]));
   const UR_LEX = new Map(Object.entries(UR_LEX_SRC).map(([k, v]) => [k.normalize("NFC"), v]));
@@ -4832,7 +4835,8 @@
       const t1 = pure ? s : s.replace(/['’]ਤੇ(?![਀-੿])/g, "पर").replace(/ਦੇ ਲਈ/g, "के लिए").replace(/ਦੇ ਨਾਲ/g, "के साथ")
         .replace(/ਦੇ ਬਾਅਦ/g, "के बाद").replace(/ਜਿਨ੍ਹਾਂ ਨੇ/g, "जिन्होंने").replace(/ਉਨ੍ਹਾਂ ਨੂੰ/g, "उन्हें").replace(/ਉਨ੍ਹਾਂ ਤੋਂ/g, "उनसे")
         .replace(/ਅਕਾਲ ਚਲਾਣਾ ਕਰ ਗਏ/g, "स्वर्ग सिधार गईं")
-        .replace(/ਨਾਮ ਜਪੋ, ਕਿਰਤ ਕਰੋ, ਵੰਡ ਛਕੋ/g, "नाम जपो, किरत करो, वंड छको").replace(/ਪਹਿਲੇ ਪੰਗਤ ਪਾਛੈ ਸੰਗਤ/g, "पहिले पंगत पाछै संगत").replace(/ਕਰ ਕੇ/g, "करके");
+        .replace(/ਨਾਮ ਜਪੋ, ਕਿਰਤ ਕਰੋ, ਵੰਡ ਛਕੋ/g, "नाम जपो, किरत करो, वंड छको").replace(/ਪਹਿਲੇ ਪੰਗਤ ਪਾਛੈ ਸੰਗਤ/g, "पहिले पंगत पाछै संगत").replace(/ਕਰ ਕੇ/g, "करके")
+        .replace(/ਇਸ ਲਈ/g, "इसलिए");
       if (pure) return t1.replace(GUR_WORD_RE, w => gurToDeva(w));
       return t1.replace(GUR_WORD_RE, w => HI_LEX.get(w) || hiSpelling(gurToDeva(w)));
     }
@@ -6012,8 +6016,8 @@
     }, { passive: true });
   })();
 
-  const APP_VERSION = "1.7.0";
-  const APP_BUILD = "24";
+  const APP_VERSION = "1.7.1";
+  const APP_BUILD = "25";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -6023,6 +6027,18 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.7.1",
+      build: "25",
+      date: "Dec 2026",
+      titlePa: "ਸੁਰੱਖਿਆ ਅਤੇ ਸੁਧਾਰ",
+      titleEn: "Security & Improvements",
+      changes: [
+        { ico: "🛡️", pa: "ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਪੰਨੇ ਦੀ ਸੁਰੱਖਿਆ ਹੋਰ ਮਜ਼ਬੂਤ ਕੀਤੀ ਗਈ।", en: "Stronger security for the Hukamnama Sahib page." },
+        { ico: "💾", pa: "ਬੈਕਅੱਪ ਰੀਸਟੋਰ ਕਰਨਾ ਹੁਣ ਤੇਜ਼ ਤੇ ਜ਼ਿਆਦਾ ਸੁਰੱਖਿਅਤ ਹੈ (ਕੁੱਲ 5000 ਨੋਟਾਂ ਤੱਕ)।", en: "Restoring a backup is faster and safer (up to 5,000 notes in total)." },
+        { ico: "🔄", pa: "ਜੇ ਐਪ ਅੱਪਡੇਟ ਸੁਰੱਖਿਆ ਜਾਂਚ ਵਿੱਚ ਪਾਸ ਨਾ ਹੋਵੇ, ਤਾਂ ਹੁਣ ਸਾਫ਼ ਸੁਨੇਹਾ ਦਿਸਦਾ ਹੈ।", en: "A clear message if an app update does not pass the safety check." }
+      ]
+    },
     {
       version: "1.7.0",
       build: "24",
@@ -7768,6 +7784,8 @@
   window.__onNativeUpdateProgress = (pct) => {
     setUpdateStatus(t(`ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… ${pct}%`, `Downloading… ${pct}%`));
   };
+  // Once the app has refused an update file, it is not offered through the browser until the app restarts
+  let updateRefused = false;
   window.__onNativeUpdateStatus = (status) => {
     const btn = $("btn-upd-now");
     const browserBtn = $("btn-upd-browser");
@@ -7790,12 +7808,21 @@
         setUpdateStatus(t("ਤੁਹਾਡਾ ਐਪ ਪਹਿਲਾਂ ਹੀ ਨਵੇਂ ਵਰਜ਼ਨ 'ਤੇ ਹੈ ✅", "Your app is already up to date ✅"));
         if (btn) btn.disabled = false;
         break;
-      default: // download_failed, bad_apk, install_failed
+      case "bad_apk":
+        updateRefused = true;
+        setUpdateStatus(t(
+          "⚠️ ਡਾਊਨਲੋਡ ਹੋਇਆ ਅੱਪਡੇਟ ਸੁਰੱਖਿਆ ਜਾਂਚ ਵਿੱਚ ਪਾਸ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+          "⚠️ The downloaded update did not pass the safety check, so it was not installed. Please try again later."
+        ));
+        retry();
+        if (browserBtn) browserBtn.style.display = "none";
+        break;
+      default: // download_failed, install_failed
         setUpdateStatus(status === "download_failed"
           ? t("ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਦਬਾਓ।", "Download failed — check your internet and try again.")
           : t("ਅੱਪਡੇਟ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "The update could not start — please try again."));
         retry();
-        if (browserBtn) browserBtn.style.display = "";
+        if (browserBtn && !updateRefused) browserBtn.style.display = "";
     }
   };
 
@@ -8202,26 +8229,42 @@
       ? t(`ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ: ${where || "Download"}`, `Backup saved: ${where || "Downloads"}`)
       : t("ਬੈਕਅੱਪ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ — 'ਕਾਪੀ' ਵਰਤੋ", "Could not save the backup — use Copy instead"));
   };
+  // Characters, not bytes: the same limit the Android app uses when it saves a backup
+  const BACKUP_MAX_CHARS = 2 * 1024 * 1024;
+  // A Gurmukhi letter takes 3 bytes in a file, so a full-size backup can be three times as many bytes
+  const BACKUP_MAX_FILE_BYTES = 3 * BACKUP_MAX_CHARS;
+  const BACKUP_MAX_NOTES = 5000; // saved and restored notes together
   function applyBackupText(text) {
+    const raw = String(text || "");
+    if (raw.length > BACKUP_MAX_CHARS) { showToast(t("ਬੈਕਅੱਪ ਬਹੁਤ ਵੱਡਾ ਹੈ", "File is too large")); return false; }
     let data;
-    try { data = JSON.parse(String(text || "").trim()); } catch { data = null; }
+    try { data = JSON.parse(raw.trim()); } catch { data = null; }
     if (!data || data.app !== "punjabi-calendar" || typeof data.notes !== "object" || data.notes === null) {
       showToast(t("ਇਹ ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਦੀ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ", "This is not a Punjabi Calendar backup"));
       return false;
     }
-    let added = 0;
-    const notesBefore = JSON.stringify(notesMap);
+    // The whole file is checked first, so a backup that is too big changes nothing
+    const saved = Object.values(notesMap).reduce((sum, list) => sum + list.length, 0);
+    const incoming = [];
     for (const [key, list] of Object.entries(data.notes)) {
       if (!isValidDateKey(key) || !Array.isArray(list)) continue;
+      const seen = new Set((notesMap[key] || []).map(x => x.text));
       for (const n of list) {
         const txt = n && typeof n.text === "string" ? n.text.trim().slice(0, 500) : "";
-        if (!txt) continue;
-        const existing = notesMap[key] || [];
-        if (existing.some(x => x.text === txt)) continue;
-        if (!notesMap[key]) notesMap[key] = [];
-        notesMap[key].push(sanitizeNoteObj(Object.assign({}, n, { id: Date.now() + Math.random(), text: txt })));
-        added++;
+        if (!txt || seen.has(txt)) continue;
+        if (saved + incoming.length >= BACKUP_MAX_NOTES) {
+          showToast(t(`ਨੋਟ ਬਹੁਤ ਜ਼ਿਆਦਾ ਹਨ (ਹੱਦ ${BACKUP_MAX_NOTES}) — ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ`, `Too many notes in this backup (limit ${BACKUP_MAX_NOTES} in total) — nothing was changed`));
+          return false;
+        }
+        seen.add(txt);
+        incoming.push([key, sanitizeNoteObj(Object.assign({}, n, { id: Date.now() + Math.random(), text: txt }))]);
       }
+    }
+    const added = incoming.length;
+    const notesBefore = JSON.stringify(notesMap);
+    for (const [key, note] of incoming) {
+      if (!notesMap[key]) notesMap[key] = [];
+      notesMap[key].push(note);
     }
     if (!saveNotes(notesMap)) {
       notesMap = JSON.parse(notesBefore);
@@ -8257,7 +8300,7 @@
     inp.addEventListener("change", () => {
       const f = inp.files && inp.files[0];
       if (!f) return;
-      if (f.size > 2 * 1024 * 1024) { showToast(t("ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ", "File is too large")); return; }
+      if (f.size > BACKUP_MAX_FILE_BYTES) { showToast(t("ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ", "File is too large")); return; }
       const rd = new FileReader();
       rd.onload = () => applyBackupText(rd.result);
       rd.onerror = () => showToast(t("ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ", "Could not read the file"));
@@ -8654,6 +8697,10 @@
   const SUN_CITY_KEY = "punjabi_calendar_sun_city_v1";
   const GB_PREFS_KEY = "punjabi_calendar_gb_prefs_v1";
   const HUKAM_CACHE_KEY = "punjabi_calendar_hukam_cache_v1";
+  const HUKAM_MAX_RAW_CHARS = 320 * 1024;
+  const HUKAM_MAX_RAW_BYTES = 512 * 1024;
+  const HUKAM_MAX_VERSES = 200;
+  const HUKAM_MAX_SCAN_ITEMS = 2000;
 
   let pbGovHolidaysOn = safeGet(PBGOV_KEY) !== "off";
   window.__pbGovOn = pbGovHolidaysOn;
@@ -8754,14 +8801,23 @@
     switchTab("bm", renderBarahMahaPage);
   }
   function renderGurbaniVersesHtml(verses) {
+    if (!Array.isArray(verses)) return "";
     const langAttr = (state.lang === "en" || state.lang === "pa") ? ' lang="pa"' : "";
-    return verses.map(v => {
+    const bounded = [];
+    for (let i = 0; i < verses.length && i < HUKAM_MAX_SCAN_ITEMS && bounded.length < HUKAM_MAX_VERSES; i++) {
+      const v = verses[i];
+      if (v && typeof v === "object" && !Array.isArray(v) && typeof v.g === "string" && v.g) bounded.push(v);
+    }
+    return bounded.map(v => {
       const isRahao = /ਰਹਾਉ/.test(v.g);
-      const tuk = gbPrefs.larivaar ? (v.l || v.g.replace(/\s+/g, "")) : keepDanda(v.g);
+      const lvStr = typeof v.l === "string" && v.l ? v.l : v.g.replace(/\s+/g, "");
+      const tuk = gbPrefs.larivaar ? lvStr : keepDanda(v.g);
+      const puStr = typeof v.p === "string" ? v.p : "";
+      const enStr = typeof v.e === "string" ? v.e : "";
       return `<div class="gb-verse${isRahao ? " is-rahao" : ""}">
         <p class="gb-tuk${gbPrefs.larivaar ? " larivaar" : ""}" data-gurbani${langAttr} dir="auto">${escapeHtml(tuk)}</p>
-        ${(gbPrefs.arthPa && v.p) ? `<div class="gb-arth-pa">${escapeHtml(v.p)}</div>` : ""}
-        ${(gbPrefs.arthEn && v.e) ? `<div class="gb-arth-en" data-noconv>${escapeHtml(v.e)}</div>` : ""}
+        ${(gbPrefs.arthPa && puStr) ? `<div class="gb-arth-pa">${escapeHtml(puStr)}</div>` : ""}
+        ${(gbPrefs.arthEn && enStr) ? `<div class="gb-arth-en" data-noconv>${escapeHtml(enStr)}</div>` : ""}
       </div>`;
     }).join("");
   }
@@ -8859,58 +8915,110 @@
   let hukamState = { loading: false, error: false, data: null, fromCache: false };
   function parseHukamnamaJson(rawStr) {
     if (!rawStr) return null;
+    if (typeof rawStr === "string" && rawStr.length > HUKAM_MAX_RAW_CHARS) return null;
+    const isPlainObj = (x) => Boolean(x && typeof x === "object" && !Array.isArray(x));
     let obj;
     try { obj = typeof rawStr === "string" ? JSON.parse(rawStr) : rawStr; } catch { return null; }
-    if (!obj || typeof obj !== "object") return null;
+    if (!isPlainObj(obj)) return null;
+
+    const toStrictInt = (val) => {
+      if (typeof val === "number") return Number.isInteger(val) ? val : NaN;
+      if (typeof val === "string" && /^\s*\d+\s*$/.test(val)) return Number(val.trim());
+      return NaN;
+    };
+    const normAng = (val) => {
+      const n = toStrictInt(val);
+      return (Number.isInteger(n) && n >= 1 && n <= 1430) ? n : 1;
+    };
+    const normDate = (rawY, rawM1, rawD) => {
+      const y = toStrictInt(rawY), m1 = toStrictInt(rawM1), d = toStrictInt(rawD);
+      if (Number.isInteger(y) && Number.isInteger(m1) && Number.isInteger(d) && m1 >= 1 && m1 <= 12 && d >= 1 && d <= 31) {
+        const key = dateKey(y, m1 - 1, d);
+        if (isValidDateKey(key)) return { y, m: m1 - 1, d };
+      }
+      return { y: todayY, m: todayM, d: todayD };
+    };
+    const normStr = (val, maxLen, fallback = "") => {
+      if (typeof val !== "string") return fallback;
+      const s = val.trim();
+      return s ? s.slice(0, maxLen) : fallback;
+    };
 
     // BaniDB schema
     if (Array.isArray(obj.shabads) && obj.shabads.length) {
-      const g = (obj.date && obj.date.gregorian) || {};
-      const y = Number(g.year) || todayY, m = (Number(g.month) || (todayM + 1)) - 1, d = Number(g.date) || todayD;
-      const info = obj.shabads[0].shabadInfo || {};
+      const g = (isPlainObj(obj.date) && isPlainObj(obj.date.gregorian)) ? obj.date.gregorian : {};
+      const dt = normDate(g.year, g.month, g.date);
+      let firstInfo = null;
+      let fallbackInfo = null;
+      let acceptedShabad = false;
+      let scanned = 0;
       const verses = [];
       for (const sh of obj.shabads) {
-        for (const v of (sh.verses || [])) {
-          const gu = v.verse && v.verse.unicode;
+        if (++scanned > HUKAM_MAX_SCAN_ITEMS) break;
+        if (!isPlainObj(sh) || !Array.isArray(sh.verses)) continue;
+        acceptedShabad = true;
+        if (!fallbackInfo && isPlainObj(sh.shabadInfo)) fallbackInfo = sh.shabadInfo;
+        const beforeCount = verses.length;
+        for (const v of sh.verses) {
+          if (verses.length >= HUKAM_MAX_VERSES || ++scanned > HUKAM_MAX_SCAN_ITEMS) break;
+          if (!isPlainObj(v)) continue;
+          const gu = normStr(isPlainObj(v.verse) ? v.verse.unicode : "", 2000, "");
           if (!gu) continue;
-          const lv = (v.larivaar && v.larivaar.unicode) || gu.replace(/\s+/g, "");
-          const pu = (v.translation && v.translation.pu && ((v.translation.pu.ss && v.translation.pu.ss.unicode) || (v.translation.pu.bdb && v.translation.pu.bdb.unicode))) || "";
-          const en = (v.translation && v.translation.en && (v.translation.en.bdb || v.translation.en.ssk || v.translation.en.ms)) || "";
-          verses.push({ g: gu, l: lv, p: pu, e: en });
+          const lvRaw = normStr(isPlainObj(v.larivaar) ? v.larivaar.unicode : "", 2000, "");
+          const lv = (lvRaw || gu).replace(/[\s\u200B]+/g, "").slice(0, 2000);
+          const tr = isPlainObj(v.translation) ? v.translation : {};
+          const trPu = isPlainObj(tr.pu) ? tr.pu : {};
+          const trEn = isPlainObj(tr.en) ? tr.en : {};
+          const puRaw = (isPlainObj(trPu.ss) && typeof trPu.ss.unicode === "string" && trPu.ss.unicode.trim())
+            ? trPu.ss.unicode
+            : ((isPlainObj(trPu.bdb) && typeof trPu.bdb.unicode === "string") ? trPu.bdb.unicode : "");
+          const enRaw = typeof trEn.bdb === "string" && trEn.bdb.trim() ? trEn.bdb
+            : (typeof trEn.ssk === "string" && trEn.ssk.trim() ? trEn.ssk : (typeof trEn.ms === "string" ? trEn.ms : ""));
+          verses.push({ g: gu, l: lv, p: normStr(puRaw, 4000, ""), e: normStr(enRaw, 4000, "") });
         }
+        if (!firstInfo && verses.length > beforeCount && isPlainObj(sh.shabadInfo)) firstInfo = sh.shabadInfo;
+        if (verses.length >= HUKAM_MAX_VERSES || scanned > HUKAM_MAX_SCAN_ITEMS) break;
       }
-      if (!verses.length) return null;
+      if (!acceptedShabad || !verses.length) return null;
+      const info = firstInfo || fallbackInfo || {};
+      const raagObj = isPlainObj(info.raag) ? info.raag : {};
       return {
-        y, m, d,
-        ang: info.pageNo || 1,
-        raagPa: (info.raag && info.raag.unicode) || "ਗੁਰਬਾਣੀ",
-        raagEn: (info.raag && info.raag.english) || "Gurbani",
+        y: dt.y, m: dt.m, d: dt.d,
+        ang: normAng(info.pageNo),
+        raagPa: normStr(raagObj.unicode, 120, "ਗੁਰਬਾਣੀ"),
+        raagEn: normStr(raagObj.english, 120, "Gurbani"),
         verses
       };
     }
 
     // GurbaniNow fallback schema
     if (Array.isArray(obj.hukamnama) && obj.hukamnama.length) {
-      const g = (obj.date && obj.date.gregorian) || {};
-      const mIdx = typeof g.monthno === "number" ? g.monthno - 1 : todayM;
-      const y = Number(g.year) || todayY, d = Number(g.date) || todayD;
-      const info = obj.hukamnamainfo || {};
+      const g = (isPlainObj(obj.date) && isPlainObj(obj.date.gregorian)) ? obj.date.gregorian : {};
+      const dt = normDate(g.year, g.monthno, g.date);
+      const info = isPlainObj(obj.hukamnamainfo) ? obj.hukamnamainfo : {};
+      const raagObj = isPlainObj(info.raag) ? info.raag : {};
+      let scanned = 0;
       const verses = [];
       for (const row of obj.hukamnama) {
-        const ln = row && row.line;
-        const gu = ln && ln.gurmukhi && ln.gurmukhi.unicode;
+        if (verses.length >= HUKAM_MAX_VERSES || ++scanned > HUKAM_MAX_SCAN_ITEMS) break;
+        const ln = (isPlainObj(row) && isPlainObj(row.line)) ? row.line : null;
+        if (!ln) continue;
+        const gu = normStr(isPlainObj(ln.gurmukhi) ? ln.gurmukhi.unicode : "", 2000, "");
         if (!gu) continue;
-        const lv = ((ln.larivaar && ln.larivaar.unicode) || gu).replace(/[\s\u200B]+/g, "");
-        const pu = (ln.translation && ln.translation.punjabi && ln.translation.punjabi.default && ln.translation.punjabi.default.unicode) || "";
-        const en = (ln.translation && ln.translation.english && ln.translation.english.default) || "";
-        verses.push({ g: gu, l: lv, p: pu, e: en });
+        const lvRaw = normStr(isPlainObj(ln.larivaar) ? ln.larivaar.unicode : "", 2000, "");
+        const lv = (lvRaw || gu).replace(/[\s\u200B]+/g, "").slice(0, 2000);
+        const tr = isPlainObj(ln.translation) ? ln.translation : {};
+        const puRaw = (isPlainObj(tr.punjabi) && isPlainObj(tr.punjabi.default))
+          ? tr.punjabi.default.unicode : "";
+        const enRaw = isPlainObj(tr.english) ? tr.english.default : "";
+        verses.push({ g: gu, l: lv, p: normStr(puRaw, 4000, ""), e: normStr(enRaw, 4000, "") });
       }
       if (!verses.length) return null;
       return {
-        y, m: mIdx, d,
-        ang: info.pageno || 1,
-        raagPa: (info.raag && info.raag.unicode) || "ਗੁਰਬਾਣੀ",
-        raagEn: (info.raag && info.raag.english) || "Gurbani",
+        y: dt.y, m: dt.m, d: dt.d,
+        ang: normAng(info.pageno),
+        raagPa: normStr(raagObj.unicode, 120, "ਗੁਰਬਾਣੀ"),
+        raagEn: normStr(raagObj.english, 120, "Gurbani"),
         verses
       };
     }
@@ -8921,16 +9029,68 @@
     try {
       if (nativeHas("getCachedHukamnama")) {
         const wrapStr = nativeCall("getCachedHukamnama");
-        if (wrapStr) {
+        if (wrapStr && typeof wrapStr === "string" && wrapStr.length <= HUKAM_MAX_RAW_CHARS + 4096) {
           const wrap = JSON.parse(wrapStr);
-          const parsed = parseHukamnamaJson(wrap.raw);
-          if (parsed) return parsed;
+          if (wrap && typeof wrap === "object" && !Array.isArray(wrap)) {
+            const parsed = parseHukamnamaJson(wrap.raw);
+            if (parsed) return parsed;
+          }
         }
       }
       const localRaw = safeGet(HUKAM_CACHE_KEY);
-      if (localRaw) return parseHukamnamaJson(localRaw);
+      if (localRaw && typeof localRaw === "string" && localRaw.length <= HUKAM_MAX_RAW_CHARS) {
+        return parseHukamnamaJson(localRaw);
+      }
     } catch {}
     return null;
+  }
+
+  async function readHukamResponseText(res) {
+    if (!res || !res.ok) return null;
+    const clHeader = (res.headers && typeof res.headers.get === "function") ? res.headers.get("content-length") : null;
+    if (clHeader != null && String(clHeader).trim() !== "") {
+      const cl = Number(clHeader);
+      if (!Number.isFinite(cl) || cl < 0 || cl > HUKAM_MAX_RAW_BYTES) {
+        if (res.body && typeof res.body.cancel === "function") { try { await res.body.cancel(); } catch {} }
+        return null;
+      }
+    }
+    if (res.body && typeof res.body.getReader === "function" && typeof TextDecoder !== "undefined") {
+      const reader = res.body.getReader();
+      const dec = new TextDecoder("utf-8");
+      let totalBytes = 0;
+      let out = "";
+      try {
+        while (true) {
+          const step = await reader.read();
+          if (!step || step.done) break;
+          const val = step.value;
+          if (val != null) {
+            const chunkBytes = typeof val === "string"
+              ? val.length
+              : (typeof val.byteLength === "number" ? val.byteLength : (val.length || 0));
+            totalBytes += chunkBytes;
+            if (totalBytes > HUKAM_MAX_RAW_BYTES) {
+              try { await reader.cancel(); } catch {}
+              return null;
+            }
+            out += typeof val === "string" ? val : dec.decode(val, { stream: true });
+            if (out.length > HUKAM_MAX_RAW_CHARS) {
+              try { await reader.cancel(); } catch {}
+              return null;
+            }
+          }
+        }
+        out += dec.decode();
+      } catch {
+        try { await reader.cancel(); } catch {}
+        return null;
+      }
+      return out.length <= HUKAM_MAX_RAW_CHARS ? out : null;
+    }
+    if (typeof res.text !== "function") return null;
+    const txt = await res.text();
+    return (typeof txt === "string" && txt.length <= HUKAM_MAX_RAW_CHARS) ? txt : null;
   }
 
   window.__onNativeHukamnama = (rawJson) => {
@@ -8940,7 +9100,12 @@
       hukamState.data = parsed;
       hukamState.error = false;
       hukamState.fromCache = false;
-      safeSet(HUKAM_CACHE_KEY, typeof rawJson === "string" ? rawJson : JSON.stringify(rawJson));
+      try {
+        const rawToCache = typeof rawJson === "string" ? rawJson : JSON.stringify(rawJson);
+        if (typeof rawToCache === "string" && rawToCache.length <= HUKAM_MAX_RAW_CHARS) {
+          safeSet(HUKAM_CACHE_KEY, rawToCache);
+        }
+      } catch {}
     } else {
       hukamState.error = !hukamState.data;
       if (hukamState.data) {
@@ -8968,13 +9133,13 @@
       nativeCall("fetchDailyHukamnama", Boolean(force));
       return;
     }
-    // Browser / PWA fetch with dual-API fallback
+    // Browser / PWA fetch with size limits and dual-API fallback
     for (const url of ["https://api.banidb.com/v2/hukamnamas/today", "https://api.gurbaninow.com/v2/hukamnama/today"]) {
       try {
         const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const txt = await res.text();
-          if (parseHukamnamaJson(txt)) { window.__onNativeHukamnama(txt); return; }
+        if (res && res.ok) {
+          const txt = await readHukamResponseText(res);
+          if (txt && parseHukamnamaJson(txt)) { window.__onNativeHukamnama(txt); return; }
         }
       } catch {}
     }
@@ -8989,35 +9154,50 @@
   }
 
   function pickHukamMainQuote(hk) {
+    if (!hk || !Array.isArray(hk.verses) || !hk.verses.length) return { pa: "", en: "" };
     // Prefer Rahao line for the poster quote; otherwise the first substantive Gurbani line after Manglacharan/header
-    const rahao = hk.verses.find(v => /ਰਹਾਉ/.test(v.g));
-    if (rahao) return { pa: rahao.g.replace(/॥\s*੧?\s*॥\s*ਰਹਾਉ\s*॥.*$/, "॥"), en: rahao.e || rahao.p || "" };
-    const body = hk.verses.find(v => v.g.length > 22 && !/ਮਹਲਾ|ਪ੍ਰਸਾਦਿ|ਸਲੋਕ/.test(v.g)) || hk.verses[0];
-    return { pa: body.g, en: body.e || body.p || "" };
+    const valid = [];
+    for (let i = 0; i < hk.verses.length && i < HUKAM_MAX_SCAN_ITEMS && valid.length < HUKAM_MAX_VERSES; i++) {
+      const v = hk.verses[i];
+      if (v && typeof v === "object" && !Array.isArray(v) && typeof v.g === "string" && v.g) valid.push(v);
+    }
+    if (!valid.length) return { pa: "", en: "" };
+    const rahao = valid.find(v => /ਰਹਾਉ/.test(v.g));
+    if (rahao) return { pa: rahao.g.replace(/॥\s*੧?\s*॥\s*ਰਹਾਉ\s*॥.*$/, "॥"), en: String(rahao.e || rahao.p || "") };
+    const body = valid.find(v => v.g.length > 22 && !/ਮਹਲਾ|ਪ੍ਰਸਾਦਿ|ਸਲੋਕ/.test(v.g)) || valid[0];
+    return { pa: body.g, en: String(body.e || body.p || "") };
   }
 
   function renderHukamnamaPage() {
     const el = $("ui-hukam-content");
     if (!el) return;
-    const hk = hukamState.data;
+    const hk = (hukamState.data && typeof hukamState.data === "object" && Array.isArray(hukamState.data.verses)) ? hukamState.data : null;
     const pa = state.lang !== "en";
     let dateLine = t("ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Sachkhand Sri Harmandir Sahib, Sri Amritsar");
+    let vDt = { y: todayY, m: todayM, d: todayD };
+    let safeAng = 1;
+    let safeRaag = "";
     if (hk) {
-      const ns = gregorianToNanakshahi(hk.y, hk.m, hk.d);
-      const dm = DESI_MONTHS[ns.nsMonthIdx], gm = GREG_MONTHS[hk.m];
+      const candKey = (Number.isInteger(hk.y) && Number.isInteger(hk.m) && Number.isInteger(hk.d)) ? dateKey(hk.y, hk.m, hk.d) : "";
+      if (isValidDateKey(candKey)) vDt = { y: hk.y, m: hk.m, d: hk.d };
+      const ns = gregorianToNanakshahi(vDt.y, vDt.m, vDt.d);
+      const dm = DESI_MONTHS[ns.nsMonthIdx] || DESI_MONTHS[0], gm = GREG_MONTHS[vDt.m] || GREG_MONTHS[0];
       dateLine = pa
-        ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ · ${hk.d} ${gm.pa} ${hk.y}`
-        : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${hk.d} ${gm.en} ${hk.y}`;
+        ? `${ns.nsDay} ${dm.pa} ${ns.nsYear} ਨਾਨਕਸ਼ਾਹੀ · ${vDt.d} ${gm.pa} ${vDt.y}`
+        : `${ns.nsDay} ${dm.en} ${ns.nsYear} NS · ${vDt.d} ${gm.en} ${vDt.y}`;
+      safeAng = (Number.isInteger(hk.ang) && hk.ang >= 1 && hk.ang <= 1430) ? hk.ang : 1;
+      const rawRaag = pa ? hk.raagPa : hk.raagEn;
+      safeRaag = (typeof rawRaag === "string" && rawRaag.trim()) ? rawRaag.trim().slice(0, 120) : (pa ? "ਗੁਰਬਾਣੀ" : "Gurbani");
     }
 
     el.innerHTML = `
       <div class="gb-hero">
         <div class="gb-eyebrow">ੴ ${t("ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Sachkhand Sri Harmandir Sahib, Sri Amritsar")}</div>
         <div class="gb-title">${t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ", "Today's Hukamnama Sahib")}</div>
-        <div class="gb-sub">${dateLine}</div>
+        <div class="gb-sub">${escapeHtml(dateLine)}</div>
         <div class="gb-meta-row">
           <div class="gb-pills">
-            ${hk ? `<span class="gb-pill gold">${pa ? hk.raagPa : hk.raagEn} · ${t(`ਅੰਗ ${hk.ang}`, `Ang ${hk.ang}`)}</span>` : ""}
+            ${hk ? `<span class="gb-pill gold">${escapeHtml(safeRaag)} · ${escapeHtml(t(`ਅੰਗ ${safeAng}`, `Ang ${safeAng}`))}</span>` : ""}
             ${hukamState.loading ? `<span class="gb-pill">${t("ਤਾਜ਼ਾ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", "Refreshing…")}</span>` : (hk && hukamState.fromCache ? `<span class="gb-pill">${t("ਆਫ਼ਲਾਈਨ ਸੇਵ", "Saved copy")}</span>` : "")}
           </div>
           <div style="display:flex;gap:6px;">
@@ -9055,19 +9235,24 @@
     if (hk) {
       bindGbToggleChips("hk", renderHukamnamaPage);
       $("hk-copy-btn").addEventListener("click", () => {
-        const head = `ੴ ${L(t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Today's Hukamnama Sahib · Sri Harmandir Sahib, Amritsar"))}\n${L(dateLine)} · ${L(pa ? hk.raagPa : hk.raagEn)} (${L(t(`ਅੰਗ ${hk.ang}`, `Ang ${hk.ang}`))})`;
-        const body = hk.verses.map(v => {
+        const head = `ੴ ${L(t("ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ, ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ", "Today's Hukamnama Sahib · Sri Harmandir Sahib, Amritsar"))}\n${L(dateLine)} · ${L(safeRaag)} (${L(t(`ਅੰਗ ${safeAng}`, `Ang ${safeAng}`))})`;
+        const bounded = [];
+        for (let i = 0; i < hk.verses.length && i < HUKAM_MAX_SCAN_ITEMS && bounded.length < HUKAM_MAX_VERSES; i++) {
+          const v = hk.verses[i];
+          if (v && typeof v === "object" && !Array.isArray(v) && typeof v.g === "string" && v.g) bounded.push(v);
+        }
+        const body = bounded.map(v => {
           const out = [isScriptLang() ? convScript(v.g, state.lang, true) : v.g];
-          if (gbPrefs.arthPa && v.p) out.push("ਅਰਥ: " + L(v.p));
-          if (gbPrefs.arthEn && v.e) out.push(v.e);
+          if (gbPrefs.arthPa && typeof v.p === "string" && v.p) out.push("ਅਰਥ: " + L(v.p));
+          if (gbPrefs.arthEn && typeof v.e === "string" && v.e) out.push(v.e);
           return out.join("\n");
         }).join("\n\n");
         copyText(`${head}\n\n${body}`, t("ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਕਾਪੀ ਹੋ ਗਿਆ!", "Hukamnama Sahib copied!"));
       });
       $("hk-share-btn").addEventListener("click", () => {
-        openShareModal(hk.y, hk.m, hk.d, {
+        openShareModal(vDt.y, vDt.m, vDt.d, {
           quote: pickHukamMainQuote(hk),
-          wish: L(t(`ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ (ਅੰਗ ${hk.ang})`, `Today's Hukamnama Sahib · Sri Harmandir Sahib (Ang ${hk.ang})`)),
+          wish: L(t(`ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ · ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ (ਅੰਗ ${safeAng})`, `Today's Hukamnama Sahib · Sri Harmandir Sahib (Ang ${safeAng})`)),
           theme: "royal"
         });
       });
