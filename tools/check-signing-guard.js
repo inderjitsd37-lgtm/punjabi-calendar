@@ -1,11 +1,22 @@
 #!/usr/bin/env node
-// Fails when a signing secret could be used outside the "sign-release" job of release.yml, or when an
-// APK could be published without that job's production certificate check.
+// Limited regression guard for the release workflows, NOT a complete security boundary.
+// It catches common mistakes: a signing secret used outside the "sign-release" job of release.yml, or
+// that job's certificate check, or publish-release's dependency on it, being removed or weakened.
 // Usage: node tools/check-signing-guard.js            check .github
 //        node tools/check-signing-guard.js --self-test  check the rules themselves
 //
-// This catches mistakes. A pull request can edit this file too, so the real barrier is GitHub's
-// protected "release" environment, which holds the secrets.
+// Known bypasses. The guard does NOT detect:
+// - Publishing: another workflow (or the test workflow) publishing an APK, or publish-release
+//   replacing the checked APK before it is published.
+// - Permissions: a workflow or job being given more access, such as "contents: write".
+// - Tag checks: check-tag's tag, version or main-branch check being removed or bypassed, or
+//   sign-release building something other than the commit that check-tag approved.
+// - Fake tools: an earlier step replacing apksigner, aapt2 or the paths used to find them.
+// - Hidden secrets: sign-release printing a secret in altered form (GitHub's log masking can miss it),
+//   or the word "secrets" disguised with YAML escape codes.
+// This list may not be complete, and a pull request can edit this file too. The real barriers are code
+// review and the GitHub settings: the protected "release" environment that holds the secrets, its
+// required reviewer, and the rules for v* tags and main.
 "use strict";
 const fs = require("fs");
 const path = require("path");
