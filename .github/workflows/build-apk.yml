@@ -1,9 +1,9 @@
 name: Build Android APK
 
+# Test builds only: no signing key is used here. Signed APKs come from release.yml (version tags).
 on:
   push:
     branches: ["main"]
-    tags: ["v*"]
   # Every pull request gets a test APK (Actions → this run → Artifacts) to try before merging
   pull_request:
     branches: ["main"]
@@ -13,11 +13,22 @@ permissions:
   contents: read
 
 jobs:
-  build-apk:
+  signing-secret-guard:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check that only the release job can use the signing key
+        run: |
+          node tools/check-signing-guard.js
+          node tools/check-signing-guard.js --self-test
+
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Bundle web app into Android assets
         run: |
@@ -26,78 +37,40 @@ jobs:
           cp -r icons android/app/src/main/assets/www/
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: "temurin"
           java-version: "17"
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         with:
           gradle-version: "8.7"
 
-      - name: Decode Release Keystore
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      # The unsigned release build is only there to catch R8 / release-build problems
+      - name: Build test APK and unsigned release APK
+        working-directory: android
+        run: gradle assembleDebug assembleRelease --no-daemon
+
+      - name: Check application IDs and that the release APK is unsigned
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "ERROR: ANDROID_KEYSTORE_BASE64 secret is missing!" >&2
+          OUT=android/app/build/outputs/apk
+          AAPT2="$ANDROID_HOME/build-tools/34.0.0/aapt2"
+          TEST_ID="$("$AAPT2" dump packagename "$OUT/debug/app-debug.apk")"
+          RELEASE_ID="$("$AAPT2" dump packagename "$OUT/release/app-release-unsigned.apk")"
+          echo "test: $TEST_ID, release: $RELEASE_ID"
+          if [ "$TEST_ID" != "com.punjabicalendar.app.test" ] || [ "$RELEASE_ID" != "com.punjabicalendar.app" ]; then
+            echo "::error::Unexpected application ID"
             exit 1
           fi
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$GITHUB_WORKSPACE/android/app/release-keystore.p12"
-
-      - name: Build Signed Release APK
-        working-directory: android
-        env:
-          RELEASE_STORE_FILE: ${{ github.workspace }}/android/app/release-keystore.p12
-          RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
-
-      - name: Verify APK Signature & Rename APK
-        run: |
-          cp android/app/build/outputs/apk/release/app-release.apk PunjabiCalendar.apk
-          keytool -printcert -jarfile PunjabiCalendar.apk | sed -n '1,12p'
-
-      - name: Clean up temporary keystore
-        if: always()
-        run: rm -f "$GITHUB_WORKSPACE/android/app/release-keystore.p12"
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PunjabiCalendar-APK
-          path: PunjabiCalendar.apk
-
-  # Only tag pushes get write access (to attach the APK); pull requests and branch builds stay read-only
-  publish-release:
-    needs: build-apk
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Download APK Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: PunjabiCalendar-APK
-
-      - name: Publish GitHub Release (on tag push)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          TAG="${GITHUB_REF#refs/tags/}"
-          # Test tags (v1.6.0-test, v1.6.0-beta …) become pre-releases, so "latest" — which the app
-          # and the download link use — always stays on a real release.
-          EXTRA=""
-          case "$TAG" in *-*) EXTRA="--prerelease --latest=false" ;; esac
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            # Release was already made on the GitHub website: just attach the APK
-            gh release upload "$TAG" PunjabiCalendar.apk --clobber
-          else
-            gh release create "$TAG" PunjabiCalendar.apk $EXTRA \
-              --title "Punjabi Calendar $TAG" \
-              --notes "Download **PunjabiCalendar.apk** to install on Android."
+          if [ -e "$OUT/release/app-release.apk" ]; then
+            echo "::error::A signed release APK was built outside release.yml"
+            exit 1
           fi
+          cp "$OUT/debug/app-debug.apk" PunjabiCalendar-TEST.apk
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: PunjabiCalendar-TEST
+          path: PunjabiCalendar-TEST.apk

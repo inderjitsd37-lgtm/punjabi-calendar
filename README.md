@@ -24,11 +24,19 @@ An offline-first **Nanakshahi & Gregorian Punjabi Calendar** available both as a
 - `APP_VERSION` / `APP_BUILD` in `index.html` = the web page version; `versionCode` / `versionName` in `android/app/build.gradle` = the APK.
 - `version.json` → `version` / `build` / `apkUrl` describe the **APK** (old app versions read these); `webVersion` / `webBuild` describe the **page** for Live Update; `minNativeBuild` = the oldest APK `versionCode` the page works with. Only raise `build` after the release APK exists.
 - A page change that needs new Android code must raise `<meta name="min-native-build">` in `index.html` and `minNativeBuild` in `version.json`.
-- Every pull request builds a test APK: open the PR's **Checks → Build Android APK → Artifacts**.
+- Every pull request builds a test APK: open the PR's **Checks → Build Android APK → Artifacts → PunjabiCalendar-TEST**. It installs as a separate app, "Punjabi Calendar TEST", with its own data. Uninstall an older test app first if Android refuses the new one. It cannot test the in-app APK update, and Live Update should be turned off in its Settings when testing page changes.
+- Only `release.yml` is meant to use the signing key, in the protected `release` environment. `tools/check-signing-guard.js` catches common mistakes, such as a signing secret in another workflow or a removed certificate check. It is not a complete security boundary: its known bypasses are listed at the top of that file. Review every change under `.github/` and `tools/` by hand.
+
+### One-time signing setup (BEFORE pushing any release tag)
+1. In **Settings → Environments**, create an environment named `release`. Add yourself as a **required reviewer**, and under **Deployment branches and tags** allow only the tag pattern `v*`. If a tag is pushed before this exists, GitHub creates the environment without protection.
+2. Add all four secrets to that environment, not to the repository: `PROD_ANDROID_KEYSTORE_BASE64`, `PROD_ANDROID_KEYSTORE_PASSWORD`, `PROD_ANDROID_KEY_ALIAS`, `PROD_ANDROID_KEY_PASSWORD`.
+3. Run a protected trial release: tag a commit on `main` that contains `release.yml` with a `-test` tag that matches `versionName` (for example `v1.7.0-test`), approve it, and check that the APK is signed and published as a pre-release.
+4. Do **not** delete the old repository-level signing secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) until that trial succeeds. Then you **must** delete them. Until they are gone, a `v*` tag on an older commit still runs the old workflow, which signs and publishes without approval.
 
 ### Release checklist (APK)
+0. Check that the one-time signing setup above is complete. Do not push a release tag before it is.
 1. Merge the pull request into `main` (the page goes live on GitHub Pages; Live Update reaches APKs that have it).
-2. Push the tag: `git tag v1.5.0 && git push origin v1.5.0` — wait until the workflow has attached `PunjabiCalendar.apk` to the release.
+2. Tag that commit on `main` and push the tag: `git tag v1.5.0 && git push origin v1.5.0`. The tag must match `versionName`. Then open **Actions → Release signed APK**, check the tag and commit, and approve the `release` deployment. Wait until the workflow has attached `PunjabiCalendar.apk` to the release.
 3. Only then update `version.json`: `version`, `build` (= `versionCode`), `apkUrl`, `releaseUrl`, `date`, titles and notes. Now older apps offer the update.
 4. Tags with a dash (`v1.6.0-test`) are published as pre-releases automatically, so they are never "latest".
 
@@ -39,5 +47,5 @@ An offline-first **Nanakshahi & Gregorian Punjabi Calendar** available both as a
 ## How to Publish on GitHub
 1. Push this repository to GitHub (`main` branch).
 2. **Live Web App (PWA):** Go to **Settings → Pages → Build and deployment → Source: GitHub Actions**. Within ~1 minute your app is live at `https://<your-username>.github.io/<repo-name>/` — open it in Chrome on Android and tap **Install**.
-3. **Download Android APK:** Go to the **Actions** tab → open the latest **Build Android APK** run → download **PunjabiCalendar-APK** (`PunjabiCalendar.apk`) and install on Android.
-4. **Public APK Release Link:** Push a version tag (`git tag v1.0.0 && git push origin v1.0.0`) to automatically create a public **GitHub Release** with `PunjabiCalendar.apk` attached!
+3. **Install the Android app:** download `PunjabiCalendar.apk` from [GitHub Releases](https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/latest). Do not install APKs from the **Actions** tab: they are test builds.
+4. **Publish a new APK:** follow the release checklist above. Pushing a version tag and approving it creates a public **GitHub Release** with `PunjabiCalendar.apk` attached.

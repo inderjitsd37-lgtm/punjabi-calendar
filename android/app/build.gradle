@@ -28,6 +28,11 @@ android {
     }
 
     buildTypes {
+        // Test builds install next to the real app, with their own data
+        debug {
+            applicationIdSuffix ".test"
+            versionNameSuffix "-test"
+        }
         release {
             minifyEnabled true
             shrinkResources true
