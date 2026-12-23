@@ -3,6 +3,7 @@ package com.punjabicalendar.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ContentResolver;
@@ -11,7 +12,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.content.pm.SigningInfo;
 import android.graphics.Color;
 import android.media.MediaScannerConnection;
 import android.app.NotificationManager;
@@ -43,6 +47,7 @@ import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,6 +56,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
@@ -72,8 +79,13 @@ public class MainActivity extends Activity {
     // In-app update (APK is downloaded here instead of sending the user to Chrome)
     private static final String APK_URL_PREFIX = "https://github.com/inderjitsd37-lgtm/punjabi-calendar/releases/";
     private static final long MAX_APK_BYTES = 50L * 1024L * 1024L;
-    private final AtomicBoolean updateRunning = new AtomicBoolean(false);
-    private File pendingInstallApk;
+    private static final long STALE_UPDATE_APK_AGE_MS = 30L * 60L * 1000L;
+    private final UpdateInstallReceiver.FailureListener sessionFailureListener =
+            () -> jsUpdateStatus(ApkUpdateValidator.STATUS_INSTALL_FAILED);
+    private final ApkUpdateValidator.Coordinator updateCoordinator =
+            new ApkUpdateValidator.Coordinator(
+                    new ActivityUpdatePlatformAdapter(),
+                    command -> new Thread(command, "pc-apk-updater").start());
 
     // Live Update: the newest index.html from this app's own GitHub Pages site, used without a new APK
     private static final String WEB_INDEX_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/index.html";
@@ -363,28 +375,19 @@ public class MainActivity extends Activity {
         return host.equals("github.com") || host.endsWith(".githubusercontent.com");
     }
 
-    private File updateApkTarget() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            return UpdateApkProvider.apkFile(this); // served via content:// (UpdateApkProvider)
-        }
-        // Android 5-6: the installer reads a plain file, so use app-specific external storage
-        File ext = getExternalFilesDir(null);
-        return ext == null ? null : new File(new File(ext, UpdateApkProvider.DIR_NAME), UpdateApkProvider.APK_NAME);
-    }
-
-    private File downloadUpdateApk(String apkUrl) throws IOException {
-        File target = updateApkTarget();
-        if (target == null) throw new IOException("No storage");
-        File dir = target.getParentFile();
+    private void downloadUpdateApkToStage(String apkUrl, File stageTarget) throws IOException {
+        if (stageTarget == null) throw new IOException("No storage");
+        File dir = stageTarget.getParentFile();
         if (dir == null || (!dir.isDirectory() && !dir.mkdirs())) throw new IOException("Cannot create update folder");
-        File part = new File(dir, UpdateApkProvider.APK_NAME + ".part");
+        File part = new File(dir, ApkUpdateValidator.PART_APK_NAME);
         //noinspection ResultOfMethodCallIgnored
         part.delete();
         //noinspection ResultOfMethodCallIgnored
-        target.delete();
+        stageTarget.delete();
 
         URL url = new URL(apkUrl);
         HttpURLConnection conn = null;
+        boolean renamed = false;
         try {
             // Follow redirects by hand so every hop stays on GitHub over HTTPS
             for (int hop = 0; ; hop++) {
@@ -425,55 +428,249 @@ public class MainActivity extends Activity {
                         }
                     }
                 }
+                out.getFD().sync();
             }
+            if (!part.renameTo(stageTarget)) {
+                throw new IOException("Cannot finish download");
+            }
+            renamed = true;
         } finally {
             if (conn != null) conn.disconnect();
-        }
-        if (!part.renameTo(target)) throw new IOException("Cannot finish download");
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-            //noinspection ResultOfMethodCallIgnored
-            target.setReadable(true, false);
-        }
-        return target;
-    }
-
-    /** null = OK (a newer build of this same app); otherwise a status code for the page. */
-    @SuppressWarnings("deprecation")
-    private String checkDownloadedApk(File apk) {
-        PackageManager pm = getPackageManager();
-        PackageInfo info = pm.getPackageArchiveInfo(apk.getAbsolutePath(), 0);
-        if (info == null || !getPackageName().equals(info.packageName)) return "bad_apk";
-        try {
-            PackageInfo current = pm.getPackageInfo(getPackageName(), 0);
-            if (info.versionCode <= current.versionCode) return "not_newer";
-        } catch (PackageManager.NameNotFoundException ignored) {
-        }
-        return null;
-    }
-
-    private void launchInstaller(File apk) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
-            // One-time "Install unknown apps" permission for this app; onResume() continues afterwards.
-            pendingInstallApk = apk;
-            jsUpdateStatus("permission");
-            try {
-                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
-            } catch (Exception e) {
-                pendingInstallApk = null;
-                jsUpdateStatus("install_failed");
+            if (!renamed && part.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                part.delete();
             }
-            return;
         }
-        pendingInstallApk = null;
-        Uri uri = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ? UpdateApkProvider.uriFor(this) : Uri.fromFile(apk);
-        Intent install = new Intent(Intent.ACTION_VIEW);
-        install.setDataAndType(uri, "application/vnd.android.package-archive");
-        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+    }
+
+    private static byte[][] signaturesToRawBytes(Signature[] signatures) {
+        if (signatures == null) return null;
+        byte[][] out = new byte[signatures.length][];
+        for (int i = 0; i < signatures.length; i++) {
+            Signature sig = signatures[i];
+            if (sig == null) return null;
+            out[i] = sig.toByteArray();
+        }
+        return out;
+    }
+
+    private void abandonStaleInstallerSessions(PackageInstaller installer) {
         try {
+            List<PackageInstaller.SessionInfo> sessions = installer.getMySessions();
+            if (sessions == null) return;
+            for (PackageInstaller.SessionInfo info : sessions) {
+                if (info != null) {
+                    try {
+                        installer.abandonSession(info.getSessionId());
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private boolean commitPackageInstallerSession(File verifiedApk, byte[] expectedSha256) throws Exception {
+        if (verifiedApk == null || !verifiedApk.isFile() || expectedSha256 == null) {
+            return false;
+        }
+        long sizeBytes = verifiedApk.length();
+        if (sizeBytes <= 0L || sizeBytes > MAX_APK_BYTES) {
+            return false;
+        }
+        PackageInstaller installer = getPackageManager().getPackageInstaller();
+        abandonStaleInstallerSessions(installer);
+
+        PackageInstaller.SessionParams params =
+                new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+        params.setAppPackageName(getPackageName());
+        params.setSize(sizeBytes);
+
+        int sessionId = installer.createSession(params);
+        PackageInstaller.Session session = null;
+        boolean committed = false;
+        try {
+            session = installer.openSession(sessionId);
+            MessageDigest streamDigest = MessageDigest.getInstance("SHA-256");
+            long written = 0L;
+            try (InputStream in = new FileInputStream(verifiedApk);
+                 OutputStream out = session.openWrite(UpdateApkProvider.APK_NAME, 0, sizeBytes)) {
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    written += n;
+                    if (written > sizeBytes) {
+                        throw new IOException("APK size changed during session write");
+                    }
+                    streamDigest.update(buf, 0, n);
+                    out.write(buf, 0, n);
+                }
+                if (written != sizeBytes) {
+                    throw new IOException("Incomplete APK session write");
+                }
+                session.fsync(out);
+            }
+            if (!MessageDigest.isEqual(expectedSha256, streamDigest.digest())) {
+                throw new SecurityException("Staged APK digest mismatch during session stream");
+            }
+            PendingIntent callbackPi = UpdateInstallReceiver.createCommitPendingIntent(this, sessionId);
+            session.commit(callbackPi.getIntentSender());
+            committed = true;
+            return true;
+        } finally {
+            if (session != null) {
+                if (!committed) {
+                    try {
+                        session.abandon();
+                    } catch (Exception ignored) {
+                    }
+                }
+                try {
+                    session.close();
+                } catch (Exception ignored) {
+                }
+            }
+            if (!committed) {
+                try {
+                    installer.abandonSession(sessionId);
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
+    private final class ActivityUpdatePlatformAdapter implements ApkUpdateValidator.PlatformAdapter {
+        @Override
+        public int sdkInt() {
+            return Build.VERSION.SDK_INT;
+        }
+
+        @Override
+        public long maxApkBytes() {
+            return MAX_APK_BYTES;
+        }
+
+        @Override
+        public File expectedApkFile() {
+            return UpdateApkProvider.apkFile(MainActivity.this);
+        }
+
+        @Override
+        public void downloadToStageFile(String apkUrl, File stageFile) throws IOException {
+            downloadUpdateApkToStage(apkUrl, stageFile);
+        }
+
+        @SuppressWarnings("deprecation")
+        @Override
+        public ApkUpdateValidator.ArchiveMetadata readArchiveMetadata(File apkFile) {
+            PackageInfo info = getPackageManager().getPackageArchiveInfo(apkFile.getAbsolutePath(), 0);
+            if (info == null || info.packageName == null) {
+                return null;
+            }
+            long vc = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getLongVersionCode() : info.versionCode;
+            return new ApkUpdateValidator.ArchiveMetadata(info.packageName, vc);
+        }
+
+        @SuppressWarnings("deprecation")
+        @Override
+        public ApkUpdateValidator.InstalledAppIdentity readInstalledIdentity()
+                throws PackageManager.NameNotFoundException {
+            PackageManager pm = getPackageManager();
+            String pkg = getPackageName();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES);
+                if (pi == null || pi.signingInfo == null) {
+                    return null;
+                }
+                SigningInfo si = pi.signingInfo;
+                List<byte[]> signers = ApkUpdateValidator.extractInstalledSignerBytesApi28(
+                        si.hasMultipleSigners(),
+                        signaturesToRawBytes(si.getApkContentsSigners()));
+                if (signers == null) {
+                    return null;
+                }
+                return new ApkUpdateValidator.InstalledAppIdentity(pkg, pi.getLongVersionCode(), signers);
+            }
+            PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES);
+            if (pi == null) {
+                return null;
+            }
+            List<byte[]> signers = ApkUpdateValidator.extractInstalledSignerBytesLegacy(
+                    signaturesToRawBytes(pi.signatures));
+            if (signers == null) {
+                return null;
+            }
+            return new ApkUpdateValidator.InstalledAppIdentity(pkg, pi.versionCode, signers);
+        }
+
+        /** API 21-23: GET_SIGNATURES makes the platform verify v1 with the same parser its installer uses. */
+        @SuppressWarnings("deprecation")
+        @Override
+        public List<byte[]> readArchiveV1Signers(File apkFile) {
+            PackageInfo info = getPackageManager().getPackageArchiveInfo(
+                    apkFile.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+            if (info == null || !getPackageName().equals(info.packageName)) {
+                return null;
+            }
+            return ApkUpdateValidator.extractInstalledSignerBytesLegacy(signaturesToRawBytes(info.signatures));
+        }
+
+        @Override
+        public boolean canRequestPackageInstalls() {
+            return Build.VERSION.SDK_INT < Build.VERSION_CODES.O
+                    || getPackageManager().canRequestPackageInstalls();
+        }
+
+        @Override
+        public void runUiAction(ApkUpdateValidator.UiAction action, ApkUpdateValidator.BoolCallback callback) {
+            runOnUiThread(() -> {
+                boolean ok = false;
+                try {
+                    ok = action.run();
+                } catch (Exception ignored) {
+                    ok = false;
+                }
+                callback.onResult(ok);
+            });
+        }
+
+        @Override
+        public boolean openUnknownSourcesSettingsUi() {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startActivity(new Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName())));
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean usesUiThreadInstallerLaunch() {
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N;
+        }
+
+        @Override
+        public boolean launchInstallerUi(File verifiedApk) {
+            if (verifiedApk == null || !verifiedApk.isFile()) {
+                return false;
+            }
+            Uri uri = UpdateApkProvider.uriFor(MainActivity.this);
+            Intent install = new Intent(Intent.ACTION_VIEW);
+            install.setDataAndType(uri, "application/vnd.android.package-archive");
+            install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(install);
-            jsUpdateStatus("installing");
-        } catch (Exception e) {
-            jsUpdateStatus("install_failed");
+            return true;
+        }
+
+        @Override
+        public boolean launchInstallerOnWorker(File verifiedApk, byte[] expectedSha256) throws Exception {
+            return commitPackageInstallerSession(verifiedApk, expectedSha256);
+        }
+
+        @Override
+        public void onUpdateStatus(String status) {
+            jsUpdateStatus(status);
         }
     }
 
@@ -915,27 +1112,7 @@ public class MainActivity extends Activity {
         public boolean downloadAndInstallUpdate(final String apkUrl) {
             if (apkUrl == null || !apkUrl.startsWith(APK_URL_PREFIX) || !apkUrl.endsWith(".apk")
                     || hasTrickyPath(apkUrl) || !isTrustedHttpsUrl(apkUrl)) return false;
-            final File waiting = pendingInstallApk;
-            if (waiting != null && waiting.isFile() && !updateRunning.get()) { // already downloaded, waiting for the permission
-                runOnUiThread(() -> launchInstaller(waiting));
-                return true;
-            }
-            if (!updateRunning.compareAndSet(false, true)) return true;
-            new Thread(() -> {
-                try {
-                    final File apk = downloadUpdateApk(apkUrl);
-                    String problem = checkDownloadedApk(apk);
-                    if (problem != null) {
-                        jsUpdateStatus(problem);
-                        return;
-                    }
-                    runOnUiThread(() -> launchInstaller(apk));
-                } catch (Exception e) {
-                    jsUpdateStatus("download_failed");
-                } finally {
-                    updateRunning.set(false);
-                }
-            }).start();
+            updateCoordinator.startDownloadOrRetry(apkUrl);
             return true;
         }
 
@@ -1297,6 +1474,9 @@ public class MainActivity extends Activity {
         });
 
         setContentView(webView);
+        UpdateInstallReceiver.setFailureListener(sessionFailureListener);
+        final File startupApk = UpdateApkProvider.apkFile(this);
+        new Thread(() -> ApkUpdateValidator.cleanupStaleStartupFiles(startupApk, STALE_UPDATE_APK_AGE_MS)).start();
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
@@ -1307,12 +1487,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Back from the "Install unknown apps" settings screen: continue the update automatically
-        if (pendingInstallApk != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && getPackageManager().canRequestPackageInstalls()) {
-            File apk = pendingInstallApk;
-            pendingInstallApk = null;
-            if (apk.isFile()) launchInstaller(apk);
+        // Back from the "Install unknown apps" settings screen: revalidate off the UI thread before launching
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            updateCoordinator.onResumeIfPermitted();
         }
         // Let the calendar move "today" forward if the app was left open past midnight
         if (webView != null) {
