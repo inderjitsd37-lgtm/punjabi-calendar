@@ -105,7 +105,10 @@ public class MainActivity extends Activity {
     private static final int REQ_NOTIF = 4202;
     private static final int REQ_WRITE_TEXT = 4203;
     private static final int REQ_PICK_FILE = 4204;
-    private static final int MAX_PICKED_BYTES = 2 * 1024 * 1024;
+    /** Longest backup text the app saves, in characters (BACKUP_MAX_CHARS in index.html). */
+    private static final int MAX_BACKUP_CHARS = 2 * 1024 * 1024;
+    /** Largest backup file read, in bytes: a Gurmukhi letter takes 3 bytes in UTF-8. */
+    private static final int MAX_PICKED_BYTES = 3 * MAX_BACKUP_CHARS;
     // Backup file waiting for the storage permission answer (Android 6-9 only)
     private String pendingTextName;
     private String pendingTextContent;
@@ -1258,7 +1261,7 @@ public class MainActivity extends Activity {
         /** Backup: saves a .json file to Downloads/PunjabiCalendar. */
         @JavascriptInterface
         public void saveTextFile(final String fileName, final String content) {
-            if (content == null || content.length() > MAX_PICKED_BYTES) {
+            if (content == null || content.length() > MAX_BACKUP_CHARS) {
                 notifyTextSaveResult(false, null);
                 return;
             }
@@ -1365,19 +1368,19 @@ public class MainActivity extends Activity {
                     if (!force && System.currentTimeMillis() - fetchedAt < 20L * 60L * 1000L) {
                         String cached = hp.getString("raw", null);
                         String cachedSrc = hp.getString("source", "banidb");
-                        if (cached != null && !cached.isEmpty()) {
+                        if (HukamnamaReply.isUsable(cached)) {
                             raw = cached;
                             source = cachedSrc;
                         }
                     }
                     if (raw == null) {
-                        raw = httpGetLimited(HUKAM_BANIDB_URL, MAX_HUKAM_CHARS, "application/json");
-                        source = "banidb";
-                        if (raw == null) {
-                            raw = httpGetLimited(HUKAM_FALLBACK_URL, MAX_HUKAM_CHARS, "application/json");
-                            source = "gurbaninow";
-                        }
-                        if (raw != null && raw.trim().startsWith("{")) {
+                        HukamnamaReply reply = HukamnamaReply.firstUsable(
+                                url -> httpGetLimited(url, MAX_HUKAM_CHARS, "application/json"),
+                                new String[][]{{HUKAM_BANIDB_URL, "banidb"}, {HUKAM_FALLBACK_URL, "gurbaninow"}});
+                        // Only a usable reply replaces the saved copy
+                        if (reply != null) {
+                            raw = reply.raw;
+                            source = reply.source;
                             JSONObject wrap = new JSONObject();
                             wrap.put("source", source);
                             wrap.put("fetchedAt", System.currentTimeMillis());
@@ -1388,8 +1391,6 @@ public class MainActivity extends Activity {
                                     .putLong("fetched_at", System.currentTimeMillis())
                                     .putString("payload", wrap.toString())
                                     .apply();
-                        } else {
-                            raw = null;
                         }
                     }
                 } catch (Exception ignored) {

@@ -24,6 +24,25 @@ jobs:
           node tools/check-signing-guard.js
           node tools/check-signing-guard.js --self-test
 
+  page-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (with the previous main commit, to compare index.html)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Hukamnama, backup and update dialog tests
+        run: |
+          node tools/test-hukamnama-security.js
+          node tools/test-page-safety.js
+
+      # For a pull request, the first parent of the checked-out commit is main
+      - name: Check page build number
+        run: |
+          node tools/check-page-version.js --self-test
+          node tools/check-page-version.js ${{ github.event_name != 'workflow_dispatch' && '--base HEAD^1' || '' }}
+
   test-build:
     runs-on: ubuntu-latest
     steps:
@@ -46,6 +65,10 @@ jobs:
         uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
         with:
           gradle-version: "8.7"
+
+      - name: Run Android unit tests
+        working-directory: android
+        run: gradle testDebugUnitTest --no-daemon
 
       # The unsigned release build is only there to catch R8 / release-build problems
       - name: Build test APK and unsigned release APK

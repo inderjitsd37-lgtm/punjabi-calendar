@@ -6012,8 +6012,8 @@
     }, { passive: true });
   })();
 
-  const APP_VERSION = "1.7.0";
-  const APP_BUILD = "24";
+  const APP_VERSION = "1.7.1";
+  const APP_BUILD = "25";
   const LAST_SEEN_VER_KEY = "punjabi_calendar_last_version_v1";
   const DEV_NAME = "japnoordev";
   const APP_WEB_URL = "https://inderjitsd37-lgtm.github.io/punjabi-calendar/";
@@ -6023,6 +6023,18 @@
   const APP_GITHUB_RELEASE_API = "https://api.github.com/repos/inderjitsd37-lgtm/punjabi-calendar/releases/latest";
 
   const RELEASE_NOTES = [
+    {
+      version: "1.7.1",
+      build: "25",
+      date: "Dec 2026",
+      titlePa: "ਸੁਰੱਖਿਆ ਅਤੇ ਸੁਧਾਰ",
+      titleEn: "Security & Improvements",
+      changes: [
+        { ico: "🛡️", pa: "ਹੁਕਮਨਾਮਾ ਸਾਹਿਬ ਪੰਨੇ ਦੀ ਸੁਰੱਖਿਆ ਹੋਰ ਮਜ਼ਬੂਤ ਕੀਤੀ ਗਈ।", en: "Stronger security for the Hukamnama Sahib page." },
+        { ico: "💾", pa: "ਬੈਕਅੱਪ ਵਾਪਸ ਲਿਆਉਣਾ ਹੁਣ ਤੇਜ਼ ਤੇ ਵੱਧ ਸੁਰੱਖਿਅਤ (ਕੁੱਲ 5000 ਨੋਟਾਂ ਤੱਕ)।", en: "Restoring a backup is faster and safer (up to 5,000 notes in total)." },
+        { ico: "🔄", pa: "ਜੇ ਐਪ ਅੱਪਡੇਟ ਸੁਰੱਖਿਆ ਜਾਂਚ ਵਿੱਚ ਪਾਸ ਨਾ ਹੋਵੇ, ਤਾਂ ਹੁਣ ਸਾਫ਼ ਸੁਨੇਹਾ ਦਿਸਦਾ ਹੈ।", en: "A clear message if an app update does not pass the safety check." }
+      ]
+    },
     {
       version: "1.7.0",
       build: "24",
@@ -7768,6 +7780,8 @@
   window.__onNativeUpdateProgress = (pct) => {
     setUpdateStatus(t(`ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… ${pct}%`, `Downloading… ${pct}%`));
   };
+  // Once the app has refused an update file, it is not offered through the browser until the app restarts
+  let updateRefused = false;
   window.__onNativeUpdateStatus = (status) => {
     const btn = $("btn-upd-now");
     const browserBtn = $("btn-upd-browser");
@@ -7790,12 +7804,21 @@
         setUpdateStatus(t("ਤੁਹਾਡਾ ਐਪ ਪਹਿਲਾਂ ਹੀ ਨਵੇਂ ਵਰਜ਼ਨ 'ਤੇ ਹੈ ✅", "Your app is already up to date ✅"));
         if (btn) btn.disabled = false;
         break;
-      default: // download_failed, bad_apk, install_failed
+      case "bad_apk":
+        updateRefused = true;
+        setUpdateStatus(t(
+          "⚠️ ਡਾਊਨਲੋਡ ਹੋਈ ਅੱਪਡੇਟ ਸੁਰੱਖਿਆ ਜਾਂਚ ਵਿੱਚ ਪਾਸ ਨਹੀਂ ਹੋਈ, ਇਸ ਲਈ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤੀ ਗਈ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+          "⚠️ The downloaded update did not pass the safety check, so it was not installed. Please try again later."
+        ));
+        retry();
+        if (browserBtn) browserBtn.style.display = "none";
+        break;
+      default: // download_failed, install_failed
         setUpdateStatus(status === "download_failed"
           ? t("ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਦਬਾਓ।", "Download failed — check your internet and try again.")
           : t("ਅੱਪਡੇਟ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "The update could not start — please try again."));
         retry();
-        if (browserBtn) browserBtn.style.display = "";
+        if (browserBtn && !updateRefused) browserBtn.style.display = "";
     }
   };
 
@@ -8202,26 +8225,42 @@
       ? t(`ਬੈਕਅੱਪ ਸੇਵ ਹੋ ਗਿਆ: ${where || "Download"}`, `Backup saved: ${where || "Downloads"}`)
       : t("ਬੈਕਅੱਪ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ — 'ਕਾਪੀ' ਵਰਤੋ", "Could not save the backup — use Copy instead"));
   };
+  // Characters, not bytes: the same limit the Android app uses when it saves a backup
+  const BACKUP_MAX_CHARS = 2 * 1024 * 1024;
+  // A Gurmukhi letter takes 3 bytes in a file, so a full-size backup can be three times as many bytes
+  const BACKUP_MAX_FILE_BYTES = 3 * BACKUP_MAX_CHARS;
+  const BACKUP_MAX_NOTES = 5000; // saved and restored notes together
   function applyBackupText(text) {
+    const raw = String(text || "");
+    if (raw.length > BACKUP_MAX_CHARS) { showToast(t("ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ", "File is too large")); return false; }
     let data;
-    try { data = JSON.parse(String(text || "").trim()); } catch { data = null; }
+    try { data = JSON.parse(raw.trim()); } catch { data = null; }
     if (!data || data.app !== "punjabi-calendar" || typeof data.notes !== "object" || data.notes === null) {
       showToast(t("ਇਹ ਪੰਜਾਬੀ ਕੈਲੰਡਰ ਦੀ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ", "This is not a Punjabi Calendar backup"));
       return false;
     }
-    let added = 0;
-    const notesBefore = JSON.stringify(notesMap);
+    // The whole file is checked first, so a backup that is too big changes nothing
+    const saved = Object.values(notesMap).reduce((sum, list) => sum + list.length, 0);
+    const incoming = [];
     for (const [key, list] of Object.entries(data.notes)) {
       if (!isValidDateKey(key) || !Array.isArray(list)) continue;
+      const seen = new Set((notesMap[key] || []).map(x => x.text));
       for (const n of list) {
         const txt = n && typeof n.text === "string" ? n.text.trim().slice(0, 500) : "";
-        if (!txt) continue;
-        const existing = notesMap[key] || [];
-        if (existing.some(x => x.text === txt)) continue;
-        if (!notesMap[key]) notesMap[key] = [];
-        notesMap[key].push(sanitizeNoteObj(Object.assign({}, n, { id: Date.now() + Math.random(), text: txt })));
-        added++;
+        if (!txt || seen.has(txt)) continue;
+        if (saved + incoming.length >= BACKUP_MAX_NOTES) {
+          showToast(t(`ਬੈਕਅੱਪ ਵਿੱਚ ਬਹੁਤ ਜ਼ਿਆਦਾ ਨੋਟ ਹਨ (ਕੁੱਲ ਹੱਦ ${BACKUP_MAX_NOTES}) — ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ`, `Too many notes in this backup (limit ${BACKUP_MAX_NOTES} in total) — nothing was changed`));
+          return false;
+        }
+        seen.add(txt);
+        incoming.push([key, sanitizeNoteObj(Object.assign({}, n, { id: Date.now() + Math.random(), text: txt }))]);
       }
+    }
+    const added = incoming.length;
+    const notesBefore = JSON.stringify(notesMap);
+    for (const [key, note] of incoming) {
+      if (!notesMap[key]) notesMap[key] = [];
+      notesMap[key].push(note);
     }
     if (!saveNotes(notesMap)) {
       notesMap = JSON.parse(notesBefore);
@@ -8257,7 +8296,7 @@
     inp.addEventListener("change", () => {
       const f = inp.files && inp.files[0];
       if (!f) return;
-      if (f.size > 2 * 1024 * 1024) { showToast(t("ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ", "File is too large")); return; }
+      if (f.size > BACKUP_MAX_FILE_BYTES) { showToast(t("ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ", "File is too large")); return; }
       const rd = new FileReader();
       rd.onload = () => applyBackupText(rd.result);
       rd.onerror = () => showToast(t("ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ", "Could not read the file"));
